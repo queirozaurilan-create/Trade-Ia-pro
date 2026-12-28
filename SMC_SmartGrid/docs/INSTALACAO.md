@@ -1,0 +1,54 @@
+# Instalação, teste em demo e VPS
+
+## 1. Instalar (Windows)
+1. No MetaTrader 5: **Arquivo → Abrir Pasta de Dados**.
+2. Copie a pasta `MQL5` deste projeto por cima da `MQL5` que aparece. Os arquivos vão para `Experts/SMC_SmartGrid`, `Include/SMC_SmartGrid` e `Scripts/SMC_SmartGrid`.
+3. Copie os `.set` de `Presets` para `MQL5/Presets`.
+4. Aperte **F4** (MetaEditor), abra `Experts/SMC_SmartGrid/SMC_SmartGrid_Sniper.mq5` e aperte **F7**. O resultado esperado é *0 errors, 0 warnings*. Se aparecer outra coisa, copie a mensagem e peça a correção antes de usar.
+
+O MetaTrader do celular não roda robôs. Ele só acompanha as posições; o robô precisa de um computador ou VPS com Windows.
+
+## 2. Colocar no gráfico
+1. Entre na **conta demo**, de preferência do tipo *hedging* (o grid precisa de várias posições; em *netting* o robô usa entrada única).
+2. Abra o gráfico do ativo com o nome da sua corretora (`BTCUSD`, `BTCUSDm`, `XAUUSD`, `XAUUSDm`...). O timeframe do gráfico não importa: os timeframes vêm dos parâmetros.
+3. Ligue **Algo Trading** e arraste o robô para o gráfico.
+4. Na aba de parâmetros, clique em **Carregar** e escolha o preset. `BTC_` só no Bitcoin e `XAU_` só no ouro.
+5. Para os dois ativos, use **dois gráficos** na mesma instalação. O limite de risco é somado entre eles.
+
+Para a demo, comece por `SmartGrid` ou `TrendFollowing`, que tiveram os melhores resultados relativos. Eles abrem poucas operações (cerca de uma a três por semana, então 100 cestas podem levar um ano ou mais) e pedem patrimônio maior: veja a tabela em [RISCO.md](RISCO.md).
+
+## 3. Painel
+| Botão | O que faz |
+|---|---|
+| START / PAUSE | Libera ou suspende novas entradas. As posições abertas continuam protegidas |
+| GRID ON/OFF | Libera ou suspende novos níveis |
+| BREAK EVEN | Leva o stop da cesta ao zero a zero, se o preço permitir |
+| CLOSE ALL / BUY / SELL / PROFIT | Fecha posições do robô |
+| EMERGENCY | Fecha tudo do robô e trava |
+| RESET LOCK | Libera as travas de emergência, drawdown e perdas seguidas |
+
+Botões de fechar, EMERGENCY e RESET LOCK pedem **um segundo clique em até 5 segundos**. As travas diária e semanal só saem na virada do período.
+
+O campo **ÚLTIMA DECISÃO** diz por que o robô entrou ou não. Ficar muito tempo em "Sem setup válido" é normal.
+
+## 4. Teste em demo (60 a 90 dias, pelo menos 100 cestas)
+Use na demo um saldo parecido com o que pretende usar de verdade. Confira:
+
+- [ ] Primeira semana: toda posição aberta tem stop na corretora.
+- [ ] O risco da operação (aba GRID, "Perda máxima planejada") bate com o perfil.
+- [ ] Feche o MetaTrader com cesta aberta e abra de novo: o painel deve reconhecer a cesta.
+- [ ] Desligue a internet por 5 minutos com cesta aberta.
+- [ ] Observe um dia de CPI, payroll ou FOMC: sem novas entradas na janela.
+- [ ] Abra uma posição manual pequena: o robô não pode tocar nela.
+- [ ] Mensalmente, rode `tools/analisar.py` e compare com o backtest do mesmo período.
+
+Conta real é decisão sua e manual: só opera com `InpAllowRealAccount = true`. Sugestão de critério mínimo: 100 cestas na demo, expectativa positiva já com custos, drawdown dentro do previsto no Monte Carlo e nenhuma falha técnica em 30 dias.
+
+## 5. VPS
+- **VPS Windows** (2 GB de RAM): instale o MT5, repita os passos acima e deixe o terminal aberto. Desative reinícios automáticos do Windows em horário de mercado e ponha o MT5 para abrir com o sistema.
+- **VPS da MetaQuotes** (botão direito na conta → *Registrar um servidor virtual*): use *Migrar conta e gráficos*. O painel não é clicável por lá, pois as mudanças exigem nova migração.
+- Prefira servidor próximo ao da corretora (na Exness, veja o ping na barra inferior do MT5).
+- **Nunca** rode a mesma conta com o robô no computador e no VPS ao mesmo tempo. A proteção contra instância dupla vale dentro de um terminal, não entre dois computadores.
+
+## 6. Onde ficam os registros
+Em **Arquivo → Abrir Pasta de Dados → MQL5/Files/SSG**: `*_decisoes.csv` (cada avaliação, com score e motivo), `*_cestas.csv` (cada resultado), `*_eventos.csv` (ordens, stops, travas) e `estado_*.txt` (memória para reinício; não apague com posição aberta).
