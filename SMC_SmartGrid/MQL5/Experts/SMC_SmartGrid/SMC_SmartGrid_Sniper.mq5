@@ -1,0 +1,370 @@
+﻿//+------------------------------------------------------------------+
+//| SMC_SmartGrid_Sniper.mq5                                         |
+//| SMC SMART GRID SNIPER EA - V1.00                                 |
+//|                                                                  |
+//| Sem DLL, sem WebRequest, sem licenca, sem prazo de expiracao.    |
+//| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
+//+------------------------------------------------------------------+
+#property copyright "SMC SMART GRID SNIPER EA"
+#property version   "1.00"
+#property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
+#property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
+#property strict
+
+#include <SMC_SmartGrid/Visuals.mqh>
+
+//--- sinal aguardando refinamento no timeframe menor
+struct SPending
+  {
+   bool              active;
+   int               bars;
+   SSignal           sig;
+  };
+
+SPending  g_pending;
+bool      g_recovered=false;
+bool      g_flagEntry=false,g_flagConf=false,g_flagTrend=false,g_flagMacro=false;
+datetime  g_refineBar=0,g_macroBar=0;
+double    g_token=0.0;
+string    g_instVar="";
+datetime  g_lastMinute=0;
+bool      g_started=false;
+
+//+------------------------------------------------------------------+
+//| Protecao contra duas instancias no mesmo simbolo/magic           |
+//+------------------------------------------------------------------+
+bool AcquireInstance()
+  {
+   g_instVar=SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_INST_"+IntegerToString(InpMagicNumber)+"_"+_Symbol;
+   MathSrand((uint)(GetMicrosecondCount()%2147483647));
+   g_token=(double)((ulong)ChartID()%1000003)*32768.0+MathRand()+1.0;
+   double owner=0.0,beat=0.0;
+   if(GlobalVariableGet(g_instVar,owner) && GlobalVariableGet(g_instVar+"_T",beat))
+      if(owner!=0.0 && (double)(long)TimeLocal()-beat<20.0) return false;
+   if(!GlobalVariableCheck(g_instVar))      GlobalVariableTemp(g_instVar);
+   if(!GlobalVariableCheck(g_instVar+"_T")) GlobalVariableTemp(g_instVar+"_T");
+   GlobalVariableSet(g_instVar,g_token);
+   GlobalVariableSet(g_instVar+"_T",(double)(long)TimeLocal());
+   return true;
+  }
+void Heartbeat() { GlobalVariableSet(g_instVar+"_T",(double)(long)TimeLocal()); }
+void ReleaseInstance()
+  {
+   double owner=0.0;
+   if(g_instVar!="" && GlobalVariableGet(g_instVar,owner) && owner==g_token)
+     { GlobalVariableDel(g_instVar); GlobalVariableDel(g_instVar+"_T"); }
+  }
+
+//+------------------------------------------------------------------+
+int OnInit()
+  {
+   string err="";
+   if(!ValidateInputs(err)) { Print("SSG: configuração inválida: ",err); return INIT_PARAMETERS_INCORRECT; }
+   LoadProfile();
+   g_view.gate=BLOCK_NONE; g_view.block=BLOCK_NONE; g_view.detail=""; g_view.decision="Iniciando análise"; g_view.score=0.0; g_view.strategy=STRAT_NONE; g_view.dir=0; g_view.ready=false;
+   g_pending.active=false; g_pending.bars=0; g_pending.sig.Reset();
+   if(!g_sym.Init(_Symbol)) { Print("SSG: especificações do símbolo indisponíveis"); return INIT_FAILED; }
+   if(g_sym.Asset()==ASSET_OTHER && !InpAllowOtherSymbols)
+     { Print("SSG: ",_Symbol," não é BTCUSD nem XAUUSD; habilite InpAllowOtherSymbols para usar mesmo assim"); return INIT_FAILED; }
+   if(!AcquireInstance())
+     { Alert("SSG: já existe uma instância ativa em ",_Symbol," com o magic ",InpMagicNumber); g_instVar=""; return INIT_FAILED; }
+   g_time.Refresh();
+   g_log.Init(_Symbol);
+   if(!g_iEntry.Init(_Symbol,InpEntryTimeframe) || !g_iConf.Init(_Symbol,InpConfirmTimeframe) || !g_iTrend.Init(_Symbol,InpTrendTimeframe) ||
+      (InpUseMacroFilter && !g_iMacro.Init(_Symbol,InpMacroTimeframe)) || !g_risk.Init(g_token))
+     { Print("SSG: falha ao criar indicadores, erro ",GetLastError()); return INIT_FAILED; }
+   g_sEntry.Init(_Symbol,InpEntryTimeframe,InpSwingLookback,InpInternalLookback);
+   g_sConf.Init(_Symbol,InpConfirmTimeframe,InpSwingLookback,InpInternalLookback);
+   g_sTrend.Init(_Symbol,InpTrendTimeframe,InpSwingLookback,InpInternalLookback);
+   g_flagEntry=true; g_flagConf=true; g_flagTrend=true; g_flagMacro=InpUseMacroFilter;
+   g_recovered=false; g_started=true;
+   g_dash.Create();
+   g_vis.Init();
+   EventSetTimer(1);
+   g_log.Event(LOG_BASIC,"INICIO",StringFormat("v%s perfil %s | conta %s %s%s | lote %.3f..%.2f passo de %.3f | contrato %.2f | alavancagem 1:%d",
+               SSG_VERSION,EnumToString(InpTradingProfile),AccountInfoString(ACCOUNT_CURRENCY),g_sym.Hedging() ? "hedging" : "netting (modo entrada única)",
+               g_sym.IsCent() ? " cent" : "",g_sym.VolMin(),g_sym.VolMax(),SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_STEP),g_sym.Contract(),(int)AccountInfoInteger(ACCOUNT_LEVERAGE)));
+   return INIT_SUCCEEDED;
+  }
+
+void OnDeinit(const int reason)
+  {
+   EventKillTimer();
+   if(g_started)
+     {
+      if(g_recovered) g_basket.RequestSave();
+      g_stats.Report();
+      g_log.Event(LOG_BASIC,"BLOQUEIOS",g_log.BlockSummary(10));
+      g_log.Event(LOG_BASIC,"FIM","motivo "+IntegerToString(reason));
+     }
+   g_dash.Destroy();
+   g_vis.Deinit();
+   g_iEntry.Deinit(); g_iConf.Deinit(); g_iTrend.Deinit(); g_iMacro.Deinit();
+   g_risk.Deinit();
+   g_log.Shutdown();
+   ReleaseInstance();
+  }
+
+//+------------------------------------------------------------------+
+//| Atualiza a analise apenas em candle novo de cada timeframe       |
+//+------------------------------------------------------------------+
+bool UpdateAnalysis(bool &newEntry,bool &newConf,bool &newRefine)
+  {
+   newEntry=false; newConf=false; newRefine=false;
+   bool regime=false;
+   if(g_sTrend.Update()) g_flagTrend=true;
+   if(g_flagTrend && g_sTrend.Ready() && g_iTrend.Update()) { g_flagTrend=false; regime=true; }
+   if(g_sConf.Update()) g_flagConf=true;
+   if(g_flagConf && g_sConf.Ready() && g_iConf.Update()) { g_flagConf=false; newConf=true; regime=true; }
+   if(InpUseMacroFilter)
+     {
+      datetime t=iTime(_Symbol,InpMacroTimeframe,0);
+      if(t!=g_macroBar) { g_macroBar=t; g_flagMacro=true; }
+      if(g_flagMacro && g_iMacro.Update()) { g_flagMacro=false; regime=true; }
+     }
+   if(g_sEntry.Update()) g_flagEntry=true;
+   if(g_flagEntry && g_sEntry.Ready() && g_iEntry.Update()) { g_flagEntry=false; newEntry=true; }
+   bool ready=(g_iTrend.ready && g_iConf.ready && g_iEntry.ready && g_sTrend.Ready() && g_sConf.Ready() && g_sEntry.Ready());
+   if(ready && regime) g_regime.Update(newConf);
+   datetime rb=iTime(_Symbol,InpRefineTimeframe,0);
+   if(rb!=0 && rb!=g_refineBar) { g_refineBar=rb; newRefine=true; }
+   g_view.ready=ready;
+   return ready;
+  }
+
+//+------------------------------------------------------------------+
+//| Filtros de ambiente. Retorna BLOCK_NONE quando pode entrar       |
+//+------------------------------------------------------------------+
+int SessionGate(string &why)
+  {
+   datetime now=TimeCurrent();
+   if(g_sym.Asset()==ASSET_BTC)
+     {
+      if(!InpEnableWeekendTrading && g_time.IsWeekendUTC(now)) return BLOCK_WEEKEND;
+      if(!InpEnableSessionFilter) return BLOCK_NONE;
+      if(InpBTCActiveSessions && (g_time.SessionMask(now) & (SES_LONDON|SES_NEWYORK))==0) return BLOCK_SESSION;
+      if(InpLowLiquidityVolume>0.0)
+        {
+         double recent=0.0,avg=0.0;
+         int n=MathMin(g_sEntry.BarsCount(),SSG_WINDOW);
+         MqlRates r;
+         for(int i=0;i<n;i++)
+            if(g_sEntry.Bar(i,r)) { avg+=(double)r.tick_volume; if(i<6) recent+=(double)r.tick_volume; }
+         if(n>=60 && avg>0.0 && recent/6.0<InpLowLiquidityVolume*avg/n) { why=StringFormat("liquidez em %.0f%% da média",100.0*recent/6.0/(avg/n)); return BLOCK_SESSION; }
+        }
+      return BLOCK_NONE;
+     }
+   int w=g_time.MinutesToWeekend(now);
+   if(w<0 || (InpCloseBeforeWeekend && w<=InpWeekendCloseMinutes+60)) return BLOCK_WEEKEND;
+   if(InpEnableRollover && g_time.NearRollover(now,InpRolloverBefore,InpRolloverAfter)) return BLOCK_ROLLOVER;
+   if(!InpEnableSessionFilter) return BLOCK_NONE;
+   int m=g_time.SessionMask(now);
+   if(InpOnlyOverlap) return ((m & SES_LONDON)!=0 && (m & SES_NEWYORK)!=0) ? BLOCK_NONE : BLOCK_SESSION;
+   if(InpSessionAsia && (m & SES_ASIA)!=0)       return BLOCK_NONE;
+   if(InpSessionLondon && (m & SES_LONDON)!=0)   return BLOCK_NONE;
+   if(InpSessionNewYork && (m & SES_NEWYORK)!=0) return BLOCK_NONE;
+   why=g_time.SessionName(now);
+   return BLOCK_SESSION;
+  }
+
+int EntryGate(double &factor,string &why)
+  {
+   factor=1.0; why="";
+   if(!InpEnableTrading) return BLOCK_DISABLED;
+   if(g_basket.paused)   return BLOCK_PAUSED;
+   if(g_basket.Degraded()) return BLOCK_RECOVERY;
+   int c=g_exec.Environment(why);
+   if(c!=BLOCK_NONE) return c;
+   c=g_risk.LockBlock();
+   if(c!=BLOCK_NONE) return c;
+   if(g_basket.Active()) { why="cesta em andamento"; return BLOCK_MAX_POSITIONS; }
+   if(!g_sym.Hedging() && PositionSelect(_Symbol)) return BLOCK_FOREIGN_POSITION;
+   c=SessionGate(why);
+   if(c!=BLOCK_NONE) return c;
+   c=g_news.Check(TimeCurrent(),factor,why);
+   if(c!=BLOCK_NONE) return c;
+   if(CBasketManager::SpreadTooHigh(why)) return BLOCK_HIGH_SPREAD;
+   if(TimeCurrent()<g_basket.NextEntry()) { why="até "+TimeToString(g_basket.NextEntry(),TIME_MINUTES); return BLOCK_COOLDOWN; }
+   if(TimeCurrent()<g_basket.NextTry())   { why="aguardando após recusa"; return BLOCK_COOLDOWN; }
+   if(g_prof.maxTradesDay>0 && g_basket.DayCount()>=g_prof.maxTradesDay)             return BLOCK_MAX_TRADES_DAY;
+   if(g_prof.maxTradesSession>0 && g_basket.SessionCount()>=g_prof.maxTradesSession) return BLOCK_MAX_TRADES_SESSION;
+   if(g_regime.Current()==REGIME_HIGH_VOL) factor*=InpHighVolRiskFactor;
+   return BLOCK_NONE;
+  }
+
+//--- registra a decisao no CSV e no painel
+void Decide(const SSignal &s,const int code,const string detail,const double lots,const double risk)
+  {
+   g_view.block=code; g_view.detail=detail;
+   if(s.strategy!=STRAT_NONE) { g_view.score=s.score; g_view.strategy=(code==BLOCK_NO_SETUP || code==BLOCK_NO_TREND ? STRAT_NONE : s.strategy); g_view.dir=s.dir; }
+   if(g_view.strategy==STRAT_NONE) g_view.dir=0;
+   if(code==BLOCK_NONE) g_view.decision="Entrada "+DirToString(s.dir)+" "+StrategyToString(s.strategy)+": "+s.note;
+   else g_view.decision=BlockToText(code)+(detail!="" ? ": "+detail : ".");
+   g_log.Decision(s,g_regime.Current(),g_sym.SpreadPoints(),g_iEntry.atr,g_iConf.adx,lots,risk,code,detail);
+   int lv=(code==BLOCK_NONE ? LOG_BASIC : (code==BLOCK_NO_SETUP || code==BLOCK_NO_TREND || code==BLOCK_SESSION || code==BLOCK_LOW_VOLATILITY ? LOG_DEBUG : LOG_DETAILED));
+   if(code==BLOCK_NONE) g_log.Event(lv,"ENTRADA",StringFormat("%s %s score %.0f lote %.3f risco %.2f | %s",DirToString(s.dir),StrategyToString(s.strategy),s.score,lots,risk,s.note));
+   else g_log.EventOnce(BlockToString(code),1800,lv,BlockToString(code),detail);     // sem repeticao a cada candle
+  }
+
+//+------------------------------------------------------------------+
+//| Planeja, confere risco e envia; secao critica entre graficos     |
+//+------------------------------------------------------------------+
+void Execute(const SSignal &s)
+  {
+   double factor=1.0;
+   string why="";
+   int c=EntryGate(factor,why);
+   if(c!=BLOCK_NONE) { Decide(s,c,why,0.0,0.0); return; }
+   if(!g_sym.DirectionAllowed(s.dir)) { Decide(s,BLOCK_DIRECTION,"símbolo não permite esta direção",0.0,0.0); return; }
+   if(!g_risk.Lock()) { Decide(s,BLOCK_DUPLICATE_ORDER,"outro gráfico está enviando ordem",0.0,0.0); return; }
+   SPlan p;
+   p.Reset();
+   SSignal x=s;
+   if(!g_sym.Hedging() && x.strategy==STRAT_GRID) x.strategy=STRAT_SCALP;    // netting: entrada unica
+   c=g_risk.BuildPlan(x,factor,p,why);
+   if(c==BLOCK_NONE)
+     {
+      c=g_basket.OpenBasket(x,p);
+      if(c==BLOCK_NONE) g_vis.Entry(x.dir,TimeCurrent(),p.price[0],StrategyToString(x.strategy)+" "+DoubleToString(x.score,0));
+      else why=g_exec.lastText;
+     }
+   g_risk.Unlock();
+   if(c==BLOCK_NONE) x.note+=StringFormat(" | níveis %d, SL %s, custo %.2f/lote",p.levels,DoubleToString(p.sl,g_sym.Digits()),p.costPerLot);
+   Decide(x,c,c==BLOCK_NONE ? x.note : why,p.lots[0],p.risk);
+  }
+
+//--- avaliacao em candle novo do timeframe operacional
+void EvaluateEntry()
+  {
+   g_signals.OnEntryBar();
+   double factor=1.0;
+   string why="";
+   int gate=EntryGate(factor,why);
+   g_view.gate=(g_basket.Active() ? BLOCK_NONE : gate);
+   SSignal s;
+   s.Reset();
+   g_signals.Evaluate(s);
+   if(g_basket.Active())
+     {
+      SBasketState b;
+      g_basket.State(b);
+      g_view.decision=(b.mode==BASKET_GRID && b.used<b.maxLevels && !b.be ? BlockToText(BLOCK_GRID_WAIT_CONFIRM)+"." : "Gerenciando cesta "+StrategyToString(b.strategy)+".");
+      return;
+     }
+   if(!s.valid)            { Decide(s,gate!=BLOCK_NONE ? gate : s.block,gate!=BLOCK_NONE ? why : s.note,0.0,0.0); return; }
+   if(gate!=BLOCK_NONE)    { Decide(s,gate,why,0.0,0.0); return; }
+   if(InpUseRefinement && PeriodSeconds(InpRefineTimeframe)<PeriodSeconds(InpEntryTimeframe))
+     {
+      g_pending.active=true; g_pending.bars=0; g_pending.sig=s;
+      g_view.score=s.score; g_view.strategy=s.strategy; g_view.dir=s.dir;
+      g_view.decision="Sinal "+DirToString(s.dir)+" "+StrategyToString(s.strategy)+": aguardando confirmação "+StringSubstr(EnumToString(InpRefineTimeframe),7)+".";
+      return;
+     }
+   Execute(s);
+  }
+
+//--- refinamento: candle fechado do timeframe menor a favor
+void ProcessPending(const bool newRefine)
+  {
+   if(!g_pending.active) return;
+   SSignal s=g_pending.sig;
+   double px=g_sym.ExitPrice(s.dir);
+   string why="";
+   if((px-s.sl)*s.dir<=0.0)                                   why="preço invalidou a estrutura";
+   else if((px-s.refPrice)*s.dir>0.8*g_iEntry.atr)            why="preço se afastou sem confirmação";
+   if(why!="") { g_pending.active=false; Decide(s,BLOCK_REFINE_EXPIRED,why,0.0,0.0); return; }
+   if(!newRefine) return;
+   g_pending.bars++;
+   if(CSignalEngine::RefineConfirms(s.dir)) { g_pending.active=false; Execute(s); return; }
+   if(g_pending.bars>=InpRefineMaxBars) { g_pending.active=false; Decide(s,BLOCK_REFINE_EXPIRED,"sem candle de confirmação",0.0,0.0); }
+  }
+
+//+------------------------------------------------------------------+
+void OnTick()
+  {
+   if(!g_sym.Tick()) return;
+   if(!g_recovered)
+     {
+      if(TerminalInfoInteger(TERMINAL_CONNECTED)==0) return;    // posicoes ainda nao sincronizadas
+      g_basket.Recover();
+      g_news.Refresh(true);
+      g_recovered=true;
+     }
+   g_risk.Update();
+   bool ne=false,nc=false,nr=false;
+   bool ready=UpdateAnalysis(ne,nc,nr);
+   g_basket.OnTick(ready && ne,ready && nc,ready && nr);         // stops e protecoes nao dependem da analise
+   if(!ready)
+     {
+      if(ne) { SSignal s; s.Reset(); Decide(s,BLOCK_DATA_UNAVAILABLE,"histórico em carregamento",0.0,0.0); }
+      return;
+     }
+   ProcessPending(nr);
+   if(ne)
+     {
+      if(g_pending.active) g_pending.active=(g_pending.bars<InpRefineMaxBars && !g_basket.Active());
+      if(!g_pending.active) EvaluateEntry(); else g_signals.OnEntryBar();
+      g_vis.OnBar();
+     }
+  }
+
+void RunCommand(const int cmd)
+  {
+   if(cmd==CMD_NONE) return;
+   string msg="";
+   switch(cmd)
+     {
+      case CMD_START:       g_basket.paused=false; g_view.decision="Robô iniciado."; g_log.Event(LOG_BASIC,"COMANDO","START"); break;
+      case CMD_PAUSE:       g_basket.paused=true; g_pending.active=false; g_view.decision="Pausado: posições abertas seguem gerenciadas."; g_log.Event(LOG_BASIC,"COMANDO","PAUSE"); break;
+      case CMD_GRID:        g_basket.gridOn=!g_basket.gridOn; g_view.decision=(g_basket.gridOn ? "Expansões ligadas." : "Expansões desligadas."); g_log.Event(LOG_BASIC,"COMANDO",g_basket.gridOn ? "GRID ON" : "GRID OFF"); break;
+      case CMD_BE:          g_view.decision=(g_basket.CmdBreakEven() ? "Break-even aplicado." : "Break-even ainda não é possível neste preço."); break;
+      case CMD_CLOSE_ALL:   g_basket.CmdCloseAll("MANUAL_CLOSE_ALL"); g_view.decision="Encerrando posições próprias."; break;
+      case CMD_CLOSE_BUY:   g_basket.CmdCloseDir(1);  g_view.decision="Encerrando compras próprias."; break;
+      case CMD_CLOSE_SELL:  g_basket.CmdCloseDir(-1); g_view.decision="Encerrando vendas próprias."; break;
+      case CMD_CLOSE_PROFIT:g_view.decision=IntegerToString(g_basket.CmdCloseProfit())+" posições lucrativas encerradas."; break;
+      case CMD_EMERGENCY:   g_pending.active=false; g_risk.Emergency("acionada pelo painel"); g_basket.CmdCloseAll("EMERGENCY_STOP"); g_view.decision="PARADA DE EMERGÊNCIA. Use RESET LOCK para reativar."; break;
+      case CMD_RESET:       g_risk.ResetLocks(msg); g_view.decision=msg+"."; break;
+     }
+   if(cmd!=CMD_REFRESH && g_recovered) g_basket.RequestSave();
+   g_dash.Update();
+  }
+
+void OnTimer()
+  {
+   datetime now=TimeLocal();
+   if(g_dash.Enabled() && MQLInfoInteger(MQL_TESTER)!=0) RunCommand(g_dash.Poll());
+   if(now-g_lastMinute>=5)
+     {
+      g_lastMinute=now;
+      Heartbeat();
+      g_time.Refresh();
+      if(g_recovered) g_news.Refresh(false);
+      g_sym.Refresh();
+      g_log.Flush();
+     }
+   if(!g_basket.Active())
+     {
+      double f=1.0;
+      string w="";
+      g_view.gate=EntryGate(f,w);
+      if(g_view.gate==BLOCK_NOT_CONNECTED || g_view.gate==BLOCK_TRADE_NOT_ALLOWED || g_view.gate==BLOCK_REAL_ACCOUNT) g_view.decision=BlockToText(g_view.gate)+".";
+     }
+   g_dash.Update();
+   g_vis.OnTimer();
+  }
+
+void OnChartEvent(const int id,const long &lparam,const double &dparam,const string &sparam)
+  {
+   if(id==CHARTEVENT_OBJECT_CLICK) RunCommand(g_dash.Click(sparam));
+  }
+
+void OnTradeTransaction(const MqlTradeTransaction &trans,const MqlTradeRequest &request,const MqlTradeResult &result)
+  {
+   if(trans.type==TRADE_TRANSACTION_DEAL_ADD || trans.type==TRADE_TRANSACTION_HISTORY_ADD) g_basket.MarkHistory();
+  }
+
+double OnTester()
+  {
+   return g_stats.Criterion(TesterStatistics(STAT_EQUITY_DDREL_PERCENT));
+  }
+//+------------------------------------------------------------------+

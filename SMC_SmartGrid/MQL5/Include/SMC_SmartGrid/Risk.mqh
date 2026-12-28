@@ -1,0 +1,624 @@
+﻿//+------------------------------------------------------------------+
+//| Risk.mqh - Dynamic Risk Engine + Capital Growth Engine           |
+//|                                                                  |
+//| O estado de risco da CONTA fica em variaveis globais do terminal |
+//| e e compartilhado por todos os graficos do EA. Cada cesta        |
+//| publica seu risco; ninguem assume ter todo o patrimonio para si. |
+//+------------------------------------------------------------------+
+#ifndef SSG_RISK_MQH
+#define SSG_RISK_MQH
+#include "StateStore.mqh"
+
+#define LOCK_DAILY      1
+#define LOCK_WEEKLY     2
+#define LOCK_DRAWDOWN   4
+#define LOCK_EMERGENCY  8
+#define LOCK_DAYPROFIT  16
+
+class CRiskEngine
+  {
+private:
+   string            m_pre;             // prefixo das variaveis globais
+   string            m_riskVar;
+   double            m_token;
+   int               m_gridAtrHandle;
+   double            m_gridAtr;
+
+   int               m_locks;
+   double            m_dayEq,m_weekEq,m_peak,m_dayPeak,m_initial,m_maxDD;
+   datetime          m_day,m_week;
+   datetime          m_lastSync;
+   int               m_lossSeq;
+   datetime          m_pauseUntil;
+   bool              m_changed;         // travas mudaram (pede persistencia)
+   string            m_lockReason;
+   double            m_refBal;          // saldo ja conciliado com o historico
+   ulong             m_refTicket;
+   datetime          m_refTime,m_balSince;
+
+   double            GV(const string n,const double def) const
+     { double v=0.0; if(GlobalVariableGet(m_pre+n,v)) return v; return def; }
+   void              SV(const string n,const double v) const
+     {
+      if(GlobalVariableSet(m_pre+n,v)==0) Print("SSG: falha ao gravar variável global ",m_pre+n);
+     }
+   void              ReadShared()
+     {
+      m_locks=(int)GV("LOCK",0.0);
+      m_dayEq=GV("DAYEQ",0.0); m_weekEq=GV("WEEKEQ",0.0); m_peak=GV("PEAK",0.0); m_dayPeak=GV("DAYPEAK",0.0);
+      m_day=(datetime)(long)GV("DAY",0.0); m_week=(datetime)(long)GV("WEEK",0.0);
+      m_lossSeq=(int)GV("LOSSSEQ",0.0); m_pauseUntil=(datetime)(long)GV("PAUSE",0.0);
+      m_initial=GV("INITIAL",0.0); m_maxDD=GV("MAXDD",0.0);
+     }
+   void              SetLock(const int bit,const string name,const string why)
+     {
+      if((m_locks & bit)!=0) return;
+      m_locks|=bit;
+      SV("LOCK",m_locks);
+      GlobalVariablesFlush();
+      m_changed=true;
+      m_lockReason=why;
+      g_log.Alarm(name,why);
+     }
+   //--- depositos e saques nao sao lucro nem prejuizo: as referencias sao escaladas
+   //--- na mesma proporcao, preservando as porcentagens de perda e drawdown.
+   //--- Retorna false enquanto o saldo mudou mas o historico ainda nao explica a mudanca.
+   bool              SyncBalance(const datetime now)
+     {
+      double bal=AccountInfoDouble(ACCOUNT_BALANCE)+AccountInfoDouble(ACCOUNT_CREDIT);
+      if(m_refBal>=0.0 && MathAbs(bal-m_refBal)<0.005) { m_balSince=0; return true; }
+      if(m_balSince==0) m_balSince=now;
+      bool first=(m_refBal<0.0);
+      datetime from=(datetime)(long)GV("CASHT",0.0);
+      if(from==0)
+        {
+         SV("CASHT",(double)(long)now);
+         m_refBal=bal; m_refTicket=0; m_balSince=0;
+         if(!HistorySelect(now-86400,now+86400)) return true;
+         int k=HistoryDealsTotal();
+         if(k>0) { m_refTicket=HistoryDealGetTicket(k-1); SV("CASHID",(double)m_refTicket); }
+         return true;
+        }
+      if(!Lock()) return false;
+      ReadShared();                                  // outro grafico pode ja ter ajustado
+      from=(datetime)(long)GV("CASHT",0.0);
+      ulong cashId=(ulong)GV("CASHID",0.0);
+      if(m_refTime>0 && m_refTime<from) from=m_refTime;
+      bool explained=true;
+      if(HistorySelect(from-120,now+86400))
+        {
+         double cash=0.0,all=0.0;
+         datetime newest=from;
+         ulong last=MathMax(cashId,m_refTicket);
+         int n=HistoryDealsTotal();
+         for(int i=0;i<n;i++)
+           {
+            ulong t=HistoryDealGetTicket(i);
+            if(t==0) continue;
+            double v=HistoryDealGetDouble(t,DEAL_PROFIT);
+            if(t>m_refTicket) all+=v+HistoryDealGetDouble(t,DEAL_SWAP)+HistoryDealGetDouble(t,DEAL_COMMISSION)+HistoryDealGetDouble(t,DEAL_FEE);
+            long type=HistoryDealGetInteger(t,DEAL_TYPE);
+            if(t>cashId && (type==DEAL_TYPE_BALANCE || type==DEAL_TYPE_CREDIT || type==DEAL_TYPE_BONUS)) cash+=v;
+            if(t>last) last=t;
+            datetime tm=(datetime)HistoryDealGetInteger(t,DEAL_TIME);
+            if(tm>newest) newest=tm;
+           }
+         explained=(first || MathAbs(bal-m_refBal-all)<0.02);
+         if(cash!=0.0) ScaleReferences(cash);
+         if(last>cashId) { SV("CASHID",(double)last); SV("CASHT",(double)(long)newest); }
+         if(explained || now-m_balSince>=10) { m_refBal=bal; m_refTicket=last; m_refTime=newest; m_balSince=0; explained=true; }
+         else if(cash!=0.0) { m_refBal+=all; m_refTicket=last; m_refTime=newest; }
+        }
+      else explained=(now-m_balSince>=10);
+      Unlock();
+      return explained;
+     }
+   void              ScaleReferences(const double cash)
+     {
+      double eq=AccountInfoDouble(ACCOUNT_EQUITY),before=eq-cash;
+      if(before<=0.0 || eq<=0.0) { m_dayEq=eq; m_weekEq=eq; m_peak=eq; m_dayPeak=eq; m_initial=eq; }
+      else { double k=eq/before; m_dayEq*=k; m_weekEq*=k; m_peak*=k; m_dayPeak*=k; m_initial*=k; }
+      SV("DAYEQ",m_dayEq); SV("WEEKEQ",m_weekEq); SV("PEAK",m_peak); SV("DAYPEAK",m_dayPeak); SV("INITIAL",m_initial);
+      m_changed=true;
+      g_log.Event(LOG_BASIC,"FLUXO_DE_CAIXA","depósito/saque de "+DoubleToString(cash,2)+" ajustado nas referências de risco");
+     }
+
+public:
+                     CRiskEngine():m_pre(""),m_riskVar(""),m_token(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
+                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_refTicket(0),m_refTime(0),m_balSince(0) {}
+
+   bool              Init(const double token)
+     {
+      m_token=token;
+      m_pre=SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_";
+      m_riskVar=m_pre+"RISK_"+IntegerToString(InpMagicNumber)+"_"+g_sym.Name();
+      m_gridAtrHandle=iATR(g_sym.Name(),InpGridATRTimeframe,InpGridATRPeriod);
+      ReadShared();
+      if(m_initial<=0.0) { m_initial=AccountInfoDouble(ACCOUNT_BALANCE); SV("INITIAL",m_initial); }
+      return (m_gridAtrHandle!=INVALID_HANDLE);
+     }
+   void              Deinit() { if(m_gridAtrHandle!=INVALID_HANDLE) IndicatorRelease(m_gridAtrHandle); m_gridAtrHandle=INVALID_HANDLE; }
+
+   //--- exclusao mutua entre graficos para conferir limite + enviar ordem
+   bool              Lock() const
+     {
+      string n=m_pre+"MUTEX",tn=m_pre+"MUTEXT";
+      if(!GlobalVariableCheck(n)) { if(!GlobalVariableTemp(n)) return false; }
+      for(int i=0;i<20;i++)
+        {
+         if(GlobalVariableSetOnCondition(n,m_token,0.0)) { GlobalVariableSet(tn,(double)(long)TimeLocal()); return true; }
+         double t=0.0;
+         if(GlobalVariableGet(tn,t) && (double)(long)TimeLocal()-t>30.0) GlobalVariableSet(n,0.0);   // dono travou
+         Sleep(25);
+        }
+      return false;
+     }
+   void              Unlock() const { GlobalVariableSetOnCondition(m_pre+"MUTEX",0.0,m_token); }
+
+   double            GridAtr()
+     {
+      double b[];
+      if(CopyBuffer(m_gridAtrHandle,0,1,1,b)==1 && b[0]>0.0 && b[0]!=EMPTY_VALUE) m_gridAtr=b[0];
+      return m_gridAtr;
+     }
+
+   //--- restaura travas guardadas no arquivo caso as globais tenham se perdido
+   void              RestoreFrom(const CStateStore &st)
+     {
+      int fl=st.GetI("risk.locks",0);
+      if(GlobalVariableCheck(m_pre+"LOCK")) return;
+      if(fl==0 && st.GetD("risk.peak",0.0)<=0.0) return;
+      SV("LOCK",fl);
+      SV("DAYEQ",st.GetD("risk.dayeq",0.0));   SV("WEEKEQ",st.GetD("risk.weekeq",0.0));
+      SV("PEAK",st.GetD("risk.peak",0.0));     SV("DAYPEAK",st.GetD("risk.daypeak",0.0));
+      SV("DAY",(double)st.GetL("risk.day",0)); SV("WEEK",(double)st.GetL("risk.week",0));
+      SV("LOSSSEQ",st.GetD("risk.lossseq",0.0)); SV("PAUSE",(double)st.GetL("risk.pause",0));
+      SV("INITIAL",st.GetD("risk.initial",m_initial)); SV("MAXDD",st.GetD("risk.maxdd",0.0));
+      ReadShared();
+      g_log.Event(LOG_BASIC,"RECOVERY","travas de risco restauradas do arquivo (código "+IntegerToString(fl)+")");
+     }
+   void              SaveTo(CStateStore &st) const
+     {
+      st.PutL("risk.locks",m_locks);   st.PutD("risk.dayeq",m_dayEq);  st.PutD("risk.weekeq",m_weekEq);
+      st.PutD("risk.peak",m_peak);     st.PutD("risk.daypeak",m_dayPeak);
+      st.PutL("risk.day",(long)m_day); st.PutL("risk.week",(long)m_week);
+      st.PutL("risk.lossseq",m_lossSeq); st.PutL("risk.pause",(long)m_pauseUntil);
+      st.PutD("risk.initial",m_initial); st.PutD("risk.maxdd",m_maxDD);
+     }
+   bool              TakeChanged() { bool c=m_changed; m_changed=false; return c; }
+
+   //--- atualizacao por tick: referencias, travas de perda e drawdown
+   void              Update()
+     {
+      double eq=AccountInfoDouble(ACCOUNT_EQUITY);
+      if(eq<=0.0) return;
+      datetime now=TimeCurrent();
+      if(now!=m_lastSync) { m_lastSync=now; ReadShared(); }
+      if(!SyncBalance(now)) return;                  // aguarda o historico explicar o saldo
+      datetime d=g_time.DayStart(now),w=g_time.WeekStart(now);
+      if(m_peak<=0.0) { m_peak=eq; SV("PEAK",eq); }
+      if(d>m_day)
+        {
+         m_day=d; m_dayEq=eq; m_dayPeak=eq;
+         SV("DAY",(double)(long)d); SV("DAYEQ",eq); SV("DAYPEAK",eq);
+         int keep=m_locks & ~(LOCK_DAILY|LOCK_DAYPROFIT);
+         if(keep!=m_locks) { m_locks=keep; SV("LOCK",keep); g_log.Event(LOG_BASIC,"TRAVA","trava diária liberada: novo dia"); }
+         m_changed=true;
+        }
+      if(w>m_week)
+        {
+         m_week=w; m_weekEq=eq;
+         SV("WEEK",(double)(long)w); SV("WEEKEQ",eq);
+         int clear=LOCK_WEEKLY;
+         if(InpTesterResetDDWeekly && MQLInfoInteger(MQL_TESTER)!=0 && (m_locks & LOCK_DRAWDOWN)!=0) { clear|=LOCK_DRAWDOWN; m_peak=eq; SV("PEAK",eq); }
+         int keep=m_locks & ~clear;
+         if(keep!=m_locks) { m_locks=keep; SV("LOCK",keep); g_log.Event(LOG_BASIC,"TRAVA","trava semanal liberada: nova semana"); }
+         m_changed=true;
+        }
+      if(eq>m_peak)    { m_peak=eq; SV("PEAK",eq); }
+      if(eq>m_dayPeak) { m_dayPeak=eq; SV("DAYPEAK",eq); }
+      double dd=Drawdown();
+      if(dd>m_maxDD+0.005) { m_maxDD=dd; SV("MAXDD",dd); }
+      if(m_dayEq>0.0)
+        {
+         double day=100.0*(eq-m_dayEq)/m_dayEq;
+         if(day<=-g_prof.dayLoss) SetLock(LOCK_DAILY,"BLOCK_DAILY_LOSS",StringFormat("perda diária de %.2f%% atingiu o limite de %.2f%%",-day,g_prof.dayLoss));
+         double top=100.0*(m_dayPeak-m_dayEq)/m_dayEq;
+         if(InpDailyProfitTarget>0.0 && day>=InpDailyProfitTarget) SetLock(LOCK_DAYPROFIT,"BLOCK_DAILY_TARGET",StringFormat("meta diária de %.2f%% atingida",InpDailyProfitTarget));
+         if(InpDailyProfitStart>0.0 && top>=InpDailyProfitStart && day<=top*(1.0-InpDailyProfitGiveback/100.0))
+            SetLock(LOCK_DAYPROFIT,"BLOCK_DAILY_TARGET",StringFormat("lucro diário protegido: pico %.2f%%, atual %.2f%%",top,day));
+        }
+      if(m_weekEq>0.0)
+        {
+         double wk=100.0*(eq-m_weekEq)/m_weekEq;
+         if(wk<=-g_prof.weekLoss) SetLock(LOCK_WEEKLY,"BLOCK_WEEKLY_LOSS",StringFormat("perda semanal de %.2f%% atingiu o limite de %.2f%%",-wk,g_prof.weekLoss));
+        }
+      if(dd>=g_prof.maxDD) SetLock(LOCK_DRAWDOWN,"BLOCK_DRAWDOWN",StringFormat("drawdown de %.2f%% atingiu o limite de %.2f%%; exige RESET LOCK",dd,g_prof.maxDD));
+     }
+   void              Emergency(const string why) { SetLock(LOCK_EMERGENCY,"EMERGENCY_STOP",why); }
+   //--- reativacao manual: emergencia, drawdown e pausa por perdas.
+   //--- limites diario e semanal so liberam na virada do periodo.
+   bool              ResetLocks(string &msg)
+     {
+      int left=m_locks & (LOCK_DAILY|LOCK_WEEKLY|LOCK_DAYPROFIT);
+      bool had=((m_locks & (LOCK_DRAWDOWN|LOCK_EMERGENCY))!=0 || m_pauseUntil>TimeCurrent());
+      m_locks=left;
+      m_peak=AccountInfoDouble(ACCOUNT_EQUITY);
+      m_lossSeq=0; m_pauseUntil=0;
+      SV("LOCK",left); SV("PEAK",m_peak); SV("LOSSSEQ",0.0); SV("PAUSE",0.0);
+      GlobalVariablesFlush();
+      m_changed=true;
+      msg=(left!=0 ? "travas diária/semanal permanecem até a virada do período" : (had ? "travas liberadas manualmente" : "nenhuma trava ativa"));
+      g_log.Event(LOG_BASIC,"RESET_LOCK",msg);
+      return (left==0);
+     }
+   int               Locks() const { return m_locks; }
+   bool              CriticalLock() const { return (m_locks & (LOCK_DRAWDOWN|LOCK_EMERGENCY))!=0; }
+   //--- travas que tambem encerram posicoes proprias
+   bool              MustClose(string &why) const
+     {
+      if((m_locks & LOCK_EMERGENCY)!=0) { why="EMERGENCY_STOP"; return true; }
+      if((m_locks & LOCK_DRAWDOWN)!=0)  { why="MAX_DRAWDOWN"; return true; }
+      if(InpCloseOnDailyLock && (m_locks & LOCK_DAILY)!=0)     { why="DAILY_LOSS"; return true; }
+      if(InpCloseOnDailyLock && (m_locks & LOCK_WEEKLY)!=0)    { why="WEEKLY_LOSS"; return true; }
+      if(InpCloseOnDailyLock && (m_locks & LOCK_DAYPROFIT)!=0) { why="DAILY_PROFIT_LOCK"; return true; }
+      why="";
+      return false;
+     }
+   int               LockBlock() const
+     {
+      if((m_locks & LOCK_EMERGENCY)!=0) return BLOCK_EMERGENCY;
+      if((m_locks & LOCK_DRAWDOWN)!=0)  return BLOCK_DRAWDOWN;
+      if((m_locks & LOCK_WEEKLY)!=0)    return BLOCK_WEEKLY_LOSS;
+      if((m_locks & LOCK_DAILY)!=0)     return BLOCK_DAILY_LOSS;
+      if((m_locks & LOCK_DAYPROFIT)!=0) return BLOCK_DAILY_TARGET;
+      if(m_pauseUntil>TimeCurrent())    return BLOCK_CONSECUTIVE_LOSSES;
+      return BLOCK_NONE;
+     }
+   void              OnBasketClosed(const double net)
+     {
+      ReadShared();
+      if(net<0.0)
+        {
+         m_lossSeq++;
+         if(InpMaxConsecutiveLosses>0 && m_lossSeq>=InpMaxConsecutiveLosses)
+           {
+            m_pauseUntil=TimeCurrent()+InpLossPauseMinutes*60;
+            g_log.Alarm("BLOCK_CONSECUTIVE_LOSSES",StringFormat("%d cestas perdedoras seguidas; pausa de %d min",m_lossSeq,InpLossPauseMinutes));
+            m_lossSeq=0;
+           }
+        }
+      else m_lossSeq=0;
+      SV("LOSSSEQ",m_lossSeq); SV("PAUSE",(double)(long)m_pauseUntil);
+      m_changed=true;
+     }
+
+   //--- medidas para painel ------------------------------------------
+   double            Drawdown() const
+     {
+      double eq=AccountInfoDouble(ACCOUNT_EQUITY);
+      return (m_peak>0.0 && eq<m_peak) ? 100.0*(m_peak-eq)/m_peak : 0.0;
+     }
+   double            MaxDD() const       { return m_maxDD; }
+   double            DayResult() const   { return m_dayEq>0.0 ? AccountInfoDouble(ACCOUNT_EQUITY)-m_dayEq : 0.0; }
+
+   //--- risco publicado ----------------------------------------------
+   void              Publish(const double risk) const
+     {
+      if(risk<=0.0) { if(GlobalVariableCheck(m_riskVar)) GlobalVariableDel(m_riskVar); return; }
+      if(GlobalVariableSet(m_riskVar,risk)==0) Print("SSG: falha ao publicar risco");
+     }
+   static bool       HasPositions(const string sym,const long magic)
+     {
+      for(int i=PositionsTotal()-1;i>=0;i--)
+        {
+         ulong t=PositionGetTicket(i);
+         if(t==0 || PositionGetString(POSITION_SYMBOL)!=sym) continue;
+         long m=PositionGetInteger(POSITION_MAGIC);
+         if(m>=magic && m<magic+SSG_MAGIC_SPAN) return true;
+        }
+      return false;
+     }
+   double            OpenRisk(const bool includeOwn) const
+     {
+      double sum=0.0;
+      string pre=m_pre+"RISK_";
+      int plen=StringLen(pre);
+      for(int i=GlobalVariablesTotal()-1;i>=0;i--)
+        {
+         string n=GlobalVariableName(i);
+         if(StringFind(n,pre)!=0) continue;
+         double v=0.0;
+         if(n==m_riskVar) { if(includeOwn && GlobalVariableGet(n,v)) sum+=v; continue; }
+         string rest=StringSubstr(n,plen);
+         int p=StringFind(rest,"_");
+         if(p<=0) continue;
+         if(!HasPositions(StringSubstr(rest,p+1),StringToInteger(StringSubstr(rest,0,p))) && TimeLocal()-GlobalVariableTime(n)>120) continue;   // registro orfao
+         if(GlobalVariableGet(n,v)) sum+=v;
+        }
+      return sum;
+     }
+   double            OpenRiskPercent() const
+     { double b=SizingBase(); return b>0.0 ? 100.0*OpenRisk(true)/b : 0.0; }
+
+   //--- Capital Growth -----------------------------------------------
+   //--- base = min(saldo, patrimonio): lucro flutuante nunca aumenta o
+   //--- lote, prejuizo flutuante ou realizado sempre reduz.
+   double            SizingBase() const
+     {
+      double base=MathMin(AccountInfoDouble(ACCOUNT_BALANCE),AccountInfoDouble(ACCOUNT_EQUITY));
+      if(!InpEnableCapitalGrowth && m_initial>0.0) base=MathMin(base,m_initial);
+      if(InpLotMode==LOT_STEPS)
+        {
+         double step=InpCapitalGrowthStep*g_sym.MoneyFactor();
+         if(step>0.0 && base>=step) base=MathFloor(base/step)*step;
+        }
+      return MathMax(base,0.0);
+     }
+   //--- lote sugerido pelo modo; o risco sempre pode reduzi-lo
+   double            ModeLot(const int dir) const
+     {
+      double base=SizingBase(),mf=g_sym.MoneyFactor();
+      double ref=InpLotReferenceMoney*mf;
+      switch(InpLotMode)
+        {
+         case LOT_FIXED:   return InpFixedLot;
+         case LOT_BALANCE: return ref>0.0 ? InpFixedLot*MathMin(AccountInfoDouble(ACCOUNT_BALANCE),(InpEnableCapitalGrowth ? DBL_MAX : m_initial))/ref : 0.0;
+         case LOT_EQUITY:  return ref>0.0 ? InpFixedLot*base/ref : 0.0;
+         case LOT_MARGIN:
+           {
+            double target=(InpTargetMarginMoney>0.0 ? InpTargetMarginMoney*mf : base*InpTargetMarginPercent/100.0);
+            double m=g_sym.MarginPerLot(dir);
+            return m>0.0 ? target/m : 0.0;
+           }
+         case LOT_PROFIT:
+           {
+            double grow=(m_initial>0.0 ? base/m_initial : 1.0);
+            return InpFixedLot*MathMax(grow,0.1);
+           }
+         default: break;
+        }
+      return DBL_MAX;    // LOT_RISK e LOT_STEPS: somente o risco limita
+     }
+
+   //--- custos por lote (ida e volta) alem do spread, na moeda da conta
+   double            CostPerLot(const double atr) const
+     {
+      double c=InpCommissionPerLot+InpSlippageATR*atr*g_sym.ValuePerPrice();
+      //--- swap da virada, quando a entrada ocorre nas 4 h anteriores
+      int m=g_time.MinutesFromRollover(TimeCurrent());
+      if(m<0 && m>-240 && SymbolInfoInteger(g_sym.Name(),SYMBOL_SWAP_MODE)==SYMBOL_SWAP_MODE_POINTS)
+        {
+         double sw=MathMin(SymbolInfoDouble(g_sym.Name(),SYMBOL_SWAP_LONG),SymbolInfoDouble(g_sym.Name(),SYMBOL_SWAP_SHORT));
+         if(sw<0.0) c+=-sw*g_sym.Point()*g_sym.ValuePerPrice();
+        }
+      return c;
+     }
+   double            AccountNotional(const string onlySymbol) const
+     {
+      double sum=0.0;
+      for(int i=PositionsTotal()-1;i>=0;i--)
+        {
+         ulong t=PositionGetTicket(i);
+         if(t==0) continue;
+         string s=PositionGetString(POSITION_SYMBOL);
+         if(onlySymbol!="" && s!=onlySymbol) continue;
+         sum+=CSymbolSpec::PositionNotional(s,PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_CURRENT));
+        }
+      return sum;
+     }
+   void              OwnTotals(int &count,double &lots) const
+     {
+      count=0; lots=0.0;
+      for(int i=PositionsTotal()-1;i>=0;i--)
+        {
+         ulong t=PositionGetTicket(i);
+         if(t==0) continue;
+         long m=PositionGetInteger(POSITION_MAGIC);
+         if(m<InpMagicNumber || m>=InpMagicNumber+SSG_MAGIC_SPAN) continue;
+         count++; lots+=PositionGetDouble(POSITION_VOLUME);
+        }
+     }
+
+   //--- stop definitivo a partir do stop estrutural ------------------
+   int               FinalStop(const SSignal &s,const double entry,const double atr,const double maxAtr,double &sl,string &why) const
+     {
+      double dist=0.0;
+      double buf=InpStopBufferATR*g_iEntry.atr;
+      switch(InpStopLossMode)
+        {
+         case SL_ATR:   dist=InpStopLossATRMultiplier*g_iEntry.atr; break;
+         case SL_FIXED: dist=InpStopLossPoints*g_sym.Point(); break;
+         case SL_MONEY:
+           {
+            double vpp=g_sym.ValuePerPrice()*InpFixedLot;
+            dist=(vpp>0.0 ? InpStopLossMoney*g_sym.MoneyFactor()/vpp : 0.0);
+            break;
+           }
+         case SL_ZONE:
+            if(s.zoneTop>s.zoneBottom) { dist=(entry-(s.dir>0 ? s.zoneBottom : s.zoneTop))*s.dir+buf; break; }
+            dist=(entry-s.sl)*s.dir+buf; break;
+         default: dist=(entry-s.sl)*s.dir+buf; break;
+        }
+      //--- cesta de grid sempre usa a invalidacao estrutural
+      if(s.strategy==STRAT_GRID) dist=(entry-s.sl)*s.dir+buf;
+      if(s.dir<0) dist+=g_sym.Spread();                         // venda e estopada pelo ask
+      if(dist<=0.0) { why="preço já além do stop"; return BLOCK_INVALID_STOP; }
+      double minD=MathMax(InpMinStopATR*g_iEntry.atr,g_sym.StopsDistance()+2.0*g_sym.Spread());
+      if(dist<minD) dist=minD;
+      if(dist>maxAtr*atr) { why=StringFormat("stop de %.1f ATR excede o máximo de %.1f",dist/atr,maxAtr); return BLOCK_INVALID_STOP; }
+      sl=g_sym.NormPrice(entry-dist*s.dir);
+      if(sl<=0.0 || (entry-sl)*s.dir<=0.0) { why="stop inválido"; return BLOCK_INVALID_STOP; }
+      return BLOCK_NONE;
+     }
+   //--- alvo da operacao simples/piramide
+   int               FinalTarget(const SSignal &s,const double entry,const double sl,double &tp,string &why) const
+     {
+      double risk=MathAbs(entry-sl);
+      double d=InpRiskRewardRatio*risk;
+      if(InpTakeProfitMode==TP_ATR)   d=InpTakeProfitATR*g_iEntry.atr;
+      if(InpTakeProfitMode==TP_FIXED) d=InpTakeProfitPoints*g_sym.Point();
+      if(InpTakeProfitMode==TP_LIQUIDITY || InpTakeProfitMode==TP_STRUCTURE)
+        {
+         double lv=0.0;
+         if(InpTakeProfitMode==TP_LIQUIDITY) lv=g_sConf.NextLiquidity(s.dir,entry,0.0);
+         else lv=(s.dir>0 ? g_sConf.RangeHigh() : g_sConf.RangeLow());
+         double t=(lv-entry)*s.dir;
+         if(lv>0.0 && t>0.0)
+           {
+            if(t<InpMinRiskReward*risk) { why=StringFormat("alvo estrutural oferece apenas %.2fR",t/risk); return BLOCK_LOW_RR; }
+            d=MathMin(t,5.0*risk);
+           }
+        }
+      d=MathMax(d,g_sym.StopsDistance()+g_sym.Spread());
+      tp=g_sym.NormPrice(entry+d*s.dir);
+      return BLOCK_NONE;
+     }
+
+   //--- niveis da cesta entre a entrada e o stop
+   int               GridLevels(const double entry,const double sl,const int dir,const int maxLevels,const double atr,SPlan &p) const
+     {
+      double depth=MathAbs(entry-sl);
+      double floorSp=MathMax(InpGridMinSpreadMult*g_sym.Spread(),g_sym.StopsDistance());
+      double tail=MathMax(0.35*atr,g_sym.StopsDistance()+2.0*g_sym.Spread());    // distancia minima do ultimo nivel ao stop
+      p.price[0]=entry; p.levels=1; p.spacing=0.0;
+      if(InpGridMode==GRID_OFF) return 1;
+      for(int n=MathMin(maxLevels,SSG_MAX_LEVELS);n>=2;n--)
+        {
+         double sp=InpGridATRMultiplier*atr;
+         if(InpGridMode==GRID_FIXED)      sp=InpGridFixedDistance*g_sym.Point();
+         if(InpGridMode==GRID_STRUCTURAL) sp=(depth-tail)/(n-1);
+         if(InpGridMode==GRID_HYBRID)     sp=MathMax(sp,(depth-tail)/(n-1));
+         if(InpGridMode==GRID_STRUCTURAL && sp<0.35*atr) continue;
+         sp=MathMax(sp,floorSp);
+         double off=0.0,step=sp;
+         double prices[SSG_MAX_LEVELS];
+         prices[0]=entry;
+         for(int i=1;i<n;i++)
+           {
+            off+=step;
+            prices[i]=g_sym.NormPrice(entry-off*dir);
+            if(InpGridMode==GRID_PROGRESSIVE) step*=InpGridDistanceMultiplier;
+           }
+         if(off+tail<=depth+g_sym.Point())
+           {
+            for(int i=0;i<n;i++) p.price[i]=prices[i];
+            p.levels=n; p.spacing=sp;
+            return n;
+           }
+        }
+      return 1;
+     }
+
+   //--- dimensiona TODOS os niveis antes da primeira entrada ---------
+   int               Size(const int dir,const double budget,const double perLevel,SPlan &p,string &why) const
+     {
+      double equity=AccountInfoDouble(ACCOUNT_EQUITY);
+      double mpl=g_sym.MarginPerLot(dir);
+      if(mpl<0.0) { why="OrderCalcMargin falhou"; return BLOCK_DATA_UNAVAILABLE; }
+      double npl=g_sym.NotionalPerLot();
+      int cnt=0; double own=0.0;
+      OwnTotals(cnt,own);
+      double symRoom=InpMaxSymbolExposure*equity-AccountNotional(g_sym.Name());
+      double accRoom=InpMaxAccountExposure*equity-AccountNotional("");
+      double used=AccountInfoDouble(ACCOUNT_MARGIN);
+      double marginRoom=MathMin(InpMaxMarginUsagePercent/100.0*equity-used,AccountInfoDouble(ACCOUNT_MARGIN_FREE)*0.95);
+      if(InpMinimumMarginLevel>0.0) marginRoom=MathMin(marginRoom,equity*100.0/InpMinimumMarginLevel-used);
+      double mode=ModeLot(dir);
+      int code=BLOCK_MIN_LOT_RISK;
+      for(int n=p.levels;n>=1;n--)
+        {
+         if(cnt+n>InpMaxPositions) { code=BLOCK_MAX_POSITIONS; why="limite de posições simultâneas"; continue; }
+         double w[SSG_MAX_LEVELS],loss[SSG_MAX_LEVELS];
+         double sumW=0.0,sumLoss=0.0,wi=1.0;
+         bool ok=true;
+         for(int i=0;i<n;i++)
+           {
+            w[i]=wi;
+            loss[i]=-g_sym.Money(dir,1.0,p.price[i],p.sl)+p.costPerLot;
+            if(loss[i]<=0.0) ok=false;
+            sumW+=w[i]; sumLoss+=w[i]*loss[i];
+            if(InpGridLotMode==GRID_LOT_DECREASING) wi*=InpGridLotDecay;
+           }
+         if(!ok) { why="perda por lote inválida"; code=BLOCK_INVALID_STOP; continue; }
+         double base=budget/sumLoss;
+         int limiter=BLOCK_MIN_LOT_RISK;
+         for(int i=0;i<n;i++) base=MathMin(base,perLevel/(w[i]*loss[i]));
+         double riskLot=base;
+         if(mode<base) base=mode;
+         if(InpMaximumLot<base) base=InpMaximumLot;
+         if(InpMaxTotalLots>0.0 && (InpMaxTotalLots-own)/sumW<base) { base=(InpMaxTotalLots-own)/sumW; limiter=BLOCK_EXPOSURE; }
+         if(g_sym.VolLimit()>0.0 && g_sym.VolLimit()/sumW<base) { base=g_sym.VolLimit()/sumW; limiter=BLOCK_EXPOSURE; }
+         if(npl>0.0 && symRoom/(npl*sumW)<base) { base=symRoom/(npl*sumW); limiter=BLOCK_EXPOSURE; }
+         if(npl>0.0 && accRoom/(npl*sumW)<base) { base=accRoom/(npl*sumW); limiter=BLOCK_EXPOSURE; }
+         if(mpl>0.0 && marginRoom/(mpl*sumW)<base) { base=marginRoom/(mpl*sumW); limiter=BLOCK_LOW_MARGIN; }
+         double risk=0.0,margin=0.0;
+         for(int i=0;i<n && ok;i++)
+           {
+            p.lots[i]=g_sym.NormLots(base*w[i]);
+            if(p.lots[i]<=0.0) ok=false;
+            risk+=p.lots[i]*loss[i]; margin+=p.lots[i]*mpl;
+           }
+         if(!ok)
+           {
+            code=limiter;
+            double need=(perLevel>0.0 && SizingBase()>0.0) ? g_sym.VolMin()*loss[0]*SizingBase()/perLevel : 0.0;
+            p.minEquity=need;
+            if(limiter==BLOCK_MIN_LOT_RISK)
+               why=StringFormat("lote mínimo %.3f arrisca %.2f; permitido %.2f. Patrimônio mínimo estimado: %.2f",g_sym.VolMin(),g_sym.VolMin()*loss[0],perLevel,need);
+            else why=StringFormat("lote por risco %.4f reduzido para %.4f, abaixo do mínimo",riskLot,base);
+            continue;
+           }
+         for(int i=n;i<SSG_MAX_LEVELS;i++) { p.lots[i]=0.0; p.price[i]=0.0; }
+         if(n<p.levels) why=StringFormat("níveis reduzidos de %d para %d",p.levels,n);
+         p.levels=n; p.risk=risk; p.margin=margin;
+         return BLOCK_NONE;
+        }
+      return code;
+     }
+
+   //--- custo total de ida e volta em % da distancia do stop
+   double            CostPercent(const double slDist,const double costPerLot) const
+     {
+      double v=g_sym.ValuePerPrice();
+      if(slDist<=0.0 || v<=0.0) return 100.0;
+      return 100.0*(g_sym.Spread()*v+costPerLot)/(slDist*v);
+     }
+
+   //--- plano completo -----------------------------------------------
+   int               BuildPlan(const SSignal &s,const double factor,SPlan &p,string &why)
+     {
+      p.Reset();
+      why="";
+      bool grid=(s.strategy==STRAT_GRID);
+      double entry=g_sym.EntryPrice(s.dir);
+      double atr=(grid ? GridAtr() : g_iEntry.atr);
+      if(atr<=0.0) { why="ATR indisponível"; return BLOCK_DATA_UNAVAILABLE; }
+      p.atr=atr;
+      int code=FinalStop(s,entry,atr,grid ? InpGridMaxStopATR : InpMaxStopATR,p.sl,why);
+      if(code!=BLOCK_NONE) return code;
+      double dist=MathAbs(entry-p.sl);
+      if(InpMaxSpreadStop>0.0 && g_sym.Spread()>InpMaxSpreadStop*dist) { why=StringFormat("spread = %.0f%% do stop",100.0*g_sym.Spread()/dist); return BLOCK_HIGH_SPREAD; }
+      p.costPerLot=CostPerLot(g_iEntry.atr);
+      double cp=CostPercent(dist,p.costPerLot);
+      if(cp>InpMaxCostPercent) { why=StringFormat("custos = %.1f%% do stop",cp); return BLOCK_COST_TOO_HIGH; }
+      p.price[0]=entry; p.levels=1;
+      if(grid) GridLevels(entry,p.sl,s.dir,g_prof.maxLevels,atr,p);
+      else
+        {
+         code=FinalTarget(s,entry,p.sl,p.tp,why);
+         if(code!=BLOCK_NONE) return code;
+        }
+      double base=SizingBase();
+      double room=g_prof.riskOpen/100.0*base-OpenRisk(false);
+      if(room<=0.0) { why="risco aberto total no limite"; return BLOCK_OPEN_RISK; }
+      double perLevel=MathMin(g_prof.riskTrade/100.0*base*factor,room);
+      double budget=MathMin((p.levels>1 ? g_prof.riskBasket : g_prof.riskTrade)/100.0*base*factor,room);
+      return Size(s.dir,budget,perLevel,p,why);
+     }
+  };
+
+CRiskEngine g_risk;
+
+#endif
+//+------------------------------------------------------------------+

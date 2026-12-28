@@ -1,0 +1,22 @@
+// Uso: node render.js <pasta com json> <pasta de saida>  -- desenha os objetos criados pelo EA, com as mesmas coordenadas do MT5
+const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
+const [,,inp,out,scale]=process.argv, P=['COLOR','STYLE','WIDTH','BACK','SELECTABLE','HIDDEN','RAY','ANCHOR','FONTSIZE','X','Y','W','H','BG','BT','BC','CORNER','STATE','TF','FILL','TIME'];
+const col=v=>`rgb(${v&255},${(v>>8)&255},${(v>>16)&255})`;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+(async()=>{const br=await chromium.launch();for(const f of fs.readdirSync(inp).filter(f=>f.endsWith('.json'))){
+ const d=JSON.parse(fs.readFileSync(path.join(inp,f))),W=1200,H=820;const bars=[];for(const b of d.b){const t=b[0]-b[0]%300;const l=bars[bars.length-1];if(l&&l[0]==t){l[2]=Math.max(l[2],b[2]);l[3]=Math.min(l[3],b[3]);l[4]=b[4];}else bars.push([t,b[1],b[2],b[3],b[4]]);}
+ const n=130,v=bars.slice(-n),x0=0,cw=(W-90)/n,hi=Math.max(...v.map(b=>b[2])),lo=Math.min(...v.map(b=>b[3])),pad=(hi-lo)*.08,Y=p=>(hi+pad-p)/(hi-lo+2*pad)*H,X=t=>x0+(t-v[0][0])/300*cw+cw/2;
+ let bg='',fg='',pn='';for(const b of v){const c=b[4]>=b[1]?'#26a69a':'#ef5350',x=X(b[0]);fg+=`<path d="M${x} ${Y(b[2])}V${Y(b[3])}" stroke="${c}"/><rect x="${x-cw*.35}" y="${Y(Math.max(b[1],b[4]))}" width="${cw*.7}" height="${Math.max(1,Math.abs(Y(b[1])-Y(b[4])))}" fill="${c}"/>`;}
+ for(const o of d.o){const g={};for(const k in o.i)g[P[k]]=o.i[k];const T=o.s[0]||'',c=col(g.COLOR||0),da=g.STYLE==1?'6 3':g.STYLE==2?'2 3':g.STYLE==3?'6 3 2 3':'';
+  if(o.y==1)bg+=`<path d="M0 ${Y(o.p1)}H${W-90}" stroke="${c}" stroke-dasharray="${da}"/>`;
+  else if(o.y==2)bg+=`<path d="M${X(o.t1)} ${Y(o.p1)}L${X(o.t2)} ${Y(o.p2)}" stroke="${c}" stroke-width="${g.WIDTH||1}" stroke-dasharray="${da}"/>`;
+  else if(o.y==16){const a=X(o.t1),b=X(o.t2);bg+=`<rect x="${Math.min(a,b)}" y="${Y(Math.max(o.p1,o.p2))}" width="${Math.abs(b-a)}" height="${Math.abs(Y(o.p1)-Y(o.p2))}" fill="${g.FILL?c:'none'}" stroke="${c}" stroke-dasharray="${da}"/>`;}
+  else if(o.y==101)fg+=`<text x="${X(o.t1)}" y="${Y(o.p1)+(g.ANCHOR==2?-2:10)}" fill="${c}" font-size="9">${esc(T)}</text>`;
+  else if(o.y==36||o.y==37)fg+=`<text x="${X(o.t1)-6}" y="${Y(o.p1)+(o.y==36?14:-4)}" fill="${o.y==36?'#29b6f6':'#ff7043'}" font-size="14">${o.y==36?'▲':'▼'}</text>`;
+  else{ if(g.TF===0) continue; const fs=(g.FONTSIZE||8)*96/72,z=o.y==110?(/(scb|rkb)$/.test(o.n)?2:1):2;
+   if(o.y==102){const a=g.ANCHOR||0,tx=[4,5,6].includes(a)?'-100%':[3,7,8].includes(a)?'-50%':'0',ty=[1,5,8].includes(a)?'-50%':[2,3,4].includes(a)?'-100%':'0';pn+=`<div class="l" data-n="${o.n}" style="z-index:3;left:${g.X}px;top:${g.Y}px;transform:translate(${tx},${ty});color:${c};font-size:${fs}px;font-weight:${/Semi/.test(o.s[1])?600:400}">${esc(T)}</div>`;}
+   else pn+=`<div class="${o.y==103?'b':'r'}" data-n="${o.n}" style="z-index:${z};left:${g.X}px;top:${g.Y}px;width:${g.W}px;height:${g.H}px;background:${col(g.BG)};border:1px solid ${o.y==103?col(g.BC):c};color:${c};font-size:${fs}px">${o.y==103?esc(T):''}</div>`;}}
+ const pg=await br.newPage({viewport:{width:W,height:H},deviceScaleFactor:+scale||1});
+ await pg.setContent(`<style>@font-face{font-family:SW;src:local("Selawik"),local("Open Sans")}body{margin:0;background:#0b1220;font-family:'Segoe UI',Selawik,'Open Sans','Noto Sans',sans-serif}div{position:absolute;box-sizing:border-box;white-space:pre;line-height:1.33}.b{display:flex;align-items:center;justify-content:center;font-weight:600}</style><svg width="${W}" height="${H}" style="position:absolute;left:0;top:0">${bg}${fg}</svg>${pn}`);
+ const bad=await pg.evaluate(()=>{const R=[...document.querySelectorAll('.l')].map(e=>[e.dataset.n,e.textContent,e.getBoundingClientRect()]).filter(r=>r[1].trim());const o=[];const box=[...document.querySelectorAll('.r')].map(e=>e.getBoundingClientRect());const mx=Math.max(...box.map(b=>b.right));for(let i=0;i<R.length;i++){if(R[i][2].right>mx+1)o.push('FORA '+R[i][0]+' "'+R[i][1]+'"');for(let j=i+1;j<R.length;j++){const a=R[i][2],b=R[j][2],w=Math.min(a.right,b.right)-Math.max(a.left,b.left),h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(w>2&&h>5)o.push('SOBRE '+R[i][0]+' "'+R[i][1]+'" x '+R[j][0]+' "'+R[j][1]+'"');}}for(const e of document.querySelectorAll('.b'))if(e.scrollWidth>e.clientWidth+1)o.push('BOTAO '+e.textContent);return o;});
+ console.log(f,bad.length?bad.join('\n  '):'layout sem sobreposicao');await pg.screenshot({path:path.join(out,f.replace('.json','.png'))});await pg.close();}await br.close();})();

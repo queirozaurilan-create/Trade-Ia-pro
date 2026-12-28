@@ -1,0 +1,10 @@
+#!/bin/bash
+# Compila o EA e o simulador. Uso: B=/pasta ./build.sh
+set -e
+cd "$(dirname "$0")"; B=${B:-/tmp/ssg_build}; mkdir -p $B
+python3 translate.py ../MQL5 $B
+g++ -std=c++17 -O2 -w -shared -fPIC -fno-gnu-unique -Wl,-Bsymbolic -I. -I$B ea_module.cpp -o $B/ea.so &
+[ $B/host.o -nt host.cpp ] || g++ -std=c++17 -O2 -w -c -I. host.cpp -o $B/host.o
+g++ -std=c++17 -O2 -w -c -I. sim.cpp -o $B/sim.o
+wait
+g++ -rdynamic $B/host.o $B/sim.o -o $B/sim -ldl

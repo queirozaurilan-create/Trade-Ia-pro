@@ -1,0 +1,4 @@
+*.ex5 binary
+MQL5/**/*.mq* text eol=crlf
+MQL5/**/*.mqh text eol=crlf
+Presets/*.set text eol=crlf

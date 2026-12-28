@@ -1,0 +1,47 @@
+name: Compilar EA (MetaEditor)
+on:
+  push:
+    paths: ['SMC_SmartGrid/MQL5/**', '.github/workflows/compile-mt5.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar MetaTrader 5
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe -OutFile mt5setup.exe
+          $s = Get-AuthenticodeSignature mt5setup.exe
+          if ($s.Status -ne 'Valid') { throw "Assinatura do instalador inválida: $($s.Status)" }
+          Start-Process .\mt5setup.exe -ArgumentList '/auto'
+          $ed = 'C:\Program Files\MetaTrader 5\metaeditor64.exe'
+          for ($i=0; $i -lt 120 -and -not (Test-Path $ed); $i++) { Start-Sleep 5 }
+          if (-not (Test-Path $ed)) { throw 'MetaEditor não foi instalado' }
+          Start-Sleep 20
+          (Get-Item $ed).VersionInfo.FileVersion
+      - name: Compilar
+        shell: pwsh
+        run: |
+          $ed = 'C:\Program Files\MetaTrader 5\metaeditor64.exe'
+          New-Item -ItemType Directory -Force C:\ssg | Out-Null
+          Copy-Item SMC_SmartGrid\MQL5 C:\ssg\MQL5 -Recurse
+          New-Item -ItemType Directory -Force out | Out-Null
+          $fail = $false
+          foreach ($f in @('Experts\SMC_SmartGrid\SMC_SmartGrid_Sniper','Scripts\SMC_SmartGrid\SSG_ExportNews')) {
+            $src = "C:\ssg\MQL5\$f.mq5"; $log = "C:\ssg\" + (Split-Path $f -Leaf) + '.log'
+            Start-Process $ed -ArgumentList "/compile:`"$src`"", "/inc:`"C:\ssg\MQL5`"", "/log:`"$log`"" -Wait
+            $t = Get-Content $log -Encoding Unicode
+            $t | Where-Object { $_ -match 'error|warning|Result' }
+            Copy-Item $log out
+            if (Test-Path "C:\ssg\MQL5\$f.ex5") { Copy-Item "C:\ssg\MQL5\$f.ex5" out } else { $fail = $true }
+            if (-not ($t -match '0 errors?, 0 warnings?')) { $fail = $true }
+          }
+          Get-FileHash out\* | Format-Table -AutoSize | Out-String -Width 200
+          if ($fail) { throw 'Compilação com erros ou avisos' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: SMC_SmartGrid_ex5, path: out }
