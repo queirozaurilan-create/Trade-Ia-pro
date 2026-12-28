@@ -455,7 +455,7 @@ private:
    int               TimeLimit() const
      {
       if(m.mode==BASKET_GRID)      return InpGridMaximumDuration;
-      if(!InpEnableTimeStop)       return 0;
+      if(!InpEnableTimeStop || m.strategy==STRAT_IMPULSE) return 0;
       if(m.strategy==STRAT_TREND)  return InpTimeStopTrend;
       if(m.strategy==STRAT_SCALP)  return InpTimeStopScalping;
       return InpTimeStopIntraday;
@@ -481,6 +481,7 @@ private:
      }
    bool              ExitByBar(const bool newEntry,const bool newConf)
      {
+      if(m.strategy==STRAT_IMPULSE) return false;      // sai apenas pelo stop, trailing ou travas de risco
       SStructEvent e;
       e.Reset();
       //--- grid e tendencia respeitam a estrutura maior; scalp, a operacional
@@ -497,7 +498,7 @@ private:
      }
    void              Partials(const double move,const double r)
      {
-      if(!InpEnablePartialClose || m.mode==BASKET_GRID || m.partial>=2) return;
+      if(!InpEnablePartialClose || m.mode==BASKET_GRID || m.strategy==STRAT_IMPULSE || m.partial>=2) return;
       double trig=(m.partial==0 ? InpPartialCloseR : InpPartial2R)*r;
       if(move<trig) return;
       //--- a 2a parcial e % do volume inicial: converte para % do restante
@@ -530,7 +531,7 @@ private:
      }
    void              BreakEven(const double move,const double r)
      {
-      if(m.be) return;
+      if(m.be || m.strategy==STRAT_IMPULSE) return;
       bool on=(m.mode==BASKET_GRID ? InpEnableGridBreakEven : InpEnableBreakEven);
       if(!on) return;
       double target=(m.tp>0.0 ? MathAbs(m.tp-sn.avg) : 2.0*r);
@@ -579,6 +580,11 @@ private:
          if(m.peakMove<InpGridTrailStartPercent/100.0*target) return;
          if(MoveStop(sn.avg+m.peakMove*(1.0-InpGridTrailGiveback/100.0)*m.dir,false) && !m.trail)
            { m.trail=true; g_log.Event(LOG_BASIC,"TRAILING_CESTA","proteção de lucro ativada"); }
+         return;
+        }
+      if(m.strategy==STRAT_IMPULSE)      // ATR congelado na entrada (m.atr), desde o primeiro tick
+        {
+         if(m.atr>0.0 && MoveStop(sn.avg+(m.peakMove-InpImpulseTrailATR*m.atr)*m.dir,false)) m.trail=true;
          return;
         }
       if(!InpEnableTrailing) return;
@@ -905,7 +911,7 @@ public:
       if(PositionSelectByTicket(sn.tickets[0]))
         {
          m.strategy=(int)(PositionGetInteger(POSITION_MAGIC)-InpMagicNumber);
-         if(m.strategy<STRAT_SCALP || m.strategy>STRAT_REVERSAL) m.strategy=STRAT_SCALP;
+         if(m.strategy<STRAT_SCALP || m.strategy>STRAT_IMPULSE) m.strategy=STRAT_SCALP;
          m.openTime=(datetime)PositionGetInteger(POSITION_TIME);
          m.tp=PositionGetDouble(POSITION_TP);
          string f[];

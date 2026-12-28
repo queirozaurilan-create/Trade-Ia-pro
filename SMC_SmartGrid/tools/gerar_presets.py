@@ -44,24 +44,26 @@ def custom(score, rt, rb, ro, day, wk, dd, lv, td, ts, cd):
     return dict(InpTradingProfile=0, InpMinimumEntryScore=score, InpRiskPercent=rt, InpBasketRiskPercent=rb, InpMaxOpenRiskPercent=ro,
                 InpMaxDailyLossPercent=day, InpMaxWeeklyLossPercent=wk, InpMaxDrawdownPercent=dd, InpMaxGridPositions=lv,
                 InpMaxTradesPerDay=td, InpMaxTradesPerSession=ts, InpCooldownMinutes=cd)
-ONLY = lambda **k: {**dict(InpEnableScalping='false', InpEnableTrendFollowing='false', InpEnableSmartGrid='false', InpEnableBreakout='false', InpEnableReversal='false'), **k}
+LIGA = dict(InpEnableScalping='true', InpEnableTrendFollowing='true', InpEnableSmartGrid='true', InpEnableReversal='true', InpEnableImpulse='false')
+ONLY = lambda **k: {**dict(InpEnableImpulse='false', InpEnableScalping='false', InpEnableTrendFollowing='false', InpEnableSmartGrid='false', InpEnableBreakout='false', InpEnableReversal='false'), **k}
 # Timeframes maiores: nos testes com historico real, quanto menor o timeframe, maior a perda por custos (docs/TESTES.md)
 H1 = dict(InpEntryTimeframe=16385, InpRefineTimeframe=15, InpConfirmTimeframe=16388, InpTrendTimeframe=16388, InpMacroTimeframe=16408, InpGridATRTimeframe=16388,
           InpTimeStopScalping=2880, InpTimeStopIntraday=5760, InpTimeStopTrend=20160, InpGridMaximumDuration=10080)
 M30 = dict(InpEntryTimeframe=30, InpRefineTimeframe=5, InpConfirmTimeframe=16388, InpTrendTimeframe=16388, InpMacroTimeframe=16408, InpGridATRTimeframe=16385,
            InpTimeStopScalping=1440, InpTimeStopIntraday=2880, InpTimeStopTrend=10080, InpGridMaximumDuration=5760)
+M5 = dict(InpEntryTimeframe=5, InpRefineTimeframe=1, InpConfirmTimeframe=15, InpTrendTimeframe=16385, InpMacroTimeframe=16388)
 M15 = dict(InpEntryTimeframe=15, InpRefineTimeframe=5, InpConfirmTimeframe=16385, InpTrendTimeframe=16388, InpMacroTimeframe=16408, InpGridATRTimeframe=16385,
            InpTimeStopScalping=720, InpTimeStopIntraday=1440, InpTimeStopTrend=4320, InpGridMaximumDuration=2880)
 P = {}
-P['Conservative'] = (dict(H1, InpTradingProfile=1, InpUseMacroFilter='true', InpMinRiskReward=1.5, InpMaxConsecutiveLosses=3, InpEnableBreakout='false'),
+P['Conservative'] = (dict(H1, **LIGA, InpTradingProfile=1, InpUseMacroFilter='true', InpMinRiskReward=1.5, InpMaxConsecutiveLosses=3, InpEnableBreakout='false'),
                      dict(InpBTCActiveSessions='true', InpEnableWeekendTrading='false'), dict(InpOnlyOverlap='false'))
-P['Moderate'] = (dict(M30, InpTradingProfile=2, InpEnableBreakout='false'), {}, {})
-P['Aggressive'] = (dict(M15, InpTradingProfile=3, InpEnableBreakout='false', InpMaxConsecutiveLosses=5, InpLossPauseMinutes=180), {}, dict(InpSessionAsia='true'))
+P['Moderate'] = (dict(M30, **LIGA, InpTradingProfile=2, InpEnableBreakout='false'), {}, {})
+P['Aggressive'] = (dict(M15, **LIGA, InpTradingProfile=3, InpEnableBreakout='false', InpMaxConsecutiveLosses=5, InpLossPauseMinutes=180), {}, dict(InpSessionAsia='true'))
 P['Scalping_M1'] = ({**custom(75, .25, .5, 1, 1.5, 3, 6, 2, 16, 8, 5), **ONLY(InpEnableScalping='true', InpEnableReversal='true'), 'InpEntryTimeframe': 1, 'InpRefineTimeframe': 1,
                      'InpUseRefinement': 'false', 'InpConfirmTimeframe': 5, 'InpTrendTimeframe': 15, 'InpMacroTimeframe': 16385, 'InpGridATRTimeframe': 5,
                      'InpRiskRewardRatio': 1.8, 'InpTimeStopScalping': 45, 'InpTimeStopIntraday': 90, 'InpTrailingStartR': 1.0, 'InpBreakEvenTrigger': 0.8, 'InpEnablePyramid': 'false'},
                     dict(InpBTCActiveSessions='true', InpMinStopATR=2.0, InpMaxStopATR=6.0), dict(InpMinStopATR=1.6, InpMaxStopATR=5.0))
-P['Scalping_M5'] = ({**custom(70, .5, .5, 1.5, 2, 4, 8, 2, 12, 6, 10), **ONLY(InpEnableScalping='true', InpEnableReversal='true'), 'InpRiskRewardRatio': 1.8, 'InpEnablePyramid': 'false'},
+P['Scalping_M5'] = ({**M5, **custom(70, .5, .5, 1.5, 2, 4, 8, 2, 12, 6, 10), **ONLY(InpEnableScalping='true', InpEnableReversal='true'), 'InpRiskRewardRatio': 1.8, 'InpEnablePyramid': 'false'},
                     dict(InpTimeStopScalping=180, InpBTCActiveSessions='true'), dict(InpTimeStopScalping=120))
 P['SmartGrid'] = ({**H1, **custom(70, .5, 1, 1.5, 2, 4, 8, 3, 8, 4, 15), **ONLY(InpEnableSmartGrid='true'), 'InpStrategyMode': 3, 'InpGridTargetMode': 0, 'InpGridBasketTargetR': 1.2},
                   dict(InpGridMode=5), dict(InpGridMode=5, InpGridLotMode=1, InpGridLotDecay=0.8))
@@ -69,15 +71,20 @@ P['TrendFollowing'] = ({**H1, **custom(70, .5, 1, 1.5, 2, 4, 8, 1, 6, 3, 30), **
                         'InpPartialCloseR': 1.2, 'InpPartial2R': 2.0, 'InpTrailingStartR': 1.5},
                        dict(InpTrailingMode=0, InpTrailingATRMultiplier=2.8, InpMaxPyramidPositions=3),
                        dict(InpTrailingMode=2, InpMaxPyramidPositions=2))
+# Unica regra que passou nos dados intocados (docs/PARECER_RESPOSTA.md). O teto de drawdown e 15% porque 10% e normal neste estilo.
+P['Impulso_H4'] = ({**custom(70, .5, .5, 1.5, 2, 4, 15, 1, 6, 3, 0), **ONLY(InpEnableImpulse='true'), 'InpStrategyMode': 6, 'InpEntryTimeframe': 16388, 'InpRefineTimeframe': 15, 'InpConfirmTimeframe': 16388,
+                    'InpTrendTimeframe': 16388, 'InpMacroTimeframe': 16408, 'InpLossCooldownMinutes': 0, 'InpMaxConsecutiveLosses': 0, 'InpEnablePyramid': 'false'}, dict(InpLowLiquidityVolume=0), None)
 for a, base in (('BTC', BTC), ('XAU', XAU)):
     for n, (common, b, x) in P.items():
+        if (b if a == 'BTC' else x) is None: continue
+        nota = 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.' if n == 'Impulso_H4' else 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.'
         o = {**base, **common, **(b if a == 'BTC' else x)}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; SMC SMART GRID SNIPER V1.0 - {a}_{n}', '; SEM vantagem comprovada nos testes com historico real (docs/TESTES.md). Use somente em demo.',
+        out = [f'; SMC SMART GRID SNIPER V1.10 - {a}_{n}', f'; {nota}',
                f'; Use somente em {"BTCUSD" if a == "BTC" else "XAUUSD"}. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')
-        (R / f'Presets/{a}_{n}.set').write_bytes(('\r\n'.join(out) + '\r\n').encode('ascii'))
+        (R / 'Presets' / ('' if n == 'Impulso_H4' else 'Estudo') / f'{a}_{n}.set').write_bytes(('\r\n'.join(out) + '\r\n').encode('ascii'))
 # --- documentacao de parametros
 prof = 'InpMinimumEntryScore InpMaxGridPositions InpRiskPercent InpBasketRiskPercent InpMaxOpenRiskPercent InpMaxDailyLossPercent InpMaxWeeklyLossPercent InpMaxDrawdownPercent InpMaxTradesPerDay InpMaxTradesPerSession InpCooldownMinutes'.split()
 d = ['# Parâmetros', '', 'Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos presets.', '',

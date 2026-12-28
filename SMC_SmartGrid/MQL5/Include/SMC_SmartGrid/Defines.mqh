@@ -5,13 +5,13 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.00"
+#define SSG_VERSION      "1.10"
 #define SSG_NAME         "SMC SMART GRID"
 #define SSG_TAG          "SSG"
 #define SSG_MAX_LEVELS   6      // limite absoluto de posicoes por cesta
 #define SSG_MAX_IDS      16     // historico de position ids por cesta
 #define SSG_COMPONENTS   9      // componentes do score
-#define SSG_STRATEGIES   5
+#define SSG_STRATEGIES   6
 #define SSG_REGIMES      6
 #define SSG_SESSIONS     4
 #define SSG_MAGIC_SPAN   10     // magic base .. base+9 pertencem ao EA
@@ -39,7 +39,8 @@ enum ENUM_SSG_STRATEGY_MODE
    STRATEGY_ONLY_TREND=2,   // Somente B - Trend Following
    STRATEGY_ONLY_GRID=3,    // Somente C - Smart Grid
    STRATEGY_ONLY_BREAKOUT=4,// Somente D - Breakout
-   STRATEGY_ONLY_REVERSAL=5 // Somente E - Liquidity Reversal
+   STRATEGY_ONLY_REVERSAL=5,// Somente E - Liquidity Reversal
+   STRATEGY_ONLY_IMPULSE=6  // Somente F - Impulso H4
   };
 
 enum ENUM_SSG_STRATEGY
@@ -49,7 +50,8 @@ enum ENUM_SSG_STRATEGY
    STRAT_TREND=2,
    STRAT_GRID=3,
    STRAT_BREAKOUT=4,
-   STRAT_REVERSAL=5
+   STRAT_REVERSAL=5,
+   STRAT_IMPULSE=6
   };
 
 enum ENUM_SSG_REGIME
@@ -359,6 +361,7 @@ string StrategyToString(const int s)
       case STRAT_GRID:     return "Smart Grid";
       case STRAT_BREAKOUT: return "Breakout";
       case STRAT_REVERSAL: return "Liquidity Reversal";
+      case STRAT_IMPULSE:  return "Impulso";
      }
    return "-";
   }

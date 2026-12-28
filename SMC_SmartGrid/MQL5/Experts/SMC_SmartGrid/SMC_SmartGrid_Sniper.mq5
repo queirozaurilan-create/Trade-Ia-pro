@@ -1,12 +1,12 @@
 ﻿//+------------------------------------------------------------------+
 //| SMC_SmartGrid_Sniper.mq5                                         |
-//| SMC SMART GRID SNIPER EA - V1.00                                 |
+//| SMC SMART GRID SNIPER EA - V1.10                                 |
 //|                                                                  |
 //| Sem DLL, sem WebRequest, sem licenca, sem prazo de expiracao.    |
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.00"
+#property version   "1.10"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -84,6 +84,11 @@ int OnInit()
    g_log.Event(LOG_BASIC,"INICIO",StringFormat("v%s perfil %s | conta %s %s%s | lote %.3f..%.2f passo de %.3f | contrato %.2f | alavancagem 1:%d",
                SSG_VERSION,EnumToString(InpTradingProfile),AccountInfoString(ACCOUNT_CURRENCY),g_sym.Hedging() ? "hedging" : "netting (modo entrada única)",
                g_sym.IsCent() ? " cent" : "",g_sym.VolMin(),g_sym.VolMax(),SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_STEP),g_sym.Contract(),(int)AccountInfoInteger(ACCOUNT_LEVERAGE)));
+   if(CSignalEngine::Enabled(STRAT_IMPULSE))
+     {
+      if(g_sym.Asset()!=ASSET_BTC)         g_log.Event(LOG_BASIC,"AVISO","a estratégia Impulso não mostrou vantagem no ouro (docs/PARECER_RESPOSTA.md)");
+      if(InpEntryTimeframe!=PERIOD_H4)     g_log.Event(LOG_BASIC,"AVISO","a estratégia Impulso foi validada em H4; timeframe atual "+EnumToString(InpEntryTimeframe));
+     }
    return INIT_SUCCEEDED;
   }
 
@@ -253,7 +258,7 @@ void EvaluateEntry()
      }
    if(!s.valid)            { Decide(s,gate!=BLOCK_NONE ? gate : s.block,gate!=BLOCK_NONE ? why : s.note,0.0,0.0); return; }
    if(gate!=BLOCK_NONE)    { Decide(s,gate,why,0.0,0.0); return; }
-   if(InpUseRefinement && PeriodSeconds(InpRefineTimeframe)<PeriodSeconds(InpEntryTimeframe))
+   if(InpUseRefinement && s.strategy!=STRAT_IMPULSE && PeriodSeconds(InpRefineTimeframe)<PeriodSeconds(InpEntryTimeframe))
      {
       g_pending.active=true; g_pending.bars=0; g_pending.sig=s;
       g_view.score=s.score; g_view.strategy=s.strategy; g_view.dir=s.dir;

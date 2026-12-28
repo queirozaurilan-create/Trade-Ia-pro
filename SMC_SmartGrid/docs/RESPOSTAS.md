@@ -28,8 +28,8 @@ Perguntas da seção 34 que são técnicas. Preço, prazo e pagamento não se ap
 | Scalping em M1 | Disponível, mas o spread costuma consumir o alvo: no simulador foi um dos bloqueios mais frequentes |
 | Conta netting | Funciona com entrada única; o grid exige hedging |
 | "Boa frequência" | O robô não força entradas. O perfil muda a frequência |
-| Presets "fundamentados nos testes" | Os testes reais definiram os timeframes e desligaram o Breakout. Mesmo assim **não há vantagem comprovada** |
-| M5 como timeframe principal | É o padrão do robô e do Scalping_M5. Os outros presets usam M15 a H1, onde a perda foi menor |
+| Presets "fundamentados nos testes" | Os testes reais definiram os timeframes e desligaram o Breakout. Só o `BTC_Impulso_H4` foi positivo em dados intocados, com vantagem pequena |
+| M5 como timeframe principal | Reprovado nos testes. O padrão passou a ser H4, com a estratégia Impulso |
 
 ## Limitações
 - Um robô por ativo e por conta. Dois computadores na mesma conta não se enxergam.
@@ -38,5 +38,5 @@ Perguntas da seção 34 que são técnicas. Preço, prazo e pagamento não se ap
 - Correlação entre BTC e ouro não é modelada; o limite de risco simplesmente soma os dois.
 
 ## Sugestões para uma próxima versão
-1. Concentrar no Smart Grid e no Trend em H1, que foram os menos ruins, e abandonar o scalping.
-2. Reduzir parâmetros: 219 é flexível, mas facilita superotimização.
+1. Remover do código as estratégias desligadas, se você concordar: a maior parte dos 223 parâmetros sairia junto.
+2. Avaliar o Impulso em outros ativos de tendência, como o Ethereum.

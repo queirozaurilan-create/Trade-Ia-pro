@@ -50,6 +50,7 @@ Quanto maior o timeframe, mais longe fica o stop e maior é o patrimônio necess
 
 | Preset | BTCUSD: metade dos sinais cabe com | XAUUSD: metade dos sinais cabe com |
 |---|---|---|
+| **Impulso_H4** | US$ 3.500 | não recomendado |
 | Scalping_M5 | US$ 650 | US$ 1.750 |
 | Scalping_M1 | US$ 1.250 | US$ 1.750 |
 | Aggressive | US$ 700 | US$ 2.400 |

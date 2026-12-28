@@ -231,6 +231,7 @@ public:
       if(InpUseMacroFilter && g_regime.macroDir==-dir) return BLOCK_NO_TREND;
       int r=g_regime.Current(),rd=g_regime.RegimeDir();
       if(r==REGIME_UNKNOWN) return BLOCK_DATA_UNAVAILABLE;
+      if(strat==STRAT_IMPULSE) return BLOCK_NONE;              // o proprio deslocamento e o filtro
       if(r==REGIME_LOW_VOL && strat!=STRAT_BREAKOUT) return BLOCK_LOW_VOLATILITY;
       if(r==REGIME_HIGH_VOL && strat!=STRAT_SCALP && strat!=STRAT_REVERSAL) return BLOCK_HIGH_VOLATILITY;
       if(rd!=0 && rd!=dir && !(strat==STRAT_SCALP && InpAllowCounterTrend)) return BLOCK_NO_TREND;
@@ -251,6 +252,7 @@ public:
          case STRAT_GRID:     return (InpEnableSmartGrid && InpGridMode!=GRID_OFF);
          case STRAT_BREAKOUT: return InpEnableBreakout;
          case STRAT_REVERSAL: return InpEnableReversal;
+         case STRAT_IMPULSE:  return InpEnableImpulse;
         }
       return false;
      }
@@ -393,6 +395,18 @@ private:
       s.note="varredura de liquidez em "+DoubleToString(e.level,g_sym.Digits());
       return true;
      }
+   //--- candle fechado com corpo acima de N ATR; sem score, sem zona e sem alvo
+   bool              SetupImpulse(const int dir,SSignal &s) const
+     {
+      MqlRates a;
+      double atr=g_sEntry.Atr();
+      if(!g_sEntry.Bar(0,a) || atr<=0.0) return false;
+      double body=(a.close-a.open)*dir;
+      if(body<=InpImpulseBodyATR*atr) return false;
+      s.sl=a.close-InpImpulseStopATR*atr*dir;
+      s.note=StringFormat("deslocamento de %.1f ATR",body/atr);
+      return true;
+     }
    void              UseZone(const SZone &z,SSignal &s) { s.zoneTime=z.time; s.zoneTop=z.top; s.zoneBottom=z.bottom; }
 
 public:
@@ -432,7 +446,7 @@ public:
       SSignal blocked;
       blocked.Reset();
       double watch=-1.0;
-      for(int st=STRAT_SCALP;st<=STRAT_REVERSAL;st++)
+      for(int st=STRAT_SCALP;st<=STRAT_IMPULSE;st++)
         {
          if(!Enabled(st)) continue;
          for(int dir=1;dir>=-1;dir-=2)
@@ -457,11 +471,12 @@ public:
                if(st==STRAT_GRID)     setup=SetupGrid(dir,hz,z,s);
                if(st==STRAT_BREAKOUT) setup=SetupBreakout(dir,s);
                if(st==STRAT_REVERSAL) setup=SetupReversal(dir,s);
+               if(st==STRAT_IMPULSE)  setup=SetupImpulse(dir,s);
               }
             int code=BLOCK_NONE,rank=0;
             if(allow!=BLOCK_NONE)            { code=allow;            rank=1; }
             else if(!setup)                  { code=BLOCK_NO_SETUP;   rank=2; }
-            else if(s.score<g_prof.minScore) { code=BLOCK_LOW_SCORE;  rank=4; s.note+=StringFormat(" (score %.0f < %.0f)",s.score,g_prof.minScore); }
+            else if(st!=STRAT_IMPULSE && s.score<g_prof.minScore) { code=BLOCK_LOW_SCORE;  rank=4; s.note+=StringFormat(" (score %.0f < %.0f)",s.score,g_prof.minScore); }
             else if((s.refPrice-s.sl)*dir<=0.0) { code=BLOCK_STRUCTURE_INVALID; rank=5; }
             else if(ZoneBanned(s))           { code=BLOCK_ZONE_USED;  rank=5; }
             if(code!=BLOCK_NONE)
@@ -483,6 +498,7 @@ public:
      }
    int               Priority(const int st) const
      {
+      if(st==STRAT_IMPULSE) return 0;
       int r=g_regime.Current();
       if(r==REGIME_RANGE)
         {

@@ -1,5 +1,17 @@
 # Histórico de versões
 
+## 1.10 — 28/12/2026
+Resposta ao parecer técnico ([docs/PARECER_RESPOSTA.md](docs/PARECER_RESPOSTA.md)).
+
+- **Nova estratégia F, Impulso (BTC H4)**, a única que passou em dados intocados. Passa a ser o padrão.
+- As cinco estratégias anteriores vêm desligadas; os 14 presets antigos foram para `Presets/Estudo`.
+- Simulador corrigido: stop e alvo são executados no nível. Os números da V1.00 estavam piores do que deveriam.
+- Simulador com spread variável, slippage, swap e caminho pessimista. Testes de sobrevivência sem rearmar a trava.
+- `analisar.py` com Sharpe, Sortino, fator de recuperação, sequências, MFE/MAE, ano, trimestre e curva de saldo.
+- Pasta `pesquisa/` com o laboratório de entradas.
+
+**Quem usava a V1.00:** os valores padrão mudaram. Recarregue o preset depois de atualizar, com o robô sem posição aberta.
+
 ## 1.00 — 28/12/2026
 Primeira versão completa.
 

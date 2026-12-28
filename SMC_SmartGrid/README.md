@@ -1,8 +1,8 @@
-# SMC Smart Grid Sniper EA — V1.00
+# SMC Smart Grid Sniper EA — V1.10
 
-Robô para MetaTrader 5 (MQL5) que opera **BTCUSD** e **XAUUSD** com leitura SMC, cinco estratégias escolhidas pelo regime do mercado e um Smart Grid de risco fechado.
+Robô para MetaTrader 5 (MQL5) que opera **BTCUSD** e **XAUUSD** com leitura SMC, seis estratégias e um Smart Grid de risco fechado. Só a estratégia **Impulso** (Bitcoin, H4) vem ligada.
 
-> **Situação da V1.00:** o código está completo e passou em 163 testes de engenharia. **Nos testes com preços reais ele não mostrou vantagem consistente:** 13 dos 14 presets perderam entre 2021 e meados de 2025. **Use somente em demo.** Números em [docs/TESTES.md](docs/TESTES.md). Falta confirmar a compilação no MetaEditor.
+> **Situação da V1.10:** uma regra, o Impulso em BTC H4, foi positiva em dados que nunca tinham sido usados. A vantagem é **pequena e irregular**, e ficou perto de zero nos últimos 17 meses. As outras estratégias não mostraram vantagem e vêm desligadas. **Use somente em demo.** Números em [docs/TESTES.md](docs/TESTES.md). Falta confirmar a compilação no MetaEditor e o Strategy Tester com ticks da corretora.
 
 ![Painel](docs/img/painel_btc.png)
 
@@ -13,10 +13,11 @@ Robô para MetaTrader 5 (MQL5) que opera **BTCUSD** e **XAUUSD** com leitura SMC
 | Pasta | Conteúdo |
 |---|---|
 | `MQL5/` | Código-fonte completo: 1 `.mq5` do robô, 17 `.mqh` e o script que exporta notícias |
-| `Presets/` | 14 arquivos `.set`: 7 para BTC e 7 para ouro |
+| `Presets/` | `BTC_Impulso_H4.set` (comece por ele) e `Estudo/`, com 14 presets sem vantagem comprovada |
 | `Noticias/` | Modelo do CSV de notícias |
 | `docs/` | Manuais (lista abaixo) |
 | `tools/` | `analisar.py` (robustez) e `gerar_presets.py` |
+| `pesquisa/` | Laboratório que testou 1.152 combinações de entrada e saída |
 | `tests/` | Simulador de corretora, cenários de falha e `resultados.txt` |
 
 O `.ex5` é gerado pelo MetaEditor: basta abrir o `.mq5` e apertar **F7**.
@@ -31,7 +32,8 @@ O `.ex5` é gerado pelo MetaEditor: basta abrir o `.mq5` e apertar **F7**.
 6. [Backtest, otimização e robustez](docs/BACKTEST.md)
 7. [Resultados dos testes técnicos](docs/TESTES.md)
 8. [Respostas técnicas e decisões de projeto](docs/RESPOSTAS.md)
-9. [Histórico de versões](CHANGELOG.md)
+9. [Resposta ao parecer do analista](docs/PARECER_RESPOSTA.md)
+10. [Histórico de versões](CHANGELOG.md)
 
 ## Garantias verificadas no código
 

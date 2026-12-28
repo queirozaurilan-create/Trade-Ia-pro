@@ -31,6 +31,7 @@ A trava de drawdown encerra o teste na prática. Para estudar o período inteiro
 | `InpGridATRMultiplier` | 0,5 | 1,25 | 0,25 |
 | `InpMinimumEntryScore` (perfil 0) | 60 | 85 | 5 |
 
+   Para o Impulso, os únicos que importam são `InpImpulseBodyATR` (0,8 a 1,8), `InpImpulseStopATR` (1,5 a 3) e `InpImpulseTrailATR` (2 a 4).
 4. Prefira um valor cujos **vizinhos também funcionem**, não o pico isolado.
 5. **Walk-forward:** no campo *Forward* escolha 1/3, ou repita à mão (otimiza 6 meses, testa 2, avança 2).
 6. Só então rode os 30% guardados, uma única vez.
@@ -42,7 +43,7 @@ O resultado de cada cesta fica em `Common/Files/SSG/tester/<ativo>_<magic>_cesta
 python tools/analisar.py BTCUSDm_260100_cestas.csv --saldo 10000 --custo-lote 18 --corte 2026.01.01
 ```
 
-`--custo-lote` é o spread mais a comissão de 1 lote, em dinheiro. O relatório traz: dentro × fora da amostra; custos 1×, 1,5× e 2×; resultado sem as melhores cestas; mês, estratégia, regime, sessão, direção, score e motivo de saída; Monte Carlo com cestas perdidas e slippage; e o intervalo de confiança.
+`--custo-lote` é o spread mais a comissão de 1 lote, em dinheiro. Com `--curva saldo.csv`, grava também a curva de saldo. O relatório traz: Sharpe, Sortino, fator de recuperação, sequências, MFE e MAE; dentro × fora da amostra; custos 1×, 1,5× e 2×; resultado sem as melhores cestas; mês, estratégia, regime, sessão, direção, score e motivo de saída; Monte Carlo com cestas perdidas e slippage; e o intervalo de confiança.
 
 Cada cesta conta como **um** resultado, para o grid não inflar a taxa de acerto. Procure 300 a 500 cestas no total e 150 a 200 fora da amostra.
 
@@ -51,11 +52,11 @@ Cada cesta conta como **um** resultado, para o grid não inflar a taxa de acerto
 |---|---|
 | Grid ajuda? | `InpGridMode` 0 × 5 |
 | Grid fixo ou ATR? | `InpGridMode` 1 × 2 × 5 |
-| M1 ou M5? | Presets `Scalping_M1` × `Scalping_M5` |
+| M1 ou M5? | Presets `Estudo/..._Scalping_M1` × `Estudo/..._Scalping_M5` |
 | Perfis | `InpTradingProfile` 1, 2 e 3 |
 | Trailing, break-even, parcial, pirâmide | Ligue e desligue um por vez |
 | Filtro de sessão | `InpEnableSessionFilter` |
 | Níveis de score | Seção "POR FAIXA DE SCORE" do relatório |
-| Estratégias separadas | `InpStrategyMode` 1 a 5 |
+| Estratégias separadas | `InpStrategyMode` 1 a 6 |
 
 Reprove a configuração se perder dinheiro com custo 1,5×, se depender de 1% das cestas ou se o intervalo de confiança incluir zero.

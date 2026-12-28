@@ -3,7 +3,7 @@
 ## 1. Instalar (Windows)
 1. No MetaTrader 5: **Arquivo → Abrir Pasta de Dados**.
 2. Copie a pasta `MQL5` deste projeto por cima da `MQL5` que aparece. Os arquivos vão para `Experts/SMC_SmartGrid`, `Include/SMC_SmartGrid` e `Scripts/SMC_SmartGrid`.
-3. Copie os `.set` de `Presets` para `MQL5/Presets`.
+3. Copie o `BTC_Impulso_H4.set` de `Presets` para `MQL5/Presets`.
 4. Aperte **F4** (MetaEditor), abra `Experts/SMC_SmartGrid/SMC_SmartGrid_Sniper.mq5` e aperte **F7**. O resultado esperado é *0 errors, 0 warnings*. Se aparecer outra coisa, copie a mensagem e peça a correção antes de usar.
 
 O MetaTrader do celular não roda robôs. Ele só acompanha as posições; o robô precisa de um computador ou VPS com Windows.
@@ -12,10 +12,10 @@ O MetaTrader do celular não roda robôs. Ele só acompanha as posições; o rob
 1. Entre na **conta demo**, de preferência do tipo *hedging* (o grid precisa de várias posições; em *netting* o robô usa entrada única).
 2. Abra o gráfico do ativo com o nome da sua corretora (`BTCUSD`, `BTCUSDm`, `XAUUSD`, `XAUUSDm`...). O timeframe do gráfico não importa: os timeframes vêm dos parâmetros.
 3. Ligue **Algo Trading** e arraste o robô para o gráfico.
-4. Na aba de parâmetros, clique em **Carregar** e escolha o preset. `BTC_` só no Bitcoin e `XAU_` só no ouro.
+4. Na aba de parâmetros, clique em **Carregar** e escolha o preset. Comece por `BTC_Impulso_H4`, só no Bitcoin.
 5. Para os dois ativos, use **dois gráficos** na mesma instalação. O limite de risco é somado entre eles.
 
-Para a demo, comece por `SmartGrid` ou `TrendFollowing`, que tiveram os melhores resultados relativos. Eles abrem poucas operações (cerca de uma a três por semana, então 100 cestas podem levar um ano ou mais) e pedem patrimônio maior: veja a tabela em [RISCO.md](RISCO.md).
+O `BTC_Impulso_H4` abre cerca de 5 operações por mês, cada uma dura em média 3 a 4 dias, e acerta perto de 40% das vezes. **Sequências de 8 a 10 perdas já aconteceram e são normais.** Com risco de 0,5%, pede cerca de US$ 3.500 em conta padrão (veja [RISCO.md](RISCO.md)). Os presets de `Estudo` não têm vantagem comprovada.
 
 ## 3. Painel
 | Botão | O que faz |
@@ -31,7 +31,7 @@ Botões de fechar, EMERGENCY e RESET LOCK pedem **um segundo clique em até 5 se
 
 O campo **ÚLTIMA DECISÃO** diz por que o robô entrou ou não. Ficar muito tempo em "Sem setup válido" é normal.
 
-## 4. Teste em demo (60 a 90 dias, pelo menos 100 cestas)
+## 4. Teste em demo (pelo menos 100 operações; no Impulso H4, cerca de 18 meses)
 Use na demo um saldo parecido com o que pretende usar de verdade. Confira:
 
 - [ ] Primeira semana: toda posição aberta tem stop na corretora.

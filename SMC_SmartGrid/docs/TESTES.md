@@ -1,8 +1,8 @@
 # Resultados dos testes
 
-Engenharia e resultado financeiro são coisas separadas. A engenharia passou. **A vantagem financeira não foi comprovada.**
+Engenharia e resultado financeiro são coisas separadas. A engenharia passou. **Só uma das regras, o Impulso em BTC H4, mostrou vantagem em dados que eu nunca tinha usado, e ela é pequena e irregular.**
 
-## 1. Engenharia: 163 de 163 verificações
+## 1. Engenharia: 170 de 170 verificações
 
 O código do robô foi traduzido para C++ e executado, sem alterar a lógica, em um simulador de corretora que provoca falhas. Lista completa em [`tests/resultados.txt`](../tests/resultados.txt).
 
@@ -16,6 +16,7 @@ O código do robô foi traduzido para C++ e executado, sem alterar a lógica, em
 | Spread 12× maior, margem insuficiente, lote mínimo incompatível | Bloqueia e explica |
 | Stop global, perda diária, semanal e drawdown | Encerra, trava e mantém a trava após reinício |
 | Mudança de regime e notícia com cesta aberta | Não expande; stops continuam sendo ajustados |
+| Estratégia Impulso: 78 operações e 28 reinícios | Stop de 2 ATR, sem alvo, estado preservado; pior perda −0,99R |
 | BTC e ouro ao mesmo tempo | Risco somado nunca passou do limite |
 | Posições manuais e de outros robôs | Intactas, inclusive com CLOSE ALL e trava |
 | Corretora ignora o stop ou recusa o fechamento | Repõe o stop ou encerra; insiste até fechar |
@@ -28,94 +29,96 @@ Nas cerca de 60 mil cestas simuladas com preços reais, houve **zero** violaçã
 ## 2. Resultado financeiro com preços reais
 
 **Como foi feito**
-- Bitcoin: velas de 1 minuto BTCUSDT da Binance, de 2021 a novembro de 2026.
-- Ouro: PAXG (criptoativo lastreado em ouro), sem fins de semana. É uma aproximação do XAUUSD.
-- Custos: spread fixo de US$ 18 no BTC e US$ 0,20 no ouro, mais swap. Dentro de cada minuto, o caminho do preço é aproximado.
-- Saldo inicial de US$ 10.000, **sem filtro de notícias** e com a trava de drawdown rearmada a cada semana, para medir o período todo. Em uso real, o robô pararia muito antes das quedas maiores.
-- Testei cerca de 20 variações usando apenas o período até junho de 2025. O período seguinte ficou guardado e foi usado uma vez, com os presets já definidos.
+- Bitcoin: velas de 1 minuto BTCUSDT da Binance, de agosto de 2017 a novembro de 2026. Ouro: PAXG, de 2021 a 2026, uma aproximação do XAUUSD.
+- Custos: spread fixo de US$ 18 no BTC (0,03% do preço no Impulso) e US$ 0,20 no ouro. Swap só no ouro; no BTC ele entra no cenário pessimista abaixo.
+- Saldo inicial de US$ 10.000, sem filtro de notícias.
+- **O simulador foi corrigido na V1.10.** Antes, o stop era executado um passo além do nível, o que piorava os números da V1.00. As tabelas abaixo já usam a execução certa.
 
 **Isto não substitui o Strategy Tester** com os ticks da sua corretora.
 
-### Bitcoin
+### Impulso H4 no Bitcoin (preset recomendado para demo)
 
-| Preset | Período | Cestas | Acerto | Profit Factor | Retorno | Drawdown | Média por cesta (95%) |
+| Preset | Período | Operações | Acerto | Profit Factor | Retorno | Drawdown | Média (95%) |
 |---|---|---|---|---|---|---|---|
-| Conservative | 2021–jun/2025 | 679 | 45,9% | 0,87 | -8,5% | 13,46% | -0,058R (-0,14 a 0,03) |
-|  | jul/2025–nov/2026 | 259 | 45,9% | 1,01 | 0,2% | 5,59% | -0,021R (-0,16 a 0,12) |
-| Moderate | 2021–jun/2025 | 1802 | 45,0% | 0,80 | -56,4% | 59,36% | -0,095R (-0,14 a -0,05) |
-|  | jul/2025–nov/2026 | 644 | 45,3% | 0,94 | -9,7% | 23,02% | -0,023R (-0,11 a 0,07) |
-| Aggressive | 2021–jun/2025 | 3074 | 41,4% | 0,78 | -87,7% | 87,77% | -0,096R (-0,14 a -0,06) |
-|  | jul/2025–nov/2026 | 1105 | 44,7% | 0,92 | -22,1% | 35,87% | -0,030R (-0,09 a 0,03) |
-| Scalping_M1 | 2021–jun/2025 | 4021 | 39,7% | 0,75 | -61,0% | 61,30% | -0,106R (-0,14 a -0,07) |
-|  | jul/2025–nov/2026 | 1891 | 42,0% | 0,80 | -31,0% | 33,99% | -0,079R (-0,12 a -0,03) |
-| Scalping_M5 | 2021–jun/2025 | 2961 | 41,5% | 0,75 | -78,9% | 78,91% | -0,113R (-0,15 a -0,08) |
-|  | jul/2025–nov/2026 | 1379 | 43,7% | 0,84 | -39,7% | 43,73% | -0,079R (-0,13 a -0,02) |
-| SmartGrid | 2021–jun/2025 | 450 | 49,6% | 0,89 | -8,9% | 14,51% | -0,041R (-0,11 a 0,03) |
-|  | jul/2025–nov/2026 | 156 | 55,1% | 1,29 | 7,8% | 4,67% | 0,088R (-0,04 a 0,21) |
-| TrendFollowing | 2021–jun/2025 | 573 | 36,0% | 0,77 | -26,2% | 36,13% | -0,107R (-0,23 a 0,02) |
-|  | jul/2025–nov/2026 | 176 | 38,1% | 1,39 | 16,5% | 8,86% | 0,181R (-0,10 a 0,47) |
+| BTC_Impulso_H4 | 2018–2020 (intocado) | 200 | 42,5% | 1,63 | 28,7% | 7,0% | 0,256R (0,04 a 0,47) |
+| com custo 2× | 2018–2020 (intocado) | 201 | 41,8% | 1,59 | 27,0% | 7,1% | 0,238R (0,02 a 0,45) |
+| BTC_Impulso_H4 | 2021–jun/2025 | 286 | 39,9% | 1,50 | 32,2% | 4,2% | 0,225R (0,04 a 0,41) |
+| com custo 2× | 2021–jun/2025 | 286 | 38,8% | 1,48 | 30,7% | 4,1% | 0,215R (0,03 a 0,40) |
+| BTC_Impulso_H4 | jul/2025–nov/2026 | 114 | 29,8% | 1,08 | 1,8% | 6,8% | 0,026R (−0,26 a 0,32) |
+| com custo 2× | jul/2025–nov/2026 | 114 | 29,8% | 1,07 | 1,6% | 7,0% | 0,016R (−0,27 a 0,31) |
 
-### Ouro
+O período de 2018 a 2020 só foi aberto depois de a regra estar escolhida. O período recente ficou praticamente no zero.
 
-| Preset | Período | Cestas | Acerto | Profit Factor | Retorno | Drawdown | Média por cesta (95%) |
+**Cenário pessimista, sem rearmar travas** (spread variando até 4×, slippage de US$ 20 a cada execução a mercado, swap de 0,02% ao dia e o extremo ruim sempre primeiro no minuto), de 2021 a nov/2026: +16,3%, drawdown de 8,0%, 401 operações, média de +0,093R (−0,06 a +0,25). Nenhuma trava de drawdown. Aqui o intervalo **inclui zero**.
+
+### Bitcoin: presets de estudo
+
+| Preset | Período | Operações | Acerto | Profit Factor | Retorno | Drawdown | Média (95%) |
 |---|---|---|---|---|---|---|---|
-| Conservative | 2021–jun/2025 | 590 | 39,7% | 0,77 | -11,2% | 11,24% | -0,103R (-0,19 a -0,02) |
-|  | jul/2025–nov/2026 | 128 | 50,8% | 1,46 | 5,2% | 2,44% | 0,196R (-0,05 a 0,44) |
-| Moderate | 2021–jun/2025 | 1200 | 45,3% | 0,80 | -36,3% | 40,53% | -0,080R (-0,14 a -0,02) |
-|  | jul/2025–nov/2026 | 464 | 52,4% | 1,30 | 27,9% | 8,29% | 0,123R (0,02 a 0,23) |
-| Aggressive | 2021–jun/2025 | 2292 | 39,5% | 0,72 | -89,1% | 89,60% | -0,150R (-0,19 a -0,11) |
-|  | jul/2025–nov/2026 | 1059 | 46,7% | 1,07 | 25,7% | 25,11% | 0,039R (-0,03 a 0,11) |
-| Scalping_M1 | 2021–jun/2025 | 4895 | 31,4% | 0,54 | -86,5% | 87,36% | -0,207R (-0,24 a -0,18) |
-|  | jul/2025–nov/2026 | 3325 | 42,7% | 1,00 | -1,4% | 15,42% | -0,000R (-0,04 a 0,04) |
-| Scalping_M5 | 2021–jun/2025 | 2954 | 40,0% | 0,71 | -83,6% | 83,99% | -0,140R (-0,18 a -0,10) |
-|  | jul/2025–nov/2026 | 1615 | 47,3% | 1,05 | 20,1% | 21,36% | 0,024R (-0,03 a 0,08) |
-| SmartGrid | 2021–jun/2025 | 287 | 49,5% | 1,04 | 1,6% | 4,15% | 0,023R (-0,06 a 0,11) |
-|  | jul/2025–nov/2026 | 57 | 54,4% | 1,26 | 2,1% | 1,88% | 0,110R (-0,12 a 0,34) |
-| TrendFollowing | 2021–jun/2025 | 407 | 34,6% | 0,80 | -15,3% | 19,86% | -0,091R (-0,22 a 0,04) |
-|  | jul/2025–nov/2026 | 123 | 43,9% | 1,54 | 14,2% | 7,30% | 0,273R (-0,04 a 0,59) |
+| Conservative | 2021–jun/2025 | 688 | 48,4% | 0,95 | −3,3% | 9,9% | −0,013R (−0,09 a 0,07) |
+|  | jul/2025–nov/2026 | 262 | 48,5% | 1,07 | 1,6% | 4,6% | 0,009R (−0,13 a 0,14) |
+| Moderate | 2021–jun/2025 | 1822 | 46,3% | 0,90 | −33,8% | 38,8% | −0,041R (−0,09 a 0,01) |
+|  | jul/2025–nov/2026 | 645 | 47,4% | 1,06 | 8,7% | 11,2% | 0,038R (−0,05 a 0,12) |
+| Aggressive | 2021–jun/2025 | 3089 | 42,9% | 0,89 | −67,1% | 67,3% | −0,045R (−0,08 a −0,01) |
+|  | jul/2025–nov/2026 | 1162 | 45,1% | 1,02 | 6,3% | 21,1% | 0,009R (−0,05 a 0,07) |
+| Scalping_M1 | 2021–jun/2025 | 4311 | 46,0% | 0,87 | −39,7% | 40,2% | −0,048R (−0,08 a −0,02) |
+|  | jul/2025–nov/2026 | 2047 | 47,0% | 0,91 | −15,8% | 22,1% | −0,027R (−0,07 a 0,01) |
+| Scalping_M5 | 2021–jun/2025 | 3053 | 42,6% | 0,85 | −62,2% | 63,0% | −0,066R (−0,10 a −0,03) |
+|  | jul/2025–nov/2026 | 1395 | 43,5% | 0,91 | −24,5% | 30,2% | −0,043R (−0,10 a 0,01) |
+| SmartGrid | 2021–jun/2025 | 454 | 52,0% | 0,91 | −7,1% | 12,8% | −0,028R (−0,10 a 0,04) |
+|  | jul/2025–nov/2026 | 156 | 55,1% | 1,31 | 8,1% | 4,6% | 0,092R (−0,03 a 0,22) |
+| TrendFollowing | 2021–jun/2025 | 567 | 38,1% | 0,88 | −13,8% | 30,6% | −0,053R (−0,18 a 0,07) |
+|  | jul/2025–nov/2026 | 174 | 39,1% | 1,48 | 19,5% | 8,5% | 0,227R (−0,06 a 0,52) |
 
-### Custos maiores (jul/2025 a nov/2026)
+### Ouro: presets de estudo
 
-| Preset | Custo 1× | Custo 1,5× | Custo 2× |
+| Preset | Período | Operações | Acerto | Profit Factor | Retorno | Drawdown | Média (95%) |
+|---|---|---|---|---|---|---|---|
+| Conservative | 2021–jun/2025 | 607 | 47,9% | 0,86 | −6,4% | 7,5% | −0,060R (−0,14 a 0,02) |
+|  | jul/2025–nov/2026 | 130 | 59,2% | 1,59 | 6,4% | 1,8% | 0,233R (−0,01 a 0,47) |
+| Moderate | 2021–jun/2025 | 1247 | 49,6% | 0,95 | −11,1% | 16,1% | −0,024R (−0,08 a 0,03) |
+|  | jul/2025–nov/2026 | 470 | 56,2% | 1,49 | 45,1% | 4,7% | 0,186R (0,08 a 0,30) |
+| Aggressive | 2021–jun/2025 | 2524 | 46,4% | 0,83 | −71,5% | 72,6% | −0,073R (−0,11 a −0,04) |
+|  | jul/2025–nov/2026 | 1060 | 48,0% | 1,11 | 42,9% | 19,1% | 0,060R (−0,01 a 0,13) |
+| Scalping_M1 | 2021–jun/2025 | 6086 | 44,1% | 0,69 | −73,7% | 76,1% | −0,106R (−0,13 a −0,08) |
+|  | jul/2025–nov/2026 | 3611 | 49,7% | 1,12 | 47,4% | 12,2% | 0,052R (0,02 a 0,09) |
+| Scalping_M5 | 2021–jun/2025 | 3260 | 44,8% | 0,81 | −68,1% | 70,2% | −0,076R (−0,11 a −0,04) |
+|  | jul/2025–nov/2026 | 1677 | 48,5% | 1,15 | 66,5% | 12,3% | 0,067R (0,01 a 0,12) |
+| SmartGrid | 2021–jun/2025 | 289 | 53,6% | 1,05 | 2,0% | 4,6% | 0,024R (−0,06 a 0,10) |
+|  | jul/2025–nov/2026 | 59 | 57,6% | 1,34 | 2,8% | 1,8% | 0,126R (−0,09 a 0,34) |
+| TrendFollowing | 2021–jun/2025 | 417 | 43,4% | 0,90 | −7,9% | 15,5% | −0,036R (−0,16 a 0,08) |
+|  | jul/2025–nov/2026 | 124 | 51,6% | 1,66 | 16,3% | 6,7% | 0,307R (−0,00 a 0,62) |
+
+As duas tabelas de estudo rearmam a trava de drawdown toda semana, para medir o período inteiro.
+
+### Os mesmos presets com as travas de verdade, de março de 2021 a novembro de 2026
+
+| Preset | Retorno até parar ou até nov/2026 | Drawdown | Última operação |
 |---|---|---|---|
-| BTC_Conservative | -0,021R, PF 1,01 | -0,015R, PF 1,04 | -0,009R, PF 1,05 |
-| BTC_Moderate | -0,023R, PF 0,94 | -0,038R, PF 0,91 | -0,038R, PF 0,92 |
-| BTC_Aggressive | -0,030R, PF 0,92 | -0,044R, PF 0,89 | -0,053R, PF 0,89 |
-| BTC_Scalping_M1 | -0,079R, PF 0,80 | -0,079R, PF 0,81 | -0,073R, PF 0,77 |
-| BTC_Scalping_M5 | -0,079R, PF 0,84 | -0,104R, PF 0,80 | -0,078R, PF 0,83 |
-| BTC_SmartGrid | 0,088R, PF 1,29 | 0,067R, PF 1,24 | 0,074R, PF 1,25 |
-| BTC_TrendFollowing | 0,181R, PF 1,39 | 0,167R, PF 1,36 | 0,149R, PF 1,32 |
-| XAU_Conservative | 0,196R, PF 1,46 | 0,201R, PF 1,45 | 0,207R, PF 1,48 |
-| XAU_Moderate | 0,123R, PF 1,30 | 0,120R, PF 1,30 | 0,099R, PF 1,27 |
-| XAU_Aggressive | 0,039R, PF 1,07 | 0,044R, PF 1,08 | 0,031R, PF 1,06 |
-| XAU_Scalping_M1 | -0,000R, PF 1,00 | -0,030R, PF 0,94 | -0,071R, PF 0,85 |
-| XAU_Scalping_M5 | 0,024R, PF 1,05 | 0,000R, PF 1,01 | -0,011R, PF 0,98 |
-| XAU_SmartGrid | 0,110R, PF 1,26 | 0,109R, PF 1,26 | 0,129R, PF 1,33 |
-| XAU_TrendFollowing | 0,273R, PF 1,54 | 0,271R, PF 1,53 | 0,260R, PF 1,50 |
+| BTC_Conservative | −4,4% | 5,0% | 08/2022 |
+| BTC_Moderate | −2,0% | 8,0% | 09/2021 |
+| BTC_Aggressive | −9,5% | 10,0% | 04/2021 |
+| BTC_Scalping_M1 | −5,4% | 6,0% | 04/2021 |
+| BTC_Scalping_M5 | −6,0% | 8,0% | 03/2021 |
+| BTC_SmartGrid | −7,1% | 8,1% | 12/2022 |
+| BTC_TrendFollowing | −7,5% | 8,0% | 09/2021 |
+| XAU_Conservative | −4,6% | 5,0% | 01/2022 |
+| XAU_Moderate | −6,7% | 8,1% | 08/2021 |
+| XAU_Aggressive | −6,2% | 10,0% | 04/2021 |
+| XAU_Scalping_M1 | −5,6% | 6,1% | 03/2021 |
+| XAU_Scalping_M5 | −7,3% | 8,1% | 04/2021 |
+| XAU_SmartGrid | 5,0% | 4,6% | 11/2026 |
+| XAU_TrendFollowing | −6,1% | 8,0% | 08/2021 |
 
-### Ouro com outra fonte de preço (contrato futuro XAUUSDT, mar a nov/2026)
-
-| Preset | Cestas | Profit Factor | Retorno | Média por cesta (95%) |
-|---|---|---|---|---|
-| Conservative | 46 | 1,05 | 0,3% | 0,004R (-0,38 a 0,39) |
-| Moderate | 261 | 1,11 | 5,2% | 0,049R (-0,08 a 0,18) |
-| Aggressive | 524 | 1,08 | 14,0% | 0,038R (-0,06 a 0,14) |
-| Scalping_M1 | 1862 | 0,76 | -38,7% | -0,117R (-0,17 a -0,07) |
-| Scalping_M5 | 839 | 0,98 | -3,5% | -0,009R (-0,08 a 0,07) |
-| SmartGrid | 29 | 1,28 | 1,3% | 0,086R (-0,28 a 0,45) |
-| TrendFollowing | 67 | 0,74 | -3,6% | -0,083R (-0,39 a 0,23) |
-
-Em alguns casos o custo maior não piora o número, porque o filtro de custos passa a recusar mais entradas.
+**13 dos 14 bateram no próprio limite de drawdown e pararam**, a maioria no primeiro ano. É o que teria acontecido com você.
 
 ## 3. O que concluir
 
-1. **Nenhum preset está pronto para dinheiro real.** De 2021 a meados de 2025, 13 dos 14 perderam. O melhor deles, `XAU_SmartGrid`, ficou praticamente no zero.
-2. **O período recente foi melhor, mas não prova nada sozinho.** Só `XAU_Moderate` teve intervalo acima de zero. Entre 14 presets, um resultado assim pode ser sorte, e ele perdeu no período anterior.
-3. **Scalping não se paga.** M1 e M5 perderam no Bitcoin nos dois períodos. No ouro, ficaram perto do zero no melhor caso.
-4. **Smart Grid e Trend em H1 são os candidatos** a continuar em demo. O grid teve a menor perda por cesta até meados de 2025 e ficou positivo depois, mas com poucas cestas.
-5. **Sem custo nenhum, os sinais em M5 também não ganharam** (−0,056R no Bitcoin e −0,088R no ouro, por cesta). O problema não é só o spread: as regras SMC clássicas, nesses timeframes, não mostraram vantagem.
+1. **`BTC_Impulso_H4` é o único candidato a demo.** Foi positivo no período intocado, no de desenvolvimento e no Ethereum. A vantagem é pequena, vem de poucos ganhos grandes e ficou perto de zero nos últimos 17 meses.
+2. **Os presets antigos continuam sem vantagem.** No ouro, o período recente foi bom para quase todos, mas o anterior foi negativo. Isso indica fase de mercado, não uma regra que funciona.
+3. **Scalping perdeu no Bitcoin nos dois períodos** e, no ouro, perdeu mais de 65% até meados de 2025.
 
-Por causa desses números, os presets saíram do M5 para timeframes maiores (exceto os dois de scalping, mantidos porque foram pedidos) e a estratégia Breakout ficou desligada, por ter sido a pior no Bitcoin.
+A resposta completa ao parecer do analista está em [PARECER_RESPOSTA.md](PARECER_RESPOSTA.md).
 
 ## 4. Reproduzir
-`tests/run_tests.sh` compila e roda as verificações (Linux, g++ e Python 3). `tests/converter_binance.py` prepara as velas da Binance.
+`tests/run_tests.sh` compila e roda as verificações (Linux, g++ e Python 3). `tests/converter_binance.py` prepara as velas da Binance. A pasta `pesquisa/` tem o laboratório de entradas.

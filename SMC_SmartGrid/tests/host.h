@@ -9,7 +9,7 @@ struct Pos{ ulong ticket=0; std::string sym; int dir=0; double vol=0,open=0,sl=0
 struct Deal{ ulong ticket=0,pos=0; std::string sym; long t=0; int type=0,entry=0; double vol=0,price=0,profit=0,comm=0,swap=0; long magic=0; std::string comment; };
 struct Faults{ int requote=0,timeoutLost=0,timeoutDone=0,partial=0,dropSL=0,failModify=0,failClose=0; bool disconnected=false,noData=false,noCalendar=false; double spreadMult=1,slippage=0; };
 struct Obj{ int type=0,z=0; long t1=0,t2=0; double p1=0,p2=0; std::map<int,long> i; std::map<int,std::string> s; };
-struct Host{
+struct Host{ bool cont=false;
   std::map<std::string,Sym> syms; std::vector<Pos> pos; std::vector<Deal> deals; Faults F; long now=0,localSkew=0,gmtOffset=0; ulong seq=1000; double balance=10000,money=1,maxDD=0; std::string currency="USD",dir="sandbox";
   bool tester=true,optim=false,visual=false,netting=false,real=false,verbose=false,dealFlag=false; int err=0,chart=0; long usec=1; long sends=0,opens=0,filled=0,mods=0,checks=0,stopOuts=0,badVolume=0,flushes=0,objCalls=0; std::map<uint,long> rets;
   std::map<std::string,std::pair<double,long>> gv; std::set<std::string> gvTemp; std::vector<std::string> log,alerts; std::vector<std::pair<long,std::string>> news; std::map<int,std::map<std::string,Obj>> objs;

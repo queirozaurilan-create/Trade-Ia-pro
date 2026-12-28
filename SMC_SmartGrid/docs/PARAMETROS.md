@@ -21,12 +21,12 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpMagicNumber` | Magic Number base (usa base..base+9) | 260100 |  |
 | `InpTradingProfile` | Perfil operacional | 2 | 0 = Personalizado (usa os inputs); 1 = Conservador; 2 = Moderado; 3 = Agressivo |
 | `InpTradingDirection` | Direção permitida | 0 | 0 = Compra e venda; 1 = Somente compra; 2 = Somente venda |
-| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal |
-| `InpEnableScalping` | A - SMC Scalping | true | true / false |
-| `InpEnableTrendFollowing` | B - Trend Following | true | true / false |
-| `InpEnableSmartGrid` | C - Smart Grid | true | true / false |
-| `InpEnableBreakout` | D - Breakout | true | true / false |
-| `InpEnableReversal` | E - Liquidity Reversal | true | true / false |
+| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal; 6 = Somente F - Impulso H4 |
+| `InpEnableScalping` | A - SMC Scalping | false | true / false |
+| `InpEnableTrendFollowing` | B - Trend Following | false | true / false |
+| `InpEnableSmartGrid` | C - Smart Grid | false | true / false |
+| `InpEnableBreakout` | D - Breakout | false | true / false |
+| `InpEnableReversal` | E - Liquidity Reversal | false | true / false |
 | `InpAllowCounterTrend` | Permitir A/D contra a tendência H1 | false | true / false |
 | `InpAllowOtherSymbols` | Permitir ativos além de BTC e ouro | false | true / false |
 
@@ -34,11 +34,11 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 
 | Parâmetro | Descrição | Padrão | Opções |
 |---|---|---|---|
-| `InpEntryTimeframe` | Operacional | M5 | timeframe do MT5 |
-| `InpRefineTimeframe` | Refinamento da entrada | M1 | timeframe do MT5 |
-| `InpConfirmTimeframe` | Confirmação estrutural | M15 | timeframe do MT5 |
-| `InpTrendTimeframe` | Tendência predominante | H1 | timeframe do MT5 |
-| `InpMacroTimeframe` | Contexto macro | H4 | timeframe do MT5 |
+| `InpEntryTimeframe` | Operacional | H4 | timeframe do MT5 |
+| `InpRefineTimeframe` | Refinamento da entrada | M15 | timeframe do MT5 |
+| `InpConfirmTimeframe` | Confirmação estrutural | H4 | timeframe do MT5 |
+| `InpTrendTimeframe` | Tendência predominante | H4 | timeframe do MT5 |
+| `InpMacroTimeframe` | Contexto macro | D1 | timeframe do MT5 |
 | `InpUseMacroFilter` | Exigir macro não contrário | false | true / false |
 | `InpUseRefinement` | Refinar entrada no timeframe menor | true | true / false |
 | `InpRefineMaxBars` | Validade do refinamento (candles) | 5 |  |
@@ -94,6 +94,15 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpBreakoutRetest` | Breakout: exigir reteste | false | true / false |
 | `InpReversalNeedStructure` | Reversão: exigir BOS/CHoCH interno após a varredura | true | true / false |
 | `InpRangeEdge` | Grid lateral: fração da borda da faixa | 0.35 |  |
+
+## 04C - IMPULSO (use em H4)
+
+| Parâmetro | Descrição | Padrão | Opções |
+|---|---|---|---|
+| `InpEnableImpulse` | F - Impulso: candle de deslocamento com trailing longo | true | true / false |
+| `InpImpulseBodyATR` | Corpo mínimo do candle (ATR) | 1.20 |  |
+| `InpImpulseStopATR` | Stop inicial (ATR) | 2.00 |  |
+| `InpImpulseTrailATR` | Trailing a partir do pico (ATR) | 3.00 |  |
 
 ## 05 - SMART GRID
 
@@ -243,7 +252,7 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpOnlyOverlap` | Ouro: somente Londres/NY | false | true / false |
 | `InpBTCActiveSessions` | BTC: somente Londres/NY | false | true / false |
 | `InpEnableWeekendTrading` | BTC: operar no fim de semana | true | true / false |
-| `InpLowLiquidityVolume` | BTC: volume mínimo vs. média (0 = off) | 0.35 |  |
+| `InpLowLiquidityVolume` | BTC: volume mínimo vs. média (0 = off) | 0.0 |  |
 | `InpEnableRollover` | Proteção de rollover (17h NY) | true | true / false |
 | `InpRolloverBefore` | Minutos antes do rollover | 15 |  |
 | `InpRolloverAfter` | Minutos depois do rollover | 60 |  |

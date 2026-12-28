@@ -13,7 +13,7 @@ Toda a análise usa **somente candles fechados**. Um swing só existe depois de 
 | Varredura | Pavio além de topo/fundo, igualdade, extremo do dia ou da sessão, com fechamento de volta |
 | Premium/Discount | Posição do preço na faixa estrutural: compra na metade de baixo, venda na de cima |
 
-Os nomes H1 e M15 abaixo valem para a configuração padrão (entrada M5). Nos presets com timeframes maiores, leia "tendência" e "confirmação".
+Os nomes H1 e M15 abaixo valem para a entrada em M5. Nos presets com timeframes maiores, leia "tendência" e "confirmação".
 
 Zona que gerou prejuízo não é reutilizada na mesma direção.
 
@@ -30,7 +30,11 @@ Cinco votos: preço × EMA200, EMA20 × EMA50, inclinação da EMA50, DI+ × DI�
 
 A mudança de regime precisa de 2 candles, exceto alta volatilidade, que vale na hora.
 
-## As cinco estratégias
+## As seis estratégias
+**F. Impulso (padrão, BTC em H4)** — candle fechado com corpo acima de 1,2 ATR; entra na direção dele. Stop de 2 ATR e trailing de 3 ATR a partir do pico, sem alvo, parcial ou break-even. Não usa score, zonas nem regime; as travas de risco, o filtro de notícias e o de spread continuam valendo. É a única com vantagem em dados intocados.
+
+As cinco abaixo vêm **desligadas**, por não terem mostrado vantagem ([PARECER_RESPOSTA.md](PARECER_RESPOSTA.md)).
+
 **A. SMC Scalping** — retorno a FVG ou Order Block com estrutura a favor e candle de confirmação. Stop além da zona.
 
 **B. Trend Following** — H1 a favor e M15 não contrário; recuo à faixa EMA20/50 ou zona e fechamento de volta. Não persegue preço esticado mais de 1,5 ATR. Aceita pirâmide.
@@ -48,5 +52,5 @@ Os pesos da especificação foram mantidos: alinhamento 20, estrutura 15, FVG 10
 
 **Diferença em relação ao texto original:** cada estratégia tem componentes obrigatórios, que somam 100, e outros que entram como bônus. Exemplo: exigir varredura num pullback de tendência derrubaria a nota de um bom sinal sem motivo. Para a tabela literal, em que tudo soma para todos, use `InpStrictScore=true`; ela reduz bastante a quantidade de entradas.
 
-## Saídas
+## Saídas (estratégias A a E)
 Parcial de 30% em 1R e 30% em 1,6R, break-even em 1R, trailing por ATR a partir de 1,2R e o restante segue sem alvo. Também encerra por CHoCH contrário, regime contrário, salto de volatilidade, tempo máximo, fim de semana (ouro) e travas de risco. Parcial menor que o lote mínimo é ignorada e registrada.

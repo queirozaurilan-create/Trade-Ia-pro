@@ -442,6 +442,7 @@ public:
         }
       //--- cesta de grid sempre usa a invalidacao estrutural
       if(s.strategy==STRAT_GRID) dist=(entry-s.sl)*s.dir+buf;
+      if(s.strategy==STRAT_IMPULSE) dist=InpImpulseStopATR*atr;
       if(s.dir<0) dist+=g_sym.Spread();                         // venda e estopada pelo ask
       if(dist<=0.0) { why="preço já além do stop"; return BLOCK_INVALID_STOP; }
       double minD=MathMax(InpMinStopATR*g_iEntry.atr,g_sym.StopsDistance()+2.0*g_sym.Spread());
@@ -592,10 +593,11 @@ public:
       why="";
       bool grid=(s.strategy==STRAT_GRID);
       double entry=g_sym.EntryPrice(s.dir);
-      double atr=(grid ? GridAtr() : g_iEntry.atr);
+      bool impulse=(s.strategy==STRAT_IMPULSE);
+      double atr=(grid ? GridAtr() : (impulse ? g_sEntry.Atr() : g_iEntry.atr));
       if(atr<=0.0) { why="ATR indisponível"; return BLOCK_DATA_UNAVAILABLE; }
       p.atr=atr;
-      int code=FinalStop(s,entry,atr,grid ? InpGridMaxStopATR : InpMaxStopATR,p.sl,why);
+      int code=FinalStop(s,entry,atr,grid ? InpGridMaxStopATR : (impulse ? MathMax(InpMaxStopATR,2.0*InpImpulseStopATR) : InpMaxStopATR),p.sl,why);
       if(code!=BLOCK_NONE) return code;
       double dist=MathAbs(entry-p.sl);
       if(InpMaxSpreadStop>0.0 && g_sym.Spread()>InpMaxSpreadStop*dist) { why=StringFormat("spread = %.0f%% do stop",100.0*g_sym.Spread()/dist); return BLOCK_HIGH_SPREAD; }
@@ -604,7 +606,7 @@ public:
       if(cp>InpMaxCostPercent) { why=StringFormat("custos = %.1f%% do stop",cp); return BLOCK_COST_TOO_HIGH; }
       p.price[0]=entry; p.levels=1;
       if(grid) GridLevels(entry,p.sl,s.dir,g_prof.maxLevels,atr,p);
-      else
+      else if(!impulse)                                         // impulso nao tem alvo: sai pelo trailing
         {
          code=FinalTarget(s,entry,p.sl,p.tp,why);
          if(code!=BLOCK_NONE) return code;

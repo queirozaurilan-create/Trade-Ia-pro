@@ -12,20 +12,20 @@ input long                   InpMagicNumber          = 260100;           // Magi
 input ENUM_SSG_PROFILE       InpTradingProfile       = PROFILE_MODERATE; // Perfil operacional
 input ENUM_SSG_DIRECTION     InpTradingDirection     = DIRECTION_BOTH;   // Direção permitida
 input ENUM_SSG_STRATEGY_MODE InpStrategyMode         = STRATEGY_AUTO;    // Modo de estratégia
-input bool                   InpEnableScalping       = true;             // A - SMC Scalping
-input bool                   InpEnableTrendFollowing = true;             // B - Trend Following
-input bool                   InpEnableSmartGrid      = true;             // C - Smart Grid
-input bool                   InpEnableBreakout       = true;             // D - Breakout
-input bool                   InpEnableReversal       = true;             // E - Liquidity Reversal
+input bool                   InpEnableScalping       = false;            // A - SMC Scalping
+input bool                   InpEnableTrendFollowing = false;            // B - Trend Following
+input bool                   InpEnableSmartGrid      = false;            // C - Smart Grid
+input bool                   InpEnableBreakout       = false;            // D - Breakout
+input bool                   InpEnableReversal       = false;            // E - Liquidity Reversal
 input bool                   InpAllowCounterTrend    = false;            // Permitir A/D contra a tendência H1
 input bool                   InpAllowOtherSymbols    = false;            // Permitir ativos além de BTC e ouro
 
 input group "02 - TIMEFRAMES"
-input ENUM_TIMEFRAMES        InpEntryTimeframe       = PERIOD_M5;        // Operacional
-input ENUM_TIMEFRAMES        InpRefineTimeframe      = PERIOD_M1;        // Refinamento da entrada
-input ENUM_TIMEFRAMES        InpConfirmTimeframe     = PERIOD_M15;       // Confirmação estrutural
-input ENUM_TIMEFRAMES        InpTrendTimeframe       = PERIOD_H1;        // Tendência predominante
-input ENUM_TIMEFRAMES        InpMacroTimeframe       = PERIOD_H4;        // Contexto macro
+input ENUM_TIMEFRAMES        InpEntryTimeframe       = PERIOD_H4;        // Operacional
+input ENUM_TIMEFRAMES        InpRefineTimeframe      = PERIOD_M15;       // Refinamento da entrada
+input ENUM_TIMEFRAMES        InpConfirmTimeframe     = PERIOD_H4;        // Confirmação estrutural
+input ENUM_TIMEFRAMES        InpTrendTimeframe       = PERIOD_H4;        // Tendência predominante
+input ENUM_TIMEFRAMES        InpMacroTimeframe       = PERIOD_D1;        // Contexto macro
 input bool                   InpUseMacroFilter       = false;            // Exigir macro não contrário
 input bool                   InpUseRefinement        = true;             // Refinar entrada no timeframe menor
 input int                    InpRefineMaxBars        = 5;                // Validade do refinamento (candles)
@@ -73,6 +73,12 @@ input double                 InpBreakoutMinBodyPct   = 55.0;             // Brea
 input bool                   InpBreakoutRetest       = false;            // Breakout: exigir reteste
 input bool                   InpReversalNeedStructure= true;             // Reversão: exigir BOS/CHoCH interno após a varredura
 input double                 InpRangeEdge            = 0.35;             // Grid lateral: fração da borda da faixa
+
+input group "04C - IMPULSO (use em H4)"
+input bool                   InpEnableImpulse        = true;             // F - Impulso: candle de deslocamento com trailing longo
+input double                 InpImpulseBodyATR       = 1.20;             // Corpo mínimo do candle (ATR)
+input double                 InpImpulseStopATR       = 2.00;             // Stop inicial (ATR)
+input double                 InpImpulseTrailATR      = 3.00;             // Trailing a partir do pico (ATR)
 
 input group "05 - SMART GRID"
 input ENUM_SSG_GRID_MODE     InpGridMode             = GRID_HYBRID;      // Modo do grid
@@ -204,7 +210,7 @@ input bool                   InpSessionNewYork       = true;             // Ouro
 input bool                   InpOnlyOverlap          = false;            // Ouro: somente Londres/NY
 input bool                   InpBTCActiveSessions    = false;            // BTC: somente Londres/NY
 input bool                   InpEnableWeekendTrading = true;             // BTC: operar no fim de semana
-input double                 InpLowLiquidityVolume   = 0.35;             // BTC: volume mínimo vs. média (0 = off)
+input double                 InpLowLiquidityVolume   = 0.0;              // BTC: volume mínimo vs. média (0 = off)
 input bool                   InpEnableRollover       = true;             // Proteção de rollover (17h NY)
 input int                    InpRolloverBefore       = 15;               // Minutos antes do rollover
 input int                    InpRolloverAfter        = 60;               // Minutos depois do rollover
@@ -313,6 +319,7 @@ bool ValidateInputs(string &err)
    else if(InpHighVolRatio<=InpLowVolRatio)                err="HighVolRatio deve ser maior que LowVolRatio";
    else if(PeriodSeconds(InpEntryTimeframe)>PeriodSeconds(InpConfirmTimeframe) ||
            PeriodSeconds(InpConfirmTimeframe)>PeriodSeconds(InpTrendTimeframe)) err="Timeframes devem crescer: entrada <= confirmação <= tendência";
+   else if(InpImpulseBodyATR<=0.0 || InpImpulseStopATR<0.5 || InpImpulseTrailATR<0.5) err="Impulso: corpo deve ser positivo; stop e trailing, no mínimo 0.5 ATR";
    else if(InpDashboardScale<0.6 || InpDashboardScale>2.0) err="DashboardScale deve estar entre 0.6 e 2.0";
    double w=InpWeightAlignment+InpWeightStructure+InpWeightFVG+InpWeightOrderBlock+InpWeightSweep+InpWeightCandle+InpWeightRegime+InpWeightVolume+InpWeightPremium;
    if(err=="" && w<=0.0) err="A soma dos pesos do score deve ser positiva";

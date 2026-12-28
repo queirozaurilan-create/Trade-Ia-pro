@@ -12,30 +12,30 @@ PASSOU grid seed 32: invariantes
 PASSOU grid seed 33: invariantes
 PASSOU grid seed 34: invariantes
 PASSOU grid seed 35: invariantes
-PASSOU grid exercitado — 682 cestas, 139 expansoes, ate 4 niveis
+PASSOU grid exercitado — 684 cestas, 139 expansoes, ate 4 niveis
 PASSOU nenhuma expansao em alta volatilidade ou regime contrario; espacamento congelado
 PASSOU limite de niveis do perfil e absoluto
-PASSOU stop global: pior cesta dentro do risco planejado — pior -1.06R
+PASSOU stop global: pior cesta dentro do risco planejado — pior -0.99R
 == modos_grid
-PASSOU modo de grid 1 com alvo 1 — 306 cestas, ate 4 niveis 
-PASSOU modo de grid 2 com alvo 2 — 203 cestas, ate 4 niveis 
-PASSOU modo de grid 3 com alvo 3 — 205 cestas, ate 4 niveis 
-PASSOU modo de grid 4 com alvo 4 — 182 cestas, ate 4 niveis 
-PASSOU modo de grid 5 com alvo 5 — 150 cestas, ate 3 niveis 
+PASSOU modo de grid 1 com alvo 1 — 344 cestas, ate 4 niveis 
+PASSOU modo de grid 2 com alvo 2 — 223 cestas, ate 4 niveis 
+PASSOU modo de grid 3 com alvo 3 — 225 cestas, ate 4 niveis 
+PASSOU modo de grid 4 com alvo 4 — 206 cestas, ate 4 niveis 
+PASSOU modo de grid 5 com alvo 5 — 152 cestas, ate 3 niveis 
 == modos_saida
-PASSOU modos de SL/TP/BE/trailing 0 — 367 cestas 
-PASSOU modos de SL/TP/BE/trailing 1 — 429 cestas 
-PASSOU modos de SL/TP/BE/trailing 2 — 338 cestas 
-PASSOU modos de SL/TP/BE/trailing 3 — 360 cestas 
-PASSOU modos de SL/TP/BE/trailing 4 — 318 cestas 
+PASSOU modos de SL/TP/BE/trailing 0 — 373 cestas 
+PASSOU modos de SL/TP/BE/trailing 1 — 516 cestas 
+PASSOU modos de SL/TP/BE/trailing 2 — 527 cestas 
+PASSOU modos de SL/TP/BE/trailing 3 — 377 cestas 
+PASSOU modos de SL/TP/BE/trailing 4 — 396 cestas 
 == modos_lote
-PASSOU modo de lote 0 — 111 cestas, risco aberto max 0.31% 
-PASSOU modo de lote 1 — 111 cestas, risco aberto max 1.44% 
-PASSOU modo de lote 2 — 111 cestas, risco aberto max 1.44% 
-PASSOU modo de lote 3 — 111 cestas, risco aberto max 1.44% 
-PASSOU modo de lote 4 — 111 cestas, risco aberto max 1.44% 
-PASSOU modo de lote 5 — 111 cestas, risco aberto max 1.44% 
-PASSOU modo de lote 6 — 111 cestas, risco aberto max 0.25% 
+PASSOU modo de lote 0 — 112 cestas, risco aberto max 0.31% 
+PASSOU modo de lote 1 — 112 cestas, risco aberto max 1.47% 
+PASSOU modo de lote 2 — 112 cestas, risco aberto max 1.47% 
+PASSOU modo de lote 3 — 112 cestas, risco aberto max 1.47% 
+PASSOU modo de lote 4 — 112 cestas, risco aberto max 1.47% 
+PASSOU modo de lote 5 — 112 cestas, risco aberto max 1.47% 
+PASSOU modo de lote 6 — 112 cestas, risco aberto max 0.31% 
 == piramide
 PASSOU piramide adiciona posicoes a favor, ate o limite — maximo 3
 PASSOU piramide: risco aberto e lotes dentro das regras
@@ -47,10 +47,10 @@ BTCUSDm  US$     25 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | sto
 BTCUSDm  US$     50 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 304
 BTCUSDm  US$    100 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 304
 BTCUSDm  US$    200 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 304
-BTCUSDm  US$    500 | cestas 328 | BLOCK_MIN_LOT_RISK 1031 | max. niveis 2 | stop-outs 0 | risco aberto max 0.78% | menor patrimonio exigido observado 550
-BTCUSDm  US$   1000 | cestas 297 | BLOCK_MIN_LOT_RISK  569 | max. niveis 3 | stop-outs 0 | risco aberto max 0.83% | menor patrimonio exigido observado 1063
-BTCUSDm  US$   5000 | cestas 295 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.86% | menor patrimonio exigido observado 0
-BTCUSDm  US$  10000 | cestas 294 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.85% | menor patrimonio exigido observado 0
+BTCUSDm  US$    500 | cestas 332 | BLOCK_MIN_LOT_RISK 1137 | max. niveis 2 | stop-outs 0 | risco aberto max 0.78% | menor patrimonio exigido observado 550
+BTCUSDm  US$   1000 | cestas 309 | BLOCK_MIN_LOT_RISK  622 | max. niveis 3 | stop-outs 0 | risco aberto max 0.81% | menor patrimonio exigido observado 1320
+BTCUSDm  US$   5000 | cestas 299 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.85% | menor patrimonio exigido observado 0
+BTCUSDm  US$  10000 | cestas 299 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.86% | menor patrimonio exigido observado 0
 PASSOU banca US$ 10000 em BTCUSDm: sem stop-out e risco respeitado
 XAUUSDm  US$     10 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
 PASSOU banca US$ 10 em XAUUSDm: sem stop-out e risco respeitado
@@ -58,27 +58,28 @@ XAUUSDm  US$     25 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | sto
 XAUUSDm  US$     50 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
 XAUUSDm  US$    100 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
 XAUUSDm  US$    200 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
-XAUUSDm  US$    500 | cestas 183 | BLOCK_MIN_LOT_RISK  985 | max. niveis 1 | stop-outs 0 | risco aberto max 0.60% | menor patrimonio exigido observado 495
-XAUUSDm  US$   1000 | cestas 279 | BLOCK_MIN_LOT_RISK 1138 | max. niveis 3 | stop-outs 0 | risco aberto max 0.74% | menor patrimonio exigido observado 996
-XAUUSDm  US$   5000 | cestas 264 | BLOCK_MIN_LOT_RISK    1 | max. niveis 3 | stop-outs 0 | risco aberto max 0.83% | menor patrimonio exigido observado 9300
-XAUUSDm  US$  10000 | cestas 259 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.86% | menor patrimonio exigido observado 0
+XAUUSDm  US$    500 | cestas 198 | BLOCK_MIN_LOT_RISK 1045 | max. niveis 1 | stop-outs 0 | risco aberto max 0.60% | menor patrimonio exigido observado 495
+XAUUSDm  US$   1000 | cestas 285 | BLOCK_MIN_LOT_RISK 1159 | max. niveis 3 | stop-outs 0 | risco aberto max 0.84% | menor patrimonio exigido observado 996
+XAUUSDm  US$   5000 | cestas 263 | BLOCK_MIN_LOT_RISK    1 | max. niveis 3 | stop-outs 0 | risco aberto max 0.85% | menor patrimonio exigido observado 9300
+XAUUSDm  US$  10000 | cestas 260 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.87% | menor patrimonio exigido observado 0
 PASSOU banca US$ 10000 em XAUUSDm: sem stop-out e risco respeitado
 == presets
+PASSOU preset BTC_Impulso_H4.set — 6 cestas 
 PASSOU preset BTC_Moderate.set — 54 cestas 
 PASSOU preset XAU_SmartGrid.set — 7 cestas 
 PASSOU preset XAU_Scalping_M1.set — 99 cestas 
 PASSOU preset XAU_Moderate.set — 38 cestas 
-PASSOU preset BTC_Scalping_M1.set — 106 cestas 
+PASSOU preset BTC_Scalping_M1.set — 126 cestas 
 PASSOU preset BTC_TrendFollowing.set — 11 cestas 
 PASSOU preset XAU_TrendFollowing.set — 8 cestas 
 PASSOU preset BTC_Conservative.set — 16 cestas 
 PASSOU preset XAU_Conservative.set — 17 cestas 
-PASSOU preset BTC_Aggressive.set — 125 cestas 
+PASSOU preset BTC_Aggressive.set — 127 cestas 
 PASSOU preset XAU_Aggressive.set — 89 cestas 
-PASSOU preset BTC_Scalping_M5.set — 50 cestas 
-PASSOU preset XAU_Scalping_M5.set — 144 cestas 
+PASSOU preset BTC_Scalping_M5.set — 53 cestas 
+PASSOU preset XAU_Scalping_M5.set — 145 cestas 
 PASSOU preset BTC_SmartGrid.set — 10 cestas 
-PASSOU 14 presets presentes — 14
+PASSOU 15 presets presentes — 15
 == timeout_perdido
 PASSOU timeout sem execucao: aguarda a conciliacao, sem reenviar — aguardou 20 s
 PASSOU timeout sem execucao: cesta vazia descartada
@@ -104,7 +105,7 @@ PASSOU spread normalizado: volta a operar
 PASSOU spread elevado durante a cesta: grid nao expande
 == margem
 PASSOU alavancagem 1:1: nenhuma recusa por falta de dinheiro (limitado antes do envio)
-PASSOU margem usada dentro de 30% do patrimonio — maximo 29.82%
+PASSOU margem usada dentro de 30% do patrimonio — maximo 29.72%
 PASSOU margem: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU margem insuficiente para o lote minimo: bloqueado com motivo — LOW_MARGIN=695 MIN_LOT=0
 == estado_perdido
@@ -150,22 +151,29 @@ PASSOU botoes: invariantes (SL sempre presente e nunca afastado, uma direcao, se
 == grid_off
 PASSOU GRID OFF: nenhuma expansao — maximo 1 posicao
 == noticias
-PASSOU noticias a cada 4 h: nenhuma ordem dentro das janelas — 135 ordens fora delas
-PASSOU stops continuam sendo ajustados durante noticias — 94 vezes
+PASSOU noticias a cada 4 h: nenhuma ordem dentro das janelas — 139 ordens fora delas
+PASSOU stops continuam sendo ajustados durante noticias — 98 vezes
 PASSOU noticias: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU calendario indisponivel: politica de bloqueio aplicada
 == noticias_csv
 PASSOU CSV de noticias lido, com fuso convertido e linha invalida contada
-PASSOU CSV no tester: nenhuma ordem nas janelas — 71 ordens fora
+PASSOU CSV no tester: nenhuma ordem nas janelas — 67 ordens fora
 == simultaneo
-PASSOU BTC e ouro simultaneos — 29 e 20 cestas; 628 min com ambos abertos
+PASSOU BTC e ouro simultaneos — 55 e 44 cestas; 1034 min com ambos abertos
 PASSOU risco aberto conjunto respeita 2,00% — maximo 2.00%
 PASSOU limite global de posicoes — maximo 4
 PASSOU BTC + ouro: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU BTC + ouro: nenhuma ordem duplicada — 55 ordens distintas
+PASSOU BTC + ouro: nenhuma ordem duplicada — 106 ordens distintas
 == isolamento
-PASSOU 5 posicoes manuais/de outros robos intactas apos 20 dias — 39 cestas proprias
+PASSOU 5 posicoes manuais/de outros robos intactas apos 20 dias — 31 cestas proprias
 PASSOU CLOSE ALL e trava de drawdown tambem nao tocam em terceiros
+== impulso
+PASSOU impulso 80: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU impulso 81: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU impulso 82: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU impulso: stop de 2 ATR, sem alvo, posicao unica — 78 operacoes 
+PASSOU impulso: reinicio preserva stop, ATR e estrategia — 28 reinicios
+PASSOU impulso: pior perda limitada pelo stop — pior -0.99R
 == sem_stop
 PASSOU corretora ignorou o SL: robo anexa em seguida
 PASSOU SL impossivel de anexar: posicao encerrada imediatamente
@@ -181,7 +189,7 @@ PASSOU conta cent reconhecida (USC)
 PASSOU conta cent: mesmo risco e mesmo lote do patrimonio equivalente — 0.73% / 0.24 lote (10.000 USD) x 0.73% / 0.24 lote (1.000.000 USC)
 PASSOU conta cent: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 == netting
-PASSOU conta netting: sempre entrada unica — 117 cestas
+PASSOU conta netting: sempre entrada unica — 128 cestas
 PASSOU netting com posicao manual no simbolo: nao mistura
 == conta_real
 PASSOU conta real bloqueada por padrao
@@ -205,7 +213,7 @@ PASSOU semanas em que EUA e Europa divergem
 PASSOU contagem ate o fim de semana
 PASSOU servidor GMT+2/+3 com DST dos EUA
 == ouro_fds
-PASSOU ouro: nenhuma posicao no fim de semana — 242 cestas
+PASSOU ouro: nenhuma posicao no fim de semana — 260 cestas
 PASSOU ouro: nenhuma ordem na janela de rollover
 PASSOU ouro 60 dias: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 == fluxo_caixa
@@ -215,4 +223,4 @@ PASSOU deposito de 5000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.3
 PASSOU deposito de 200000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
 PASSOU saque com o robo desligado: ajustado uma unica vez ao religar
 PASSOU novo reinicio nao repete o ajuste
-TOTAL: 163 passaram, 0 falharam
+TOTAL: 170 passaram, 0 falharam

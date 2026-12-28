@@ -40,7 +40,11 @@ void check(Run&r){ Watch&w=r.w; w.ticks++; std::map<std::string,int> cnt,dir; in
   w.maxPos=std::max(w.maxPos,own); double eq=H.equity(); r.peak=std::max(r.peak,eq); H.maxDD=std::max(H.maxDD,100*(r.peak-eq)/r.peak);
   if(!r.eas.empty()&&r.eas[0]->h&&w.ticks%7==0){ ctx(*r.eas[0]); double b=r.eas[0]->get("base"),o=r.eas[0]->get("openrisk"); if(b>0){ double pc=100*o/b; w.maxOpenRisk=std::max(w.maxOpenRisk,pc); if(pc>r.eas[0]->get("prof.riskOpen")*1.10+0.02) fail(r,"risco aberto "+std::to_string(pc)+"%"); } } }
 void drive(Run&r,const std::string&sym,double bid,long t,long vol){ H.tick(sym,bid,t,vol); for(auto e:r.eas){ if(!e->h||e->sym!=sym) continue; ctx(*e); if(H.dealFlag){ H.dealFlag=false; for(auto x:r.eas) if(x->h){ ctx(*x); x->deal(); } ctx(*e);} e->tick(); } check(r); }
-void bar(Run&r,const std::string&sym,const M1Bar&b,int dens=1){ double pts[4]={b.o,b.c>=b.o?b.l:b.h,b.c>=b.o?b.h:b.l,b.c}; int n=0; long tot=3*dens+1; for(int k=0;k<3;k++) for(int j=(k?1:0);j<=dens;j++){ double p=pts[k]+(pts[k+1]-pts[k])*j/dens; drive(r,sym,p,b.t+n*58/tot,std::max(1L,b.v/tot)); n++; }
+// caminho dentro do minuto: 0 = pela cor do candle; 1 = pessimista (com posicao aberta, primeiro o extremo contrario)
+int pathMode=0; double spreadPct=0,spreadVar=0; uint32_t spRnd=12345;
+void bar(Run&r,const std::string&sym,const M1Bar&b,int dens=1){ bool lowFirst=b.c>=b.o; if(pathMode==1) for(auto&p:H.pos) if(p.sym==sym) lowFirst=p.dir>0;
+  if(spreadPct>0) H.sym(sym).spread=b.o*spreadPct/100; if(spreadVar>1){ spRnd=spRnd*1664525u+1013904223u; double u=(spRnd>>8)/16777216.0; H.F.spreadMult=1+(spreadVar-1)*u*u*u; }
+  double pts[4]={b.o,lowFirst?b.l:b.h,lowFirst?b.h:b.l,b.c}; int n=0; long tot=3*dens+1; for(int k=0;k<3;k++) for(int j=(k?1:0);j<=dens;j++){ double p=pts[k]+(pts[k+1]-pts[k])*j/dens; H.cont=(n>0); drive(r,sym,p,b.t+n*58/tot,std::max(1L,b.v/tot)); n++; } H.cont=false;
   for(auto e:r.eas) if(e->h&&e->sym==sym){ ctx(*e); e->timer(); } }
 void warm(const std::string&sym,const std::vector<M1Bar>&v,size_t n){ for(size_t i=0;i<n&&i<v.size();i++) H.preload(sym,v[i]); if(n) H.now=v[n-1].t+59; }
 void reset(double bal){ std::string d=H.dir; bool vb=H.verbose; H=Host(); H.dir=d; H.verbose=vb; H.balance=bal; resetIndicators(); fs::remove_all(H.dir); }
