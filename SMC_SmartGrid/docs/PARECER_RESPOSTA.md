@@ -14,7 +14,7 @@ Cada item foi verificado no código ou testado com preços reais. **R** é o val
 | 6 | Smart Grid | Feito em parte | Não supera a entrada única |
 | 7 | Reduzir complexidade | Feito em parte | O padrão usa 1 estratégia com 3 números; os outros parâmetros continuam no código |
 | 8 | Auditoria do simulador | Feito | **Erro encontrado e corrigido** |
-| 9 | Validação no MT5 | **Pendente** | Depende do seu MetaTrader ou do acesso ao GitHub |
+| 9 | Validação no MT5 | Feito em parte | Compilado com 0 erros e 0 avisos; falta o Strategy Tester |
 | 10 | Estatística | Feito em parte | Falta o walk-forward com reotimização |
 | 11 | Relatório de desempenho | Feito | `tools/analisar.py` ampliado; falta a margem máxima |
 | 12 | Configurações prioritárias | Testadas | Nenhuma das cinco se sustentou nos dois períodos com vantagem clara |
@@ -108,9 +108,9 @@ O seletor não agrega valor. Nenhum desses números se distingue de zero, exceto
 | Lotes, margem, recusas, contrato | Já cobertos pelos cenários de falha |
 | Mesma lógica do MQL5 | O próprio código do robô é traduzido e executado |
 
-## 9. O que só pode ser feito no MT5
-1. Compilar no MetaEditor (F7) e conferir *0 errors, 0 warnings*.
-2. Rodar o Strategy Tester com ticks reais da Exness e o preset `BTC_Impulso_H4`.
+## 9. Validação no MT5
+1. **Feito:** compilação no MetaEditor 5.0.0.6416, com *0 errors, 0 warnings*.
+2. **Falta, no seu MT5:** rodar o Strategy Tester com ticks reais da Exness e o preset `BTC_Impulso_H4`.
 
 ## 10. Risco esperado do Impulso
 Monte Carlo em blocos, cerca de dois anos, **supondo que o futuro repita a média histórica**, o que não é garantido:

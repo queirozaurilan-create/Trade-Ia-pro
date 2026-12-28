@@ -24,7 +24,7 @@ O código do robô foi traduzido para C++ e executado, sem alterar a lógica, em
 
 Nas cerca de 60 mil cestas simuladas com preços reais, houve **zero** violação das regras: sempre com stop, stop nunca afastado, uma direção por cesta, nenhum lote maior que o primeiro e risco aberto dentro do limite.
 
-**O que falta:** a compilação no MetaEditor não pôde ser feita neste ambiente. A checagem foi com um compilador C++ em modo rigoroso e uma revisão das regras próprias do MQL5.
+**Compilação oficial:** MetaEditor 5.0.0.6416, no GitHub Actions: 0 erros e 0 avisos no robô e no script de notícias (28/12/2026). **O que falta:** o Strategy Tester com ticks reais da corretora.
 
 ## 2. Resultado financeiro com preços reais
 

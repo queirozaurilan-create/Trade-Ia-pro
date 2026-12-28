@@ -2,7 +2,7 @@
 
 Robô para MetaTrader 5 (MQL5) que opera **BTCUSD** e **XAUUSD** com leitura SMC, seis estratégias e um Smart Grid de risco fechado. Só a estratégia **Impulso** (Bitcoin, H4) vem ligada.
 
-> **Situação da V1.10:** uma regra, o Impulso em BTC H4, foi positiva em dados que nunca tinham sido usados. A vantagem é **pequena e irregular**, e ficou perto de zero nos últimos 17 meses. As outras estratégias não mostraram vantagem e vêm desligadas. **Use somente em demo.** Números em [docs/TESTES.md](docs/TESTES.md). Falta confirmar a compilação no MetaEditor e o Strategy Tester com ticks da corretora.
+> **Situação da V1.10:** uma regra, o Impulso em BTC H4, foi positiva em dados que nunca tinham sido usados. A vantagem é **pequena e irregular**, e ficou perto de zero nos últimos 17 meses. As outras estratégias não mostraram vantagem e vêm desligadas. **Use somente em demo.** Números em [docs/TESTES.md](docs/TESTES.md). Compilado no MetaEditor com 0 erros e 0 avisos. Falta o Strategy Tester com ticks da corretora.
 
 ![Painel](docs/img/painel_btc.png)
 
@@ -20,7 +20,7 @@ Robô para MetaTrader 5 (MQL5) que opera **BTCUSD** e **XAUUSD** com leitura SMC
 | `pesquisa/` | Laboratório que testou 1.152 combinações de entrada e saída |
 | `tests/` | Simulador de corretora, cenários de falha e `resultados.txt` |
 
-O `.ex5` é gerado pelo MetaEditor: basta abrir o `.mq5` e apertar **F7**.
+O `.ex5` é gerado pelo MetaEditor (abra o `.mq5` e aperte **F7**) ou baixado pronto na aba **Actions** do GitHub, em *Compilar EA (MetaEditor)*.
 
 ## Manuais
 
