@@ -73,7 +73,8 @@ P['TrendFollowing'] = ({**H1, **custom(70, .5, 1, 1.5, 2, 4, 8, 1, 6, 3, 30), **
                        dict(InpTrailingMode=2, InpMaxPyramidPositions=2))
 # Unica regra que passou nos dados intocados (docs/PARECER_RESPOSTA.md). O teto de drawdown e 15% porque 10% e normal neste estilo.
 P['Impulso_H4'] = ({**custom(70, .5, .5, 1.5, 2, 4, 15, 1, 6, 3, 0), **ONLY(InpEnableImpulse='true'), 'InpStrategyMode': 6, 'InpEntryTimeframe': 16388, 'InpRefineTimeframe': 15, 'InpConfirmTimeframe': 16388,
-                    'InpTrendTimeframe': 16388, 'InpMacroTimeframe': 16408, 'InpLossCooldownMinutes': 0, 'InpMaxConsecutiveLosses': 0, 'InpEnablePyramid': 'false'}, dict(InpLowLiquidityVolume=0), None)
+                    'InpTrendTimeframe': 16388, 'InpMacroTimeframe': 16408, 'InpLossCooldownMinutes': 0, 'InpMaxConsecutiveLosses': 0, 'InpEnablePyramid': 'false',
+                    'InpShowStructure': 'false', 'InpShowSMCZones': 'false', 'InpShowSweeps': 'false', 'InpShowSupportRes': 'false'}, dict(InpLowLiquidityVolume=0), None)  # desenhos SMC nao sao usados pela regra
 for a, base in (('BTC', BTC), ('XAU', XAU)):
     for n, (common, b, x) in P.items():
         if (b if a == 'BTC' else x) is None: continue
