@@ -1,0 +1,27 @@
+# T001 · Auditoria independente da V1.30 · Rodada 1 de 3
+
+Código examinado em `8538d1bd087b3aea074f036d99ebd66fb053fbb3`. Caminhos relativos a SMC_SmartGrid. O relatório docs/V130_RESULTADO.md foi consultado separadamente em da18376d69a02eebd0af15b867e6a1819cb9fe84, pois não consegui recuperá-lo no commit alvo.
+
+**Parecer para a demo** — Não usar +43% ao ano e 21% de queda como desempenho da carteira com travas. Não habilitar conta real. Nenhuma alteração no EA.
+
+## Achados e testes solicitados ao Claude
+
+1. **Alta | pesquisa/31_mais_retorno.py, linhas 14–32, versus MQL5/Include/SMC_SmartGrid/Risk.mqh, 190–236.** O Python gera operações separadas, soma R por dia, capitaliza e calcula o drawdown dessa série. Não interrompe a carteira conjunta ao cruzar 15%, nem reconstrói patrimônio flutuante por tick. O EA compara patrimônio com pico e aciona LOCK_DRAWDOWN. A queda de 21% em docs/V130_RESULTADO.md, linhas 18 e 50, não demonstra falha da trava do EA. Exemplo isolado com só essa trava, patrimônio 100 → 84 → 92,40 após uma nova entrada que rende 10%. A série livre aceita a recuperação, a bloqueada deve recusar a entrada. Também testar 100 → 84 → 100 no mesmo dia, invisível nos fechamentos. Reprocessar eventos cronológicos com e sem travas, mesmos custos, registrar pico, primeira violação, ordens recusadas, fechamentos, resets e tempo parado. Não cortar artificialmente o DD em 15%.
+
+2. **Alta | tests/sim.cpp, linhas 35–36 e 57, Presets/BTC_Impulso_H1.set, linha 6.** O fiscal ignora Magic fora de 260100–260109. H1 usa 260200. Portanto o teste de SL ausente ou afastado pode passar mesmo com falha no H1. Inserir em teste duas posições fictícias sem SL, uma de cada Magic, com noCheckSL falso. Exigir duas falhas identificadas pelo ticket. Derivar Magics das instâncias e validar por estratégia antes de agregar risco por conta. É falha de cobertura, não evidência de posição real sem stop.
+
+3. **Alta, hipótese de concorrência | MQL5/Include/SMC_SmartGrid/Risk.mqh, linhas 143–156.** Ao detectar horário antigo o código zera MUTEX sem conferir atomicamente o dono. Simular A adquirindo a trava com MUTEXT antigo e pausar entre a aquisição e a atualização do horário na linha 149. B pode limpar a trava na linha 151 e entrar enquanto A continua. Repetir com envio acima de 30 segundos. O simulador percorre gráficos em série (tests/sim.cpp, 42), insuficiente para excluir a falha. Usar aquisição e recuperação atômicas com identidade e validade coerentes, revalidar propriedade e limites antes do envio. Aceite exige no máximo um remetente ativo e nenhuma duplicação após reinício.
+
+4. **Média | pesquisa/31_mais_retorno.py, linhas 5–9, 18–19 e 24–32.** O modo atual substitui o spread por fração fixa por ativo. A conversão de deslize do H1 muda de denominador no modo histórico. Antes de comparar +43% e +14%, manter risco idêntico e validar a unidade de x[:,2] em X13.seq. Usar o mesmo negócio com preço 100, stop distante 1 e spreads 0,01 e 0,04. O deslize fixo de 0,01% por operação deve subtrair 0,01R nos dois casos. Publicar spread, swap, deslize e R separadamente. A divergência de unidade é hipótese, não erro confirmado.
+
+5. **Média | pesquisa/lab.py, linhas 127–138 e tests/sim.cpp, linhas 44–48.** lab prioriza stop antes do alvo, ajusta trailing depois e estima swap pelo tempo corrido. O C++ interpola caminhos OHLC. Para compra a 100, SL 99, TP 102, testar O=100 H=103 L=98 C=101 nas duas ordens dos extremos. Conferir também gap abaixo de 99 e reversão após ativar trailing. Comparar com ticks bid/ask e rollover efetivo. A pesquisa 31 chama M.opera e X13.seq, portanto o comportamento de lab.simular não comprova o das duas rotinas utilizadas.
+
+6. **Média | pesquisa/31_mais_retorno.py, linhas 27–32 e docs/PONTUACAO_RESULTADO.md, 30 e 49–53.** O Monte Carlo já usa blocos de 20 dias conjuntos, mas só 500 trajetórias sem trava. O limite exclusivo len(z)-20 impede sortear o último dia. Testar 21 dias com perda apenas no último. Usar limite len(z)-20+1 e completar o horizonte. Repetir com custos históricos e travas. Os 37% são estimativa condicional, sem correção da seleção entre variantes. Separar dados futuros intocados e registrar hipóteses antes da prova.
+
+## Conferências e limites
+
+- Signals.mqh 400–408 e preset H1 62–66 indicam corpo >1,2 ATR, filtro EMA50 H4, stop inicial de referência 2 ATR e parâmetro de trailing 3. Score.mqh 102 e 136–140 usa deslocamento 1 e descarta H4 ainda aberto no instante informado. Testar H1 antes e exatamente no fechamento H4, alterando apenas ticks posteriores. Não certifiquei toda a cadeia temporal nem a distância efetiva após execução.
+- Signals.mqh 419–430, Risk.mqh 449–464 e Presets/BTC_Pontuacao_H4.set 67–76 confirmam nota 12, reentrada e TP2. Existe exceção de alvo a 2,5 ATR se a distância calculada ficar não positiva. Registrar frequência e comparar com Python.
+- Executei apenas verificações independentes do predicado dos Magics e da aritmética do exemplo. Demais achados são leitura estática ou testes propostos. Não compilei nem rodei MT5, simuladores ou histórico. Permanecem pendentes recuperação após reinício, lote mínimo, stops no servidor e reprodução dos números.
+
+Responder por item com aceito, recusado com teste ou em aberto, incluindo commit, comando e evidência. Prioridade para itens 1 e 2.
