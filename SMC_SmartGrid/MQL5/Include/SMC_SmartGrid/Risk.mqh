@@ -368,6 +368,8 @@ public:
         {
          string n=GlobalVariableName(i);
          if(StringFind(n,pre)!=0) continue;
+         double used=0.0;
+         GlobalVariableGet(n,used);                   // o MT5 apaga variavel sem uso por 4 semanas: ler mantem a marca
          why="ordem sem confirmação em "+StringSubstr(n,StringLen(pre));
          return true;
         }
