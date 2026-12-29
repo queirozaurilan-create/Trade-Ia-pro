@@ -6,8 +6,8 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "4c3ae15",
-    "meta/pesquisa": "d692b09"
+    "codex/auditoria": "817d1d1",
+    "meta/pesquisa": "2c68aee"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -49,8 +49,13 @@
     },
     "G001": {
       "commit": "55edb89",
-      "rodadas": 1,
-      "situacao": "filtro BTC para ETH testado e reprovado; aguardando Codex"
+      "rodadas": 2,
+      "situacao": "filtro BTC para ETH reprovado também com a regra H1 da Meta AI"
+    },
+    "G002": {
+      "commit": "55edb89",
+      "rodadas": 2,
+      "situacao": "faixa asiática no ouro reprovada; aguardando fontes do Grok"
     }
   },
   "versao_atual": {
