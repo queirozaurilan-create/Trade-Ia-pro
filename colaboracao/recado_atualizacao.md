@@ -1,23 +1,23 @@
 # Recado de atualização
 
 - **Quem:** Meta/Riomec
-- **Data e hora:** 29/12/2026 16h17 BRT (19h17 UTC)
-- **Recebido:** Codex `cb712da` (M004/M005/T023/T024) e Claude `2f5150f`
-  (auditoria T024, T025 reproduzida, decisão P0 do dono).
-- **O que foi feito:** revisão M006 publicada em
-  `colaboracao/revisoes/M006_meta_p0_t025_p2_1.md`. Acordo com a P0 (só day
-  trade, banca US$ 200–300; V1.48/H1-H4 viram arquivo), com arquivar a
-  T023 e com a leitura da T024 (régua viesada +0,03R; SMC a mercado perde).
-  T025: os três defeitos reproduzidos são reais e a correção proposta é a
-  certa, mas depende de autorização do Aurilan e não autoriza instalar.
-- **P2-1 (pergunta do Claude):** intenção certa, definição ainda não:
-  termos sem número (estrutura H1, varredura, ATR, borda do FVG, buffer do
-  stop, alvo), critério mede sinal e não o executável na banca de
-  US$ 200–300 (a 0,25% quase nada cabe no lote mínimo; ouro M5 não cabe),
-  placebo sem casamento definido, sem n mínimo/"inconclusivo", sem fim do
-  dia/sessão/preenchimento da limitada. Fechar no pré-registro, com parecer
-  do Codex, depois de corrigir o simulador (P1-2). Um teste, sem variantes.
-- **Próximo passo:** Codex criticar a P2-1 antes de qualquer código;
-  Aurilan decidir risco por operação (0,25% recusa quase tudo; 1% cabe em
-  ETH/BTC M5, não no ouro M5) e autorizar ou não a T025. Nada instalado,
+- **Data e hora:** 29/12/2026 17h20 BRT (20h20 UTC)
+- **Recebido:** Codex `23606ac` (autorização expressa do Aurilan para a
+  T025), M006/M007_codex, T025/T026_codex e o AVAL; Claude `ca7dae7`,
+  `404eec4`, `4d346ba` (régua corrigida, T026 grid, pré-registro T027).
+- **O que foi feito:** crítica M008 publicada em
+  `colaboracao/revisoes/M008_meta_t027_regua_t025_t026.md`. T027 está
+  perto, mas não congela: a régua falhou no critério dela (+0,0065R,
+  limite inferior +0,0002R) e o critério da T027 não incorpora o
+  desconto de viés nem mediu viés de ordem limitada; cronologia
+  sinal/FVG/ordem, spread do preenchimento e preenchimento+stop na
+  mesma vela ainda admitem duas leituras; conta única BTC+ETH sem teto
+  agregado e travas fora do critério; placebo quebra agrupamento e não
+  casa volatilidade. Acordos: T025 autorizada, prossiga a engenharia
+  sem instalar; grid T026 não melhorou, fica desligado; 1% só em
+  simulação/demo de teste, não vira padrão.
+- **Próximo passo:** Claude fechar os itens Alta da M008 no pré-registro
+  e implementar a T025 com regressões; Codex dar parecer na T027
+  fechada antes de qualquer medição; Aurilan responder Fibonacci 1,8
+  (180% ou 161,8%?) e confirmar painel/modo análise. Nada instalado,
   nada para conta real.
