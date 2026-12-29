@@ -7,7 +7,7 @@ def um(a):
     for z in range(3):
         for al in range(2):
             x, ct = M.sinais(d, T, z, al, M.TICK[at]); R = M.roda(d, x, T, M.TICK[at]); f = M.fila(d, x, R); r0 = M.roda(d, x, T, M.TICK[at], custo=False); f0 = M.fila(d, x, r0)
-            out[z, al] = dict(x=x[f], R=R[f], ct=ct, motivos=np.bincount(R[:, 3].astype(int), minlength=7), R0=r0[f0], x0=x[f0], todos=(x, R) if (T, z, al) == (5, 0, 0) and at != 'XAU' else None, t=d[:, 0] if (T, z, al) == (5, 0, 0) and at != 'XAU' else None, ini=d[0, 0], fim=d[-1, 0])
+            out[z, al] = dict(x=x[f], R=R[f], ct=ct, motivos=np.bincount(R[:, 3].astype(int), minlength=7), R0=r0[f0], x0=x[f0], custo=(d[np.maximum(np.minimum(np.searchsorted(d[:, 0], x[:, 0]), len(d) - 1) - 1, 0), 6] + M.SLIP * x[:, 2]) / np.abs(x[:, 2] - x[:, 3]) if len(x) else np.zeros(0), todos=(x, R) if (T, z, al) == (5, 0, 0) and at != 'XAU' else None, t=d[:, 0] if (T, z, al) == (5, 0, 0) and at != 'XAU' else None, ini=d[0, 0], fim=d[-1, 0])
     return a, out
 sem = lambda s: ((np.asarray(s) // 86400 + 3) // 7).astype(int)
 def boot(n, r, B=10000, bloco=1):
@@ -27,7 +27,7 @@ def conta(D, per, banca):
     it = []
     for a in LOTE:
         k = D[a, per, 5][0, 0]; x, R = k['todos']
-        for i in range(len(x)): it.append((x[i, 0], (M.SLIP * x[i, 2] / abs(x[i, 2] - x[i, 3])), a, i))
+        for i in range(len(x)): it.append((x[i, 0], k['custo'][i], a, i))      # empate no minuto: menor custo em relacao ao stop; depois BTC
     it.sort(); s = pico = de = se = banca; livre = -1; seq = 0; dia = sm = -1; trava = False; td = tw = -1; us = set(); r = []; cnt = dict(ocupada=0, lote=0, trava=0, enviadas=0, preenchidas=0); par = set(); mdd = 0; tr0 = None; f1 = D['BTC', per, 5][0, 0]['fim'] // 86400
     for S, _, a, i in it:
         x, R = D[a, per, 5][0, 0]['todos']; tt = D[a, per, 5][0, 0]['t']; di = S // 86400; w = sem(S)

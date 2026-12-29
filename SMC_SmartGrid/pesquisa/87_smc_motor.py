@@ -6,8 +6,8 @@ ZONAS, ALVOS = ('FVG', 'OB', 'FIB'), ('LIQ', 'F180')
 MAPA = {1: (5, 15), 2: (10, 30), 5: (15, 60), 15: (60, 240)}      # entrada -> (liquidez, contexto), em minutos
 TICK = {'BTC': .01, 'ETH': .01, 'XAU': .001}; SLIP = 1e-4
 
-def carrega(a, per, de=None, ate=None):
-    d = np.loadtxt(f"{os.environ['B']}/exr/{a}USDm_{per}.csv", delimiter=',') if not os.path.exists(f := f"{os.environ['B']}/exr/{a}_{per}.npy") else np.load(f)
+def carrega(a, per):
+    f = f"{os.environ['B']}/exr/{a}_{per}.npy"; d = np.load(f) if os.path.exists(f) else np.loadtxt(f"{os.environ['B']}/exr/{a}USDm_{per}.csv", delimiter=",")
     if not os.path.exists(f): np.save(f, d)
     return d
 def velas(d, m):
