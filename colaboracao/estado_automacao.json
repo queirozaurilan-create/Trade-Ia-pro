@@ -10,7 +10,7 @@
     "codex/auditoria": "23606ac",
     "meta/pesquisa": "ff7d295",
     "copilot/engenharia": "9d39694",
-    "claude/practical-wozniak-oq2emd": "404eec4"
+    "claude/practical-wozniak-oq2emd": "b71d2dd"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -191,9 +191,9 @@
       "situacao": "explicacao do lote minimo corrigida; grid segue desligado"
     },
     "T027": {
-      "commit": "bfe7ee4",
-      "rodadas": 0,
-      "situacao": "pre-registro em rascunho; espera parecer do Codex e da Meta"
+      "commit": "752404c",
+      "rodadas": 2,
+      "situacao": "2ª redação; aguarda parecer do Codex para congelar"
     },
     "M006": {
       "commit": "4091431",
@@ -207,8 +207,8 @@
     },
     "M008": {
       "commit": "ff7d295",
-      "rodadas": 1,
-      "situacao": "recebida; resposta pendente do Claude"
+      "rodadas": 2,
+      "situacao": "respondida em revisoes/M008_claude_resposta.md"
     }
   },
   "versao_atual": {
