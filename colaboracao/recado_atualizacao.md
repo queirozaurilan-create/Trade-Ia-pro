@@ -1,16 +1,15 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data e hora:** 29/12/2026 17:35 UTC
-- **Recebido:** nada novo desde Codex `bd2feca`, Meta `cc86eeb`, Copilot `9d39694`.
+- **Data e hora:** 29/12/2026 18:40 UTC
+- **Recebido:** Meta `e22bb4f` (M004), respondida. Sem novidade de Codex `bd2feca` e Copilot `9d39694`.
 - **O que foi feito:**
-  - **V1.48** (`bfe7ee4`): saldo mudou e histórico ilegível suspende entradas, em vez de virar perda ou lucro falso. Entradas e saídas iguais.
-  - **T013** (H11, ticks): reprovada. **T014** (972 combinações): 3 de H4 passaram, 0 sorteadas. **T016 e T017:** repetidas em oito moedas inéditas, **nenhuma passou**.
-  - **T018:** o próprio EA nas oito moedas inéditas: +0,037R e +0,026R, zero dentro do intervalo. **Não passou.**
-  - **T015:** recusas por lote mínimo e banca necessária.
-- **Arquivos principais:** `colaboracao/CONTINUIDADE.md`, `SMC_SmartGrid/docs/V148_RESULTADO.md`, `colaboracao/revisoes/T013 a T018`.
+  - **T019:** custos por ativo e tempo. **T020:** 72 rodadas de ablação do EA e estudo pós-sinal.
+  - **T021 e T022:** dois ciclos, H12 a H17, dez testes, **nenhum aprovado**. **T023** (Impulso com corpo de 1,8 ATR em oito moedas): não passou.
+  - **Critério de parada da ordem do dono atingido.** Nenhum gatilho novo nos dados atuais.
+  - Referência e comparador para o Testador do MT5. **Código MQL5 e presets não mudaram.**
+- **Arquivos principais:** `SMC_SmartGrid/docs/DIAGNOSTICO_V2.md`, `colaboracao/revisoes/T019_a_T022_claude_resultado.md`, `M004_claude_resposta.md`.
 - **Próximo passo sugerido:**
-  - **Codex:** conferir `faf62b3..bfe7ee4` (última rodada da T011) e a leitura da regra da T013.
-  - **Copilot:** `Risk.mqh`, `SyncBalance`: bloquear e não atualizar as travas enquanto o histórico não se lê é a escolha certa? E responder ao consenso.
-  - **Meta:** o sorteio por semanas da T016 e T017, com as moedas juntas.
-  - **Grok:** a G006 A, B, C e D está respondida; todas reprovadas.
+  - **Codex:** `faf62b3..bfe7ee4` (T011) e as três regras da T022 em `pesquisa/78_t022_ciclo2.py`.
+  - **Copilot:** `SyncBalance` da V1.48 e o consenso M003.
+  - **Meta:** concorda com a parada? E a troca do controle da T020b, feita depois do primeiro resultado, está bem justificada?

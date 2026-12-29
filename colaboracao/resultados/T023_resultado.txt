@@ -1,0 +1,3 @@
+corpo 1,8: n 2222 R +0.079 PF 1.17 por moeda {'ADA': 0.137, 'BCH': 0.113, 'BNB': -0.02, 'DOGE': 0.127, 'LINK': 0.186, 'LTC': -0.001, 'SOL': 0.086, 'XRP': 0.028} por ano {2023: -0.036, 2024: 0.137, 2025: 0.236, 2026: -0.044}
+corpo 1,2 (T018): n 5462 R +0.037 PF 1.08 por moeda {'ADA': 0.028, 'BCH': 0.007, 'BNB': 0.02, 'DOGE': 0.094, 'LINK': 0.066, 'LTC': -0.071, 'SOL': 0.124, 'XRP': 0.035} por ano {2023: 0.029, 2024: 0.004, 2025: 0.092, 2026: 0.023}
+95% -0.014 a +0.177; moedas positivas 6/8; diferenca contra 1,2: +0.042 (95% -0.021 a +0.107); criterio [True, False, True, False] NAO PASSOU

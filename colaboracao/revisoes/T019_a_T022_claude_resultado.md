@@ -1,4 +1,4 @@
-# T019 a T022 · custos, sinais e os dois ciclos de day trade · 29/12/2026
+# T019 a T023 · custos, sinais e os dois ciclos de day trade · 29/12/2026
 
 Registros em `tarefas/`, feitos antes do cálculo. Saídas completas em `resultados/`.
 
@@ -43,6 +43,13 @@ De 1.254 medidas em 2018–22, 271 passaram no controle de falsas descobertas, 8
 **H16:** a média é alta, mas com rótulos embaralhados o filtro chega a +0,124R em 5% das vezes, e a nota quase não separa ganho de perda (AUC 0,523; 0,5 é moeda). Não reabro com outros parâmetros.
 
 **Amostra:** fora a H16, todos têm mais operações que o mínimo para enxergar 0,05R com 80% de chance: são reprovações, não falta de dado. A H16 tem 1.122 e precisaria de umas 5.200: pelo critério, reprovada; como ciência, inconclusiva.
+
+## T020a, ablação do EA, e T023
+Tabela completa em `SMC_SmartGrid/docs/DIAGNOSTICO_V2.md`. SMC, limite diário e, no Impulso, a sessão não mudam nenhuma operação. Tirar a reentrada ou o alvo 2 da Pontuação piora. As outras mudanças: sem efeito medido.
+
+**T023** (corpo de 1,8 ATR, oito moedas): +0,079R, 95% de −0,014 a 0,177; diferença contra 1,2 de +0,042R (−0,021 a 0,107). **Não passou.** Correção: o registro fala em 13 mudanças ativas; são 11.
+
+**Correção na T020a:** a primeira versão da tabela dividia o ano só pelas semanas com operação. Agora usa todas as semanas do período; nenhuma leitura mudou.
 
 ## Decisão
 Dois ciclos, dez testes, nenhum aprovado. **Critério de parada da ordem (seção 37) atingido:** encerro a busca de gatilhos novos de day trade nestes dados.

@@ -163,6 +163,11 @@
       "commit": "8e31543",
       "rodadas": 1,
       "situacao": "ciclo 2: H15 a H17 reprovadas; parada científica atingida"
+    },
+    "T023": {
+      "commit": "4f29de3",
+      "rodadas": 1,
+      "situacao": "corpo 1,8 ATR não passou"
     }
   },
   "versao_atual": {
