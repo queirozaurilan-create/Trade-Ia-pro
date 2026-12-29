@@ -185,5 +185,17 @@ public:
 
 CSymbolSpec g_sym;
 
+//--- o arquivo .set identifica a regra e o ativo. Sem ele, o robo so cuida do que ja esta aberto
+bool PresetOk(string &why)
+  {
+   if(InpPresetId=="") { why="em F7, aba Parâmetros de entrada, clique em Carregar"; return false; }
+   string id=InpPresetId;
+   StringToUpper(id);
+   int a=g_sym.Asset();
+   string need=(a==ASSET_BTC ? "BTC_" : (a==ASSET_ETH ? "ETH_" : (a==ASSET_XAU ? "XAU_" : "")));
+   if(need!="" && StringFind(id,need)!=0) { why="o preset "+InpPresetId+" não é deste ativo"; return false; }
+   return true;
+  }
+
 #endif
 //+------------------------------------------------------------------+

@@ -26,6 +26,7 @@ double ea_get(const char* k){
   Q("regime",g_regime.Current()) Q("regimedir",g_regime.RegimeDir()) Q("nextEntry",g_basket.NextEntry()) Q("openrisk",g_risk.OpenRisk(true)) Q("espaco",g_prof.riskOpen/100.0*g_risk.SizingBase()-g_risk.OpenRisk(false)) Q("paused",g_basket.paused) Q("gridOn",g_basket.gridOn) Q("block",g_view.block) Q("gate",g_view.gate) Q("ready",g_view.ready)
   Q("prof.riskBasket",g_prof.riskBasket) Q("prof.riskOpen",g_prof.riskOpen) Q("prof.maxLevels",g_prof.maxLevels) Q("base",g_risk.SizingBase()) Q("dd",g_risk.MaxDD()) Q("ddnow",g_risk.Drawdown()) Q("day",g_risk.DayResult()*100/AccountInfoDouble(ACCOUNT_EQUITY)) Q("evals",g_log.Evaluations()) Q("lastExp",g_basket.lastExpansion)
   if(!strcmp(k,"try.enche")){ g_risk.Publish(g_prof.riskOpen/100.0*g_risk.SizingBase()); return 0; } if(!strcmp(k,"try.emerg")){ g_risk.Emergency("teste"); return 0; }
+  if(!strcmp(k,"try.libera")){ if(!g_basket.WaitingOrder()) g_risk.ClearSend(); return 0; }
   if(!strcmp(k,"try.reset")){ MString m; return g_risk.ResetLocks(m); }
   if(!strcmp(k,"try.publish")){ g_risk.Publish(700.0); return 0; }
   Q("try.lock",g_risk.Lock()) Q("try.renew",g_risk.RenewLock()) if(!strcmp(k,"try.unlock")){ g_risk.Unlock(); return 0; }

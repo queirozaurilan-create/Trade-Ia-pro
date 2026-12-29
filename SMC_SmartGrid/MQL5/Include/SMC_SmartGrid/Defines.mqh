@@ -5,7 +5,7 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.44"
+#define SSG_VERSION      "1.45"
 #define SSG_NAME         "SMC SMART GRID"
 #define SSG_TAG          "SSG"
 #define SSG_MAX_LEVELS   6      // limite absoluto de posicoes por cesta
@@ -249,6 +249,7 @@ enum ENUM_SSG_BLOCK
    BLOCK_ORDER_REJECTED,
    BLOCK_ORDER_UNCERTAIN,
    BLOCK_REFINE_EXPIRED,
+   BLOCK_NO_PRESET,
    BLOCK_COUNT
   };
 
@@ -304,6 +305,7 @@ string BlockToString(const int code)
       case BLOCK_ORDER_REJECTED:     return "BLOCK_ORDER_REJECTED";
       case BLOCK_ORDER_UNCERTAIN:    return "BLOCK_ORDER_UNCERTAIN";
       case BLOCK_REFINE_EXPIRED:     return "BLOCK_REFINE_EXPIRED";
+      case BLOCK_NO_PRESET:          return "BLOCK_NO_PRESET";
      }
    return "BLOCK_UNKNOWN";
   }
@@ -361,6 +363,7 @@ string BlockToText(const int code)
       case BLOCK_ORDER_REJECTED:     return "Ordem recusada pela corretora";
       case BLOCK_ORDER_UNCERTAIN:    return "Confirmando ordem enviada";
       case BLOCK_REFINE_EXPIRED:     return "Refinamento M1 não confirmou";
+      case BLOCK_NO_PRESET:          return "Sem preset deste ativo: carregue o arquivo .set";
      }
    return "Desconhecido";
   }

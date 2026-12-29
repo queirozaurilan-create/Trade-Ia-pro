@@ -1,6 +1,7 @@
-; SMC SMART GRID SNIPER V1.44 - BTC_Impulso_H4
+; SMC SMART GRID SNIPER V1.45 - BTC_Impulso_H4
 ; Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
+InpPresetId=BTC_Impulso_H4
 InpEnableTrading=true
 InpAllowRealAccount=false
 InpMagicNumber=260100
@@ -228,7 +229,9 @@ InpDashboardX=12
 InpDashboardY=24
 InpDashboardScale=1.0
 InpShowStructure=false
-InpShowSMCZones=false
+InpShowSMCZones=true
+InpCleanZones=true
+InpMaxZonesPerType=2
 InpShowInvalidZones=false
 InpShowSweeps=false
 InpShowSupportRes=false

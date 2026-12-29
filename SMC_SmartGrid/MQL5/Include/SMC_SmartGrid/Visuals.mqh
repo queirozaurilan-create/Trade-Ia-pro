@@ -89,10 +89,115 @@ private:
         }
       m_evDrawn=total;
      }
+   //--- distancia do preco ate a borda mais proxima; zero dentro da zona
+   static double     ZoneGap(const SZone &z,const double px) { return MathMax(0.0,MathMax(z.bottom-px,px-z.top)); }
+   static bool       Overlaps(const SZone &a,const SZone &b) { return a.top>=b.bottom && b.top>=a.bottom; }
+   //--- modo limpo: contorno das zonas vivas mais proximas, sem preencher nem repetir.
+   //--- So desenho: a analise continua usando todas as zonas.
+   void              DrawCleanZones()
+     {
+      SZone sel[];
+      int ns=0;
+      double px=g_sym.bid;
+      for(int type=0;type<2;type++)
+        {
+         int want=(type==0 ? ZONE_FVG : ZONE_OB),got=0;
+         int used[];
+         int total=g_sEntry.ZoneCount();
+         ArrayResize(used,total);
+         for(int i=0;i<total;i++) used[i]=0;
+         while(got<InpMaxZonesPerType)
+           {
+            int best=-1;
+            SZone bz; bz.Reset();
+            for(int i=0;i<total;i++)
+              {
+               SZone z; z.Reset();
+               if(used[i]!=0 || !g_sEntry.ZoneAt(i,z) || z.type!=want || z.state>=ZSTATE_EXHAUSTED) continue;
+               double d=ZoneGap(z,px)-(best>=0 ? ZoneGap(bz,px) : 0.0);
+               if(best<0 || d<0.0 || (d==0.0 && z.time>bz.time)) { best=i; bz=z; }
+              }
+            if(best<0) break;
+            used[best]=1;
+            bool dup=false;
+            for(int j=0;j<ns && !dup;j++) dup=(sel[j].type==bz.type && sel[j].dir==bz.dir && Overlaps(sel[j],bz));
+            if(dup) continue;
+            ArrayResize(sel,ns+1,24);
+            sel[ns]=bz;
+            ns++; got++;
+           }
+        }
+      //--- grupo = zonas ligadas entre si, mesmo por intermedio de outra: um rotulo com todos os tipos
+      int grp[];
+      ArrayResize(grp,ns);
+      for(int i=0;i<ns;i++) grp[i]=i;
+      for(int i=0;i<ns;i++)
+         for(int j=i+1;j<ns;j++)
+            if(grp[i]!=grp[j] && Overlaps(sel[i],sel[j]))
+              {
+               int from=MathMax(grp[i],grp[j]),to=MathMin(grp[i],grp[j]);
+               for(int k=0;k<ns;k++) if(grp[k]==from) grp[k]=to;
+              }
+      string keep[];
+      int nk=0;
+      datetime right=iTime(g_sym.Name(),InpEntryTimeframe,0)+PeriodSeconds(InpEntryTimeframe)*6;
+      for(int i=0;i<ns;i++)
+        {
+         SZone z=sel[i];
+         color c=(z.type==ZONE_FVG ? InpColorFVGLine : InpColorOBLine);
+         string id=IntegerToString((long)z.time)+"_"+IntegerToString(z.type)+(z.dir>0 ? "u" : "d"),n=VX+"Z_"+id;
+         string tip=(z.type==ZONE_FVG ? "FVG " : "Order Block ")+(z.dir>0 ? "comprador" : "vendedor");
+         if(ObjectFind(0,n)<0)
+           {
+            if(!ObjectCreate(0,n,OBJ_RECTANGLE,0,z.time,z.top,right,z.bottom)) continue;
+            Common(n,c,STYLE_SOLID,1);
+            ObjectSetInteger(0,n,OBJPROP_FILL,false);
+            ObjectSetInteger(0,n,OBJPROP_BACK,true);
+            ObjectSetString(0,n,OBJPROP_TOOLTIP,tip);
+           }
+         ObjectSetInteger(0,n,OBJPROP_TIME,1,right);
+         ArrayResize(keep,nk+1,48); keep[nk]=n; nk++;
+         //--- um rotulo por faixa de preco: FVG e OB no mesmo lugar dividem o texto
+         bool first=true,both=false;
+         for(int j=0;j<ns;j++)
+           {
+            if(j==i || grp[j]!=grp[i]) continue;
+            if(j<i) first=false;
+            if(sel[j].type!=z.type) both=true;
+           }
+         if(!first) continue;
+         string t=VX+"ZT_"+id;
+         if(ObjectFind(0,t)<0)
+           {
+            if(!ObjectCreate(0,t,OBJ_TEXT,0,right,z.top)) continue;
+            Common(t,c,STYLE_SOLID,1);
+            ObjectSetString(0,t,OBJPROP_FONT,"Segoe UI");
+            ObjectSetInteger(0,t,OBJPROP_FONTSIZE,7);
+            ObjectSetInteger(0,t,OBJPROP_ANCHOR,ANCHOR_RIGHT_LOWER);
+           }
+         ObjectSetInteger(0,t,OBJPROP_TIME,0,right);
+         ObjectSetString(0,t,OBJPROP_TEXT,both ? "FVG + OB" : (z.type==ZONE_FVG ? "FVG" : "OB"));
+         ArrayResize(keep,nk+1,48); keep[nk]=t; nk++;
+        }
+      Prune(keep,nk);
+     }
+   //--- apaga so o que este robo desenhou e nao vale mais
+   void              Prune(const string &keep[],const int nk)
+     {
+      int k=ArraySize(m_zone);
+      for(int i=0;i<k;i++)
+        {
+         bool found=false;
+         for(int j=0;j<nk && !found;j++) if(keep[j]==m_zone[i]) found=true;
+         if(!found) ObjectDelete(0,m_zone[i]);
+        }
+      ArrayResize(m_zone,nk,48);
+      for(int i=0;i<nk;i++) m_zone[i]=keep[i];
+     }
    void              DrawZones()
      {
       if(!InpShowSMCZones) return;
-      int k=ArraySize(m_zone);
+      if(InpCleanZones) { DrawCleanZones(); return; }
       string keep[];
       int nk=0;
       datetime right=iTime(g_sym.Name(),InpEntryTimeframe,0)+PeriodSeconds(InpEntryTimeframe)*6;
@@ -119,14 +224,7 @@ private:
          keep[nk]=n;
          nk++;
         }
-      for(int i=0;i<k;i++)
-        {
-         bool found=false;
-         for(int j=0;j<nk && !found;j++) if(keep[j]==m_zone[i]) found=true;
-         if(!found) ObjectDelete(0,m_zone[i]);
-        }
-      ArrayResize(m_zone,nk,48);
-      for(int i=0;i<nk;i++) m_zone[i]=keep[i];
+      Prune(keep,nk);
      }
    void              DrawContext()
      {

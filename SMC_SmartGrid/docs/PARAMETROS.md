@@ -16,6 +16,7 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 
 | Parâmetro | Descrição | Padrão | Opções |
 |---|---|---|---|
+| `InpPresetId` | Preset carregado (vem do arquivo .set; vazio = não abre operação) | vazio |  |
 | `InpEnableTrading` | Permitir novas entradas | true | true / false |
 | `InpAllowRealAccount` | Autorizar conta REAL | false | true / false |
 | `InpMagicNumber` | Magic Number base (usa base..base+9) | 260100 |  |
@@ -319,6 +320,8 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpDashboardScale` | Escala (0.6 a 2.0) | 1.0 |  |
 | `InpShowStructure` | Mostrar BOS/CHoCH | true | true / false |
 | `InpShowSMCZones` | Mostrar FVG e Order Blocks | true | true / false |
+| `InpCleanZones` | Zonas limpas: só contorno, as mais próximas do preço | true | true / false |
+| `InpMaxZonesPerType` | Zonas limpas: máximo de FVG e de Order Blocks | 2 |  |
 | `InpShowInvalidZones` | Mostrar zonas invalidadas | false | true / false |
 | `InpShowSweeps` | Mostrar varreduras | true | true / false |
 | `InpShowSupportRes` | Mostrar suportes e resistências | true | true / false |
@@ -329,6 +332,8 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpColorBear` | Cor vendedora | C'239,68,68' |  |
 | `InpColorFVG` | Cor do FVG | C'30,64,110' |  |
 | `InpColorOB` | Cor do Order Block | C'92,64,20' |  |
+| `InpColorFVGLine` | Zonas limpas: contorno do FVG | C'59,130,246' |  |
+| `InpColorOBLine` | Zonas limpas: contorno do Order Block | C'217,119,6' |  |
 | `InpColorNeutral` | Cor neutra | C'100,116,139' |  |
 | `InpEnableCSVLogs` | Exportar CSV | true | true / false |
 | `InpLogLevel` | Nível de log | 1 | 0 = Basico; 1 = Detalhado; 2 = Debug |

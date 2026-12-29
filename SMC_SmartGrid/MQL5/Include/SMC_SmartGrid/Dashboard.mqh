@@ -178,6 +178,7 @@ private:
       bg=C'10,46,28'; fg=cGreen;
       if(g_risk.CriticalLock())        { bg=C'70,16,16'; fg=cRed;    return "TRAVADO"; }
       if(g_risk.LockBlock()!=BLOCK_NONE) { bg=C'70,44,8'; fg=cYellow; return "LIMITE"; }
+      if(g_view.gate==BLOCK_NO_PRESET) { bg=C'70,16,16'; fg=cRed;    return "SEM PRESET"; }
       if(g_basket.paused)              { bg=C'70,44,8'; fg=cYellow;  return "PAUSADO"; }
       if(!g_view.ready)                { bg=C'20,34,60'; fg=cBlue;   return "DADOS"; }
       if(g_view.gate==BLOCK_NOT_CONNECTED || g_view.gate==BLOCK_TRADE_NOT_ALLOWED || g_view.gate==BLOCK_REAL_ACCOUNT || g_view.gate==BLOCK_DISABLED)

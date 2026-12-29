@@ -169,28 +169,30 @@ private:
    //--- risco ainda possivel: perda real ate o stop + niveis nao usados
    double            CurrentRisk() const
      {
-      double r=0.0;
+      double r=0.0,cost=g_risk.CostPerLot(m.atr>0.0 ? m.atr : g_iEntry.atr);      // mesmos custos do plano
       for(int i=0;i<sn.count;i++)
         {
          if(!PositionSelectByTicket(sn.tickets[i])) continue;
          double sl=PositionGetDouble(POSITION_SL);
          if(sl<=0.0) return MathMax(m.risk,0.0);
-         r-=g_sym.Money(m.dir,PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_OPEN),sl);
+         r+=cost*PositionGetDouble(POSITION_VOLUME)-g_sym.Money(m.dir,PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_OPEN),sl);
         }
       if(m.mode==BASKET_GRID && CanExpand())
-         for(int i=m.used;i<m.maxLevels;i++) r-=g_sym.Money(m.dir,m.lots[i],m.price[i],m.sl);
+         for(int i=m.used;i<m.maxLevels;i++) r+=cost*m.lots[i]-g_sym.Money(m.dir,m.lots[i],m.price[i],m.sl);
       return MathMax(r,0.0);
      }
+   //--- antes de soltar a trava de envio: o proximo grafico ja ve o risco da expansao
+   void              PublishNow() { Snapshot(); g_risk.Publish(m.intent ? MathMax(CurrentRisk(),m.risk) : CurrentRisk()); }
    bool              CanExpand() const { return (m.active && !m.degraded && !m.be && m.closing=="" && m.used<m.maxLevels); }
 
    string            Comment(const int level) const
      { return SSG_TAG+"|"+IntegerToString(m.id)+"|L"+IntegerToString(level+1); }
 
    //--- persistencia ----------------------------------------------------
-   void              Save()
+   bool              Save()
      {
       m_saveNeeded=false;
-      if(MQLInfoInteger(MQL_OPTIMIZATION)!=0) return;
+      if(MQLInfoInteger(MQL_OPTIMIZATION)!=0) return true;
       m_store.Clear();
       m_store.PutL("ver",1);
       m_store.PutL("savedAt",(long)TimeCurrent());
@@ -224,7 +226,9 @@ private:
       m_store.PutL("paused",paused ? 1 : 0); m_store.PutL("gridOn",gridOn ? 1 : 0);
       g_risk.SaveTo(m_store);
       g_stats.SaveTo(m_store);
-      if(!m_store.Save()) g_log.EventOnce("save",300,LOG_BASIC,"ERRO_ESTADO","falha ao gravar o arquivo de estado, erro "+IntegerToString(GetLastError()));
+      if(m_store.Save()) return true;
+      g_log.EventOnce("save",300,LOG_BASIC,"ERRO_ESTADO","falha ao gravar o arquivo de estado, erro "+IntegerToString(GetLastError()));
+      return false;
      }
    void              LoadBasket()
      {
@@ -383,6 +387,7 @@ private:
       if(TimeCurrent()-MathMax(m.intentTime,m_waitFrom)<20 || g_exec.DeletePendings()>0) return;
       g_log.Event(LOG_BASIC,"ORDEM_NAO_EXECUTADA","ordem "+m.intentComment+" não chegou à corretora; intenção cancelada");
       m.intent=false;
+      g_risk.ClearSend();
       m_nextTry=TimeCurrent()+30;
       if(m.idCount==0) { Discard(); return; }
       Save();
@@ -392,6 +397,7 @@ private:
       int lv=m.intentLevel;
       AddId(id);
       m.intent=false;
+      g_risk.ClearSend();
       m.used=MathMax(m.used,lv+1);
       m.lastAddTime=TimeCurrent();
       if(price>0.0) { m.lastAddPrice=price; if(lv<SSG_MAX_LEVELS) m.price[lv]=price; }
@@ -421,7 +427,16 @@ private:
    int               SendLevel(const int level,const double lots,const double sl,const double tp)
      {
       m.intent=true; m.intentLevel=level; m.intentTime=TimeCurrent(); m.intentLots=lots; m.intentComment=Comment(level);
-      Save();                            // gravado antes do envio
+      //--- marca e intencao gravadas antes do envio: sem registro, nao envia
+      if(!g_risk.MarkSend() || !Save())
+        {
+         g_risk.ClearSend();
+         m.intent=false;
+         m_nextTry=TimeCurrent()+30;
+         g_exec.lastText="não foi possível registrar a ordem antes do envio";
+         g_log.Event(LOG_BASIC,"ORDEM_RECUSADA",m.intentComment+" "+g_exec.lastText);
+         return BLOCK_DATA_UNAVAILABLE;
+        }
       ulong pos=0;
       double pr=0.0,vol=0.0;
       int r=g_exec.Open(m.dir,lots,sl,tp,InpMagicNumber+m.strategy,m.intentComment,pos,pr,vol);
@@ -438,6 +453,7 @@ private:
          return BLOCK_ORDER_UNCERTAIN;
         }
       m.intent=false;
+      g_risk.ClearSend();
       m_nextTry=TimeCurrent()+30;
       if(pos!=0)                         // abriu, mas o stop nao foi aceito: contabiliza e encerra
         {
@@ -642,6 +658,7 @@ private:
       if(c!=BLOCK_NONE) return c;
       if(paused) return BLOCK_PAUSED;
       if(!InpEnableTrading) return BLOCK_DISABLED;
+      if(!PresetOk(why)) return BLOCK_NO_PRESET;
       if(!gridOn) return BLOCK_GRID_OFF;
       c=g_risk.LockBlock();
       if(c!=BLOCK_NONE) return c;
@@ -681,12 +698,13 @@ private:
      {
       lots=0.0;
       double entry=g_sym.EntryPrice(m.dir);
-      double loss=-g_sym.Money(m.dir,1.0,entry,m.sl)+g_risk.CostPerLot(g_iEntry.atr);
+      double cost=g_risk.CostPerLot(g_iEntry.atr);
+      double loss=-g_sym.Money(m.dir,1.0,entry,m.sl)+cost;
       if(loss<=0.0) return BLOCK_INVALID_STOP;
       double open=0.0;
       for(int i=0;i<sn.count;i++)
          if(PositionSelectByTicket(sn.tickets[i]))
-            open-=g_sym.Money(m.dir,PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_OPEN),PositionGetDouble(POSITION_SL));
+            open+=cost*PositionGetDouble(POSITION_VOLUME)-g_sym.Money(m.dir,PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_OPEN),PositionGetDouble(POSITION_SL));
       open=MathMax(open,0.0)+MathMax(-m_realized,0.0);
       double account=g_prof.riskOpen/100.0*g_risk.SizingBase()-g_risk.OpenRisk(false)-open;
       double room=MathMin(riskCap-open,account);
@@ -733,11 +751,12 @@ private:
          if(score<g_prof.minGridScore) { c=BLOCK_LOW_SCORE; why=StringFormat("%.0f < %.0f",score,g_prof.minGridScore); }
         }
       if(c==BLOCK_NONE && InpGridRequireConfirm && !CSignalEngine::RefineConfirms(m.dir)) { c=BLOCK_GRID_WAIT_CONFIRM; why="aguardando candle de rejeição"; }
-      if(c==BLOCK_NONE) c=ExpansionLot(m.lots[lv],m.risk,lots,why);
       if(c==BLOCK_NONE)
         {
-         if(!g_risk.Lock()) return;
-         c=SendLevel(lv,lots,m.sl,m.tp);
+         if(!g_risk.Lock()) return;                  // risco e margem conferidos com a trava na mao
+         c=g_risk.FreshLockBlock(why);
+         if(c==BLOCK_NONE) c=ExpansionLot(m.lots[lv],m.risk,lots,why);
+         if(c==BLOCK_NONE) { c=SendLevel(lv,lots,m.sl,m.tp); PublishNow(); }
          g_risk.Unlock();
         }
       LogExpansion(c,what,why,score,lots,comp);
@@ -768,6 +787,9 @@ private:
          if(score<g_prof.minPyramidScore) { c=BLOCK_LOW_SCORE; why=StringFormat("%.0f < %.0f",score,g_prof.minPyramidScore); }
         }
       if(c==BLOCK_NONE && (g_sym.ExitPrice(m.dir)-m.sl)*m.dir<0.5*g_iEntry.atr+g_sym.StopsDistance()) { c=BLOCK_INVALID_STOP; why="stop atual muito próximo"; }
+      if(c==BLOCK_NONE && !g_risk.Lock()) return;     // risco e margem conferidos com a trava na mao
+      bool locked=(c==BLOCK_NONE);
+      if(c==BLOCK_NONE) c=g_risk.FreshLockBlock(why);
       if(c==BLOCK_NONE)
         {
          double want=m.lots[0]*MathPow(InpPyramidLotFactor,m.used);
@@ -776,7 +798,6 @@ private:
         }
       if(c==BLOCK_NONE)
         {
-         if(!g_risk.Lock()) return;
          m.mode=BASKET_PYRAMID;
          m.maxLevels=MathMax(m.maxLevels,m.used+1);
          //--- com adicao, o TP fixo daria pouco espaco a posicao nova
@@ -787,8 +808,9 @@ private:
            }
          c=SendLevel(m.used,lots,m.sl,m.tp);
          if(c==BLOCK_NONE) { m.be=false; m_saveNeeded=true; }     // o break-even passa a valer para o novo preco medio
-         g_risk.Unlock();
+         PublishNow();
         }
+      if(locked) g_risk.Unlock();
       LogExpansion(c,what,why,score,lots,comp);
      }
 
@@ -850,10 +872,17 @@ public:
      { m.Reset(); sn.count=0; sn.volume=0.0; sn.avg=0.0; sn.floating=0.0; sn.dirSum=0; sn.noStop=0; sn.worstSL=0.0; }
 
    //--- Recovery Engine --------------------------------------------------
+   string            StateFile() const { return "SSG\\estado_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_"+g_sym.Name()+"_"+IntegerToString(InpMagicNumber)+".txt"; }
+   //--- ao abrir o grafico, antes de conectar: se o arquivo guarda ordem em duvida, os outros graficos ja ficam sabendo
+   void              MarkFromFile() const
+     {
+      CStateStore st;
+      st.Init(StateFile());
+      if(st.Load()==1 && st.GetI("active",0)==1 && st.GetI("intent",0)==1) g_risk.MarkSend();
+     }
    void              Recover()
      {
-      string file="SSG\\estado_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_"+g_sym.Name()+"_"+IntegerToString(InpMagicNumber)+".txt";
-      m_store.Init(file);
+      m_store.Init(StateFile());
       m.Reset();
       m_waitFrom=TimeCurrent();
       int st=m_store.Load();
@@ -866,6 +895,8 @@ public:
          paused=(m_store.GetI("paused",0)==1);        gridOn=(m_store.GetI("gridOn",1)==1);
          g_risk.RestoreFrom(m_store);
          g_stats.LoadFrom(m_store);
+         //--- estado lido: ele diz se ainda existe ordem em duvida. Sem estado, a marca antiga fica e bloqueia
+         if(m.intent) g_risk.MarkSend(); else g_risk.ClearSend();
         }
       Snapshot();
       if(st==-1) g_log.Alarm("BLOCK_RECOVERY","arquivo de estado corrompido");
@@ -962,7 +993,7 @@ public:
       double net=Net();
       m.maxProfit=MathMax(m.maxProfit,net);
       m.maxLoss=MathMin(m.maxLoss,net);
-      if(m.closing!="") { CloseRemaining(); Snapshot(); if(sn.count==0) Finalize(); return; }
+      if(m.closing!="") { CloseRemaining(); Snapshot(); if(sn.count==0 && !m.intent) Finalize(); return; }
       if(sn.dirSum!=sn.count*m.dir)
         {
          g_log.EventOnce("mix",3600,LOG_BASIC,"ERRO_DIRECAO","posições próprias em direções opostas; gerenciamento automático suspenso, stops preservados");
@@ -1030,6 +1061,7 @@ public:
 
    //--- consultas e comandos -----------------------------------------------
    bool              Active() const      { return m.active; }
+   bool              WaitingOrder() const { return m.active && m.intent; }
    bool              Degraded() const    { return m.active && m.degraded; }
    void              State(SBasketState &out) const { out=m; }
    void              Snap(SSnapshot &out) const     { out=sn; }

@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.44"
+#property version   "1.45"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -38,14 +38,26 @@ bool AcquireInstance()
    g_instVar=SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_INST_"+IntegerToString(InpMagicNumber)+"_"+_Symbol;
    MathSrand((uint)(GetMicrosecondCount()%2147483647));
    g_token=(double)((ulong)ChartID()%1000003)*32768.0+MathRand()+1.0;
-   double owner=0.0,beat=0.0;
-   if(GlobalVariableGet(g_instVar,owner) && GlobalVariableGet(g_instVar+"_T",beat))
-      if(owner!=0.0 && (double)(long)TimeLocal()-beat<20.0) return false;
+   //--- faixas de magic (base a base+9) que se cruzam no mesmo ativo misturariam posicoes
+   string pre=SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_INST_";
+   for(int i=GlobalVariablesTotal()-1;i>=0;i--)
+     {
+      string n=GlobalVariableName(i),rest=StringSubstr(n,StringLen(pre));
+      int p=StringFind(rest,"_");
+      double t=0.0;
+      if(StringFind(n,pre)!=0 || p<=0 || StringSubstr(rest,p+1)!=_Symbol) continue;
+      long other=StringToInteger(StringSubstr(rest,0,p));
+      if(other==InpMagicNumber || MathAbs((double)(other-InpMagicNumber))>=SSG_MAGIC_SPAN) continue;
+      if(GlobalVariableGet(n+"_T",t) && (double)(long)TimeLocal()-t<20.0)
+        { Print("SSG: magic ",InpMagicNumber," cruza a faixa do magic ",other," já ativo em ",_Symbol); return false; }
+     }
    if(!GlobalVariableCheck(g_instVar))      GlobalVariableTemp(g_instVar);
    if(!GlobalVariableCheck(g_instVar+"_T")) GlobalVariableTemp(g_instVar+"_T");
-   GlobalVariableSet(g_instVar,g_token);
-   GlobalVariableSet(g_instVar+"_T",(double)(long)TimeLocal());
-   return true;
+   double owner=0.0,beat=0.0;
+   if(!GlobalVariableGet(g_instVar,owner)) return false;
+   if(GlobalVariableGet(g_instVar+"_T",beat) && owner!=0.0 && (double)(long)TimeLocal()-beat<20.0) return false;
+   GlobalVariableSet(g_instVar+"_T",(double)(long)TimeLocal());       // hora antes do dono: quem chega depois ja ve ativo
+   return GlobalVariableSetOnCondition(g_instVar,g_token,owner);      // so um grafico consegue
   }
 void Heartbeat() { GlobalVariableSet(g_instVar+"_T",(double)(long)TimeLocal()); }
 void ReleaseInstance()
@@ -78,12 +90,21 @@ int OnInit()
    g_sTrend.Init(_Symbol,InpTrendTimeframe,InpSwingLookback,InpInternalLookback);
    g_flagEntry=true; g_flagConf=true; g_flagTrend=true; g_flagMacro=InpUseMacroFilter;
    g_recovered=false; g_started=true;
+   g_basket.MarkFromFile();
    g_dash.Create();
    g_vis.Init();
    EventSetTimer(1);
    g_log.Event(LOG_BASIC,"INICIO",StringFormat("v%s perfil %s | conta %s %s%s | lote %.3f..%.2f passo de %.3f | contrato %.2f | alavancagem 1:%d",
                SSG_VERSION,EnumToString(InpTradingProfile),AccountInfoString(ACCOUNT_CURRENCY),g_sym.Hedging() ? "hedging" : "netting (modo entrada única)",
                g_sym.IsCent() ? " cent" : "",g_sym.VolMin(),g_sym.VolMax(),SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_STEP),g_sym.Contract(),(int)AccountInfoInteger(ACCOUNT_LEVERAGE)));
+   string noPreset="";
+   if(!PresetOk(noPreset))
+     {
+      g_view.gate=BLOCK_NO_PRESET;
+      g_view.decision=BlockToText(BLOCK_NO_PRESET)+": "+noPreset+".";
+      g_log.Alarm("BLOCK_NO_PRESET",BlockToText(BLOCK_NO_PRESET)+" ("+noPreset+"). O robô não abre operação; posições já abertas continuam protegidas");
+     }
+   else g_log.Event(LOG_BASIC,"PRESET",InpPresetId);
    if(CSignalEngine::Enabled(STRAT_IMPULSE))
      {
       if(!g_sym.Crypto())                  g_log.Event(LOG_BASIC,"AVISO","a estratégia Impulso não mostrou vantagem no ouro (docs/PARECER_RESPOSTA.md)");
@@ -183,6 +204,7 @@ int EntryGate(double &factor,string &why)
   {
    factor=1.0; why="";
    if(!InpEnableTrading) return BLOCK_DISABLED;
+   if(!PresetOk(why))    return BLOCK_NO_PRESET;
    if(g_basket.paused)   return BLOCK_PAUSED;
    if(g_basket.Degraded()) return BLOCK_RECOVERY;
    int c=g_exec.Environment(why);
@@ -233,7 +255,8 @@ void Execute(const SSignal &s)
    p.Reset();
    SSignal x=s;
    if(!g_sym.Hedging() && x.strategy==STRAT_GRID) x.strategy=STRAT_SCALP;    // netting: entrada unica
-   c=g_risk.BuildPlan(x,factor,p,why);
+   c=g_risk.FreshLockBlock(why);                       // outro grafico pode ter travado a conta enquanto este esperava
+   if(c==BLOCK_NONE) c=g_risk.BuildPlan(x,factor,p,why);
    if(c==BLOCK_NONE)
      {
       c=g_basket.OpenBasket(x,p);
@@ -335,7 +358,7 @@ void RunCommand(const int cmd)
       case CMD_CLOSE_SELL:  g_basket.CmdCloseDir(-1); g_view.decision="Encerrando vendas próprias."; break;
       case CMD_CLOSE_PROFIT:g_view.decision=IntegerToString(g_basket.CmdCloseProfit())+" posições lucrativas encerradas."; break;
       case CMD_EMERGENCY:   g_pending.active=false; g_risk.Emergency("acionada pelo painel"); g_basket.CmdCloseAll("EMERGENCY_STOP"); g_view.decision="PARADA DE EMERGÊNCIA. Use RESET LOCK para reativar."; break;
-      case CMD_RESET:       g_risk.ResetLocks(msg); g_view.decision=msg+"."; break;
+      case CMD_RESET:       if(g_recovered && !g_basket.WaitingOrder()) g_risk.ClearSend(); g_risk.ResetLocks(msg); g_view.decision=msg+"."; break;
      }
    if(cmd!=CMD_REFRESH && g_recovered) g_basket.RequestSave();
    g_dash.Update();
@@ -359,6 +382,8 @@ void OnTimer()
       double f=1.0;
       string w="";
       g_view.gate=EntryGate(f,w);
+      if(g_view.gate==BLOCK_NONE && g_risk.PendingOrder(w)) g_view.gate=BLOCK_ORDER_UNCERTAIN;
+      if(g_view.gate==BLOCK_NO_PRESET || g_view.gate==BLOCK_ORDER_UNCERTAIN) g_view.decision=BlockToText(g_view.gate)+": "+w+".";
       if(g_view.gate==BLOCK_NOT_CONNECTED || g_view.gate==BLOCK_TRADE_NOT_ALLOWED || g_view.gate==BLOCK_REAL_ACCOUNT) g_view.decision=BlockToText(g_view.gate)+".";
      }
    g_dash.Update();

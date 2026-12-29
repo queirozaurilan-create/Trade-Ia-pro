@@ -6,6 +6,7 @@
 #include "Defines.mqh"
 
 input group "01 - CONFIGURAÇÕES GERAIS"
+input string                 InpPresetId             = "";               // Preset carregado (vem do arquivo .set; vazio = não abre operação)
 input bool                   InpEnableTrading        = true;             // Permitir novas entradas
 input bool                   InpAllowRealAccount     = false;            // Autorizar conta REAL
 input long                   InpMagicNumber          = 260100;           // Magic Number base (usa base..base+9)
@@ -265,6 +266,8 @@ input int                    InpDashboardY           = 24;               // Posi
 input double                 InpDashboardScale       = 1.0;              // Escala (0.6 a 2.0)
 input bool                   InpShowStructure        = true;             // Mostrar BOS/CHoCH
 input bool                   InpShowSMCZones         = true;             // Mostrar FVG e Order Blocks
+input bool                   InpCleanZones           = true;             // Zonas limpas: só contorno, as mais próximas do preço
+input int                    InpMaxZonesPerType      = 2;                // Zonas limpas: máximo de FVG e de Order Blocks
 input bool                   InpShowInvalidZones     = false;            // Mostrar zonas invalidadas
 input bool                   InpShowSweeps           = true;             // Mostrar varreduras
 input bool                   InpShowSupportRes       = true;             // Mostrar suportes e resistências
@@ -275,6 +278,8 @@ input color                  InpColorBull            = C'34,197,94';     // Cor 
 input color                  InpColorBear            = C'239,68,68';     // Cor vendedora
 input color                  InpColorFVG             = C'30,64,110';     // Cor do FVG
 input color                  InpColorOB              = C'92,64,20';      // Cor do Order Block
+input color                  InpColorFVGLine         = C'59,130,246';    // Zonas limpas: contorno do FVG
+input color                  InpColorOBLine          = C'217,119,6';     // Zonas limpas: contorno do Order Block
 input color                  InpColorNeutral         = C'100,116,139';   // Cor neutra
 input bool                   InpEnableCSVLogs        = true;             // Exportar CSV
 input ENUM_SSG_LOG_LEVEL     InpLogLevel             = LOG_DETAILED;     // Nível de log
@@ -327,6 +332,7 @@ bool ValidateInputs(string &err)
   {
    err="";
    if(InpMagicNumber<=0)                                   err="MagicNumber deve ser positivo";
+   else if(InpTakeProfitMode==TP_MONEY)                    err="TakeProfitMode: alvo por valor financeiro não está implementado; escolha outro";
    else if(InpSwingLookback<2 || InpSwingLookback>20)      err="SwingLookback deve estar entre 2 e 20";
    else if(InpInternalLookback<1 || InpInternalLookback>InpSwingLookback) err="InternalLookback deve estar entre 1 e SwingLookback";
    else if(InpGridLotDecay<=0.0 || InpGridLotDecay>1.0)    err="GridLotDecay deve estar entre 0 e 1 (martingale proibido)";
@@ -349,6 +355,7 @@ bool ValidateInputs(string &err)
    else if(InpScoreForce<1 || InpScoreForce>12)            err="Pontuação: a força mínima deve estar entre 1 e 12";
    else if(InpScoreMaxSpreadATR<0.0)                       err="Pontuação: o spread máximo não pode ser negativo";
    else if(InpScoreStopBufferATR<0.0 || InpScoreMinStopATR<0.1 || InpScoreMaxStopATR<InpScoreMinStopATR) err="Pontuação: stop máximo deve ser maior ou igual ao mínimo (0.1 ATR ou mais)";
+   else if(InpMaxZonesPerType<1 || InpMaxZonesPerType>10)  err="MaxZonesPerType deve estar entre 1 e 10";
    else if(InpDashboardScale<0.6 || InpDashboardScale>2.0) err="DashboardScale deve estar entre 0.6 e 2.0";
    double w=InpWeightAlignment+InpWeightStructure+InpWeightFVG+InpWeightOrderBlock+InpWeightSweep+InpWeightCandle+InpWeightRegime+InpWeightVolume+InpWeightPremium;
    if(err=="" && w<=0.0) err="A soma dos pesos do score deve ser positiva";

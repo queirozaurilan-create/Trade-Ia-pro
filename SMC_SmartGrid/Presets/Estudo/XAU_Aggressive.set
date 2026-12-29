@@ -1,6 +1,7 @@
-; SMC SMART GRID SNIPER V1.44 - XAU_Aggressive
+; SMC SMART GRID SNIPER V1.45 - XAU_Aggressive
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
+InpPresetId=XAU_Aggressive
 InpEnableTrading=true
 InpAllowRealAccount=false
 InpMagicNumber=260100
@@ -229,6 +230,8 @@ InpDashboardY=24
 InpDashboardScale=1.0
 InpShowStructure=true
 InpShowSMCZones=true
+InpCleanZones=true
+InpMaxZonesPerType=2
 InpShowInvalidZones=false
 InpShowSweeps=true
 InpShowSupportRes=true

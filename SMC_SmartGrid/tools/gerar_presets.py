@@ -74,7 +74,7 @@ P['TrendFollowing'] = ({**H1, **custom(70, .5, 1, 1.5, 2, 4, 8, 1, 6, 3, 30), **
 # Unica regra que passou nos dados intocados (docs/PARECER_RESPOSTA.md). O teto de drawdown e 15% porque 10% e normal neste estilo.
 P['Impulso_H4'] = ({**custom(70, .5, .5, 1.5, 2, 4, 15, 1, 6, 3, 0), **ONLY(InpEnableImpulse='true'), 'InpStrategyMode': 6, 'InpEntryTimeframe': 16388, 'InpRefineTimeframe': 15, 'InpConfirmTimeframe': 16388,
                     'InpTrendTimeframe': 16388, 'InpMacroTimeframe': 16408, 'InpLossCooldownMinutes': 0, 'InpMaxConsecutiveLosses': 0, 'InpEnablePyramid': 'false',
-                    'InpShowStructure': 'false', 'InpShowSMCZones': 'false', 'InpShowSweeps': 'false', 'InpShowSupportRes': 'false'}, dict(InpLowLiquidityVolume=0), None)  # desenhos SMC nao sao usados pela regra
+                    'InpShowStructure': 'false', 'InpShowSweeps': 'false', 'InpShowSupportRes': 'false'}, dict(InpLowLiquidityVolume=0), None)  # desenhos SMC nao sao usados pela regra; as zonas limpas ficam so como referencia visual
 _h4 = {k: v for k, v in P['Impulso_H4'][0].items() if k != 'InpEnableImpulse'}
 P['Pontuacao_H4'] = ({**_h4, **ONLY(InpEnableScore='true'), 'InpStrategyMode': 7, 'InpEnableSessionFilter': 'false'}, dict(InpLowLiquidityVolume=0), dict(InpCloseBeforeWeekend='false'))
 P['Pontuacao_Original_H4'] = ({**P['Pontuacao_H4'][0], 'InpScoreForce': 6, 'InpScoreReentry': 'false'}, P['Pontuacao_H4'][1], P['Pontuacao_H4'][2])
@@ -89,15 +89,15 @@ for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
     for n, (common, b, x) in P.items():
         if (x if a == 'XAU' else b) is None or (a == 'ETH' and not n.startswith(('Pontuacao', 'Recuo', 'Impulso_H1'))): continue
         nota = NOTA.get(n, 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.')
-        o = {**base, **common, **(x if a == 'XAU' else b)}
+        o = {**base, **common, **(x if a == 'XAU' else b), 'InpPresetId': f'{a}_{n}'}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; SMC SMART GRID SNIPER V1.44 - {a}_{n}', f'; {nota}',
+        out = [f'; SMC SMART GRID SNIPER V1.45 - {a}_{n}', f'; {nota}',
                f'; Use somente em {a}USD. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')
         if n in ('Pontuacao_H4', 'Impulso_H1'):      # mesma regra com metade do risco: a soma dos graficos fica abaixo da trava de 15% (docs/V141_CORRECOES.md)
-            m = [l.replace('InpRiskPercent=0.5', 'InpRiskPercent=0.25').replace('InpBasketRiskPercent=0.5', 'InpBasketRiskPercent=0.25') for l in out]; m[0] += '_R025'
-            assert sum(x != y for x, y in zip(m, out)) == 3; (R / 'Presets/Risco_025').mkdir(exist_ok=True); (R / 'Presets/Risco_025' / f'{a}_{n}_R025.set').write_bytes(('\r\n'.join(m) + '\r\n').encode('ascii'))
+            m = [l.replace('InpRiskPercent=0.5', 'InpRiskPercent=0.25').replace('InpBasketRiskPercent=0.5', 'InpBasketRiskPercent=0.25') for l in out]; m[0] += '_R025'; m = [l + '_R025' if l.startswith('InpPresetId=') else l for l in m]
+            assert sum(x != y for x, y in zip(m, out)) == 4; (R / 'Presets/Risco_025').mkdir(exist_ok=True); (R / 'Presets/Risco_025' / f'{a}_{n}_R025.set').write_bytes(('\r\n'.join(m) + '\r\n').encode('ascii'))
         (R / 'Presets' / ('' if n in RAIZ else 'Estudo') / f'{a}_{n}.set').write_bytes(('\r\n'.join(out) + '\r\n').encode('ascii'))
 # --- documentacao de parametros
 prof = 'InpMinimumEntryScore InpMaxGridPositions InpRiskPercent InpBasketRiskPercent InpMaxOpenRiskPercent InpMaxDailyLossPercent InpMaxWeeklyLossPercent InpMaxDrawdownPercent InpMaxTradesPerDay InpMaxTradesPerSession InpCooldownMinutes'.split()
@@ -117,13 +117,13 @@ for g, t, k, v, c in inputs:
     d.append(f'| `{k}`{"†" if k in prof else ""} | {c.replace("|", "/")} | {dv} | {op} |')
 (R / 'docs/PARAMETROS.md').write_text('\n'.join(d) + '\n', 'utf-8')
 txt = dict(re.findall(r'case (BLOCK_\w+):\s*return "([^"]+)"', dfn[dfn.index('string BlockToText'):]))
-HOW = {'BLOCK_REAL_ACCOUNT': 'Só libere `InpAllowRealAccount` depois do teste em demo.', 'BLOCK_TRADE_NOT_ALLOWED': 'Ligue o botão Algo Trading e a permissão do robô (F7).',
+HOW = {'BLOCK_NO_PRESET': 'Aperte F7, clique em Carregar e escolha o preset do ativo. Presets antigos não servem na V1.45.', 'BLOCK_REAL_ACCOUNT': 'Só libere `InpAllowRealAccount` depois do teste em demo.', 'BLOCK_TRADE_NOT_ALLOWED': 'Ligue o botão Algo Trading e a permissão do robô (F7).',
  'BLOCK_DATA_UNAVAILABLE': 'Aguarde o download; se persistir, abra os gráficos M1, M5, M15, H1 e H4 do ativo.', 'BLOCK_RECOVERY': 'O arquivo de estado se perdeu com posição aberta: a cesta é gerenciada até fechar, sem novas entradas.',
  'BLOCK_EMERGENCY': 'RESET LOCK no painel (dois cliques).', 'BLOCK_DRAWDOWN': 'Exige RESET LOCK. Entenda a causa antes.', 'BLOCK_DAILY_LOSS': 'Libera sozinho na virada do dia do servidor.', 'BLOCK_WEEKLY_LOSS': 'Libera sozinho na virada da semana.',
  'BLOCK_CONSECUTIVE_LOSSES': 'Libera após `InpLossPauseMinutes`.', 'BLOCK_NEWS_UNAVAILABLE': 'Calendário do MT5 fora do ar: verifique a conexão ou mude `InpNewsUnavailablePolicy`.',
  'BLOCK_HIGH_SPREAD': 'Spread acima da fração permitida do ATR ou do stop. Em M1 é comum.', 'BLOCK_COST_TOO_HIGH': 'Spread + comissão + slippage passam de `InpMaxCostPercent` do stop.',
  'BLOCK_MIN_LOT_RISK': 'O lote mínimo arriscaria mais que o permitido. O registro mostra o patrimônio necessário. O robô não aumenta o risco.', 'BLOCK_MIN_LOT': '', 'BLOCK_FOREIGN_POSITION': 'Conta netting com posição que não é do robô: use conta hedging ou outra conta.',
- 'BLOCK_ORDER_UNCERTAIN': 'A corretora não confirmou a ordem. O robô procura antes de tentar de novo.', 'BLOCK_LOW_SCORE': 'O registro mostra a nota de cada componente.', 'BLOCK_NO_SETUP': 'Situação normal na maior parte do tempo.'}
+ 'BLOCK_ORDER_UNCERTAIN': 'Uma ordem, deste ou de outro gráfico, está sem confirmação da corretora. Ninguém abre nova até conferir. Se o gráfico dela foi fechado, abra-o de novo ou confira as posições e use RESET LOCK.', 'BLOCK_LOW_SCORE': 'O registro mostra a nota de cada componente.', 'BLOCK_NO_SETUP': 'Situação normal na maior parte do tempo.'}
 b = ['# Códigos de bloqueio', '', 'Cada recusa grava um código em `Files/SSG/*_decisoes.csv`; a aba STATS mostra os mais frequentes.', '', '| Código | Significado | O que fazer |', '|---|---|---|']
 for k in re.findall(r'^\s*(BLOCK_\w+),?$', dfn, re.M):
     if k in txt: b.append(f'| `{k}` | {txt[k]} | {HOW.get(k, "")} |')

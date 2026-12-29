@@ -49,5 +49,6 @@ Cada recusa grava um código em `Files/SSG/*_decisoes.csv`; a aba STATS mostra o
 | `BLOCK_DUPLICATE_ORDER` | Ordem duplicada evitada |  |
 | `BLOCK_FOREIGN_POSITION` | Posição de terceiros (conta netting) | Conta netting com posição que não é do robô: use conta hedging ou outra conta. |
 | `BLOCK_ORDER_REJECTED` | Ordem recusada pela corretora |  |
-| `BLOCK_ORDER_UNCERTAIN` | Confirmando ordem enviada | A corretora não confirmou a ordem. O robô procura antes de tentar de novo. |
+| `BLOCK_ORDER_UNCERTAIN` | Confirmando ordem enviada | Uma ordem, deste ou de outro gráfico, está sem confirmação da corretora. Ninguém abre nova até conferir. Se o gráfico dela foi fechado, abra-o de novo ou confira as posições e use RESET LOCK. |
 | `BLOCK_REFINE_EXPIRED` | Refinamento M1 não confirmou |  |
+| `BLOCK_NO_PRESET` | Sem preset deste ativo: carregue o arquivo .set | Aperte F7, clique em Carregar e escolha o preset do ativo. Presets antigos não servem na V1.45. |
