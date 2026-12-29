@@ -1,0 +1,45 @@
+BTC e ETH juntos, R por ano somando os dois ativos
+
+2023-nov/26
+                                   n      R     PF   R_ano  dif_R_ano     ic0     ic1                    leitura
+estrategia   variante                                                                                           
+Impulso_H1   base               1316  0.057  1.114  20.029      0.000   0.000   0.000                          -
+             sem_filtro_H4      1975  0.031  1.058  16.037     -3.992 -26.948  20.250          sem efeito medido
+             corpo_0_6          2304  0.021  1.040  12.908     -7.121 -34.789  23.394          sem efeito medido
+             corpo_1_8           631  0.138  1.283  23.084      3.055 -18.354  24.133          sem efeito medido
+             trailing_2         1648  0.004  1.007   1.607    -18.422 -37.853   0.217          sem efeito medido
+             trailing_5          993  0.071  1.101  18.822     -1.207 -27.494  25.621          sem efeito medido
+             sem_filtro_spread  1391  0.053  1.105  19.719     -0.310  -7.239   6.678          sem efeito medido
+             sem_filtro_sessao  1316  0.057  1.114  20.029      0.000   0.000   0.000  IDENTICA: a peca nao atua
+             sem_limite_dia     1316  0.057  1.114  20.029      0.000   0.000   0.000  IDENTICA: a peca nao atua
+             sem_SMC            1316  0.057  1.114  20.029      0.000   0.000   0.000  IDENTICA: a peca nao atua
+Pontuacao_H4 base                662  0.093  1.184  16.349      0.000   0.000   0.000                          -
+             nota_9             1458  0.046  1.076  17.691      1.342 -26.871  28.712          sem efeito medido
+             nota_6             1819  0.027  1.039  12.930     -3.419 -37.778  33.847          sem efeito medido
+             sem_reentrada       523  0.043  1.077   6.003    -10.346 -19.612  -1.899              mudanca piora
+             alvo_1              755  0.010  1.019   1.979    -14.370 -26.714  -2.103              mudanca piora
+             sem_filtro_spread   679  0.103  1.205  18.598      2.249  -1.367   7.203          sem efeito medido
+             sem_limite_dia      662  0.093  1.184  16.349      0.000   0.000   0.000  IDENTICA: a peca nao atua
+             sem_SMC             662  0.093  1.184  16.349      0.000   0.000   0.000  IDENTICA: a peca nao atua
+
+2018-22
+                                   n      R     PF   R_ano  dif_R_ano     ic0     ic1                    leitura
+estrategia   variante                                                                                           
+Impulso_H1   base                985 -0.020  0.956  -4.105      0.000   0.000   0.000                          -
+             sem_filtro_H4      1496  0.019  1.033   5.891      9.996  -7.710  29.102          sem efeito medido
+             corpo_0_6          1785  0.011  1.019   4.225      8.329 -10.387  27.443          sem efeito medido
+             corpo_1_8           427  0.150  1.322  13.225     17.330   4.724  29.878          sem efeito medido
+             trailing_2         1232 -0.073  0.807 -18.601    -14.496 -28.386  -1.382          sem efeito medido
+             trailing_5          742 -0.014  0.973  -2.071      2.033 -12.253  16.773          sem efeito medido
+             sem_filtro_spread  1681 -0.028  0.945  -9.800     -5.695 -23.428  12.489          sem efeito medido
+             sem_filtro_sessao   985 -0.020  0.956  -4.105      0.000   0.000   0.000  IDENTICA: a peca nao atua
+             sem_limite_dia      985 -0.020  0.956  -4.105      0.000   0.000   0.000  IDENTICA: a peca nao atua
+             sem_SMC             985 -0.020  0.956  -4.105      0.000   0.000   0.000  IDENTICA: a peca nao atua
+Pontuacao_H4 base                547 -0.076  0.865  -8.630      0.000   0.000   0.000                          -
+             nota_9              985 -0.042  0.927  -8.507      0.123 -14.697  15.895          sem efeito medido
+             nota_6             1273 -0.031  0.945  -8.260      0.370 -19.667  19.697          sem efeito medido
+             sem_reentrada       447 -0.168  0.730 -15.493     -6.863 -12.064  -1.922              mudanca piora
+             alvo_1              591 -0.082  0.844 -10.028     -1.398  -9.233   6.180              mudanca piora
+             sem_filtro_spread   955 -0.061  0.895 -11.966     -3.336 -13.588   7.547          sem efeito medido
+             sem_limite_dia      547 -0.076  0.865  -8.630      0.000   0.000   0.000  IDENTICA: a peca nao atua
+             sem_SMC             547 -0.076  0.865  -8.630      0.000   0.000   0.000  IDENTICA: a peca nao atua
