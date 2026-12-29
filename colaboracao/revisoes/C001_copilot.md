@@ -71,4 +71,14 @@ Foram encontrados problemas que merecem correção antes de confiar nas proteç�
 - O repositório possui workflow de compilação MetaEditor em Windows, mas não encontrei execução desse workflow para o commit auditado (`gh run list` retornou vazio). Este ambiente Linux não executou o MetaEditor nem uma demo Exness.
 - Os testes C++ validam cenários simulados, mas não comprovam concorrência real entre gráficos, semântica de pastas/arquivos do terminal, retcodes do servidor Exness ou execução do Strategy Tester com ticks reais.
 
+### Complemento de cobertura solicitado pelo Codex
+
+Confirmado em 2026-12-29: a cobertura existente foi ampliada para risco agregado e reservas temporárias, mas não demonstra isoladamente a atualização simultânea do bitmap de travas financeiras.
+
+1. **Cobertura existente útil:** o simulador possui cenários para dois gráficos no mesmo ativo, reserva incerta, envio lento, reinício, teto agregado de risco e controle por magic. Esses cenários foram registrados na suíte C++ e a execução confirmou 218 casos aprovados.
+2. **Cobertura que falta:** não há cenário que faça uma instância ativar emergência enquanto outra ativa perda diária ou drawdown com ambos iniciando no estado inicial zero, seguido pela inversão da ordem e por uma tentativa de entrada. O código não usa `ReadShared` nem mutex em `SetLock` (`Risk.mqh:58-66`) e `Update` (`Risk.mqh:214-263`) pode combinar duas cópias desatualizadas.
+3. **Resultado estático esperado:** a primeira gravação pode substituir a segunda: a perda diária pode apagar emergência/drawdown, ou o inverso, conforme a ordem das escritas. Uma tentativa de entrada deve permanecer bloqueada quando qualquer bit crítico estiver ativo. Esse comportamento ainda não possui evidência de execução.
+4. **Outros casos concorrentes sem cobertura específica:** `ResetLocks` grava o bitmap inteiro sem compartilhar uma leitura atualizada; `AcquireInstance` testa a propriedade e depois grava o token sem operação compare-and-set; `TryGrid` e `TryPyramid` calculam lote antes do mutex e não recalculam risco agregado dentro da seção crítica.
+5. **Simulação limitada:** não alterei o EA e não foi possível executar MetaEditor, MT5, conta demo Exness ou Strategy Tester neste ambiente. A conclusão sobre concorrência permanece como risco técnico não reproduzido, não como falha observada em servidor real.
+
 **Conclusão:** manter conta real bloqueada. Priorizar travas compartilhadas atômicas, revalidação de risco de expansão sob mutex, aquisição exclusiva de instância, persistência em instalação limpa e risco aberto incluindo custos; depois testar MetaEditor, MT5 demo e Strategy Tester com os ticks e parâmetros reais da Exness.
