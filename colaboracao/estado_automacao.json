@@ -181,7 +181,7 @@
       "situacao": "encerrada com acordo"
     },
     "T025": {
-      "commit": "V1.50",
+      "commit": "c71d98d",
       "rodadas": 3,
       "situacao": "corrigida na V1.50, não instalada; última conferência do Codex e do Copilot"
     },
