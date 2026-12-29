@@ -2,6 +2,7 @@
   "branches_vigiados": [
     "codex/auditoria",
     "meta/pesquisa",
+    "grok/inteligencia-mercado",
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
