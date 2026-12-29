@@ -5,8 +5,8 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "131ff0a",
-    "meta/pesquisa": "879db14"
+    "codex/auditoria": "beae762",
+    "meta/pesquisa": "3408bcd"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -40,6 +40,11 @@
       "commit": "0e49629",
       "rodadas": 3,
       "situacao": "encerrada, item 4 da Meta AI respondido; aguardando decisão do dono em decisoes/T004.md"
+    },
+    "T005": {
+      "commit": "0e49629",
+      "rodadas": 1,
+      "situacao": "diagnóstico do Claude publicado; meta de 10 a 15 por dia reprovada; aguardando Meta AI e Codex"
     }
   },
   "versao_atual": {
