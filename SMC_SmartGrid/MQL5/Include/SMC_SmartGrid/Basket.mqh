@@ -455,7 +455,7 @@ private:
    int               TimeLimit() const
      {
       if(m.mode==BASKET_GRID)      return InpGridMaximumDuration;
-      if(!InpEnableTimeStop || m.strategy==STRAT_IMPULSE) return 0;
+      if(!InpEnableTimeStop || SelfManaged(m.strategy)) return 0;
       if(m.strategy==STRAT_TREND)  return InpTimeStopTrend;
       if(m.strategy==STRAT_SCALP)  return InpTimeStopScalping;
       return InpTimeStopIntraday;
@@ -472,7 +472,7 @@ private:
       int mins=(int)(((long)TimeCurrent()-(long)m.openTime)/60);
       int tl=TimeLimit();
       if(tl>0 && mins>=tl) { BeginClose("TIME_STOP"); return true; }
-      if(g_sym.Asset()!=ASSET_BTC && InpCloseBeforeWeekend)
+      if(!g_sym.Crypto() && InpCloseBeforeWeekend)
         {
          int w=g_time.MinutesToWeekend(TimeCurrent());
          if(w>=0 && w<=InpWeekendCloseMinutes) { BeginClose("FIM_DE_SEMANA"); return true; }
@@ -481,7 +481,7 @@ private:
      }
    bool              ExitByBar(const bool newEntry,const bool newConf)
      {
-      if(m.strategy==STRAT_IMPULSE) return false;      // sai apenas pelo stop, trailing ou travas de risco
+      if(SelfManaged(m.strategy)) return false;        // sai apenas pelo stop, alvo/trailing proprio ou travas de risco
       SStructEvent e;
       e.Reset();
       //--- grid e tendencia respeitam a estrutura maior; scalp, a operacional
@@ -498,7 +498,7 @@ private:
      }
    void              Partials(const double move,const double r)
      {
-      if(!InpEnablePartialClose || m.mode==BASKET_GRID || m.strategy==STRAT_IMPULSE || m.partial>=2) return;
+      if(!InpEnablePartialClose || m.mode==BASKET_GRID || SelfManaged(m.strategy) || m.partial>=2) return;
       double trig=(m.partial==0 ? InpPartialCloseR : InpPartial2R)*r;
       if(move<trig) return;
       //--- a 2a parcial e % do volume inicial: converte para % do restante
@@ -531,7 +531,7 @@ private:
      }
    void              BreakEven(const double move,const double r)
      {
-      if(m.be || m.strategy==STRAT_IMPULSE) return;
+      if(m.be || SelfManaged(m.strategy)) return;
       bool on=(m.mode==BASKET_GRID ? InpEnableGridBreakEven : InpEnableBreakEven);
       if(!on) return;
       double target=(m.tp>0.0 ? MathAbs(m.tp-sn.avg) : 2.0*r);
@@ -587,7 +587,7 @@ private:
          if(m.atr>0.0 && MoveStop(sn.avg+(m.peakMove-InpImpulseTrailATR*m.atr)*m.dir,false)) m.trail=true;
          return;
         }
-      if(!InpEnableTrailing) return;
+      if(m.strategy==STRAT_SCORE || !InpEnableTrailing) return;      // Pontuação: stop e alvo fixos
       if(InpTrailIndividually && sn.count>1)
         {
          if(TimeCurrent()-m_lastModify<2) return;
@@ -654,7 +654,7 @@ private:
       e.Reset();
       g_sConf.LastBreak(-m.dir,true,e);
       if(e.dir==-m.dir && e.time>=m.openTime) { why="estrutura rompeu contra a cesta"; return BLOCK_STRUCTURE_INVALID; }
-      if(InpEnableRollover && g_sym.Asset()!=ASSET_BTC && g_time.NearRollover(TimeCurrent(),InpRolloverBefore,InpRolloverAfter)) return BLOCK_ROLLOVER;
+      if(InpEnableRollover && !g_sym.Crypto() && g_time.NearRollover(TimeCurrent(),InpRolloverBefore,InpRolloverAfter)) return BLOCK_ROLLOVER;
       int cnt=0; double lots=0.0;
       g_risk.OwnTotals(cnt,lots);
       if(cnt>=InpMaxPositions) return BLOCK_MAX_POSITIONS;
@@ -911,7 +911,7 @@ public:
       if(PositionSelectByTicket(sn.tickets[0]))
         {
          m.strategy=(int)(PositionGetInteger(POSITION_MAGIC)-InpMagicNumber);
-         if(m.strategy<STRAT_SCALP || m.strategy>STRAT_IMPULSE) m.strategy=STRAT_SCALP;
+         if(m.strategy<STRAT_SCALP || m.strategy>STRAT_SCORE) m.strategy=STRAT_SCALP;
          m.openTime=(datetime)PositionGetInteger(POSITION_TIME);
          m.tp=PositionGetDouble(POSITION_TP);
          string f[];

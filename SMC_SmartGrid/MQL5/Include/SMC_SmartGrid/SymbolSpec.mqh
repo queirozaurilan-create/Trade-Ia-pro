@@ -27,6 +27,7 @@ public:
       string u=sym;
       StringToUpper(u);
       if(StringFind(u,"BTCUSD")>=0) return ASSET_BTC;
+      if(StringFind(u,"ETHUSD")>=0) return ASSET_ETH;
       if(StringFind(u,"XAUUSD")>=0 || StringFind(u,"GOLD")==0) return ASSET_XAU;
       return ASSET_OTHER;
      }
@@ -68,6 +69,7 @@ public:
      }
    string            Name() const        { return m_sym; }
    int               Asset() const       { return m_asset; }
+   bool              Crypto() const { return (m_asset==ASSET_BTC || m_asset==ASSET_ETH); }   // negociado 24x7
    double            Point() const       { return m_point; }
    int               Digits() const      { return m_digits; }
    double            VolMin() const      { return m_volMin; }

@@ -10,7 +10,7 @@
 //+------------------------------------------------------------------+
 #ifndef SSG_SIGNALS_MQH
 #define SSG_SIGNALS_MQH
-#include "News.mqh"
+#include "Score.mqh"
 
 #define CK_NA    0
 #define CK_REQ   1
@@ -231,7 +231,7 @@ public:
       if(InpUseMacroFilter && g_regime.macroDir==-dir) return BLOCK_NO_TREND;
       int r=g_regime.Current(),rd=g_regime.RegimeDir();
       if(r==REGIME_UNKNOWN) return BLOCK_DATA_UNAVAILABLE;
-      if(strat==STRAT_IMPULSE) return BLOCK_NONE;              // o proprio deslocamento e o filtro
+      if(SelfManaged(strat)) return BLOCK_NONE;                // a propria regra e o filtro
       if(r==REGIME_LOW_VOL && strat!=STRAT_BREAKOUT) return BLOCK_LOW_VOLATILITY;
       if(r==REGIME_HIGH_VOL && strat!=STRAT_SCALP && strat!=STRAT_REVERSAL) return BLOCK_HIGH_VOLATILITY;
       if(rd!=0 && rd!=dir && !(strat==STRAT_SCALP && InpAllowCounterTrend)) return BLOCK_NO_TREND;
@@ -253,6 +253,7 @@ public:
          case STRAT_BREAKOUT: return InpEnableBreakout;
          case STRAT_REVERSAL: return InpEnableReversal;
          case STRAT_IMPULSE:  return InpEnableImpulse;
+         case STRAT_SCORE:    return InpEnableScore;
         }
       return false;
      }
@@ -407,6 +408,21 @@ private:
       s.note=StringFormat("deslocamento de %.1f ATR",body/atr);
       return true;
      }
+   //--- pontuacao tecnica: forca minima no candle fechado; reentrada opcional
+   bool              SetupScore(const int dir,SSignal &s) const
+     {
+      double atr=g_sEntry.Atr();
+      if(!g_score.Update() || atr<=0.0) { s.note="aguardando histórico da pontuação"; return false; }
+      int p=g_score.Now()*dir;
+      s.score=100.0*MathMax(0,p)/12.0;
+      s.note=StringFormat("nota %+d de 12, mínimo %d",g_score.Now(),InpScoreForce);
+      if(p<InpScoreForce) return false;
+      if(!InpScoreReentry && g_score.Previous()*dir>=InpScoreForce) { s.note+=", sem transição nova"; return false; }
+      //--- refPrice-sl so ordena o sinal; o stop final e recalculado na entrada (FinalStop)
+      s.sl=MathMin((g_score.Stop20(dir)-InpScoreStopBufferATR*atr*dir)*dir,(s.refPrice-InpScoreMinStopATR*atr*dir)*dir)*dir;
+      s.tpHint=g_score.Level50(dir);
+      return true;
+     }
    void              UseZone(const SZone &z,SSignal &s) { s.zoneTime=z.time; s.zoneTop=z.top; s.zoneBottom=z.bottom; }
 
 public:
@@ -446,7 +462,7 @@ public:
       SSignal blocked;
       blocked.Reset();
       double watch=-1.0;
-      for(int st=STRAT_SCALP;st<=STRAT_IMPULSE;st++)
+      for(int st=STRAT_SCALP;st<=STRAT_SCORE;st++)
         {
          if(!Enabled(st)) continue;
          for(int dir=1;dir>=-1;dir-=2)
@@ -472,11 +488,12 @@ public:
                if(st==STRAT_BREAKOUT) setup=SetupBreakout(dir,s);
                if(st==STRAT_REVERSAL) setup=SetupReversal(dir,s);
                if(st==STRAT_IMPULSE)  setup=SetupImpulse(dir,s);
+               if(st==STRAT_SCORE)    setup=SetupScore(dir,s);
               }
             int code=BLOCK_NONE,rank=0;
             if(allow!=BLOCK_NONE)            { code=allow;            rank=1; }
             else if(!setup)                  { code=BLOCK_NO_SETUP;   rank=2; }
-            else if(st!=STRAT_IMPULSE && s.score<g_prof.minScore) { code=BLOCK_LOW_SCORE;  rank=4; s.note+=StringFormat(" (score %.0f < %.0f)",s.score,g_prof.minScore); }
+            else if(!SelfManaged(st) && s.score<g_prof.minScore) { code=BLOCK_LOW_SCORE;  rank=4; s.note+=StringFormat(" (score %.0f < %.0f)",s.score,g_prof.minScore); }
             else if((s.refPrice-s.sl)*dir<=0.0) { code=BLOCK_STRUCTURE_INVALID; rank=5; }
             else if(ZoneBanned(s))           { code=BLOCK_ZONE_USED;  rank=5; }
             if(code!=BLOCK_NONE)
@@ -498,7 +515,7 @@ public:
      }
    int               Priority(const int st) const
      {
-      if(st==STRAT_IMPULSE) return 0;
+      if(SelfManaged(st)) return 0;
       int r=g_regime.Current();
       if(r==REGIME_RANGE)
         {

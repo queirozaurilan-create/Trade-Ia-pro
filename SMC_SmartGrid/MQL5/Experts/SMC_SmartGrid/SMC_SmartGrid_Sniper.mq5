@@ -1,12 +1,12 @@
 ﻿//+------------------------------------------------------------------+
 //| SMC_SmartGrid_Sniper.mq5                                         |
-//| SMC SMART GRID SNIPER EA - V1.10                                 |
+//| SMC SMART GRID SNIPER EA - V1.20                                 |
 //|                                                                  |
 //| Sem DLL, sem WebRequest, sem licenca, sem prazo de expiracao.    |
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.10"
+#property version   "1.20"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -65,7 +65,7 @@ int OnInit()
    g_pending.active=false; g_pending.bars=0; g_pending.sig.Reset();
    if(!g_sym.Init(_Symbol)) { Print("SSG: especificações do símbolo indisponíveis"); return INIT_FAILED; }
    if(g_sym.Asset()==ASSET_OTHER && !InpAllowOtherSymbols)
-     { Print("SSG: ",_Symbol," não é BTCUSD nem XAUUSD; habilite InpAllowOtherSymbols para usar mesmo assim"); return INIT_FAILED; }
+     { Print("SSG: ",_Symbol," não é BTCUSD, ETHUSD nem XAUUSD; habilite InpAllowOtherSymbols para usar mesmo assim"); return INIT_FAILED; }
    if(!AcquireInstance())
      { Alert("SSG: já existe uma instância ativa em ",_Symbol," com o magic ",InpMagicNumber); g_instVar=""; return INIT_FAILED; }
    g_time.Refresh();
@@ -86,9 +86,11 @@ int OnInit()
                g_sym.IsCent() ? " cent" : "",g_sym.VolMin(),g_sym.VolMax(),SymbolInfoDouble(_Symbol,SYMBOL_VOLUME_STEP),g_sym.Contract(),(int)AccountInfoInteger(ACCOUNT_LEVERAGE)));
    if(CSignalEngine::Enabled(STRAT_IMPULSE))
      {
-      if(g_sym.Asset()!=ASSET_BTC)         g_log.Event(LOG_BASIC,"AVISO","a estratégia Impulso não mostrou vantagem no ouro (docs/PARECER_RESPOSTA.md)");
+      if(!g_sym.Crypto())                  g_log.Event(LOG_BASIC,"AVISO","a estratégia Impulso não mostrou vantagem no ouro (docs/PARECER_RESPOSTA.md)");
       if(InpEntryTimeframe!=PERIOD_H4)     g_log.Event(LOG_BASIC,"AVISO","a estratégia Impulso foi validada em H4; timeframe atual "+EnumToString(InpEntryTimeframe));
      }
+   if(CSignalEngine::Enabled(STRAT_SCORE) && InpEntryTimeframe!=PERIOD_H4)
+      g_log.Event(LOG_BASIC,"AVISO","a Pontuação perdeu dinheiro de M1 a H1 nos testes; use H4 (docs/PONTUACAO_RESULTADO.md)");
    return INIT_SUCCEEDED;
   }
 
@@ -143,7 +145,7 @@ bool UpdateAnalysis(bool &newEntry,bool &newConf,bool &newRefine)
 int SessionGate(string &why)
   {
    datetime now=TimeCurrent();
-   if(g_sym.Asset()==ASSET_BTC)
+   if(g_sym.Crypto())
      {
       if(!InpEnableWeekendTrading && g_time.IsWeekendUTC(now)) return BLOCK_WEEKEND;
       if(!InpEnableSessionFilter) return BLOCK_NONE;
@@ -258,7 +260,7 @@ void EvaluateEntry()
      }
    if(!s.valid)            { Decide(s,gate!=BLOCK_NONE ? gate : s.block,gate!=BLOCK_NONE ? why : s.note,0.0,0.0); return; }
    if(gate!=BLOCK_NONE)    { Decide(s,gate,why,0.0,0.0); return; }
-   if(InpUseRefinement && s.strategy!=STRAT_IMPULSE && PeriodSeconds(InpRefineTimeframe)<PeriodSeconds(InpEntryTimeframe))
+   if(InpUseRefinement && !SelfManaged(s.strategy) && PeriodSeconds(InpRefineTimeframe)<PeriodSeconds(InpEntryTimeframe))
      {
       g_pending.active=true; g_pending.bars=0; g_pending.sig=s;
       g_view.score=s.score; g_view.strategy=s.strategy; g_view.dir=s.dir;

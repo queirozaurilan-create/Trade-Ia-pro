@@ -64,12 +64,16 @@ XAUUSDm  US$   5000 | cestas 263 | BLOCK_MIN_LOT_RISK    1 | max. niveis 3 | sto
 XAUUSDm  US$  10000 | cestas 260 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.87% | menor patrimonio exigido observado 0
 PASSOU banca US$ 10000 em XAUUSDm: sem stop-out e risco respeitado
 == presets
+PASSOU preset ETH_Pontuacao_H4.set — 2 cestas 
 PASSOU preset BTC_Impulso_H4.set — 6 cestas 
+PASSOU preset XAU_Pontuacao_H4.set — 11 cestas 
 PASSOU preset BTC_Moderate.set — 54 cestas 
+PASSOU preset BTC_Pontuacao_Original_H4.set — 12 cestas 
 PASSOU preset XAU_SmartGrid.set — 7 cestas 
 PASSOU preset XAU_Scalping_M1.set — 99 cestas 
 PASSOU preset XAU_Moderate.set — 38 cestas 
 PASSOU preset BTC_Scalping_M1.set — 126 cestas 
+PASSOU preset XAU_Pontuacao_Original_H4.set — 14 cestas 
 PASSOU preset BTC_TrendFollowing.set — 11 cestas 
 PASSOU preset XAU_TrendFollowing.set — 8 cestas 
 PASSOU preset BTC_Conservative.set — 16 cestas 
@@ -78,8 +82,10 @@ PASSOU preset BTC_Aggressive.set — 127 cestas
 PASSOU preset XAU_Aggressive.set — 89 cestas 
 PASSOU preset BTC_Scalping_M5.set — 53 cestas 
 PASSOU preset XAU_Scalping_M5.set — 145 cestas 
+PASSOU preset ETH_Pontuacao_Original_H4.set — 7 cestas 
 PASSOU preset BTC_SmartGrid.set — 10 cestas 
-PASSOU 15 presets presentes — 15
+PASSOU preset BTC_Pontuacao_H4.set — 12 cestas 
+PASSOU 21 presets presentes — 21
 == timeout_perdido
 PASSOU timeout sem execucao: aguarda a conciliacao, sem reenviar — aguardou 20 s
 PASSOU timeout sem execucao: cesta vazia descartada
@@ -174,6 +180,15 @@ PASSOU impulso 82: invariantes (SL sempre presente e nunca afastado, uma direcao
 PASSOU impulso: stop de 2 ATR, sem alvo, posicao unica — 78 operacoes 
 PASSOU impulso: reinicio preserva stop, ATR e estrategia — 28 reinicios
 PASSOU impulso: pior perda limitada pelo stop — pior -0.99R
+== pontuacao
+PASSOU pontuacao 80: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU pontuacao 81: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU pontuacao 82: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU pontuacao 83: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU pontuacao: stop de 0,5 a 1 ATR e alvo fixos do inicio ao fim, posicao unica — 215 operacoes 
+PASSOU pontuacao: reinicio preserva stop, alvo e estrategia — 66 reinicios
+PASSOU pontuacao: pior perda limitada pelo stop — pior -0.99R
+PASSOU pontuacao: forca fora de 1 a 12 recusada
 == sem_stop
 PASSOU corretora ignorou o SL: robo anexa em seguida
 PASSOU SL impossivel de anexar: posicao encerrada imediatamente
@@ -202,6 +217,7 @@ PASSOU sufixo reconhecido: XAUUSDm
 PASSOU sufixo reconhecido: BTCUSD.r
 PASSOU sufixo reconhecido: XAUUSD#
 PASSOU sufixo reconhecido: GOLD
+PASSOU sufixo reconhecido: ETHUSDm
 PASSOU ativo fora da especificacao recusado: EURUSD
 PASSOU martingale por configuracao recusado (GridLotDecay 1.5)
 == fusos
@@ -223,4 +239,4 @@ PASSOU deposito de 5000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.3
 PASSOU deposito de 200000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
 PASSOU saque com o robo desligado: ajustado uma unica vez ao religar
 PASSOU novo reinicio nao repete o ajuste
-TOTAL: 170 passaram, 0 falharam
+TOTAL: 185 passaram, 0 falharam

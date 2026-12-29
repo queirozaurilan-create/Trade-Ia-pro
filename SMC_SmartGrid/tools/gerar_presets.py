@@ -44,7 +44,7 @@ def custom(score, rt, rb, ro, day, wk, dd, lv, td, ts, cd):
     return dict(InpTradingProfile=0, InpMinimumEntryScore=score, InpRiskPercent=rt, InpBasketRiskPercent=rb, InpMaxOpenRiskPercent=ro,
                 InpMaxDailyLossPercent=day, InpMaxWeeklyLossPercent=wk, InpMaxDrawdownPercent=dd, InpMaxGridPositions=lv,
                 InpMaxTradesPerDay=td, InpMaxTradesPerSession=ts, InpCooldownMinutes=cd)
-LIGA = dict(InpEnableScalping='true', InpEnableTrendFollowing='true', InpEnableSmartGrid='true', InpEnableReversal='true', InpEnableImpulse='false')
+LIGA = dict(InpEnableScalping='true', InpEnableTrendFollowing='true', InpEnableSmartGrid='true', InpEnableReversal='true', InpEnableImpulse='false', InpEnableScore='false')
 ONLY = lambda **k: {**dict(InpEnableImpulse='false', InpEnableScalping='false', InpEnableTrendFollowing='false', InpEnableSmartGrid='false', InpEnableBreakout='false', InpEnableReversal='false'), **k}
 # Timeframes maiores: nos testes com historico real, quanto menor o timeframe, maior a perda por custos (docs/TESTES.md)
 H1 = dict(InpEntryTimeframe=16385, InpRefineTimeframe=15, InpConfirmTimeframe=16388, InpTrendTimeframe=16388, InpMacroTimeframe=16408, InpGridATRTimeframe=16388,
@@ -75,17 +75,22 @@ P['TrendFollowing'] = ({**H1, **custom(70, .5, 1, 1.5, 2, 4, 8, 1, 6, 3, 30), **
 P['Impulso_H4'] = ({**custom(70, .5, .5, 1.5, 2, 4, 15, 1, 6, 3, 0), **ONLY(InpEnableImpulse='true'), 'InpStrategyMode': 6, 'InpEntryTimeframe': 16388, 'InpRefineTimeframe': 15, 'InpConfirmTimeframe': 16388,
                     'InpTrendTimeframe': 16388, 'InpMacroTimeframe': 16408, 'InpLossCooldownMinutes': 0, 'InpMaxConsecutiveLosses': 0, 'InpEnablePyramid': 'false',
                     'InpShowStructure': 'false', 'InpShowSMCZones': 'false', 'InpShowSweeps': 'false', 'InpShowSupportRes': 'false'}, dict(InpLowLiquidityVolume=0), None)  # desenhos SMC nao sao usados pela regra
-for a, base in (('BTC', BTC), ('XAU', XAU)):
+_h4 = {k: v for k, v in P['Impulso_H4'][0].items() if k != 'InpEnableImpulse'}
+P['Pontuacao_H4'] = ({**_h4, **ONLY(InpEnableScore='true'), 'InpStrategyMode': 7, 'InpEnableSessionFilter': 'false'}, dict(InpLowLiquidityVolume=0), dict(InpCloseBeforeWeekend='false'))
+P['Pontuacao_Original_H4'] = ({**P['Pontuacao_H4'][0], 'InpScoreForce': 6, 'InpScoreReentry': 'false'}, P['Pontuacao_H4'][1], P['Pontuacao_H4'][2])
+RAIZ = ('Impulso_H4', 'Pontuacao_H4')
+NOTA = {'Impulso_H4': 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.', 'Pontuacao_H4': 'EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).'}
+for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
     for n, (common, b, x) in P.items():
-        if (b if a == 'BTC' else x) is None: continue
-        nota = 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.' if n == 'Impulso_H4' else 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.'
-        o = {**base, **common, **(b if a == 'BTC' else x)}
+        if (x if a == 'XAU' else b) is None or (a == 'ETH' and not n.startswith('Pontuacao')): continue
+        nota = NOTA.get(n, 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.')
+        o = {**base, **common, **(x if a == 'XAU' else b)}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; SMC SMART GRID SNIPER V1.10 - {a}_{n}', f'; {nota}',
-               f'; Use somente em {"BTCUSD" if a == "BTC" else "XAUUSD"}. Conta real continua bloqueada (InpAllowRealAccount=false).']
+        out = [f'; SMC SMART GRID SNIPER V1.20 - {a}_{n}', f'; {nota}',
+               f'; Use somente em {a}USD. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')
-        (R / 'Presets' / ('' if n == 'Impulso_H4' else 'Estudo') / f'{a}_{n}.set').write_bytes(('\r\n'.join(out) + '\r\n').encode('ascii'))
+        (R / 'Presets' / ('' if n in RAIZ else 'Estudo') / f'{a}_{n}.set').write_bytes(('\r\n'.join(out) + '\r\n').encode('ascii'))
 # --- documentacao de parametros
 prof = 'InpMinimumEntryScore InpMaxGridPositions InpRiskPercent InpBasketRiskPercent InpMaxOpenRiskPercent InpMaxDailyLossPercent InpMaxWeeklyLossPercent InpMaxDrawdownPercent InpMaxTradesPerDay InpMaxTradesPerSession InpCooldownMinutes'.split()
 d = ['# Parâmetros', '', 'Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos presets.', '',

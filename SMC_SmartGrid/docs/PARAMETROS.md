@@ -21,14 +21,14 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpMagicNumber` | Magic Number base (usa base..base+9) | 260100 |  |
 | `InpTradingProfile` | Perfil operacional | 2 | 0 = Personalizado (usa os inputs); 1 = Conservador; 2 = Moderado; 3 = Agressivo |
 | `InpTradingDirection` | Direção permitida | 0 | 0 = Compra e venda; 1 = Somente compra; 2 = Somente venda |
-| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal; 6 = Somente F - Impulso H4 |
+| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal; 6 = Somente F - Impulso H4; 7 = Somente G - Pontuacao tecnica H4 |
 | `InpEnableScalping` | A - SMC Scalping | false | true / false |
 | `InpEnableTrendFollowing` | B - Trend Following | false | true / false |
 | `InpEnableSmartGrid` | C - Smart Grid | false | true / false |
 | `InpEnableBreakout` | D - Breakout | false | true / false |
 | `InpEnableReversal` | E - Liquidity Reversal | false | true / false |
 | `InpAllowCounterTrend` | Permitir A/D contra a tendência H1 | false | true / false |
-| `InpAllowOtherSymbols` | Permitir ativos além de BTC e ouro | false | true / false |
+| `InpAllowOtherSymbols` | Permitir ativos além de BTC, ETH e ouro | false | true / false |
 
 ## 02 - TIMEFRAMES
 
@@ -103,6 +103,19 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpImpulseBodyATR` | Corpo mínimo do candle (ATR) | 1.20 |  |
 | `InpImpulseStopATR` | Stop inicial (ATR) | 2.00 |  |
 | `InpImpulseTrailATR` | Trailing a partir do pico (ATR) | 3.00 |  |
+
+## 04D - PONTUAÇÃO TÉCNICA (use em H4)
+
+| Parâmetro | Descrição | Padrão | Opções |
+|---|---|---|---|
+| `InpEnableScore` | G - Pontuação: médias, Bollinger, RSI, VWAP e volume (-12 a +12) | false | true / false |
+| `InpScoreForce` | Força mínima para entrar (1 a 12) | 12 |  |
+| `InpScoreUseEMA` | Usar EMA no lugar de SMA | false | true / false |
+| `InpScoreReentry` | Reentrar enquanto a força continuar (false = só na transição) | true | true / false |
+| `InpScoreTargetTP2` | Alvo no TP2 (false = TP1) | true | true / false |
+| `InpScoreStopBufferATR` | Folga além do suporte/resistência de 20 candles (ATR) | 0.20 |  |
+| `InpScoreMinStopATR` | Stop mínimo (ATR) | 0.50 |  |
+| `InpScoreMaxStopATR` | Stop máximo (ATR) | 1.00 |  |
 
 ## 05 - SMART GRID
 

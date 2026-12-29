@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.10 - XAU_SmartGrid
+; SMC SMART GRID SNIPER V1.20 - XAU_SmartGrid
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpEnableTrading=true
@@ -63,6 +63,14 @@ InpEnableImpulse=false
 InpImpulseBodyATR=1.20
 InpImpulseStopATR=2.00
 InpImpulseTrailATR=3.00
+InpEnableScore=false
+InpScoreForce=12
+InpScoreUseEMA=false
+InpScoreReentry=true
+InpScoreTargetTP2=true
+InpScoreStopBufferATR=0.20
+InpScoreMinStopATR=0.50
+InpScoreMaxStopATR=1.00
 InpGridMode=5
 InpMaxGridPositions=3
 InpGridATRPeriod=14

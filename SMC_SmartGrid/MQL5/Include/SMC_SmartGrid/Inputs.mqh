@@ -18,7 +18,7 @@ input bool                   InpEnableSmartGrid      = false;            // C - 
 input bool                   InpEnableBreakout       = false;            // D - Breakout
 input bool                   InpEnableReversal       = false;            // E - Liquidity Reversal
 input bool                   InpAllowCounterTrend    = false;            // Permitir A/D contra a tendência H1
-input bool                   InpAllowOtherSymbols    = false;            // Permitir ativos além de BTC e ouro
+input bool                   InpAllowOtherSymbols    = false;            // Permitir ativos além de BTC, ETH e ouro
 
 input group "02 - TIMEFRAMES"
 input ENUM_TIMEFRAMES        InpEntryTimeframe       = PERIOD_H4;        // Operacional
@@ -79,6 +79,16 @@ input bool                   InpEnableImpulse        = true;             // F - 
 input double                 InpImpulseBodyATR       = 1.20;             // Corpo mínimo do candle (ATR)
 input double                 InpImpulseStopATR       = 2.00;             // Stop inicial (ATR)
 input double                 InpImpulseTrailATR      = 3.00;             // Trailing a partir do pico (ATR)
+
+input group "04D - PONTUAÇÃO TÉCNICA (use em H4)"
+input bool                   InpEnableScore          = false;            // G - Pontuação: médias, Bollinger, RSI, VWAP e volume (-12 a +12)
+input int                    InpScoreForce           = 12;               // Força mínima para entrar (1 a 12)
+input bool                   InpScoreUseEMA          = false;            // Usar EMA no lugar de SMA
+input bool                   InpScoreReentry         = true;             // Reentrar enquanto a força continuar (false = só na transição)
+input bool                   InpScoreTargetTP2       = true;             // Alvo no TP2 (false = TP1)
+input double                 InpScoreStopBufferATR   = 0.20;             // Folga além do suporte/resistência de 20 candles (ATR)
+input double                 InpScoreMinStopATR      = 0.50;             // Stop mínimo (ATR)
+input double                 InpScoreMaxStopATR      = 1.00;             // Stop máximo (ATR)
 
 input group "05 - SMART GRID"
 input ENUM_SSG_GRID_MODE     InpGridMode             = GRID_HYBRID;      // Modo do grid
@@ -320,6 +330,8 @@ bool ValidateInputs(string &err)
    else if(PeriodSeconds(InpEntryTimeframe)>PeriodSeconds(InpConfirmTimeframe) ||
            PeriodSeconds(InpConfirmTimeframe)>PeriodSeconds(InpTrendTimeframe)) err="Timeframes devem crescer: entrada <= confirmação <= tendência";
    else if(InpImpulseBodyATR<=0.0 || InpImpulseStopATR<0.5 || InpImpulseTrailATR<0.5) err="Impulso: corpo deve ser positivo; stop e trailing, no mínimo 0.5 ATR";
+   else if(InpScoreForce<1 || InpScoreForce>12)            err="Pontuação: a força mínima deve estar entre 1 e 12";
+   else if(InpScoreStopBufferATR<0.0 || InpScoreMinStopATR<0.1 || InpScoreMaxStopATR<InpScoreMinStopATR) err="Pontuação: stop máximo deve ser maior ou igual ao mínimo (0.1 ATR ou mais)";
    else if(InpDashboardScale<0.6 || InpDashboardScale>2.0) err="DashboardScale deve estar entre 0.6 e 2.0";
    double w=InpWeightAlignment+InpWeightStructure+InpWeightFVG+InpWeightOrderBlock+InpWeightSweep+InpWeightCandle+InpWeightRegime+InpWeightVolume+InpWeightPremium;
    if(err=="" && w<=0.0) err="A soma dos pesos do score deve ser positiva";
