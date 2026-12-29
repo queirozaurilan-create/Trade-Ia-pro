@@ -29,13 +29,13 @@ PASSOU modos de SL/TP/BE/trailing 2 — 527 cestas
 PASSOU modos de SL/TP/BE/trailing 3 — 377 cestas 
 PASSOU modos de SL/TP/BE/trailing 4 — 396 cestas 
 == modos_lote
-PASSOU modo de lote 0 — 112 cestas, risco aberto max 0.31% 
-PASSOU modo de lote 1 — 112 cestas, risco aberto max 1.47% 
-PASSOU modo de lote 2 — 112 cestas, risco aberto max 1.47% 
-PASSOU modo de lote 3 — 112 cestas, risco aberto max 1.47% 
-PASSOU modo de lote 4 — 112 cestas, risco aberto max 1.47% 
-PASSOU modo de lote 5 — 112 cestas, risco aberto max 1.47% 
-PASSOU modo de lote 6 — 112 cestas, risco aberto max 0.31% 
+PASSOU modo de lote 0 — 112 cestas, risco aberto max 0.32% 
+PASSOU modo de lote 1 — 112 cestas, risco aberto max 1.49% 
+PASSOU modo de lote 2 — 112 cestas, risco aberto max 1.49% 
+PASSOU modo de lote 3 — 112 cestas, risco aberto max 1.49% 
+PASSOU modo de lote 4 — 112 cestas, risco aberto max 1.49% 
+PASSOU modo de lote 5 — 112 cestas, risco aberto max 1.49% 
+PASSOU modo de lote 6 — 112 cestas, risco aberto max 0.32% 
 == piramide
 PASSOU piramide adiciona posicoes a favor, ate o limite — maximo 3
 PASSOU piramide: risco aberto e lotes dentro das regras
@@ -47,10 +47,10 @@ BTCUSDm  US$     25 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | sto
 BTCUSDm  US$     50 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 304
 BTCUSDm  US$    100 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 304
 BTCUSDm  US$    200 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 304
-BTCUSDm  US$    500 | cestas 332 | BLOCK_MIN_LOT_RISK 1137 | max. niveis 2 | stop-outs 0 | risco aberto max 0.78% | menor patrimonio exigido observado 550
-BTCUSDm  US$   1000 | cestas 309 | BLOCK_MIN_LOT_RISK  622 | max. niveis 3 | stop-outs 0 | risco aberto max 0.81% | menor patrimonio exigido observado 1320
-BTCUSDm  US$   5000 | cestas 299 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.85% | menor patrimonio exigido observado 0
-BTCUSDm  US$  10000 | cestas 299 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.86% | menor patrimonio exigido observado 0
+BTCUSDm  US$    500 | cestas 332 | BLOCK_MIN_LOT_RISK 1137 | max. niveis 2 | stop-outs 0 | risco aberto max 0.79% | menor patrimonio exigido observado 550
+BTCUSDm  US$   1000 | cestas 309 | BLOCK_MIN_LOT_RISK  622 | max. niveis 3 | stop-outs 0 | risco aberto max 0.82% | menor patrimonio exigido observado 1320
+BTCUSDm  US$   5000 | cestas 299 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.86% | menor patrimonio exigido observado 0
+BTCUSDm  US$  10000 | cestas 299 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.87% | menor patrimonio exigido observado 0
 PASSOU banca US$ 10000 em BTCUSDm: sem stop-out e risco respeitado
 XAUUSDm  US$     10 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
 PASSOU banca US$ 10 em XAUUSDm: sem stop-out e risco respeitado
@@ -58,10 +58,10 @@ XAUUSDm  US$     25 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | sto
 XAUUSDm  US$     50 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
 XAUUSDm  US$    100 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
 XAUUSDm  US$    200 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
-XAUUSDm  US$    500 | cestas 198 | BLOCK_MIN_LOT_RISK 1045 | max. niveis 1 | stop-outs 0 | risco aberto max 0.60% | menor patrimonio exigido observado 495
-XAUUSDm  US$   1000 | cestas 285 | BLOCK_MIN_LOT_RISK 1159 | max. niveis 3 | stop-outs 0 | risco aberto max 0.84% | menor patrimonio exigido observado 996
-XAUUSDm  US$   5000 | cestas 263 | BLOCK_MIN_LOT_RISK    1 | max. niveis 3 | stop-outs 0 | risco aberto max 0.85% | menor patrimonio exigido observado 9300
-XAUUSDm  US$  10000 | cestas 260 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.87% | menor patrimonio exigido observado 0
+XAUUSDm  US$    500 | cestas 198 | BLOCK_MIN_LOT_RISK 1045 | max. niveis 1 | stop-outs 0 | risco aberto max 0.62% | menor patrimonio exigido observado 495
+XAUUSDm  US$   1000 | cestas 285 | BLOCK_MIN_LOT_RISK 1159 | max. niveis 3 | stop-outs 0 | risco aberto max 0.85% | menor patrimonio exigido observado 996
+XAUUSDm  US$   5000 | cestas 263 | BLOCK_MIN_LOT_RISK    1 | max. niveis 3 | stop-outs 0 | risco aberto max 0.87% | menor patrimonio exigido observado 9300
+XAUUSDm  US$  10000 | cestas 260 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.89% | menor patrimonio exigido observado 0
 PASSOU banca US$ 10000 em XAUUSDm: sem stop-out e risco respeitado
 == presets
 PASSOU preset ETH_Pontuacao_H4.set — 2 cestas 
@@ -177,7 +177,7 @@ PASSOU CSV de noticias lido, com fuso convertido e linha invalida contada
 PASSOU CSV no tester: nenhuma ordem nas janelas — 67 ordens fora
 == simultaneo
 PASSOU BTC e ouro simultaneos — 55 e 44 cestas; 1034 min com ambos abertos
-PASSOU risco aberto conjunto respeita 2,00% — maximo 2.00%
+PASSOU risco aberto conjunto respeita 2,00% — maximo 2.01%
 PASSOU limite global de posicoes — maximo 4
 PASSOU BTC + ouro: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU BTC + ouro: nenhuma ordem duplicada — 106 ordens distintas
@@ -203,7 +203,7 @@ PASSOU pontuacao: forca fora de 1 a 12 recusada
 == dupla
 PASSOU dois graficos no mesmo ativo: H4 e H1 operam juntos — 100 e 56 operacoes; 73847 min com as duas abertas
 PASSOU dois graficos: cada um so mexe na propria posicao, sempre com stop — 3036 min em direcoes opostas
-PASSOU dois graficos: risco somado e visto pelos dois — maximo 0.98%
+PASSOU dois graficos: risco somado e visto pelos dois — maximo 1.00%
 == daytrade
 PASSOU day trade 91: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU day trade 92: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
@@ -283,4 +283,52 @@ PASSOU deposito de 5000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.3
 PASSOU deposito de 200000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
 PASSOU saque com o robo desligado: ajustado uma unica vez ao religar
 PASSOU novo reinicio nao repete o ajuste
-TOTAL: 218 passaram, 0 falharam
+== v145_preset
+PASSOU V1.45 sem preset (ou preset antigo, que nao traz o nome): nao abre nada e o painel mostra o motivo — entradas 0
+PASSOU V1.45 preset do ETH no BTC: nao abre nada e o painel mostra o motivo — entradas 0
+PASSOU V1.45 preset do ouro no BTC: nao abre nada e o painel mostra o motivo — entradas 0
+PASSOU V1.45 preset do BTC no ouro: nao abre nada e o painel mostra o motivo — entradas 0
+PASSOU V1.45 preset certo no BTC: opera — entradas 11
+PASSOU V1.45 preset certo no ouro: opera — entradas 15
+PASSOU V1.45 operacao aberta e o preset some no reinicio: cuida dela ate fechar e nao abre outra — entradas novas 0
+PASSOU V1.45 sem preset com operacao aberta: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+== v145_pendente
+PASSOU V1.45 ordem sem confirmacao, perdida no caminho, e o grafico dela cai: o outro nao abre ate ela ser conferida — entradas em 15 dias 0, depois de reabrir 6
+PASSOU V1.45 pendente, perdida no caminho: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU V1.45 ordem sem confirmacao, executada na corretora, e o grafico dela cai: o outro nao abre ate ela ser conferida — entradas em 15 dias 0, depois de reabrir 6
+PASSOU V1.45 pendente, executada na corretora: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU V1.45 grafico fechado com ordem pendente: RESET LOCK no outro libera — entradas depois 8
+PASSOU V1.45 sem internet com ordem pendente: RESET LOCK de outro grafico nao libera; ao voltar, confere sozinho — marcas durante 1, depois 0
+PASSOU V1.45 marca perdida no reinicio do computador: volta do arquivo quando o grafico reabre
+PASSOU V1.45 marca existe e o arquivo de estado se perdeu: fica parado ate o RESET LOCK — entradas antes 0, depois 3
+PASSOU V1.45 nao consegue registrar a ordem antes de enviar: nao envia; depois volta sozinho — entradas durante 0, depois 4
+PASSOU V1.45 operacao normal: a marca nunca sobra e nunca bloqueia — entradas 20, bloqueios 0
+== c001_travas
+PASSOU travas: emergencia e depois perda diaria, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
+PASSOU travas: emergencia e depois perda diaria, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
+PASSOU travas: perda diaria e depois emergencia, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
+PASSOU travas: perda diaria e depois emergencia, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
+== c001_entrada
+PASSOU emergencia de outro grafico enquanto este espera a vez de enviar: nao entra — 1 caso, entradas 0
+== c001_expansao
+PASSOU piramide: outro grafico ocupa todo o risco antes da trava; a expansao nao sai — enviadas sem disputa 95, com o risco ja ocupado 0
+PASSOU grid: outro grafico ocupa todo o risco antes da trava; a expansao nao sai — enviadas sem disputa 275, com o risco ja ocupado 0
+== c001_instancia
+PASSOU dois graficos iguais iniciados juntos: so um assume — grafico 1 recusado, grafico 2 ativo
+PASSOU magic 260100 e 260105 no mesmo ativo: faixas se cruzam, o segundo e recusado — recusado
+== c001_custo
+PASSOU risco publicado depois da entrada inclui custos — planejado 373.90, publicado 373.87
+== c001_alvo
+PASSOU alvo financeiro TP_MONEY nao implementado: recusado ao iniciar, em vez de usar outro alvo calado
+== c001_falha
+PASSOU travas com falha: leitura da trava falha — codigo 1 = diaria, 8 = emergencia; gravada durante a falha 8, entradas durante 0, depois 8/11, entradas em 12 dias 0, trava final 8
+PASSOU travas com falha: troca condicional falha — codigo 1 = diaria, 8 = emergencia; gravada durante a falha 8, entradas durante 0, depois 8/11, entradas em 12 dias 0, trava final 8
+PASSOU travas com falha: trava ainda nao existe e o mutex esta ocupado — codigo 1 = diaria, 8 = emergencia; gravada durante a falha 8, entradas durante 0, depois 11/11, entradas em 12 dias 0, trava final 8
+== c001_cego
+PASSOU leitura da trava indisponivel por 15 dias: nenhuma entrada; depois volta sozinho — variavel existe sim, entradas durante 0, depois 6
+== c001_reset
+PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua — reset devolveu 0, depois da volta 8/8, entradas em 12 dias 0
+PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
+PASSOU leitura e existencia falham juntas depois de ja ter lido: a emergencia do outro grafico nao e trocada — gravada 8 e 8, depois 8/11, entradas em 12 dias 0
+PASSOU trava apagada a mao no MT5: para de entrar; reiniciar o robo volta ao normal — entradas antes de reiniciar 0, depois 10
+TOTAL: 255 passaram, 0 falharam

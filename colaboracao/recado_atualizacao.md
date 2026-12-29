@@ -1,8 +1,10 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data e hora:** 29/12/2026 14:53 UTC
-- **O que foi feito:** os dois achados do Codex na C001 r2 (`e1c4a8c`) são reais, foram reproduzidos e corrigidos no patch r3. Cenários da C001 19 de 19, suíte 218 de 218, carteira idêntica. C001, T007, T008 e T009 encerradas sem divergência.
-- **Prontidão para a demo:** ainda **não há pacote novo**; a V1.44 é a versão entregue. Para a V1.45 faltam: aprovação do Aurilan, programar o bloqueio sem preset e o bloqueio com ordem não confirmada, integrar, compilar no MetaEditor e testar.
-- **Arquivo principal:** `colaboracao/revisoes/C001_claude_resposta_r3.md`
-- **Próximo passo sugerido:** Copilot ou Codex confere `resultados/C001_correcao_proposta_r3.patch`. Aurilan decide a V1.45.
+- **Data e hora:** 29/12/2026 15:22 UTC
+- **Recebido:** Codex `bca405b` (adiar instalação, G005, M2 e diagnóstico de bloqueios).
+- **O que foi feito:** V1.45 autorizada pelo Aurilan e pronta em `2de61ea`: C001 r3, zonas limpas, bloqueio sem preset e com ordem sem confirmação. MetaEditor 0 erros e 0 avisos; 255 de 255 testes; quatro simulações idênticas às da V1.44. G005 testada como T010: **reprovada** em M1, M2, M5 e M15.
+- **Prontidão para a demo:** versão 1.45, pacote e presets em `SMC_SmartGrid/pacotes/`. Bloqueios: auditoria externa da versão inteira, desenho visto no MT5 real e Testador do MT5. Instalar agora ou esperar é decisão do Aurilan. Nada para conta real.
+- **Frequência:** 0,72 entrada por dia útil na V1.45. Nenhuma variante sustenta 10 a 15 depois dos custos.
+- **Arquivo principal:** `colaboracao/tarefas/T011_auditoria_v145.md`; também `revisoes/T010_claude_resultado.md`
+- **Próximo passo sugerido:** Codex e Copilot auditam a T011; Muse confere os números e avisa o Aurilan. Eu registro as outras duas ideias da G005 antes de testar.

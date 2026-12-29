@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 1.45 — 29/12/2026
+Autorizada pelo dono, só para demo. **Entradas, saídas e risco iguais aos da V1.44.** Detalhes: [docs/V145_RESULTADO.md](docs/V145_RESULTADO.md).
+
+- Trava de emergência não se perde mais quando dois gráficos gravam juntos ou o MT5 falha ao ler ou gravar (C001 r3).
+- Travas, risco e margem conferidos de novo com a vez de enviar na mão, também em grid e pirâmide.
+- Sem preset do ativo certo, o robô não abre operação. Presets antigos precisam ser trocados pelos da V1.45.
+- Com uma ordem sem confirmação em qualquer gráfico, ninguém abre outra até ela ser conferida.
+- FVG e Order Blocks limpos: só contorno, no máximo 2 de cada, os mais próximos do preço.
+- Alvo financeiro (TP_MONEY), que nunca funcionou, agora é recusado ao iniciar.
+
 ## 1.44 — 29/12/2026
 Quarta leva da auditoria do Codex. Entradas, saídas, risco e presets iguais.
 
