@@ -8,7 +8,7 @@
   ],
   "ultimos_commits": {
     "codex/auditoria": "bd2feca",
-    "meta/pesquisa": "cc86eeb",
+    "meta/pesquisa": "e22bb4f",
     "copilot/engenharia": "9d39694"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
@@ -138,6 +138,31 @@
       "commit": "bfe7ee4",
       "rodadas": 1,
       "situacao": "EA atual em moedas inéditas: não passou"
+    },
+    "M004": {
+      "commit": "8e31543",
+      "rodadas": 1,
+      "situacao": "respondida; H11 segue reprovada"
+    },
+    "T019": {
+      "commit": "27a735d",
+      "rodadas": 1,
+      "situacao": "custos medidos"
+    },
+    "T020": {
+      "commit": "27a735d",
+      "rodadas": 1,
+      "situacao": "ablação e pós-sinal publicados"
+    },
+    "T021": {
+      "commit": "27a735d",
+      "rodadas": 1,
+      "situacao": "ciclo 1: H12 a H14 reprovadas"
+    },
+    "T022": {
+      "commit": "8e31543",
+      "rodadas": 1,
+      "situacao": "ciclo 2: H15 a H17 reprovadas; parada científica atingida"
     }
   },
   "versao_atual": {

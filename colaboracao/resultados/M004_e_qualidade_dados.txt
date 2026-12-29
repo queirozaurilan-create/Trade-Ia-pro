@@ -1,0 +1,55 @@
+T013, M5: rompimentos que B ou C aceitam contra os que recusam, em R, 95% por semanas
+  ativo regra          medida     n  dentro   fora    dif    ic0   ic1
+BTCUSDm     B         liquido  4995  -0.088 -0.095  0.006 -0.019 0.033
+BTCUSDm     B antes do spread  4995   0.003 -0.007  0.011 -0.015 0.036
+BTCUSDm     C         liquido 10479  -0.083 -0.102  0.019 -0.006 0.043
+BTCUSDm     C antes do spread 10479  -0.002 -0.008  0.006 -0.019 0.029
+ETHUSDm     B         liquido  4715  -0.134 -0.137  0.004 -0.023 0.030
+ETHUSDm     B antes do spread  4715  -0.002 -0.000 -0.002 -0.028 0.025
+ETHUSDm     C         liquido 10700  -0.112 -0.162  0.050  0.025 0.075
+ETHUSDm     C antes do spread 10700   0.006 -0.007  0.014 -0.010 0.038
+XAUUSDm     B         liquido  3743  -0.078 -0.057 -0.022 -0.050 0.006
+XAUUSDm     B antes do spread  3743  -0.025 -0.003 -0.022 -0.050 0.007
+XAUUSDm     C         liquido  7614  -0.067 -0.057 -0.010 -0.040 0.021
+XAUUSDm     C antes do spread  7614  -0.018 -0.000 -0.017 -0.049 0.013
+os tres     B         liquido 13453  -0.101 -0.098 -0.004 -0.020 0.012
+os tres     B antes do spread 13453  -0.006 -0.004 -0.003 -0.019 0.014
+os tres     C         liquido 28793  -0.090 -0.106  0.017 -0.001 0.034
+os tres     C antes do spread 28793  -0.003 -0.005  0.002 -0.015 0.020
+
+Por terco de spread/stop (0 = menor), B recusa (False) e aceita (True)
+                   R         bruto       
+B              False  True   False  True 
+ativo   terco                            
+BTCUSDm 0     -0.022 -0.023  0.009  0.008
+        1     -0.091 -0.042 -0.022  0.027
+        2     -0.176 -0.182 -0.009 -0.022
+ETHUSDm 0     -0.047 -0.068  0.002 -0.018
+        1     -0.096 -0.093  0.014  0.015
+        2     -0.264 -0.253 -0.016 -0.001
+XAUUSDm 0     -0.040 -0.049 -0.015 -0.025
+        1     -0.049 -0.061 -0.003 -0.015
+        2     -0.082 -0.124  0.009 -0.035
+
+Por terco de stop (2 ATR) (0 = menor), B recusa (False) e aceita (True)
+                   R         bruto       
+B              False  True   False  True 
+ativo   terco                            
+BTCUSDm 0     -0.162 -0.166 -0.006 -0.010
+        1     -0.079 -0.044 -0.009  0.029
+        2     -0.044 -0.050 -0.007 -0.011
+ETHUSDm 0     -0.228 -0.225 -0.008 -0.006
+        1     -0.125 -0.104 -0.005  0.010
+        2     -0.058 -0.076  0.012 -0.010
+XAUUSDm 0     -0.082 -0.108  0.009 -0.018
+        1     -0.042 -0.089  0.002 -0.043
+        2     -0.046 -0.039 -0.021 -0.013
+
+Qualidade dos minutos
+  ativo periodo  minutos         de        ate  repetidos  fora_de_ordem  vela_impossivel  spread_neg_ou_zero  buracos_5min_1h  buracos_1h_26h  buracos_mais_26h  maior_buraco_h  saltos_3pct_1min
+BTCUSDm       v  2619901 2018-01-01 2022-12-31          0              0                0                   0               96              44                 1            34.6                58
+BTCUSDm       m  2048181 2023-01-01 2026-11-30          0              0                0                   0               42              19                 1            48.0                 4
+ETHUSDm       v  2532805 2018-03-04 2022-12-31          0              0                0                   0               91              21                 1            34.6               122
+ETHUSDm       m  2051467 2023-01-01 2026-11-30          0              0                0                   0               42              15                 1            48.0                28
+XAUUSDm       v  1763651 2018-01-02 2022-12-30          0              0                0                   0               24            1029               264            77.1                 0
+XAUUSDm       m  1380676 2023-01-02 2026-11-30          0              0                0                  46               19             810               206            73.2                 0

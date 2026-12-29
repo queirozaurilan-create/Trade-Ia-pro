@@ -39,7 +39,9 @@ Por ano: 2023 -61 · 2024 +130 · 2025 +142 · 2026 +148
 
 Meses: 25 positivos, 18 negativos; melhor +77, pior -60. Os 10 melhores negócios somam 361 de 359 líquidos.
 
-Monte Carlo de 12 meses, 20 mil sorteios de blocos de 4 semanas, saldo fechado: ano no prejuízo 23%; ano mediano +3.8%; 5% piores -4.4%; queda mediana 3.9%; queda de 10% ou mais 0.9%.
+Calmar 0.57 (3.9% ao ano sobre 6.9% de queda). Expected Shortfall semanal de 5%: -1.32% (média das 9 piores semanas). **Sem os 5 melhores negócios: +145, PF 1.07**; os 5 somam 214. Maior perda única -7.
+
+Monte Carlo de 12 meses, 20 mil sorteios de blocos de 4 semanas, saldo fechado: ano no prejuízo 23%; ano mediano +3.8%; 5% piores -4.4%; queda mediana 3.9%; queda de 10% ou mais 0.9%; de 20% ou mais 0.00%; de 30% ou mais 0.000%.
 
 ## 2023–nov/26, spread de hoje
 
@@ -74,7 +76,9 @@ Por ano: 2023 +57 · 2024 +241 · 2025 +295 · 2026 +230
 
 Meses: 30 positivos, 15 negativos; melhor +148, pior -87. Os 10 melhores negócios somam 417 de 823 líquidos.
 
-Monte Carlo de 12 meses, 20 mil sorteios de blocos de 4 semanas, saldo fechado: ano no prejuízo 11%; ano mediano +8.2%; 5% piores -2.5%; queda mediana 4.0%; queda de 10% ou mais 1.2%.
+Calmar 1.15 (8.4% ao ano sobre 7.3% de queda). Expected Shortfall semanal de 5%: -1.44% (média das 9 piores semanas). **Sem os 5 melhores negócios: +569, PF 1.20**; os 5 somam 254. Maior perda única -8.
+
+Monte Carlo de 12 meses, 20 mil sorteios de blocos de 4 semanas, saldo fechado: ano no prejuízo 11%; ano mediano +8.2%; 5% piores -2.5%; queda mediana 4.0%; queda de 10% ou mais 1.2%; de 20% ou mais 0.00%; de 30% ou mais 0.000%.
 
 ## 2018–22, spread da época
 
@@ -109,7 +113,9 @@ Por ano: 2018 -5 · 2019 +41 · 2020 +10 · 2021 +116 · 2022 -136
 
 Meses: 24 positivos, 29 negativos; melhor +95, pior -53. Os 10 melhores negócios somam 308 de 26 líquidos.
 
-Monte Carlo de 12 meses, 20 mil sorteios de blocos de 4 semanas, saldo fechado: ano no prejuízo 49%; ano mediano +0.1%; 5% piores -6.5%; queda mediana 4.0%; queda de 10% ou mais 1.4%.
+Calmar 0.03 (0.2% ao ano sobre 7.8% de queda). Expected Shortfall semanal de 5%: -1.16% (média das 12 piores semanas). **Sem os 5 melhores negócios: -145, PF 0.94**; os 5 somam 171. Maior perda única -7.
+
+Monte Carlo de 12 meses, 20 mil sorteios de blocos de 4 semanas, saldo fechado: ano no prejuízo 49%; ano mediano +0.1%; 5% piores -6.5%; queda mediana 4.0%; queda de 10% ou mais 1.4%; de 20% ou mais 0.00%; de 30% ou mais 0.000%.
 
 ## 2018–22, spread de hoje
 
@@ -144,4 +150,6 @@ Por ano: 2018 +708 · 2019 +732 · 2020 +756 · 2021 +250 · 2022 -139
 
 Meses: 37 positivos, 21 negativos; melhor +233, pior -166. Os 10 melhores negócios somam 751 de 2307 líquidos.
 
-Monte Carlo de 12 meses, 20 mil sorteios de blocos de 4 semanas, saldo fechado: ano no prejuízo 6%; ano mediano +15.1%; 5% piores -0.7%; queda mediana 4.8%; queda de 10% ou mais 4.1%.
+Calmar 1.70 (15.3% ao ano sobre 9.0% de queda). Expected Shortfall semanal de 5%: -1.92% (média das 12 piores semanas). **Sem os 5 melhores negócios: +1869, PF 1.16**; os 5 somam 437. Maior perda única -12.
+
+Monte Carlo de 12 meses, 20 mil sorteios de blocos de 4 semanas, saldo fechado: ano no prejuízo 6%; ano mediano +15.1%; 5% piores -0.7%; queda mediana 4.8%; queda de 10% ou mais 4.1%; de 20% ou mais 0.00%; de 30% ou mais 0.000%.
