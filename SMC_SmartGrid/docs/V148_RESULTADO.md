@@ -18,7 +18,7 @@ Suspeita que **não** se confirmou: ordem sem stop que o robô não consegue pro
 ## Compilação e testes
 - MetaEditor real, execução 52573953436: **0 erros, 0 avisos**. EX5 SHA-256 `2d003021a6fb291e8c36ab1eb34709b1795081b7fe7ddab69816e9245b966ec0`.
 - Simulador: **277 de 277**.
-- Backtests: @BT
+- Backtests: **os quatro da carteira deram as mesmas operações da V1.47, uma por uma** (comparação de arquivo inteiro).
 
 Desempenho completo: [DESEMPENHO.md](DESEMPENHO.md). Segurança: [SEGURANCA.md](SEGURANCA.md). Limites: [LIMITACOES_E_RESPOSTAS.md](LIMITACOES_E_RESPOSTAS.md).
 
