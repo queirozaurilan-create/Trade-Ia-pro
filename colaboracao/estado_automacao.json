@@ -42,7 +42,7 @@
       "situacao": "encerrada, item 4 da Meta AI respondido; aguardando decisão do dono em decisoes/T004.md"
     },
     "T005": {
-      "commit": "0e49629",
+      "commit": "55edb89",
       "rodadas": 1,
       "situacao": "diagnóstico do Claude publicado; meta de 10 a 15 por dia reprovada; aguardando Meta AI e Codex"
     }
