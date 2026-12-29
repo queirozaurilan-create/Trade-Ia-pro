@@ -32,13 +32,20 @@ def modulos(E, tab=True):
         s = T8.imp(a, 60, True)[1] if mn == 60 else M.transicao(M.pontos(b)[0], 12)[1].astype(np.int64)
         o[nome] = (J.astype(np.int64), s, b['atr'], desl(mx(b['h'], 50)), desl(mn_(b['l'], 50)), mx(b['h'], 20) * 1., mn_(b['l'], 20) * 1.)
     return o
-def ops(E, S_, fx, corte=.1): return {k: roda(E, *v, 0 if k[0] == 'I' else 1, 5e-5 if fx else 2e-4, 1e-5 if fx else 5e-5, corte) for k, v in S_.items()}
+def ops(E, fx, corte=.1):
+    """Buraco de mais de 10 dias no arquivo publico separa os trechos: indicadores recomecam e nenhuma operacao atravessa."""
+    c = np.r_[0, np.flatnonzero(np.diff(E[:, 0]) > 10 * 86400) + 1, len(E)]; o = {}
+    for i, f in zip(c[:-1], c[1:]):
+        if f - i < 100000: continue
+        T = E[i:f].copy()
+        for k, v in modulos(T).items(): o.setdefault(k, []).append(roda(T, *v, 0 if k[0] == 'I' else 1, 5e-5 if fx else 2e-4, 1e-5 if fx else 5e-5, corte))
+    return {k: np.vstack(v) for k, v in o.items()}
 def um_ativo(z):
-    at, pastas = z; E = ler(at, pastas); S_ = modulos(E); fx = at in FX; nov = (E[:, 0] >= ts('2026-11-01')) & (E[:, 0] < ts('2026-12-01')); f = float(np.median(E[nov, 5] / E[nov, 1])); H = E.copy(); s = H[:, 1] * f; H[:, 5] = s
+    at, pastas = z; E = ler(at, pastas); fx = at in FX; nov = (E[:, 0] >= ts('2026-11-01')) & (E[:, 0] < ts('2026-12-01')); f = float(np.median(E[nov, 5] / E[nov, 1])); H = E.copy(); s = H[:, 1] * f; H[:, 5] = s
     for c, b in ((6, 1), (7, 2), (8, 3)): H[:, c] = H[:, b] + s
     L = []
     for sp, X in (('epoca', E), ('nov/26', H)):
-        for k, x in ops(X, S_, fx).items(): L.append(pd.DataFrame(x, columns=['t', 'R', 'spread_R', 'pq', 'sai', 'stop']).assign(ativo=at, modulo=k, spread=sp))
+        for k, x in ops(X, fx).items(): L.append(pd.DataFrame(x, columns=['t', 'R', 'spread_R', 'pq', 'sai', 'stop']).assign(ativo=at, modulo=k, spread=sp))
     vaz = np.diff(E[:, 0]); return pd.concat(L), (at, len(E), f, pd.Timestamp(E[0, 0], unit='s'), pd.Timestamp(E[-1, 0], unit='s'), int((vaz > 5 * 86400).sum()), float(np.abs(np.diff(np.log(E[:, 4]))).max()))
 def tsem(x):
     if len(x) < 10: return np.nan
