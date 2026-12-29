@@ -7,7 +7,7 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "427cd07",
+    "codex/auditoria": "65762f0",
     "meta/pesquisa": "e572406",
     "copilot/engenharia": "af5d4c9"
   },
@@ -83,6 +83,11 @@
       "commit": "1ff5bba",
       "rodadas": 1,
       "situacao": "proposta 2 testada na T008; 1 e 3 não testadas"
+    },
+    "T009": {
+      "commit": "9770a33",
+      "rodadas": 0,
+      "situacao": "H7 (velocidade do spread, G004): contagem de eventos em andamento"
     }
   },
   "versao_atual": {
