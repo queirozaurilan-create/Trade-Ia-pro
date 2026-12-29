@@ -1,0 +1,10 @@
+ativo,periodo,entradas,stop_no_minuto_da_entrada,alvo_no_minuto_da_entrada,stop_e_alvo_no_mesmo_minuto,R_publicado,R_melhor_caso
+BTCUSDm,2018-22,631,2,0,0,0.0302,0.0302
+ETHUSDm,2018-22,334,2,0,0,-0.1036,-0.1036
+XAUUSDm,2018-22,1191,2,0,0,-0.0777,-0.0777
+BTCUSDm,2023-26,956,1,0,0,-0.0347,-0.0347
+ETHUSDm,2023-26,716,0,0,0,-0.0199,-0.0199
+XAUUSDm,2023-26,938,1,0,0,0.1316,0.1316
+BTCUSDm,dez/2026,20,0,0,0,0.6971,0.6971
+ETHUSDm,dez/2026,15,0,0,0,0.163,0.163
+XAUUSDm,dez/2026,15,0,0,0,-0.4968,-0.4968

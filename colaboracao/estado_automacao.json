@@ -6,7 +6,7 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "817d1d1",
+    "codex/auditoria": "cff3641",
     "meta/pesquisa": "2c68aee"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
@@ -45,7 +45,7 @@
     "T005": {
       "commit": "55edb89",
       "rodadas": 3,
-      "situacao": "rodada 3 respondida; H4 reprovada; aguardando decisão do dono em decisoes/T005.md"
+      "situacao": "auditoria do Codex respondida; M15 com recuo não recomendado; dono decide saldo da demo e proteções da V1.45"
     },
     "G001": {
       "commit": "55edb89",
