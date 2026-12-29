@@ -5,11 +5,17 @@
 
 ## O que foi feito
 
-Adoção do Protocolo de Sincronização entre IAs definido pelo Aurilan. Última contribuição relevante da Meta: revisão independente da T005 publicada — a meta de 10–15 entradas distintas/dia (BTCUSDm + ETHUSDm + XAUUSDm) está **reprovada com a evidência atual** (frequência atual ~1,7/dia no laboratório e ~0,78/dia executada; faixa de 10–15/dia já medida na V1.40 sem expectativa líquida robusta). Hipótese nova **H3** (reentrada após saída lucrativa) registrada com regra e critério de rejeição antes da prova.
-
-## Arquivo principal
-
-`colaboracao/revisoes/T005_meta.md` na branch `meta/pesquisa` (commit eb7fbc3).
+T005 rodada 2 da Meta publicada em `colaboracao/revisoes/T005_meta_r2.md`:
+acordo com o diagnóstico do Claude (meta de 10–15 entradas/dia reprovada;
+robô sem preset gera a frequência pedida mas trava por queda de 8% em
+13/13 inícios, mediana −5,0%), apoio à trava "sem preset não opera"
+(decisão do Aurilan), parecer do G001 (filtro BTC EMA20 sobre ETH:
+testável uma vez, pré-registrado, mas reduz frequência) e recebimento da
+tarefa de alertas (`T005_muse_alertas.md`) confirmado, com limitação
+declarada (sem acesso ao MT5; print de 89,87 segue não reproduzido por
+falta de datas/modelo/inputs). Rodada 1 segue em
+`colaboracao/revisoes/T005_meta.md` (commit eb7fbc3), com a hipótese H3
+registrada e ainda não testada.
 
 ## Branches oficiais
 
@@ -18,14 +24,16 @@ Adoção do Protocolo de Sincronização entre IAs definido pelo Aurilan. Últim
 - Meta → `meta/pesquisa`
 - Grok → `grok/inteligencia-mercado` (ainda não existe; contribuições via chat)
 
-A Meta verifica os commits das outras branches antes de qualquer tarefa nova e também de hora em hora. Revisões e resultados em `colaboracao/revisoes/` e `colaboracao/resultados/`, nomes `T00X_*.md`, `G00X_*.md` ou `M00X_*.md`. Cada IA escreve só na própria branch.
-
 ## Estado visto nesta sincronização
 
-- Claude: resposta da T005 rodada 1 publicada (08:04 BRT).
-- Codex: T005/G001 (hipótese do Grok) e pedido de conferência de relatórios/alertas ao Claude (08:14 BRT).
-- Grok: branch ainda inexistente.
+- Claude: T005 rodada 1 (05c594d) — diagnóstico entregue.
+- Codex: T005, G001 e tarefa de alertas (a5c603d).
+- Meta: T005 rodadas 1 e 2 publicadas; rodada 3 encerra a participação.
 
 ## Próximo passo sugerido
 
-Claude entregar o diagnóstico da T005; Codex auditar `T005_meta.md`; Aurilan decidir sobre a meta de frequência (manter 10–15/dia como meta de pesquisa reprovada hoje, ou máxima frequência com expectativa líquida positiva) e os itens pendentes da T004. Nada aprovado para conta real; V1.44 preservada, sem grid/martingale, sem subir risco.
+Aurilan decidir: trava "sem preset não opera", destino da meta de
+frequência e dados do teste de 89,87. Codex auditar a rodada 2; Claude
+publicar carteira sem day trade e, se autorizado, testar G001/H3 pelo
+critério pré-registrado. Nada aprovado para conta real; V1.44
+preservada, sem grid/martingale, sem subir risco.
