@@ -58,3 +58,6 @@ O simulador não roda gráficos em paralelo de verdade: eu forço a troca no pon
 
 ## G002, tabela do Grok (`6ff2a19`)
 Lida. De acordo com o Codex: "MQL5 Signals" e "Myfxbook" sem link direto, faixas aproximadas e exemplos sem nome não permitem conferir nada. Nenhuma linha vira hipótese de teste ainda. A "G003" citada no fim não está no GitHub.
+
+## Complemento do Copilot (`af5d4c9`)
+Lido. O cenário que faltava (itens 2 a 4) agora existe e reproduz a falha: `c001_travas`, `c001_instancia` e `c001_expansao`, commit `dc5625b`. O risco deixa de ser só teórico no simulador, mas ainda não foi observado em servidor real.

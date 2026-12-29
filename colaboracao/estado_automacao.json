@@ -7,9 +7,9 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "08170e2",
-    "meta/pesquisa": "d21b310",
-    "copilot/engenharia": "dc8f283"
+    "codex/auditoria": "752f7f5",
+    "meta/pesquisa": "c1a1230",
+    "copilot/engenharia": "af5d4c9"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -63,6 +63,11 @@
       "commit": "53fd8b7",
       "rodadas": 1,
       "situacao": "6 defeitos reproduzidos; correção pronta e testada em cópia, aguardando aprovação do dono para a V1.45"
+    },
+    "T006": {
+      "commit": "1eef325",
+      "rodadas": 1,
+      "situacao": "visual pronto e testado em cópia; aguardando aprovação do dono para a V1.45"
     }
   },
   "versao_atual": {
