@@ -3,7 +3,8 @@
 ## 1. Instalar (Windows)
 1. No MetaTrader 5: **Arquivo → Abrir Pasta de Dados**.
 2. Copie a pasta `MQL5` deste projeto por cima da `MQL5` que aparece. Os arquivos vão para `Experts/SMC_SmartGrid`, `Include/SMC_SmartGrid` e `Scripts/SMC_SmartGrid`.
-3. Copie o `BTC_Impulso_H4.set` de `Presets` para `MQL5/Presets`.
+3. Copie os arquivos de `Presets/Risco_025` para `MQL5/Presets` (no pacote zip eles já estão lá).
+   Se havia versão anterior, remova o robô de todos os gráficos antes: versões diferentes não devem rodar juntas.
 4. Aperte **F4** (MetaEditor), abra `Experts/SMC_SmartGrid/SMC_SmartGrid_Sniper.mq5` e aperte **F7**. O resultado esperado é *0 errors, 0 warnings*. Se aparecer outra coisa, copie a mensagem e peça a correção antes de usar.
 
 O MetaTrader do celular não roda robôs. Ele só acompanha as posições; o robô precisa de um computador ou VPS com Windows.
@@ -12,10 +13,12 @@ O MetaTrader do celular não roda robôs. Ele só acompanha as posições; o rob
 1. Entre na **conta demo**, de preferência do tipo *hedging* (o grid precisa de várias posições; em *netting* o robô usa entrada única).
 2. Abra o gráfico do ativo com o nome da sua corretora (`BTCUSD`, `BTCUSDm`, `XAUUSD`, `XAUUSDm`...). O timeframe do gráfico não importa: os timeframes vêm dos parâmetros.
 3. Ligue **Algo Trading** e arraste o robô para o gráfico.
-4. Na aba de parâmetros, clique em **Carregar** e escolha o preset. Comece por `BTC_Impulso_H4`, só no Bitcoin.
-5. Para os dois ativos, use **dois gráficos** na mesma instalação. O limite de risco é somado entre eles.
+4. Na aba de parâmetros, clique em **Carregar** e escolha o preset. Use um gráfico para cada: `ETH_Pontuacao_H4_R025`, `ETH_Impulso_H1_R025`, `BTC_Pontuacao_H4_R025` e `BTC_Impulso_H1_R025`. O `BTC_DayTrade_M5` é opcional e está em observação.
+5. O limite de risco é somado entre os gráficos. Não use `BTC_Impulso_H4` junto com estes.
 
-O `BTC_Impulso_H4` abre cerca de 5 operações por mês, cada uma dura em média 3 a 4 dias, e acerta perto de 40% das vezes. **Sequências de 8 a 10 perdas já aconteceram e são normais.** Com risco de 0,5%, pede cerca de US$ 3.500 em conta padrão (veja [RISCO.md](RISCO.md)). Os presets de `Estudo` não têm vantagem comprovada.
+Por que 0,25% e não 0,5%: [V141_CORRECOES.md](V141_CORRECOES.md).
+
+Se usar só o `BTC_Impulso_H4`: ele abre cerca de 5 operações por mês, cada uma dura em média 3 a 4 dias, e acerta perto de 40% das vezes. **Sequências de 8 a 10 perdas já aconteceram e são normais.** Com risco de 0,5%, pede cerca de US$ 3.500 em conta padrão (veja [RISCO.md](RISCO.md)). Os presets de `Estudo` não têm vantagem comprovada.
 
 ## 3. Painel
 | Botão | O que faz |
