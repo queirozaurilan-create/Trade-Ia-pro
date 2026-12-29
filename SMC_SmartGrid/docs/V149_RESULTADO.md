@@ -26,7 +26,9 @@ As setas de D1 a M5 usam médias 20 e 50 e **não decidem nada**.
 ## Verificação
 - Simulador: **311 de 311**.
 - Quatro backtests de 2023 a 2026 contra a V1.48, arquivo inteiro comparado: **5.307 operações idênticas** (BTC M5, BTC H1, ETH H4 e ouro com grid).
-- MetaEditor real: COMPILA
+- MetaEditor real, execução 52609187089, código `752404c`: **0 erros, 0 avisos**. EX5 SHA-256 `1f32eaaa5950d95a084fb07a6f1d77d6078cb52ad40d4acbf9f5e1a4c15a1c92`.
 
 ## Falta
 Testador do MT5, conferência visual no gráfico e revisão do Codex e do Copilot.
+
+Pacote `pacotes/SMC_SmartGrid_V1.49_DEMO.zip`, SHA-256 `8d820289183440ed4bf976fe0555cf459e20e4d81cfe41cd651cf78de5ad9c7d`.

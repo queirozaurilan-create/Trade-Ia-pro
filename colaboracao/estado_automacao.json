@@ -181,7 +181,7 @@
       "situacao": "encerrada; regua corrigida, falhou o criterio por um fio (+0,0065R); reprovacao do SMC a mercado mantida"
     },
     "T025": {
-      "commit": "V1.49",
+      "commit": "752404c",
       "rodadas": 2,
       "situacao": "corrigida na V1.49, não instalada; aguarda revisão do Codex e do Copilot"
     },
