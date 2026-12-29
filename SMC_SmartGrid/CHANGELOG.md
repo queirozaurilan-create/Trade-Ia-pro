@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.51 — 29/12/2026
+Falha apontada pelo Codex. **Entradas, saídas e risco iguais aos da V1.48.** Detalhes: [docs/V151_RESULTADO.md](docs/V151_RESULTADO.md).
+
+- Depósito do mesmo valor de uma perda não a esconde mais das travas; saque do mesmo valor de um lucro também aparece.
+- O histórico é conferido a cada negócio e a cada minuto, mesmo com o saldo igual.
+
 ## 1.50 — 29/12/2026
 Segunda revisão da T025 (Codex). **Entradas, saídas e risco iguais aos da V1.48.** Detalhes: [docs/V150_RESULTADO.md](docs/V150_RESULTADO.md).
 

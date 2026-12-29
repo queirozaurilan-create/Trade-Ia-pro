@@ -1,5 +1,7 @@
 # V1.50: registro que chega atrasado
 
+> **Substituída pela [V1.51](V151_RESULTADO.md):** depósito do mesmo valor de uma perda ainda a escondia das travas. Não instale esta.
+
 Só para demo. **Não instalada.** Substitui a V1.49 como candidata. **Entradas e saídas iguais; não aumenta o lucro.** Ainda não é a V2.00.
 
 O Codex revisou a V1.49 e apontou dois casos. Os dois foram reproduzidos, e apareceram mais dois durante a correção:
