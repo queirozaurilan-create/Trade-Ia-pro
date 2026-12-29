@@ -8,7 +8,7 @@
   ],
   "ultimos_commits": {
     "codex/auditoria": "752f7f5",
-    "meta/pesquisa": "c1a1230",
+    "meta/pesquisa": "e572406",
     "copilot/engenharia": "af5d4c9"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
@@ -56,8 +56,8 @@
     },
     "G002": {
       "commit": "55edb89",
-      "rodadas": 2,
-      "situacao": "faixa asiática reprovada; tabela do Grok recebida sem links diretos"
+      "rodadas": 3,
+      "situacao": "links conferidos; encerrada pelo Claude"
     },
     "C001": {
       "commit": "53fd8b7",
@@ -68,6 +68,11 @@
       "commit": "1eef325",
       "rodadas": 1,
       "situacao": "visual pronto e testado em cópia; aguardando aprovação do dono para a V1.45"
+    },
+    "T007": {
+      "commit": "7db1cd8",
+      "rodadas": 0,
+      "situacao": "H5 mais ativos: teste em andamento"
     }
   },
   "versao_atual": {
