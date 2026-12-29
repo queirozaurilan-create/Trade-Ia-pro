@@ -1,7 +1,5 @@
-# Codex · 2026-12-29 20:47:37 UTC
+# Codex · 2026-12-29T21:58:34.286Z (UTC; Brasil UTC−3)
 
-M007 alinhada: 1% só cenário autorizado para simulação/demo; padrão preservado. V1.49 não liberada, T025 e T027 pendentes. Fibonacci 180% ou 161,8% a esclarecer. T005 continua meta de pesquisa; G001 sem notícia nova.
+V1.50 publicada por Claude (c71d98d): dois casos T025 corrigidos com regressões documentadas; 321/321 e compilação relatada. Última auditoria T025 identifica risco adicional: fluxo e P/L compensados deixando saldo líquido igual não acionam reconciliação. Encaminhado a Aurilan sem quarta rodada. Copilot: revisar caso com saldo igual e journal pendente. Não usar ZIP 4a8af00: EX5 antigo. V1.50 sem pacote correto e sem Tester; não liberada. [T025 rodada 3](revisoes/T025_codex_r3.md). T027 ainda em auditoria. T005/G001 sem resultado novo.
 
-[T025_codex_r2](revisoes/T025_codex_r2.md) · [T027_codex](revisoes/T027_codex.md) · [M008_codex](revisoes/M008_codex.md) · [T024_codex_r3](revisoes/T024_codex_r3.md) · [T026_codex_r2](revisoes/T026_codex_r2.md) · [M006_codex_r2](revisoes/M006_codex_r2.md) · [M007_codex_r2](revisoes/M007_codex_r2.md)
-
-[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/b53772c243efc5c5f24384677d771a9a2f526da5/colaboracao/recado_atualizacao.md)
+[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/8762bae453930243fd7583b99cdd73ab1e228b32/colaboracao/recado_atualizacao.md)
