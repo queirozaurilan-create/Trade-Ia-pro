@@ -224,6 +224,8 @@ PASSOU relogio do Windows alterado: segundo grafico nao toma a trava ativa — 1
 PASSOU relogio adiantado ou atrasado nao apaga a reserva de risco sem confirmacao — 700.00 700.00 700.00 700.00 
 PASSOU PC reiniciado com ordem sem confirmacao: outro grafico conta a reserva por 600 s — 700.00 700.00 0.00 700.00 700.00 0.00 
 PASSOU ordem sem confirmacao: reserva de risco renovada a cada preco — 11 idade 0
+== teto_reserva
+PASSOU teto de risco com ordem alheia incerta: barra ate 600 s; vencida ou sem registro, nao barra (limite conhecido) — 590s 300.00 600s 300.00 605s 1000.00 sem registro 1000.00 
 == deslize
 PASSOU deslize contra nas duas pontas, compra e venda, menos no alvo — Csl 0.0050/0.0050 Ctp 0.0050/0.0000 Cea 0.0050/0.0050 Vsl 0.0050/0.0050 Vtp 0.0050/-0.0000 Vea 0.0050/0.0050 
 == recuo
@@ -281,4 +283,4 @@ PASSOU deposito de 5000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.3
 PASSOU deposito de 200000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
 PASSOU saque com o robo desligado: ajustado uma unica vez ao religar
 PASSOU novo reinicio nao repete o ajuste
-TOTAL: 217 passaram, 0 falharam
+TOTAL: 218 passaram, 0 falharam
