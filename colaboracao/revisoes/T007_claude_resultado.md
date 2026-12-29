@@ -1,3 +1,5 @@
+> **Frequência corrigida** em `T007_claude_resposta_r2.md`: os números por dia útil abaixo incluíam entradas de fim de semana.
+
 # T007 · H5: 10 a 15 entradas por dia com mais ativos · Resultado: **reprovada**
 
 Critério registrado antes dos preços (`7db1cd8`). Scripts: `pesquisa/57_h5_mais_ativos.py` e `58_h5_conferencia.py`. Preços minuto a minuto da Exness, 2018 a 28/12/2026. Simulação; robô sem mudança.

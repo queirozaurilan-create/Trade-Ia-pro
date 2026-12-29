@@ -7,7 +7,7 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "4b221a9",
+    "codex/auditoria": "1ff5bba",
     "meta/pesquisa": "e572406",
     "copilot/engenharia": "af5d4c9"
   },
@@ -61,18 +61,28 @@
     },
     "C001": {
       "commit": "53fd8b7",
-      "rodadas": 1,
-      "situacao": "6 defeitos reproduzidos; correção pronta e testada em cópia, aguardando aprovação do dono para a V1.45"
+      "rodadas": 2,
+      "situacao": "falha residual reproduzida e corrigida no patch r2; aguarda conferência e decisão do dono"
     },
     "T006": {
       "commit": "1eef325",
-      "rodadas": 1,
-      "situacao": "visual pronto e testado em cópia; aguardando aprovação do dono para a V1.45"
+      "rodadas": 2,
+      "situacao": "rótulo corrigido no patch r2; falta teste no MT5"
     },
     "T007": {
       "commit": "7db1cd8",
+      "rodadas": 2,
+      "situacao": "H5 reprovada; frequência recalculada só com dias úteis"
+    },
+    "T008": {
+      "commit": "b595894",
       "rodadas": 1,
-      "situacao": "H5 reprovada: 11 a 13 entradas por dia, resultado negativo"
+      "situacao": "H6 (compressão e volume, G003) reprovada"
+    },
+    "G003": {
+      "commit": "1ff5bba",
+      "rodadas": 1,
+      "situacao": "proposta 2 testada na T008; 1 e 3 não testadas"
     }
   },
   "versao_atual": {

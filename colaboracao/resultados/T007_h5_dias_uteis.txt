@@ -1,0 +1,18 @@
+epoca  18 novos    2018-22      util  11845/1305= 9.08 fds   293/521= 0.56 corrido  6.65 | dias uteis zerados 2% >=10 41% >=15 13% | R util -0.087 fds -0.304
+epoca  18 novos    2023-nov/26  util   9182/1021= 8.99 fds   156/409= 0.38 corrido  6.53 | dias uteis zerados 1% >=10 40% >=15 12% | R util -0.104 fds +0.023
+epoca  18 novos    dez ate 28   util    182/  20= 9.10 fds     0/  8= 0.00 corrido  6.50 | dias uteis zerados 5% >=10 40% >=15 15% | R util -0.022 fds +nan
+epoca  todos 21    2018-22      util  13980/1305=10.71 fds   579/521= 1.11 corrido  7.97 | dias uteis zerados 2% >=10 52% >=15 23% | R util -0.077 fds -0.230
+epoca  todos 21    2023-nov/26  util  11693/1021=11.45 fds   464/409= 1.13 corrido  8.50 | dias uteis zerados 0% >=10 61% >=15 26% | R util -0.061 fds +0.064
+epoca  todos 21    dez ate 28   util    237/  20=11.85 fds     8/  8= 1.00 corrido  8.75 | dias uteis zerados 5% >=10 60% >=15 35% | R util -0.022 fds +0.190
+epoca  BTC ETH XAU 2018-22      util   2135/1305= 1.64 fds   286/521= 0.55 corrido  1.33 | dias uteis zerados 26% >=10 0% >=15 0% | R util -0.022 fds -0.155
+epoca  BTC ETH XAU 2023-nov/26  util   2511/1021= 2.46 fds   308/409= 0.75 corrido  1.97 | dias uteis zerados 13% >=10 0% >=15 0% | R util +0.097 fds +0.085
+epoca  BTC ETH XAU dez ate 28   util     55/  20= 2.75 fds     8/  8= 1.00 corrido  2.25 | dias uteis zerados 15% >=10 5% >=15 0% | R util -0.021 fds +0.190
+nov/26 18 novos    2018-22      util  12827/1305= 9.83 fds    87/521= 0.17 corrido  7.07 | dias uteis zerados 2% >=10 48% >=15 17% | R util -0.058 fds -0.294
+nov/26 18 novos    2023-nov/26  util   9572/1021= 9.38 fds   100/409= 0.24 corrido  6.76 | dias uteis zerados 1% >=10 44% >=15 14% | R util -0.080 fds -0.023
+nov/26 18 novos    dez ate 28   util    183/  20= 9.15 fds     3/  8= 0.38 corrido  6.64 | dias uteis zerados 5% >=10 40% >=15 15% | R util -0.015 fds -0.911
+nov/26 todos 21    2018-22      util  15862/1305=12.15 fds   688/521= 1.32 corrido  9.06 | dias uteis zerados 1% >=10 64% >=15 31% | R util -0.027 fds -0.045
+nov/26 todos 21    2023-nov/26  util  12180/1021=11.93 fds   460/409= 1.12 corrido  8.84 | dias uteis zerados 0% >=10 65% >=15 29% | R util -0.037 fds +0.061
+nov/26 todos 21    dez ate 28   util    238/  20=11.90 fds    11/  8= 1.38 corrido  8.89 | dias uteis zerados 5% >=10 60% >=15 35% | R util -0.016 fds -0.110
+nov/26 BTC ETH XAU 2018-22      util   3035/1305= 2.33 fds   601/521= 1.15 corrido  1.99 | dias uteis zerados 15% >=10 1% >=15 0% | R util +0.101 fds -0.009
+nov/26 BTC ETH XAU 2023-nov/26  util   2608/1021= 2.55 fds   360/409= 0.88 corrido  2.08 | dias uteis zerados 12% >=10 0% >=15 0% | R util +0.120 fds +0.084
+nov/26 BTC ETH XAU dez ate 28   util     55/  20= 2.75 fds     8/  8= 1.00 corrido  2.25 | dias uteis zerados 15% >=10 5% >=15 0% | R util -0.020 fds +0.191

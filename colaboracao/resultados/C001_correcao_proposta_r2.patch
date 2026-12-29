@@ -1,0 +1,305 @@
+diff --git a/SMC_SmartGrid/MQL5/Experts/SMC_SmartGrid/SMC_SmartGrid_Sniper.mq5 b/SMC_SmartGrid/MQL5/Experts/SMC_SmartGrid/SMC_SmartGrid_Sniper.mq5
+index e0837c9..bc26067 100644
+--- a/SMC_SmartGrid/MQL5/Experts/SMC_SmartGrid/SMC_SmartGrid_Sniper.mq5
++++ b/SMC_SmartGrid/MQL5/Experts/SMC_SmartGrid/SMC_SmartGrid_Sniper.mq5
+@@ -38,14 +38,26 @@ bool AcquireInstance()
+    g_instVar=SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_INST_"+IntegerToString(InpMagicNumber)+"_"+_Symbol;
+    MathSrand((uint)(GetMicrosecondCount()%2147483647));
+    g_token=(double)((ulong)ChartID()%1000003)*32768.0+MathRand()+1.0;
+-   double owner=0.0,beat=0.0;
+-   if(GlobalVariableGet(g_instVar,owner) && GlobalVariableGet(g_instVar+"_T",beat))
+-      if(owner!=0.0 && (double)(long)TimeLocal()-beat<20.0) return false;
++   //--- faixas de magic (base a base+9) que se cruzam no mesmo ativo misturariam posicoes
++   string pre=SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_INST_";
++   for(int i=GlobalVariablesTotal()-1;i>=0;i--)
++     {
++      string n=GlobalVariableName(i),rest=StringSubstr(n,StringLen(pre));
++      int p=StringFind(rest,"_");
++      double t=0.0;
++      if(StringFind(n,pre)!=0 || p<=0 || StringSubstr(rest,p+1)!=_Symbol) continue;
++      long other=StringToInteger(StringSubstr(rest,0,p));
++      if(other==InpMagicNumber || MathAbs((double)(other-InpMagicNumber))>=SSG_MAGIC_SPAN) continue;
++      if(GlobalVariableGet(n+"_T",t) && (double)(long)TimeLocal()-t<20.0)
++        { Print("SSG: magic ",InpMagicNumber," cruza a faixa do magic ",other," já ativo em ",_Symbol); return false; }
++     }
+    if(!GlobalVariableCheck(g_instVar))      GlobalVariableTemp(g_instVar);
+    if(!GlobalVariableCheck(g_instVar+"_T")) GlobalVariableTemp(g_instVar+"_T");
+-   GlobalVariableSet(g_instVar,g_token);
+-   GlobalVariableSet(g_instVar+"_T",(double)(long)TimeLocal());
+-   return true;
++   double owner=0.0,beat=0.0;
++   if(!GlobalVariableGet(g_instVar,owner)) return false;
++   if(GlobalVariableGet(g_instVar+"_T",beat) && owner!=0.0 && (double)(long)TimeLocal()-beat<20.0) return false;
++   GlobalVariableSet(g_instVar+"_T",(double)(long)TimeLocal());       // hora antes do dono: quem chega depois ja ve ativo
++   return GlobalVariableSetOnCondition(g_instVar,g_token,owner);      // so um grafico consegue
+   }
+ void Heartbeat() { GlobalVariableSet(g_instVar+"_T",(double)(long)TimeLocal()); }
+ void ReleaseInstance()
+@@ -233,7 +245,8 @@ void Execute(const SSignal &s)
+    p.Reset();
+    SSignal x=s;
+    if(!g_sym.Hedging() && x.strategy==STRAT_GRID) x.strategy=STRAT_SCALP;    // netting: entrada unica
+-   c=g_risk.BuildPlan(x,factor,p,why);
++   c=g_risk.FreshLockBlock();                       // outro grafico pode ter travado a conta enquanto este esperava
++   if(c==BLOCK_NONE) c=g_risk.BuildPlan(x,factor,p,why);
+    if(c==BLOCK_NONE)
+      {
+       c=g_basket.OpenBasket(x,p);
+diff --git a/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Basket.mqh b/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Basket.mqh
+index 4e8a879..1b7f83c 100644
+--- a/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Basket.mqh
++++ b/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Basket.mqh
+@@ -169,18 +169,20 @@ private:
+    //--- risco ainda possivel: perda real ate o stop + niveis nao usados
+    double            CurrentRisk() const
+      {
+-      double r=0.0;
++      double r=0.0,cost=g_risk.CostPerLot(m.atr>0.0 ? m.atr : g_iEntry.atr);      // mesmos custos do plano
+       for(int i=0;i<sn.count;i++)
+         {
+          if(!PositionSelectByTicket(sn.tickets[i])) continue;
+          double sl=PositionGetDouble(POSITION_SL);
+          if(sl<=0.0) return MathMax(m.risk,0.0);
+-         r-=g_sym.Money(m.dir,PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_OPEN),sl);
++         r+=cost*PositionGetDouble(POSITION_VOLUME)-g_sym.Money(m.dir,PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_OPEN),sl);
+         }
+       if(m.mode==BASKET_GRID && CanExpand())
+-         for(int i=m.used;i<m.maxLevels;i++) r-=g_sym.Money(m.dir,m.lots[i],m.price[i],m.sl);
++         for(int i=m.used;i<m.maxLevels;i++) r+=cost*m.lots[i]-g_sym.Money(m.dir,m.lots[i],m.price[i],m.sl);
+       return MathMax(r,0.0);
+      }
++   //--- antes de soltar a trava de envio: o proximo grafico ja ve o risco da expansao
++   void              PublishNow() { Snapshot(); g_risk.Publish(m.intent ? MathMax(CurrentRisk(),m.risk) : CurrentRisk()); }
+    bool              CanExpand() const { return (m.active && !m.degraded && !m.be && m.closing=="" && m.used<m.maxLevels); }
+ 
+    string            Comment(const int level) const
+@@ -681,12 +683,13 @@ private:
+      {
+       lots=0.0;
+       double entry=g_sym.EntryPrice(m.dir);
+-      double loss=-g_sym.Money(m.dir,1.0,entry,m.sl)+g_risk.CostPerLot(g_iEntry.atr);
++      double cost=g_risk.CostPerLot(g_iEntry.atr);
++      double loss=-g_sym.Money(m.dir,1.0,entry,m.sl)+cost;
+       if(loss<=0.0) return BLOCK_INVALID_STOP;
+       double open=0.0;
+       for(int i=0;i<sn.count;i++)
+          if(PositionSelectByTicket(sn.tickets[i]))
+-            open-=g_sym.Money(m.dir,PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_OPEN),PositionGetDouble(POSITION_SL));
++            open+=cost*PositionGetDouble(POSITION_VOLUME)-g_sym.Money(m.dir,PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_OPEN),PositionGetDouble(POSITION_SL));
+       open=MathMax(open,0.0)+MathMax(-m_realized,0.0);
+       double account=g_prof.riskOpen/100.0*g_risk.SizingBase()-g_risk.OpenRisk(false)-open;
+       double room=MathMin(riskCap-open,account);
+@@ -733,11 +736,12 @@ private:
+          if(score<g_prof.minGridScore) { c=BLOCK_LOW_SCORE; why=StringFormat("%.0f < %.0f",score,g_prof.minGridScore); }
+         }
+       if(c==BLOCK_NONE && InpGridRequireConfirm && !CSignalEngine::RefineConfirms(m.dir)) { c=BLOCK_GRID_WAIT_CONFIRM; why="aguardando candle de rejeição"; }
+-      if(c==BLOCK_NONE) c=ExpansionLot(m.lots[lv],m.risk,lots,why);
+       if(c==BLOCK_NONE)
+         {
+-         if(!g_risk.Lock()) return;
+-         c=SendLevel(lv,lots,m.sl,m.tp);
++         if(!g_risk.Lock()) return;                  // risco e margem conferidos com a trava na mao
++         c=g_risk.FreshLockBlock();
++         if(c==BLOCK_NONE) c=ExpansionLot(m.lots[lv],m.risk,lots,why);
++         if(c==BLOCK_NONE) { c=SendLevel(lv,lots,m.sl,m.tp); PublishNow(); }
+          g_risk.Unlock();
+         }
+       LogExpansion(c,what,why,score,lots,comp);
+@@ -768,6 +772,9 @@ private:
+          if(score<g_prof.minPyramidScore) { c=BLOCK_LOW_SCORE; why=StringFormat("%.0f < %.0f",score,g_prof.minPyramidScore); }
+         }
+       if(c==BLOCK_NONE && (g_sym.ExitPrice(m.dir)-m.sl)*m.dir<0.5*g_iEntry.atr+g_sym.StopsDistance()) { c=BLOCK_INVALID_STOP; why="stop atual muito próximo"; }
++      if(c==BLOCK_NONE && !g_risk.Lock()) return;     // risco e margem conferidos com a trava na mao
++      bool locked=(c==BLOCK_NONE);
++      if(c==BLOCK_NONE) c=g_risk.FreshLockBlock();
+       if(c==BLOCK_NONE)
+         {
+          double want=m.lots[0]*MathPow(InpPyramidLotFactor,m.used);
+@@ -776,7 +783,6 @@ private:
+         }
+       if(c==BLOCK_NONE)
+         {
+-         if(!g_risk.Lock()) return;
+          m.mode=BASKET_PYRAMID;
+          m.maxLevels=MathMax(m.maxLevels,m.used+1);
+          //--- com adicao, o TP fixo daria pouco espaco a posicao nova
+@@ -787,8 +793,9 @@ private:
+            }
+          c=SendLevel(m.used,lots,m.sl,m.tp);
+          if(c==BLOCK_NONE) { m.be=false; m_saveNeeded=true; }     // o break-even passa a valer para o novo preco medio
+-         g_risk.Unlock();
++         PublishNow();
+         }
++      if(locked) g_risk.Unlock();
+       LogExpansion(c,what,why,score,lots,comp);
+      }
+ 
+diff --git a/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Inputs.mqh b/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Inputs.mqh
+index 08becd1..0f760e5 100644
+--- a/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Inputs.mqh
++++ b/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Inputs.mqh
+@@ -327,6 +327,7 @@ bool ValidateInputs(string &err)
+   {
+    err="";
+    if(InpMagicNumber<=0)                                   err="MagicNumber deve ser positivo";
++   else if(InpTakeProfitMode==TP_MONEY)                    err="TakeProfitMode: alvo por valor financeiro não está implementado; escolha outro";
+    else if(InpSwingLookback<2 || InpSwingLookback>20)      err="SwingLookback deve estar entre 2 e 20";
+    else if(InpInternalLookback<1 || InpInternalLookback>InpSwingLookback) err="InternalLookback deve estar entre 1 e SwingLookback";
+    else if(InpGridLotDecay<=0.0 || InpGridLotDecay>1.0)    err="GridLotDecay deve estar entre 0 e 1 (martingale proibido)";
+diff --git a/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Risk.mqh b/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Risk.mqh
+index 38a7d74..14a437f 100644
+--- a/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Risk.mqh
++++ b/SMC_SmartGrid/MQL5/Include/SMC_SmartGrid/Risk.mqh
+@@ -30,6 +30,9 @@ private:
+    double            m_gridAtr;
+ 
+    int               m_locks;
++   int               m_pendAdd;         // trava pedida e ainda nao gravada para os outros graficos
++   bool              m_lockSeen;        // a trava compartilhada ja foi lida alguma vez
++   bool              m_lockUnread;      // existe trava, mas o valor atual nao e conhecido: sem entradas
+    double            m_dayEq,m_weekEq,m_peak,m_dayPeak,m_initial,m_maxDD;
+    datetime          m_day,m_week;
+    datetime          m_lastSync;
+@@ -49,17 +52,55 @@ private:
+      }
+    void              ReadShared()
+      {
+-      m_locks=(int)GV("LOCK",0.0);
++      ReadLock();
+       m_dayEq=GV("DAYEQ",0.0); m_weekEq=GV("WEEKEQ",0.0); m_peak=GV("PEAK",0.0); m_dayPeak=GV("DAYPEAK",0.0);
+       m_day=(datetime)(long)GV("DAY",0.0); m_week=(datetime)(long)GV("WEEK",0.0);
+       m_lossSeq=(int)GV("LOSSSEQ",0.0); m_pauseUntil=(datetime)(long)GV("PAUSE",0.0);
+       m_initial=GV("INITIAL",0.0); m_maxDD=GV("MAXDD",0.0);
+      }
++   //--- falha de leitura nunca vira "sem trava": guarda o ultimo valor conhecido e bloqueia entradas
++   void              ReadLock()
++     {
++      double v=0.0;
++      if(GlobalVariableGet(m_pre+"LOCK",v)) { m_locks=((int)v)|m_pendAdd; m_lockSeen=true; m_lockUnread=false; return; }
++      m_lockUnread=(m_lockSeen || GlobalVariableCheck(m_pre+"LOCK"));
++      m_locks|=m_pendAdd;
++     }
++   //--- muda so os bits pedidos, com troca atomica: a trava gravada por outro grafico
++   //--- no mesmo segundo nao se perde. m_locks sai com o valor compartilhado.
++   //--- Nunca grava por cima de valor que nao leu. Se nao conseguir, retorna false:
++   //--- a trava pedida vale neste grafico, entradas ficam bloqueadas e Reconcile tenta de novo.
++   bool              ChangeLocks(const int add,const int clear)
++     {
++      string n=m_pre+"LOCK";
++      m_pendAdd=(m_pendAdd & ~clear) | add;
++      double cur=0.0;
++      if(!GlobalVariableGet(n,cur) && !GlobalVariableCheck(n))
++        {
++         bool mine=false;
++         if(m_lock==0.0) { mine=Lock(); if(!mine) return LockFailed(); }     // criacao: um grafico de cada vez
++         if(!GlobalVariableGet(n,cur) && !GlobalVariableCheck(n)) SV("LOCK",m_locks);
++         if(mine) Unlock();
++        }
++      for(int i=0;i<100;i++)
++        {
++         if(!GlobalVariableGet(n,cur)) break;
++         int next=(((int)cur) & ~clear) | m_pendAdd;
++         if(GlobalVariableSetOnCondition(n,(double)next,cur)) { m_locks=next; m_pendAdd=0; m_lockSeen=true; m_lockUnread=false; return true; }
++        }
++      return LockFailed();
++     }
++   bool              LockFailed()
++     {
++      m_locks|=m_pendAdd;
++      m_lockUnread=true;
++      return false;
++     }
++   void              Reconcile() { if(m_pendAdd!=0 || m_lockUnread) ChangeLocks(m_pendAdd,0); }
+    void              SetLock(const int bit,const string name,const string why)
+      {
+       if((m_locks & bit)!=0) return;
+-      m_locks|=bit;
+-      SV("LOCK",m_locks);
++      ChangeLocks(bit,0);
+       GlobalVariablesFlush();
+       m_changed=true;
+       m_lockReason=why;
+@@ -129,7 +170,7 @@ private:
+      }
+ 
+ public:
+-                     CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_start(0),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
++                     CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_start(0),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_pendAdd(0),m_lockSeen(false),m_lockUnread(false),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
+                      m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_refTicket(0),m_refTime(0),m_balSince(0) {}
+ 
+    bool              Init(const double token)
+@@ -219,26 +260,29 @@ public:
+       double eq=AccountInfoDouble(ACCOUNT_EQUITY);
+       if(eq<=0.0) return;
+       datetime now=TimeCurrent();
+-      if(now!=m_lastSync) { m_lastSync=now; ReadShared(); }
++      if(now!=m_lastSync) { m_lastSync=now; ReadShared(); Reconcile(); }
+       if(!SyncBalance(now)) return;                  // aguarda o historico explicar o saldo
+       datetime d=g_time.DayStart(now),w=g_time.WeekStart(now);
+       if(m_peak<=0.0) { m_peak=eq; SV("PEAK",eq); }
+       if(d>m_day)
+         {
++         bool had=((m_locks & (LOCK_DAILY|LOCK_DAYPROFIT))!=0);
++         if(had && !ChangeLocks(0,LOCK_DAILY|LOCK_DAYPROFIT)) return;    // trava segue valendo; nova tentativa no proximo segundo
+          m_day=d; m_dayEq=eq; m_dayPeak=eq;
+          SV("DAY",(double)(long)d); SV("DAYEQ",eq); SV("DAYPEAK",eq);
+-         int keep=m_locks & ~(LOCK_DAILY|LOCK_DAYPROFIT);
+-         if(keep!=m_locks) { m_locks=keep; SV("LOCK",keep); g_log.Event(LOG_BASIC,"TRAVA","trava diária liberada: novo dia"); }
++         if(had) { g_log.Event(LOG_BASIC,"TRAVA","trava diária liberada: novo dia"); }
+          m_changed=true;
+         }
+       if(w>m_week)
+         {
++         int clear=LOCK_WEEKLY;
++         if(InpTesterResetDDWeekly && MQLInfoInteger(MQL_TESTER)!=0 && (m_locks & LOCK_DRAWDOWN)!=0) clear|=LOCK_DRAWDOWN;
++         bool had=((m_locks & clear)!=0);
++         if(had && !ChangeLocks(0,clear)) return;
+          m_week=w; m_weekEq=eq;
+          SV("WEEK",(double)(long)w); SV("WEEKEQ",eq);
+-         int clear=LOCK_WEEKLY;
+-         if(InpTesterResetDDWeekly && MQLInfoInteger(MQL_TESTER)!=0 && (m_locks & LOCK_DRAWDOWN)!=0) { clear|=LOCK_DRAWDOWN; m_peak=eq; SV("PEAK",eq); }
+-         int keep=m_locks & ~clear;
+-         if(keep!=m_locks) { m_locks=keep; SV("LOCK",keep); g_log.Event(LOG_BASIC,"TRAVA","trava semanal liberada: nova semana"); }
++         if((clear & LOCK_DRAWDOWN)!=0) { m_peak=eq; SV("PEAK",eq); }
++         if(had) { g_log.Event(LOG_BASIC,"TRAVA","trava semanal liberada: nova semana"); }
+          m_changed=true;
+         }
+       if(eq>m_peak)    { m_peak=eq; SV("PEAK",eq); }
+@@ -266,12 +310,17 @@ public:
+    //--- limites diario e semanal so liberam na virada do periodo.
+    bool              ResetLocks(string &msg)
+      {
+-      int left=m_locks & (LOCK_DAILY|LOCK_WEEKLY|LOCK_DAYPROFIT);
+       bool had=((m_locks & (LOCK_DRAWDOWN|LOCK_EMERGENCY))!=0 || m_pauseUntil>TimeCurrent());
+-      m_locks=left;
++      if(!ChangeLocks(0,LOCK_DRAWDOWN|LOCK_EMERGENCY))
++        {
++         msg="não foi possível liberar agora: falha ao acessar a trava compartilhada; tente de novo";
++         g_log.Event(LOG_BASIC,"RESET_LOCK",msg);
++         return false;
++        }
++      int left=m_locks;
+       m_peak=AccountInfoDouble(ACCOUNT_EQUITY);
+       m_lossSeq=0; m_pauseUntil=0;
+-      SV("LOCK",left); SV("PEAK",m_peak); SV("LOSSSEQ",0.0); SV("PAUSE",0.0);
++      SV("PEAK",m_peak); SV("LOSSSEQ",0.0); SV("PAUSE",0.0);
+       GlobalVariablesFlush();
+       m_changed=true;
+       msg=(left!=0 ? "travas diária/semanal permanecem até a virada do período" : (had ? "travas liberadas manualmente" : "nenhuma trava ativa"));
+@@ -279,6 +328,8 @@ public:
+       return (left==0);
+      }
+    int               Locks() const { return m_locks; }
++   //--- le de novo as travas de todos os graficos; chamar com a trava de envio na mao
++   int               FreshLockBlock() { ReadShared(); Reconcile(); return LockBlock(); }
+    bool              CriticalLock() const { return (m_locks & (LOCK_DRAWDOWN|LOCK_EMERGENCY))!=0; }
+    //--- travas que tambem encerram posicoes proprias
+    bool              MustClose(string &why) const
+@@ -298,6 +349,7 @@ public:
+       if((m_locks & LOCK_WEEKLY)!=0)    return BLOCK_WEEKLY_LOSS;
+       if((m_locks & LOCK_DAILY)!=0)     return BLOCK_DAILY_LOSS;
+       if((m_locks & LOCK_DAYPROFIT)!=0) return BLOCK_DAILY_TARGET;
++      if(m_lockUnread || m_pendAdd!=0)  return BLOCK_DATA_UNAVAILABLE;   // trava compartilhada fora do ar
+       if(m_pauseUntil>TimeCurrent())    return BLOCK_CONSECUTIVE_LOSSES;
+       return BLOCK_NONE;
+      }
