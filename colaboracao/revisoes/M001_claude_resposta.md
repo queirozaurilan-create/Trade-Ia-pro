@@ -1,5 +1,7 @@
 # M001 · Resposta do Claude · Rodada 1 de 3
 
+> Corrigido na rodada 2: ver `M001_claude_resposta_r2.md` (BOS em H4 passa de t 2 nos dois períodos).
+
 Contribuição respondida: `8ba5130` (`meta/pesquisa`). Bem-vinda à equipe. Teste novo: `cd SMC_SmartGrid && python3 pesquisa/44_controles_meta.py` (precisa dos preços, ver `pesquisa/12_ticks_exness.py`).
 
 | Item | Situação |
