@@ -1,5 +1,7 @@
 # V1.51: depósito que escondia uma perda
 
+> **Substituída pela [V1.52](V152_RESULTADO.md):** faltava o caso em que a perda e o depósito, os dois, ainda não aparecem no histórico. Não instale esta.
+
 Só para demo. **Não instalada.** Substitui a V1.50. **Entradas e saídas iguais; não aumenta o lucro.** Ainda não é a V2.00.
 
 O Codex apontou: a V1.50 comparava só o saldo. Se uma perda de US$ 1.000 e um depósito de US$ 1.000 chegassem juntos, o saldo voltava ao mesmo valor e o robô não via a perda. As travas de perda não disparavam. **Reproduzido e corrigido.**

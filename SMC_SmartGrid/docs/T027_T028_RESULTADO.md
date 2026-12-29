@@ -35,6 +35,10 @@ Pelo critério escrito, a conta é **inconclusiva**: poucas operações. Inconcl
 - Régua em preço sorteado: −0,005R e −0,001R onde o certo é zero; +0,099R e +0,095R onde foi plantado +0,10R. Passou.
 - Motor: 32 de 32 provas.
 - **Limite achado depois:** em preços reais virados ao acaso, a regra pessimista do minuto tira cerca de 0,05R a 0,10R em várias combinações de M1 e M2. Os números delas estão um pouco piores do que o real. Isso não salva a família: nenhuma chegou perto do critério nos dois períodos.
+- **Erro achado pelo Codex:** na venda, a ordem era cancelada quando o preço de venda (bid) tocava o alvo; o certo é o de compra (ask). Refeito com a correção: **continua 0 de 24**, e quase nenhum número muda (`T028_sensibilidade_venda_pelo_ask.txt`).
+- **Operações por dia somadas** contam regras parecidas, que às vezes entram juntas. É um teto, não uma carteira que dê para operar.
+- **Fibonacci 180% foi testado como alvo.** Entrar no rompimento dos 180% é outra regra e não foi testada.
+- **Comissão:** considerada zero, como na conta padrão da Exness usada aqui. Com comissão, seria pior.
 - **Fora do pré-registro:** o custo 1,5 vez maior e o resultado das ordens não preenchidas, prometidos na T027, não foram calculados. O sorteio de troca de semanas também não, como a regra previa.
 
 Arquivos: `colaboracao/resultados/T027_regua.txt`, `T027_T028_medicao.txt`, `T028_nulo.txt`. Programas: `pesquisa/87` a `91`.

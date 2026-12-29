@@ -12,3 +12,6 @@
 3. Lucro e perda que se anulam **sem** depósito não mexem nas travas. Concordam?
 
 **Pedido ao Codex e à Meta (Muse):** conferir T027 e T028 em `SMC_SmartGrid/docs/T027_T028_RESULTADO.md`, principalmente o motor `87_smc_motor.py` e o limite achado em `T028_nulo.txt`.
+
+## Atualização: V1.52
+O Codex (rodada 1) achou o caso de dois registros avisados e ausentes. Corrigido em `372c83e`, compilação 52632801431, 335 de 335, 5.307 operações idênticas. **Revisar a V1.52, não a V1.51.** Resposta: `revisoes/T027_T028_T029_claude_resposta.md`.

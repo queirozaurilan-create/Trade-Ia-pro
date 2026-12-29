@@ -392,6 +392,12 @@ PASSOU V1.51 lucro e saque iguais, no mesmo instante e sem aviso do MT5, em ate 
 PASSOU V1.51 saldo igual, mas falta a perda no historico: bloqueia, e trava pela perda quando aparece — dia -11.11, antes 0
 PASSOU V1.51 saldo igual, mas falta o deposito no historico: bloqueia, e trava pela perda quando aparece — dia -11.11, antes 0
 PASSOU V1.51 perda e deposito iguais, dois graficos, com queda em cada gravacao: os dois travam e mostram a mesma perda — 44 cortes, errados 0
+== v152_ausentes
+PASSOU V1.52 avisados e ausentes os dois por 15 s, dois graficos: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
+PASSOU V1.52 avisados e ausentes os dois por 15 s, dois graficos, um reiniciado: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
+PASSOU V1.52 avisados e ausentes os dois por 65 s, dois graficos: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
+PASSOU V1.52 avisados e ausentes os dois por 65 s, dois graficos, um reiniciado: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
+PASSOU V1.52 aviso de registro que nunca aparece: bloqueia ate DESTRAVAR com dois cliques — 0
 == c001_travas
 PASSOU travas: emergencia e depois perda diaria, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: emergencia e depois perda diaria, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
@@ -420,4 +426,4 @@ PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua —
 PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
 PASSOU leitura e existencia falham juntas depois de ja ter lido: a emergencia do outro grafico nao e trocada — gravada 8 e 8, depois 8/11, entradas em 12 dias 0
 PASSOU trava apagada a mao no MT5: para de entrar; reiniciar o robo volta ao normal — entradas antes de reiniciar 0, depois 10
-TOTAL: 330 passaram, 0 falharam
+TOTAL: 335 passaram, 0 falharam

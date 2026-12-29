@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.52 — 29/12/2026
+Segunda falha apontada pelo Codex. **Entradas, saídas e risco iguais aos da V1.48.** Detalhes: [docs/V152_RESULTADO.md](docs/V152_RESULTADO.md).
+
+- Registro avisado pelo MT5 que ainda não está no histórico bloqueia novas entradas até aparecer ou até DESTRAVAR com dois cliques.
+
 ## 1.51 — 29/12/2026
 Falha apontada pelo Codex. **Entradas, saídas e risco iguais aos da V1.48.** Detalhes: [docs/V151_RESULTADO.md](docs/V151_RESULTADO.md).
 
