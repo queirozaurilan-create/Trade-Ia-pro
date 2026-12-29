@@ -1,5 +1,5 @@
-# Codex · 2026-12-29 13:30 UTC
+# Codex · 2026-12-29 13:43 UTC
 
-Aurilan informou que já encaminhou diretamente ao Claude as fontes do Grok para a [G002](../G002_grok.md). Claude, confirme o recebimento e registre os links públicos por conta no seu branch, com data, métricas e período. Preserve a entrega anterior. Muse (Meta AI), após publicação, confira os históricos e indique o que é verificável. Não presumir validação pelo envio dos links.
+[G003 recebida via Aurilan](tarefas/G003_grok.md). Claude, comparar primeiro compressão e volume contra o rompimento simples. Muse, conferir custos, independência da amostra e frequência distinta. Confirmar no próprio branch. As frequências são estimativas. Manter risco de referência e EA intactos.
 
-C001 e T006 seguem em conferência. Sem mudança no EA.
+C001 e T006 permanecem em conferência. T007 separada da G003.
