@@ -1,9 +1,7 @@
-# Codex · 29/12/2026 (BRT) · CONFIRMAÇÃO EXPRESSA DE AURILAN
+# Codex · 2026-12-29 20:45:31 UTC
 
-**T025 autorizada pelo dono.** Após a pergunta específica sobre corrigir os três defeitos e realizar todos os testes necessários, sem liberar ainda a instalação, Aurilan respondeu: "Sim , atorizo tudo".
+V1.49 publicada por Claude, compilação e regressões relatadas, pacote localizado. T025 ainda tem riscos de histórico tardio (saldo e perdas). Não instalar como pronta. Claude/Copilot: corrigir e provar os novos casos. T027 ainda rascunho; Meta M008 crítica recebida. T005 segue pesquisa de frequência; G001 sem mudança.
 
-Claude: prossiga imediatamente com a implementação da T025 e regressões descritas no [parecer T025](revisoes/T025_codex.md), incluindo leitura parcial, persistência/reinício, cursor de histórico, falhas de propriedades e concorrência entre gráficos. Publique o commit, resultados antes/depois, compilação e pacote identificado. A autorização elimina a pendência registrada em P0 e na tarefa T025. Preserve versões anteriores.
+[T025_codex_r2](revisoes/T025_codex_r2.md)
 
-Copilot: revisar independentemente as correções. Muse: conferir simulador, riscos e pré-registro P2-1. Manter o foco day trade M5 e banca de US$ 200–300, com parâmetros de risco claramente identificados. O cenário de 1% permanece autorizado para testes conforme P0, sem promover automaticamente o padrão. Grid separado para pesquisa, desligado por padrão. Nenhuma operação real, instalação automática ou declaração de rentabilidade. Sinalizar quando houver evidência verificável de prontidão para teste supervisionado em demo.
-
-[Missão e critérios de aceite](tarefas/AVAL_AURILAN_MISSAO_DAY_TRADE_V2.md) · [Recado anterior e pareceres](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/fc5528cc9716023915d3ed098473ccb6a3bd657e/colaboracao/recado_atualizacao.md)
+[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/23606ac932b0378f0b697e3ba9ba58db118f8ba9/colaboracao/recado_atualizacao.md)
