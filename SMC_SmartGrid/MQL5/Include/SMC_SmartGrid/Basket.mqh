@@ -83,7 +83,9 @@ private:
    SSnapshot         sn;
    CStateStore       m_store;
    double            m_realized;        // de todos os deals da cesta
+   double            m_openVol;         // volume aberto na ultima leitura integra; -1 = nunca lido
    bool              m_histDirty;
+   datetime          m_blindSince;      // historico ilegivel com posicao aberta desde quando; 0 = legivel
    datetime          m_goneSince;
    datetime          m_nextTry;         // recuo apos falha de envio
    datetime          m_nextClose;
@@ -139,24 +141,23 @@ private:
      { if(id!=0 && !KnownId(id) && m.idCount<SSG_MAX_IDS) { m.ids[m.idCount]=id; m.idCount++; } }
 
    //--- resultado realizado (inclui comissao de entrada) ---------------
+   //--- so altera os parametros se leu todos os registros; em falha eles ficam como estavam
    bool              Realized(double &net,double &gross,double &costs,double &lotsIn,double &lotsOut)
      {
-      net=0.0; gross=0.0; costs=0.0; lotsIn=0.0; lotsOut=0.0;
+      double g=0.0,c=0.0,vi=0.0,vo=0.0;
       for(int k=0;k<m.idCount;k++)
         {
          if(!HistorySelectByPosition((long)m.ids[k])) return false;
          int n=HistoryDealsTotal();
          for(int i=0;i<n;i++)
            {
-            ulong t=HistoryDealGetTicket(i);
-            if(t==0) return false;                    // conta incompleta: tenta de novo
-            double c=HistoryDealGetDouble(t,DEAL_SWAP)+HistoryDealGetDouble(t,DEAL_COMMISSION)+HistoryDealGetDouble(t,DEAL_FEE);
-            double p=HistoryDealGetDouble(t,DEAL_PROFIT);
-            net+=p+c; gross+=p; costs+=c;
-            double v=HistoryDealGetDouble(t,DEAL_VOLUME);
-            if(HistoryDealGetInteger(t,DEAL_ENTRY)==DEAL_ENTRY_IN) lotsIn+=v; else lotsOut+=v;
+            SDeal d;
+            if(!ReadDeal(i,d)) return false;
+            g+=d.profit; c+=d.costs;
+            if(d.entry==DEAL_ENTRY_IN) vi+=d.volume; else vo+=d.volume;
            }
         }
+      net=g+c; gross=g; costs=c; lotsIn=vi; lotsOut=vo;
       return true;
      }
    double            Net() const { return m_realized+sn.floating-ExitCost(); }
@@ -219,11 +220,12 @@ private:
          for(int i=0;i<m.idCount;i++) m_store.PutL("id"+IntegerToString(i),(long)m.ids[i]);
          m_store.PutL("intent",m.intent ? 1 : 0); m_store.PutL("intentLevel",m.intentLevel); m_store.PutL("intentTime",(long)m.intentTime);
          m_store.PutD("intentLots",m.intentLots); m_store.Put("intentComment",m.intentComment);
+         m_store.PutD("realized",m_realized); m_store.PutD("openVol",m_openVol);
         }
       m_store.PutL("nextEntry",(long)m_nextEntry);
       m_store.PutL("dayKey",(long)m_dayKey); m_store.PutL("dayCount",m_dayCount);
       m_store.PutL("sesKey",m_sesKey);       m_store.PutL("sesCount",m_sesCount);
-      m_store.PutL("paused",paused ? 1 : 0); m_store.PutL("gridOn",gridOn ? 1 : 0);
+      m_store.PutL("paused",paused ? 1 : 0); m_store.Put("armed",armed ? InpPresetId : ""); m_store.PutL("gridOn",gridOn ? 1 : 0);
       g_risk.SaveTo(m_store);
       g_stats.SaveTo(m_store);
       if(m_store.Save()) return true;
@@ -255,6 +257,7 @@ private:
       for(int i=0;i<m.idCount;i++) m.ids[i]=(ulong)m_store.GetL("id"+IntegerToString(i),0);
       m.intent=(m_store.GetI("intent",0)==1); m.intentLevel=m_store.GetI("intentLevel",0); m.intentTime=(datetime)m_store.GetL("intentTime",0);
       m.intentLots=m_store.GetD("intentLots",0.0); m.intentComment=m_store.Get("intentComment","");
+      m_realized=m_store.GetD("realized",0.0); m_openVol=m_store.GetD("openVol",-1.0);
      }
 
    //--- alvo da cesta em preco, a partir do preco medio atual ----------
@@ -483,10 +486,30 @@ private:
       if(m.strategy==STRAT_SCALP)  return InpTimeStopScalping;
       return InpTimeStopIntraday;
      }
+   //--- atualiza o realizado. Em falha vale o ultimo valor bom e a cesta nao aumenta
+   void              ReadRealized()
+     {
+      double net=0.0,gross=0.0,costs=0.0,volIn=0.0,volOut=0.0;
+      bool ok=Realized(net,gross,costs,volIn,volOut);
+      if(ok && sn.count>0 && volIn-volOut>sn.volume+1e-6) { ok=false; m_openVol=volIn-volOut; }   // lido, mas falta a saida de uma parte
+      if(ok)
+        {
+         if(MathAbs(volIn-volOut-m_openVol)>1e-6) m_saveNeeded=true;       // quem religar precisa saber o que ja foi contado
+         m_realized=net; m_openVol=volIn-volOut;
+         m_histDirty=false; m_blindSince=0;
+         return;
+        }
+      if(m_blindSince==0) m_blindSince=TimeCurrent();
+      if(TimeCurrent()-m_blindSince>=5) g_log.EventOnce("histblind",300,LOG_BASIC,"HISTORICO_ILEGIVEL","resultado já realizado da cesta não pode ser lido; ela não aumenta até conferir");
+     }
+   //--- parte da posicao ja saiu e o resultado dela e desconhecido: o stop financeiro ficaria cego
+   bool              BlindExit() const
+     { return m_blindSince>0 && m_openVol>=0.0 && sn.volume<m_openVol-1e-6 && TimeCurrent()-m_blindSince>=SSG_BLIND_SECONDS; }
    bool              ExitByTick()
      {
       string why="";
       if(g_risk.MustClose(why)) { BeginClose(why); return true; }
+      if(BlindExit()) { BeginClose("HISTORICO_ILEGIVEL"); return true; }
       //--- stop financeiro e percentual: rede de seguranca do stop de preco
       double lim=m.risk*1.15;
       double cap=g_prof.riskBasket/100.0*g_risk.SizingBase()*1.25;
@@ -824,12 +847,16 @@ private:
      {
       double net=0.0,gross=0.0,costs=0.0,volIn=0.0,volOut=0.0;
       bool ok=Realized(net,gross,costs,volIn,volOut);
-      if(!ok || volIn<=0.0 || volOut<volIn-1e-6)
+      bool full=(ok && volIn>0.0 && volOut>=volIn-1e-6);
+      if(!full)
         {
-         //--- o historico pode chegar depois do fechamento
-         if(m_goneSince==0) m_goneSince=TimeCurrent();
-         if(TimeCurrent()-m_goneSince<(TimeCurrent()-m_waitFrom<180 ? 90 : 15)) return;
-         g_log.Event(LOG_BASIC,"HISTORICO_INCOMPLETO","cesta "+IntegerToString(m.id)+" encerrada sem histórico completo");
+         //--- o historico pode chegar depois do fechamento. Sem ele nao ha resultado: a cesta fica pendente
+         //--- (gravada no arquivo, sem novas entradas) e a conta e feita uma unica vez, quando der para ler
+         if(m_goneSince==0) { m_goneSince=TimeCurrent(); Save(); }
+         long wait=(long)(TimeCurrent()-m_goneSince);
+         if(wait>=15) g_log.EventOnce("pend",300,LOG_BASIC,"HISTORICO_PENDENTE","cesta "+IntegerToString(m.id)+" saiu, mas o resultado ainda não pode ser lido; novas entradas suspensas");
+         if(!ok || wait<SSG_INCOMPLETE_SECONDS || TerminalInfoInteger(TERMINAL_CONNECTED)==0) return;
+         g_log.Alarm("HISTORICO_INCOMPLETO","cesta "+IntegerToString(m.id)+" encerrada sem histórico completo; fica fora das estatísticas e da contagem de perdas");
         }
       m_goneSince=0;
       SBasketResult r;
@@ -845,9 +872,9 @@ private:
         }
       g_log.Basket(r);
       g_log.Event(LOG_BASIC,"CESTA_ENCERRADA",StringFormat("%I64d %s %s %s: líquido %.2f (%.2fR) motivo %s",r.id,StrategyToString(r.strategy),BasketModeToString(r.mode),DirToString(r.dir),net,r.r,r.reason));
-      g_stats.Add(r);
+      if(full) g_stats.Add(r);                       // resultado parcial nunca vira vitoria nem derrota
       g_risk.Publish(0.0);
-      g_risk.OnBasketClosed(net);
+      if(full) g_risk.OnBasketClosed(net);
       int cool=g_prof.cooldownMin;
       if(m.mode==BASKET_GRID) cool=MathMax(cool,InpGridCooldownMinutes);
       if(net<0.0)
@@ -857,7 +884,7 @@ private:
         }
       m_nextEntry=TimeCurrent()+cool*60;
       m.Reset();
-      m_realized=0.0;
+      m_realized=0.0; m_openVol=-1.0; m_blindSince=0;
       Save();
      }
    void              RollCounters()
@@ -870,12 +897,13 @@ private:
 
 public:
    bool              paused;
+   bool              armed;             // o usuario clicou em LIGAR ORDENS com este preset
    bool              gridOn;
    int               lastExpansion;
    string            lastEntry;                      // motivo da ultima entrada, para o painel
 
-                     CBasketManager():m_realized(0),m_histDirty(true),m_goneSince(0),m_nextTry(0),m_nextClose(0),m_nextEntry(0),m_dayKey(0),m_dayCount(0),m_sesKey(0),m_sesCount(0),
-                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),paused(false),gridOn(true),lastExpansion(BLOCK_NONE),lastEntry("")
+                     CBasketManager():m_realized(0),m_openVol(-1.0),m_histDirty(true),m_blindSince(0),m_goneSince(0),m_nextTry(0),m_nextClose(0),m_nextEntry(0),m_dayKey(0),m_dayCount(0),m_sesKey(0),m_sesCount(0),
+                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),paused(false),armed(false),gridOn(true),lastExpansion(BLOCK_NONE),lastEntry("")
      { m.Reset(); sn.count=0; sn.volume=0.0; sn.avg=0.0; sn.floating=0.0; sn.dirSum=0; sn.noStop=0; sn.worstSL=0.0; }
 
    //--- Recovery Engine --------------------------------------------------
@@ -904,6 +932,12 @@ public:
          g_stats.LoadFrom(m_store);
          //--- estado lido: ele diz se ainda existe ordem em duvida. Sem estado, a marca antiga fica e bloqueia
          if(m.intent) g_risk.MarkSend(); else g_risk.ClearSend();
+        }
+      //--- fora do testador o robo so abre operacao se o usuario ligou neste mesmo preset
+      if(InpStartInAnalysis && MQLInfoInteger(MQL_TESTER)==0)
+        {
+         armed=(st==1 && InpPresetId!="" && m_store.Get("armed","")==InpPresetId);
+         paused=!armed;
         }
       Snapshot();
       if(st==-1) g_log.Alarm("BLOCK_RECOVERY","arquivo de estado corrompido");
@@ -992,11 +1026,7 @@ public:
          return;
         }
       m_goneSince=0;
-      if(m_histDirty)
-        {
-         double gross=0.0,costs=0.0,volIn=0.0,volOut=0.0;
-         if(Realized(m_realized,gross,costs,volIn,volOut)) m_histDirty=false;
-        }
+      if(m_histDirty) ReadRealized();
       double net=Net();
       m.maxProfit=MathMax(m.maxProfit,net);
       m.maxLoss=MathMin(m.maxLoss,net);
@@ -1021,7 +1051,7 @@ public:
          Trailing(move,r);
          Overlap();
         }
-      if(newRefine) { TryGrid(); TryPyramid(); }
+      if(newRefine && m_blindSince==0) { TryGrid(); TryPyramid(); }
       g_risk.Publish(CurrentRisk());
       if(newEntry || m_saveNeeded || g_risk.TakeChanged()) Save();
      }
@@ -1054,7 +1084,7 @@ public:
       double tp=p.tp;
       if(s.strategy==STRAT_GRID && tp<=0.0) tp=g_sym.NormPrice(p.price[0]+InpGridBasketTargetR*(p.price[0]-p.sl));
       m.tp=tp;
-      m_realized=0.0;
+      m_realized=0.0; m_openVol=-1.0; m_blindSince=0;
       g_risk.Publish(p.risk);
       int c=SendLevel(0,p.lots[0],p.sl,tp);
       if(c==BLOCK_NONE || c==BLOCK_ORDER_UNCERTAIN || m.idCount>0)

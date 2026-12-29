@@ -1,8 +1,9 @@
-; SMC SMART GRID SNIPER V1.48 - XAU_Pontuacao_H4
+; SMC SMART GRID SNIPER V1.49 - XAU_Pontuacao_H4
 ; EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=XAU_Pontuacao_H4
 InpEnableTrading=true
+InpStartInAnalysis=true
 InpAllowRealAccount=false
 InpMagicNumber=260100
 InpTradingProfile=0

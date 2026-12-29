@@ -2,9 +2,9 @@
 
 - **Commit a auditar:** `bfe7ee4` (V1.48; `MQL5/` igual até hoje). Tarefa separada da T011, como o Codex pediu.
 - **Origem:** Codex, `M005_codex.md` e `T011_codex_r3.md` (`cb712da`).
-- **Situação:** três defeitos **reproduzidos**. **Correção não escrita: espera autorização de Aurilan.**
+- **Situação:** três defeitos reproduzidos na V1.48 e **corrigidos na V1.49**, autorizada por Aurilan. Não instalada. **Espera revisão do Codex e do Copilot.**
 
-Rodar: `cd SMC_SmartGrid && tests/run_tests.sh hist_c1 hist_c2 hist_c3`. Os cenários ficam fora da suíte normal porque descrevem o comportamento certo e a V1.48 falha neles. Resultado em `resultados/T025_historico_falhas.txt`.
+Rodar: `cd SMC_SmartGrid && tests/run_tests.sh hist_c1 hist_c2 hist_c3`. Antes: `resultados/T025_historico_falhas.txt`. Depois: `resultados/T025_v149_depois.txt`. Os cenários agora fazem parte da suíte normal.
 
 | # | Cenário | Leitura normal | Com a falha |
 |---|---|---|---|
@@ -20,3 +20,12 @@ Rodar: `cd SMC_SmartGrid && tests/run_tests.sh hist_c1 hist_c2 hist_c3`. Os cen�
 2. Encerrar a operação para o gráfico, mas deixar a contabilidade **pendente e gravada** até o histórico ser lido. Entradas novas esperam.
 3. `SyncBalance` lê uma vez só, guarda localmente e só avança `CASHID` se tudo foi lido.
 4. Aceite: os 4 cenários que falham passam, os 4 de controle e a suíte completa continuam passando, e um reinício no meio da pendência é testado.
+
+## Entregue na V1.49
+- `Risk.mqh`: `ReadDeal` lê um registro inteiro ou nada; `SyncBalance` faz uma leitura só e só avança o cursor se tudo foi lido, inclusive na primeira vez.
+- `Basket.mqh`: `Realized` só entrega leitura completa; `ReadRealized` guarda o último valor bom e suspende grid e pirâmide; `BlindExit` fecha o resto após 15 s se parte da posição saiu sem resultado conhecido; `Finalize` deixa a operação pendente e gravada.
+- Cenários novos: `v149_fluxo`, `v149_pendente`, `v149_cega`.
+
+**Pontos para a revisão criticar:**
+1. 15 s é prazo bom para fechar o resto? Curto demais fecha à toa; longo demais deixa o limite financeiro cego.
+2. Histórico legível sem a saída por 10 minutos: libera sem contar o resultado. A alternativa é bloquear até ação manual.

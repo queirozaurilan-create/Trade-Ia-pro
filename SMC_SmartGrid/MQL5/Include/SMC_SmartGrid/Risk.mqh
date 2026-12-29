@@ -17,6 +17,31 @@
 #define SSG_RESERVE_SECONDS 600.0  // risco publicado sem posicao visivel: so depois disso e orfao
 #define SSG_LOCK_SECONDS 60.0      // trava entre graficos sem renovacao: dono travou
 
+//--- um registro do historico, lido inteiro ou nao lido (V1.49)
+struct SDeal
+  {
+   ulong             ticket;
+   long              type;
+   long              entry;
+   datetime          time;
+   double            profit;
+   double            costs;             // swap + comissao + taxa
+   double            volume;
+  };
+bool ReadDeal(const int i,SDeal &d)
+  {
+   d.ticket=HistoryDealGetTicket(i);
+   if(d.ticket==0) return false;
+   double swap=0.0,comm=0.0,fee=0.0;
+   long tm=0;
+   if(!HistoryDealGetInteger(d.ticket,DEAL_TYPE,d.type) || !HistoryDealGetInteger(d.ticket,DEAL_ENTRY,d.entry) || !HistoryDealGetInteger(d.ticket,DEAL_TIME,tm)) return false;
+   if(!HistoryDealGetDouble(d.ticket,DEAL_PROFIT,d.profit) || !HistoryDealGetDouble(d.ticket,DEAL_VOLUME,d.volume)) return false;
+   if(!HistoryDealGetDouble(d.ticket,DEAL_SWAP,swap) || !HistoryDealGetDouble(d.ticket,DEAL_COMMISSION,comm) || !HistoryDealGetDouble(d.ticket,DEAL_FEE,fee)) return false;
+   d.time=(datetime)tm;
+   d.costs=swap+comm+fee;
+   return true;
+  }
+
 class CRiskEngine
   {
 private:
@@ -24,7 +49,7 @@ private:
    string            m_riskVar;
    string            m_riskTick;
    string            m_uncVar;          // ordem deste grafico enviada e ainda sem confirmacao
-   string            m_askRest;                      // graficos parados a espera do segundo RESET LOCK
+   string            m_askRest;                      // graficos parados a espera do segundo DESTRAVAR
    datetime          m_askTime;
    double            m_start;           // relogio da trava quando este grafico iniciou
    double            m_token;
@@ -123,11 +148,14 @@ private:
       datetime from=(datetime)(long)GV("CASHT",0.0);
       if(from==0)
         {
+         //--- ponto de partida: so vale se o historico foi lido
+         bool sel=HistorySelect(now-86400,now+86400);
+         int k=(sel ? HistoryDealsTotal() : 0);
+         ulong t=(k>0 ? HistoryDealGetTicket(k-1) : 0);
+         if(!sel || (k>0 && t==0)) { m_cashBlind=true; return false; }
+         m_refTicket=t; m_refBal=bal; m_balSince=0; m_cashBlind=false;
+         if(t>0) SV("CASHID",(double)t);
          SV("CASHT",(double)(long)now);
-         m_refBal=bal; m_refTicket=0; m_balSince=0;
-         if(!HistorySelect(now-86400,now+86400)) return true;
-         int k=HistoryDealsTotal();
-         if(k>0) { m_refTicket=HistoryDealGetTicket(k-1); SV("CASHID",(double)m_refTicket); }
          return true;
         }
       if(!Lock()) return false;
@@ -136,26 +164,24 @@ private:
       ulong cashId=(ulong)GV("CASHID",0.0);
       if(m_refTime>0 && m_refTime<from) from=m_refTime;
       bool explained=true,legible=HistorySelect(from-120,now+86400);
-      for(int i=HistoryDealsTotal()-1;i>=0 && legible;i--) legible=(HistoryDealGetTicket(i)!=0);
-      if(legible) m_cashBlind=false;
+      //--- uma leitura so, em variaveis locais: se um registro falhar, nada e aplicado e o cursor nao anda
+      double cash=0.0,all=0.0;
+      datetime newest=from;
+      ulong last=MathMax(cashId,m_refTicket);
+      int n=(legible ? HistoryDealsTotal() : 0);
+      for(int i=0;i<n && legible;i++)
+        {
+         SDeal d;
+         legible=ReadDeal(i,d);
+         if(!legible) break;
+         if(d.ticket>m_refTicket) all+=d.profit+d.costs;
+         if(d.ticket>cashId && (d.type==DEAL_TYPE_BALANCE || d.type==DEAL_TYPE_CREDIT || d.type==DEAL_TYPE_BONUS)) cash+=d.profit;
+         if(d.ticket>last) last=d.ticket;
+         if(d.time>newest) newest=d.time;
+        }
       if(legible)
         {
-         double cash=0.0,all=0.0;
-         datetime newest=from;
-         ulong last=MathMax(cashId,m_refTicket);
-         int n=HistoryDealsTotal();
-         for(int i=0;i<n;i++)
-           {
-            ulong t=HistoryDealGetTicket(i);
-            if(t==0) continue;
-            double v=HistoryDealGetDouble(t,DEAL_PROFIT);
-            if(t>m_refTicket) all+=v+HistoryDealGetDouble(t,DEAL_SWAP)+HistoryDealGetDouble(t,DEAL_COMMISSION)+HistoryDealGetDouble(t,DEAL_FEE);
-            long type=HistoryDealGetInteger(t,DEAL_TYPE);
-            if(t>cashId && (type==DEAL_TYPE_BALANCE || type==DEAL_TYPE_CREDIT || type==DEAL_TYPE_BONUS)) cash+=v;
-            if(t>last) last=t;
-            datetime tm=(datetime)HistoryDealGetInteger(t,DEAL_TIME);
-            if(tm>newest) newest=tm;
-           }
+         m_cashBlind=false;
          explained=(first || MathAbs(bal-m_refBal-all)<0.02);
          if(cash!=0.0) ScaleReferences(cash);
          if(last>cashId) { SV("CASHID",(double)last); SV("CASHT",(double)(long)newest); }
@@ -318,7 +344,7 @@ public:
          double wk=100.0*(eq-m_weekEq)/m_weekEq;
          if(wk<=-g_prof.weekLoss) SetLock(LOCK_WEEKLY,"BLOCK_WEEKLY_LOSS",StringFormat("perda semanal de %.2f%% atingiu o limite de %.2f%%",-wk,g_prof.weekLoss));
         }
-      if(dd>=g_prof.maxDD) SetLock(LOCK_DRAWDOWN,"BLOCK_DRAWDOWN",StringFormat("drawdown de %.2f%% atingiu o limite de %.2f%%; exige RESET LOCK",dd,g_prof.maxDD));
+      if(dd>=g_prof.maxDD) SetLock(LOCK_DRAWDOWN,"BLOCK_DRAWDOWN",StringFormat("drawdown de %.2f%% atingiu o limite de %.2f%%; exige DESTRAVAR",dd,g_prof.maxDD));
      }
    void              Emergency(const string why) { SetLock(LOCK_EMERGENCY,"EMERGENCY_STOP",why); }
    //--- reativacao manual: emergencia, drawdown e pausa por perdas.
@@ -343,12 +369,12 @@ public:
       string pend="";
       if(PendingOrder(pend))
         {
-         if(had) msg+="; "+pend+": confira as posições e use RESET LOCK de novo para liberar";
+         if(had) msg+="; "+pend+": confira as posições e use DESTRAVAR de novo para liberar";
          else
            {
             string ask="";
             int freed=ReleaseDeadPending(ask);
-            if(ask!="") msg="o gráfico "+ask+" parou sem fechar: confira as posições na aba Negociação e use RESET LOCK de novo em até 60 s para liberar a ordem dele";
+            if(ask!="") msg="o gráfico "+ask+" parou sem fechar: confira as posições na aba Negociação e use DESTRAVAR de novo em até 60 s para liberar a ordem dele";
             else if(freed>0 && !PendingOrder(pend)) msg="ordem pendente de gráfico fechado liberada manualmente";
             else msg+="; "+pend+", ainda em conferência";
            }
@@ -401,7 +427,7 @@ public:
      }
    //--- so diz que o grafico acabou com prova: ao fechar, ele apaga a propria hora. Falha de leitura ou hora
    //--- atrasada contam como ativo. Hora parada ha mais de 10 min (terminal travou ou caiu) nao e prova: idle=true
-   //--- e a liberacao exige um segundo RESET LOCK em ate 60 s, depois de conferir as posicoes.
+   //--- e a liberacao exige um segundo DESTRAVAR em ate 60 s, depois de conferir as posicoes.
    bool              InstanceGone(const string rest,bool &idle) const
      {
       idle=false;

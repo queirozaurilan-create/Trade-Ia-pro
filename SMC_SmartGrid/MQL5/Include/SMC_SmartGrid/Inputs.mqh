@@ -8,6 +8,7 @@
 input group "01 - CONFIGURAÇÕES GERAIS"
 input string                 InpPresetId             = "";               // Preset carregado (vem do arquivo .set; vazio = não abre operação)
 input bool                   InpEnableTrading        = true;             // Permitir novas entradas
+input bool                   InpStartInAnalysis      = true;             // Abrir só analisando: ordens só depois de clicar em LIGAR ORDENS
 input bool                   InpAllowRealAccount     = false;            // Autorizar conta REAL
 input long                   InpMagicNumber          = 260100;           // Magic Number base (usa base..base+9)
 input ENUM_SSG_PROFILE       InpTradingProfile       = PROFILE_MODERATE; // Perfil operacional

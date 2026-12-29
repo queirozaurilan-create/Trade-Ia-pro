@@ -20,26 +20,29 @@ Instalar: [INSTALACAO.md](INSTALACAO.md). Todos os parâmetros: [PARAMETROS.md](
 A trava de queda dos presets é de 15%. A sua regra de parar e reavaliar em **10%** é manual: acompanhe "Drawdown atual / máximo" na aba CONTA.
 
 ## 2. Painel
-- **PAINEL:** estratégia, tendência por tempo, regime, pontuação, risco e última decisão.
-- **GRID:** cesta aberta, perda máxima planejada, próximo nível.
+O robô abre em **SÓ ANÁLISE**: mostra a leitura do mercado e não abre nada. Para operar, clique **duas vezes** em **LIGAR ORDENS**. Ele lembra a escolha ao reiniciar; trocar de preset volta para SÓ ANÁLISE. No testador do MT5 ele opera sem clique.
+
+- **ANÁLISE:** direção de D1 a M5, estratégia ligada, se o SMC opera ou só desenha, spread, sessão, notícias e o motivo de não entrar (ou a operação aberta). As setas de D1 a M5 são só informação: o robô decide pelas regras do preset.
+- **POSIÇÃO:** operação aberta, stop, alvo, risco, e os botões de empate, fechar por lado, grid e DESTRAVAR.
 - **CONTA:** saldo, lucro da semana, do mês e acumulado, margem, queda, risco disponível, spread, ATR, ADX, próxima notícia, **última entrada** e último bloqueio.
-- **STATS:** acerto, fator de lucro, expectativa, sequência de perdas.
+- **HISTÓRICO:** acerto, fator de lucro, expectativa, sequência de perdas.
 
 "Última entrada" mostra estratégia, lado e hora desde que o robô foi ligado; depois de reiniciar volta a "-". O histórico completo fica em `MQL5/Files/SSG`.
 
-Fechar, EMERGENCY e RESET LOCK pedem segundo clique em 5 segundos. O robô só mexe nas posições com o magic dele.
+Fechar, EMERGÊNCIA e DESTRAVAR pedem segundo clique em 5 segundos. O robô só mexe nas posições com o magic dele.
 
 ## 3. Mensagens que pedem atenção
 | Painel | O que fazer |
 |---|---|
 | SEM PRESET | F7, Carregar, preset desta versão e deste ativo |
 | Lote mínimo excede o risco | Normal com banca pequena. Não aumente o risco |
+| HISTORICO_PENDENTE (aba Experts) | A operação fechou, mas o MT5 ainda não mostrou o resultado. Entradas esperam; não reinicie por isso |
 | Confirmando ordem enviada | Espere 2 a 3 minutos com internet. Veja a seção 4 |
 | Aguardando histórico de dados | Internet, histórico ou memória compartilhada fora do ar. Entradas suspensas até voltar |
 | Estado recuperado parcialmente | Há posição do robô sem registro. Ele mantém o stop e não abre outra até ela fechar |
 
 ## 4. Emergência
-**Parar tudo agora:** botão EMERGENCY, dois cliques. Fecha as posições do robô e trava todos os gráficos. Se o painel não responder: aba Negociação do MT5, feche à mão e desligue **Algo Trading**. Pelo celular também dá para fechar posições.
+**Parar tudo agora:** botão EMERGÊNCIA, dois cliques. Fecha as posições do robô e trava todos os gráficos. Se o painel não responder: aba Negociação do MT5, feche à mão e desligue **Algo Trading**. Pelo celular também dá para fechar posições.
 
 **Caiu a internet, a luz ou o Windows reiniciou**
 1. As posições continuam com o stop na corretora.
@@ -50,8 +53,8 @@ Fechar, EMERGENCY e RESET LOCK pedem segundo clique em 5 segundos. O robô só m
 **"Confirmando ordem enviada" que não some**
 1. Reabra o gráfico daquela ordem com o mesmo preset e espere 3 minutos.
 2. Se não puder, confira na aba Negociação e no Histórico se a ordem abriu.
-3. Só depois use RESET LOCK. Com emergência ativa, o primeiro libera a emergência; o segundo, a ordem.
+3. Só depois use DESTRAVAR. Com emergência ativa, o primeiro libera a emergência; o segundo, a ordem.
 
-**Trava de perda diária ou semanal:** espere o novo dia ou semana. **Trava de queda ou 10% de queda:** pare, guarde a pasta `MQL5/Files/SSG` e reavalie antes do RESET LOCK.
+**Trava de perda diária ou semanal:** espere o novo dia ou semana. **Trava de queda ou 10% de queda:** pare, guarde a pasta `MQL5/Files/SSG` e reavalie antes do DESTRAVAR.
 
 **Voltar à versão anterior:** com o robô sem posição, remova-o dos gráficos, copie de volta a pasta `MQL5_ANTIGA` e carregue os presets daquela versão.

@@ -24,26 +24,26 @@ Se usar só o `BTC_Impulso_H4`: ele abre cerca de 5 operações por mês, cada u
 ## 3. Painel
 | Botão | O que faz |
 |---|---|
-| START / PAUSE | Libera ou suspende novas entradas. As posições abertas continuam protegidas |
-| GRID ON/OFF | Libera ou suspende novos níveis |
-| BREAK EVEN | Leva o stop da cesta ao zero a zero, se o preço permitir |
-| CLOSE ALL / BUY / SELL / PROFIT | Fecha posições do robô |
-| EMERGENCY | Fecha tudo do robô e trava |
-| RESET LOCK | Libera as travas de emergência, drawdown e perdas seguidas. Sem nenhuma dessas travas ativa, libera a ordem pendente de um gráfico que foi fechado |
+| LIGAR ORDENS / SÓ ANÁLISE | Libera ou suspende novas entradas. O robô **abre em SÓ ANÁLISE**. As posições abertas continuam protegidas |
+| GRID (aba POSIÇÃO) | Libera ou suspende novos níveis |
+| EMPATE (aba POSIÇÃO) | Leva o stop da cesta ao zero a zero, se o preço permitir |
+| FECHAR TUDO; FECHA COMPRA / VENDA / LUCRO | Fecha posições do robô |
+| EMERGÊNCIA | Fecha tudo do robô e trava |
+| DESTRAVAR (aba POSIÇÃO) | Libera as travas de emergência, drawdown e perdas seguidas. Sem nenhuma dessas travas ativa, libera a ordem pendente de um gráfico que foi fechado |
 
-Botões de fechar, EMERGENCY e RESET LOCK pedem **um segundo clique em até 5 segundos**. As travas diária e semanal só saem na virada do período.
+LIGAR ORDENS, botões de fechar, EMERGÊNCIA e DESTRAVAR pedem **um segundo clique em até 5 segundos**. As travas diária e semanal só saem na virada do período.
 
-**"Confirmando ordem enviada":** uma ordem, deste ou de outro gráfico, está sem resposta da corretora. Ninguém abre outra até conferir; costuma se resolver sozinho em 2 a 3 minutos com internet. Se o gráfico daquela ordem foi fechado, abra-o de novo com o mesmo preset. Se não puder, confira as posições na aba Negociação e use RESET LOCK. Se o gráfico travou sem fechar, o robô pede um segundo RESET LOCK em até 60 segundos. Se houver emergência ativa, o primeiro RESET libera só a emergência; o segundo, a ordem pendente.
+**"Confirmando ordem enviada":** uma ordem, deste ou de outro gráfico, está sem resposta da corretora. Ninguém abre outra até conferir; costuma se resolver sozinho em 2 a 3 minutos com internet. Se o gráfico daquela ordem foi fechado, abra-o de novo com o mesmo preset. Se não puder, confira as posições na aba Negociação e use DESTRAVAR. Se o gráfico travou sem fechar, o robô pede um segundo DESTRAVAR em até 60 segundos. Se houver emergência ativa, o primeiro DESTRAVAR libera só a emergência; o segundo, a ordem pendente.
 
 **Contornos no gráfico:** azul = FVG, laranja = Order Block. São referência visual; os presets principais não decidem por eles. Para esconder: `InpShowSMCZones = false`. Para o desenho antigo: `InpCleanZones = false`.
 
-O campo **ÚLTIMA DECISÃO** diz por que o robô entrou ou não. Ficar muito tempo em "Sem setup válido" é normal.
+O quadro **Por que não entra** diz por que o robô entrou ou não. Ficar muito tempo em "Sem setup válido" é normal.
 
 ## 4. Teste em demo (pelo menos 100 operações; no Impulso H4, cerca de 18 meses)
 Use na demo um saldo parecido com o que pretende usar de verdade. Confira:
 
 - [ ] Primeira semana: toda posição aberta tem stop na corretora.
-- [ ] O risco da operação (aba GRID, "Perda máxima planejada") bate com o perfil.
+- [ ] O risco da operação (aba POSIÇÃO, "Perda máxima planejada") bate com o perfil.
 - [ ] Feche o MetaTrader com cesta aberta e abra de novo: o painel deve reconhecer a cesta.
 - [ ] Desligue a internet por 5 minutos com cesta aberta.
 - [ ] Observe um dia de CPI, payroll ou FOMC: sem novas entradas na janela.

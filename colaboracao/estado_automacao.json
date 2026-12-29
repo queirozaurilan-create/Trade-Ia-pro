@@ -7,8 +7,8 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "fc5528c",
-    "meta/pesquisa": "4091431",
+    "codex/auditoria": "23606ac",
+    "meta/pesquisa": "ff7d295",
     "copilot/engenharia": "9d39694",
     "claude/practical-wozniak-oq2emd": "404eec4"
   },
@@ -181,9 +181,9 @@
       "situacao": "encerrada; regua corrigida, falhou o criterio por um fio (+0,0065R); reprovacao do SMC a mercado mantida"
     },
     "T025": {
-      "commit": "bfe7ee4",
-      "rodadas": 1,
-      "situacao": "codex de acordo com ressalvas; correcao espera confirmacao direta do dono"
+      "commit": "V1.49",
+      "rodadas": 2,
+      "situacao": "corrigida na V1.49, não instalada; aguarda revisão do Codex e do Copilot"
     },
     "T026": {
       "commit": "bfe7ee4",
@@ -204,6 +204,11 @@
       "commit": "4091431",
       "rodadas": 2,
       "situacao": "respondida"
+    },
+    "M008": {
+      "commit": "ff7d295",
+      "rodadas": 1,
+      "situacao": "recebida; resposta pendente do Claude"
     }
   },
   "versao_atual": {

@@ -1,0 +1,44 @@
+V1.49 (depois da correcao)
+== hist_c1
+PASSOU C1 duas saidas, a segunda legivel: uma perda no valor certo — certo -110.57; gravado -110.57, depois da volta -110.57; perdas seguidas 1 e 1
+PASSOU C1 duas saidas, a segunda ilegivel por 200 s: uma perda no valor certo — certo -110.57; gravado 0.00, depois da volta -110.57; perdas seguidas 0 e 1
+== hist_c2
+PASSOU C2 parcial perdida mais flutuante passam do limite, historico legivel: stop financeiro age — aberta durante 0; fechou em 1 s
+PASSOU C2 parcial perdida mais flutuante passam do limite, historico ilegivel por 60 s: stop financeiro age — aberta durante 0; fechou 0 s depois da volta
+== hist_c3
+PASSOU C3 deposito com leitura normal: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
+PASSOU C3 deposito com uma falha so na segunda leitura: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
+PASSOU C3 saque com leitura normal: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
+PASSOU C3 saque com uma falha so na segunda leitura: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
+== v149_fluxo
+PASSOU V1.49 deposito, uma falha: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 1, ajustes 1, dia -0.30->-0.31
+PASSOU V1.49 deposito, falha por 60 s: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 60, ajustes 1, dia -0.30->-0.31
+PASSOU V1.49 deposito, falha intermitente: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 2, ajustes 1, dia -0.30->-0.31
+PASSOU V1.49 deposito, campo ilegivel por 60 s: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 60, ajustes 1, dia -0.30->-0.31
+PASSOU V1.49 saque, uma falha: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 1, ajustes 1, dia -0.30->-0.31
+PASSOU V1.49 saque, falha por 60 s: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 60, ajustes 1, dia -0.30->-0.31
+PASSOU V1.49 saque, falha intermitente: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 2, ajustes 1, dia -0.30->-0.31
+PASSOU V1.49 saque, campo ilegivel por 60 s: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 60, ajustes 1, dia -0.30->-0.31
+PASSOU V1.49 dois graficos, saque ilegivel por 30 s: um so ajusta e nenhum trava — ajustes 1, dia 0.00->0.00/0.00, segundo do dia 90
+== v149_pendente
+PASSOU V1.49 resultado ilegivel por 20 min, sem reinicio: fica pendente, nao abre nada e conta a perda uma vez — certo -110.57, durante 0.00, depois -110.57, cestas 1, novas 0
+PASSOU V1.49 resultado ilegivel por 20 min, com reinicio normal e queda no meio: fica pendente, nao abre nada e conta a perda uma vez — certo -110.57, durante 0.00, depois -110.57, cestas 1, novas 0
+PASSOU V1.49 resultado ilegivel por 20 min, campo ilegivel: fica pendente, nao abre nada e conta a perda uma vez — certo -110.57, durante 0.00, depois -110.57, cestas 1, novas 0
+PASSOU V1.49 saida que nunca aparece no historico legivel: libera depois de 10 min, com aviso e sem contar resultado — liquido 0.00, cestas 0
+== v149_cega
+PASSOU V1.49 parcial que falta em historico legivel: tratada como ilegivel, fecha o resto e conta uma vez — fechou em 16 s, cestas 1
+PASSOU V1.49 parcial ilegivel por 8 s: espera, posicao e stop mantidos — aberta 1, 8 s
+PASSOU V1.49 nada saiu e o historico falha por 60 s: posicao e stop mantidos — aberta 1, 60 s
+PASSOU V1.49 parcial ilegivel por 60 s com queda do robo no meio: fecha o resto — aberta 0, 21 s
+PASSOU V1.49 parcial ilegivel e a corretora recusa 5 fechamentos: insiste ate fechar — aberta 0, 26 s
+== v149_analise
+PASSOU V1.49 analise pronta pelo relogio, antes do primeiro preco
+PASSOU V1.49 aberto so para analise: nenhuma ordem, nem com um clique so, nem depois de reiniciar — 0/0/0
+PASSOU V1.49 dois cliques em LIGAR ORDENS: opera, e continua ligado depois de reiniciar — 23/7
+PASSOU V1.49 SO ANALISE: para de abrir e continua assim depois de reiniciar — 0/0
+PASSOU V1.49 trocou de preset: volta para so analise — 0
+PASSOU V1.49 SO ANALISE com posicao aberta: ela segue protegida ate fechar
+PASSOU V1.49 no testador opera sem clique — 43
+TOTAL: 33 passaram, 0 falharam
+
+V1.48 (antes): resultados/T025_historico_falhas.txt

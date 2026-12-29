@@ -149,7 +149,7 @@ API int PositionsTotal(); API ulong PositionGetTicket(int); API bool PositionSel
 API long PositionGetInteger(ENUM_POSITION_PROPERTY_INTEGER); API double PositionGetDouble(ENUM_POSITION_PROPERTY_DOUBLE); API MString PositionGetString(ENUM_POSITION_PROPERTY_STRING);
 API int OrdersTotal(); API ulong OrderGetTicket(int); API long OrderGetInteger(ENUM_ORDER_PROPERTY_INTEGER); API MString OrderGetString(ENUM_ORDER_PROPERTY_STRING);
 API bool HistorySelect(datetime,datetime); API bool HistorySelectByPosition(long); API int HistoryDealsTotal(); API ulong HistoryDealGetTicket(int);
-API long HistoryDealGetInteger(ulong,ENUM_DEAL_PROPERTY_INTEGER); API double HistoryDealGetDouble(ulong,ENUM_DEAL_PROPERTY_DOUBLE); API MString HistoryDealGetString(ulong,ENUM_DEAL_PROPERTY_STRING);
+API long HistoryDealGetInteger(ulong,ENUM_DEAL_PROPERTY_INTEGER); API bool HistoryDealGetInteger(ulong,ENUM_DEAL_PROPERTY_INTEGER,long&); API bool HistoryDealGetDouble(ulong,ENUM_DEAL_PROPERTY_DOUBLE,double&); API double HistoryDealGetDouble(ulong,ENUM_DEAL_PROPERTY_DOUBLE); API MString HistoryDealGetString(ulong,ENUM_DEAL_PROPERTY_STRING);
 API bool CalendarValueHistory(MArr<MqlCalendarValue>&,datetime,datetime,decltype(NULL),const MString&); API bool CalendarEventById(ulong,MqlCalendarEvent&);
 // variaveis globais
 API bool GlobalVariableCheck(const MString&); API datetime GlobalVariableSet(const MString&,double); API bool GlobalVariableGet(const MString&,double&); API bool GlobalVariableTemp(const MString&);

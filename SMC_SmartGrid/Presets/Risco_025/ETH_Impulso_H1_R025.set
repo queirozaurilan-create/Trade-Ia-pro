@@ -1,8 +1,9 @@
-; SMC SMART GRID SNIPER V1.48 - ETH_Impulso_H1_R025
+; SMC SMART GRID SNIPER V1.49 - ETH_Impulso_H1_R025
 ; EXPERIMENTAL, somente demo. Rode em um segundo grafico do mesmo ativo, junto com Pontuacao_H4 (docs/V130_RESULTADO.md).
 ; Use somente em ETHUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=ETH_Impulso_H1_R025
 InpEnableTrading=true
+InpStartInAnalysis=true
 InpAllowRealAccount=false
 InpMagicNumber=260200
 InpTradingProfile=0

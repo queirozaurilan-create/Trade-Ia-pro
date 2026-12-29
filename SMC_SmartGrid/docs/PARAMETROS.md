@@ -18,6 +18,7 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 |---|---|---|---|
 | `InpPresetId` | Preset carregado (vem do arquivo .set; vazio = não abre operação) | vazio |  |
 | `InpEnableTrading` | Permitir novas entradas | true | true / false |
+| `InpStartInAnalysis` | Abrir só analisando: ordens só depois de clicar em LIGAR ORDENS | true | true / false |
 | `InpAllowRealAccount` | Autorizar conta REAL | false | true / false |
 | `InpMagicNumber` | Magic Number base (usa base..base+9) | 260100 |  |
 | `InpTradingProfile` | Perfil operacional | 2 | 0 = Personalizado (usa os inputs); 1 = Conservador; 2 = Moderado; 3 = Agressivo |

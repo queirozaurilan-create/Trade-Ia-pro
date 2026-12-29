@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.48"
+#property version   "1.49"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -29,6 +29,7 @@ double    g_token=0.0;
 string    g_instVar="";
 datetime  g_lastMinute=0;
 bool      g_started=false;
+bool      g_early[3]={false,false,false};   // candles analisados pelo relogio, antes do primeiro preco
 
 //+------------------------------------------------------------------+
 //| Protecao contra duas instancias no mesmo simbolo/magic           |
@@ -91,6 +92,7 @@ int OnInit()
    g_flagEntry=true; g_flagConf=true; g_flagTrend=true; g_flagMacro=InpUseMacroFilter;
    g_recovered=false; g_started=true;
    g_basket.MarkFromFile();
+   if(InpStartInAnalysis && MQLInfoInteger(MQL_TESTER)==0) { g_basket.paused=true; g_basket.armed=false; }     // Recover() confirma
    g_dash.Create();
    g_vis.Init();
    EventSetTimer(1);
@@ -279,6 +281,8 @@ void EvaluateEntry()
    SSignal s;
    s.Reset();
    g_signals.Evaluate(s);
+   if(gate==BLOCK_PAUSED)      // so analise: diz o que o robo esta vendo
+      why=(s.valid ? "haveria "+DirToString(s.dir)+" "+StrategyToString(s.strategy) : BlockToText(s.block));
    if(g_basket.Active())
      {
       SBasketState b;
@@ -328,6 +332,8 @@ void OnTick()
    g_risk.Update();
    bool ne=false,nc=false,nr=false;
    bool ready=UpdateAnalysis(ne,nc,nr);
+   ne=(ne || g_early[0]); nc=(nc || g_early[1]); nr=(nr || g_early[2]);
+   g_early[0]=false; g_early[1]=false; g_early[2]=false;
    g_basket.OnTick(ready && ne,ready && nc,ready && nr);         // stops e protecoes nao dependem da analise
    if(!ready)
      {
@@ -349,15 +355,15 @@ void RunCommand(const int cmd)
    string msg="";
    switch(cmd)
      {
-      case CMD_START:       g_basket.paused=false; g_view.decision="Robô iniciado."; g_log.Event(LOG_BASIC,"COMANDO","START"); break;
-      case CMD_PAUSE:       g_basket.paused=true; g_pending.active=false; g_view.decision="Pausado: posições abertas seguem gerenciadas."; g_log.Event(LOG_BASIC,"COMANDO","PAUSE"); break;
+      case CMD_START:       g_basket.paused=false; g_basket.armed=true; g_view.decision="Ordens ligadas. Esperando o próximo sinal."; g_log.Event(LOG_BASIC,"COMANDO","START"); break;
+      case CMD_PAUSE:       g_basket.paused=true; g_basket.armed=false; g_pending.active=false; g_view.decision="Só análise. Posição já aberta continua protegida."; g_log.Event(LOG_BASIC,"COMANDO","PAUSE"); break;
       case CMD_GRID:        g_basket.gridOn=!g_basket.gridOn; g_view.decision=(g_basket.gridOn ? "Expansões ligadas." : "Expansões desligadas."); g_log.Event(LOG_BASIC,"COMANDO",g_basket.gridOn ? "GRID ON" : "GRID OFF"); break;
       case CMD_BE:          g_view.decision=(g_basket.CmdBreakEven() ? "Break-even aplicado." : "Break-even ainda não é possível neste preço."); break;
       case CMD_CLOSE_ALL:   g_basket.CmdCloseAll("MANUAL_CLOSE_ALL"); g_view.decision="Encerrando posições próprias."; break;
       case CMD_CLOSE_BUY:   g_basket.CmdCloseDir(1);  g_view.decision="Encerrando compras próprias."; break;
       case CMD_CLOSE_SELL:  g_basket.CmdCloseDir(-1); g_view.decision="Encerrando vendas próprias."; break;
       case CMD_CLOSE_PROFIT:g_view.decision=IntegerToString(g_basket.CmdCloseProfit())+" posições lucrativas encerradas."; break;
-      case CMD_EMERGENCY:   g_pending.active=false; g_risk.Emergency("acionada pelo painel"); g_basket.CmdCloseAll("EMERGENCY_STOP"); g_view.decision="PARADA DE EMERGÊNCIA. Use RESET LOCK para reativar."; break;
+      case CMD_EMERGENCY:   g_pending.active=false; g_risk.Emergency("acionada pelo painel"); g_basket.CmdCloseAll("EMERGENCY_STOP"); g_view.decision="PARADA DE EMERGÊNCIA. Use DESTRAVAR, na aba POSIÇÃO, para reativar."; break;
       case CMD_RESET:       if(g_recovered && !g_basket.WaitingOrder() && !g_risk.ManualLock()) g_risk.ClearSend(); g_risk.ResetLocks(msg); g_view.decision=msg+"."; break;
      }
    if(cmd!=CMD_REFRESH && g_recovered) g_basket.RequestSave();
@@ -376,6 +382,14 @@ void OnTimer()
       if(g_recovered) g_news.Refresh(false);
       g_sym.Refresh();
       g_log.Flush();
+     }
+   if(!g_view.ready && MQLInfoInteger(MQL_TESTER)==0)     // analisa ja na abertura do grafico, mesmo com mercado parado
+     {
+      g_sym.Tick();
+      bool e=false,c=false,r=false;
+      UpdateAnalysis(e,c,r);
+      g_early[0]=(g_early[0] || e); g_early[1]=(g_early[1] || c); g_early[2]=(g_early[2] || r);
+      if(g_view.ready) g_view.decision="Análise pronta. Esperando o próximo preço.";
      }
    if(!g_basket.Active())
      {

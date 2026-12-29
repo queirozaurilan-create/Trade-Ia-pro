@@ -1,8 +1,9 @@
-; SMC SMART GRID SNIPER V1.48 - XAU_Scalping_M5
+; SMC SMART GRID SNIPER V1.49 - XAU_Scalping_M5
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=XAU_Scalping_M5
 InpEnableTrading=true
+InpStartInAnalysis=true
 InpAllowRealAccount=false
 InpMagicNumber=260100
 InpTradingProfile=0

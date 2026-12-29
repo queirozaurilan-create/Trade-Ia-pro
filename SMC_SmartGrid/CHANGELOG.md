@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 1.49 — 29/12/2026
+Correção da T025 e painel novo. **Entradas, saídas e risco iguais aos da V1.48.** Detalhes: [docs/V149_RESULTADO.md](docs/V149_RESULTADO.md).
+
+- Resultado da operação só é contado com o histórico completo; até lá fica pendente e gravado, sem novas entradas. Antes, uma perda podia ser registrada como ganho.
+- Parte da operação fechada com resultado ilegível por 15 segundos: fecha o resto, porque o stop financeiro estaria cego.
+- Depósito e saque: uma leitura só; se falhar, nada é aplicado. Antes, uma falha momentânea podia virar perda falsa e travar.
+- Painel menor, em cor neutra, com a direção de D1 a M5 e o motivo de não entrar já na abertura.
+- O robô abre em **SÓ ANÁLISE**. Ordens só depois de dois cliques em LIGAR ORDENS (`InpStartInAnalysis`).
+
 ## 1.48 — 29/12/2026
 Revisão de engenharia da missão. **Entradas, saídas e risco iguais aos da V1.44.** Detalhes: [docs/V148_RESULTADO.md](docs/V148_RESULTADO.md).
 

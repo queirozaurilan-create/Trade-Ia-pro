@@ -22,7 +22,7 @@ Robô para MetaTrader 5 (MQL5) que opera **BTCUSD**, **ETHUSD** e **XAUUSD** com
 >
 > **Estratégia Impulso:** uma regra, o Impulso em BTC H4, foi positiva em dados que nunca tinham sido usados. A vantagem é **pequena e irregular**, e ficou perto de zero nos últimos 17 meses. As outras estratégias não mostraram vantagem e vêm desligadas. **Use somente em demo.** Números em [docs/TESTES.md](docs/TESTES.md). Compilado no MetaEditor com 0 erros e 0 avisos. Falta o Strategy Tester com ticks da corretora.
 
-![Painel](docs/img/painel_btc.png)
+![Painel](docs/img/painel_v149.png)
 
 *Painel desenhado a partir dos objetos que o robô cria, no simulador. As fontes podem variar no MT5.*
 

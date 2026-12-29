@@ -5,8 +5,10 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.48"
+#define SSG_VERSION      "1.49"
 #define SSG_CONFIRM_SECONDS 120    // espera minima, com conexao e historico no ar, antes de dar uma ordem como perdida
+#define SSG_BLIND_SECONDS 15          // historico ilegivel com parte da posicao ja encerrada: fecha o resto
+#define SSG_INCOMPLETE_SECONDS 600    // historico legivel, mas sem todas as saidas: encerra sem contar resultado
 #define SSG_NAME         "SMC SMART GRID"
 #define SSG_TAG          "SSG"
 #define SSG_MAX_LEVELS   6      // limite absoluto de posicoes por cesta
@@ -318,7 +320,7 @@ string BlockToText(const int code)
      {
       case BLOCK_NONE:               return "Liberado";
       case BLOCK_DISABLED:           return "Negociação desativada nos inputs";
-      case BLOCK_PAUSED:             return "Robô pausado";
+      case BLOCK_PAUSED:             return "Só análise, ordens desligadas";
       case BLOCK_REAL_ACCOUNT:       return "Conta real não autorizada";
       case BLOCK_NOT_CONNECTED:      return "Sem conexão com a corretora";
       case BLOCK_TRADE_NOT_ALLOWED:  return "Algo Trading desativado";
