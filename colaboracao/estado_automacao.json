@@ -7,8 +7,8 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "fbc1901",
-    "meta/pesquisa": "73a4a03",
+    "codex/auditoria": "bd2feca",
+    "meta/pesquisa": "cc86eeb",
     "copilot/engenharia": "9d39694"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
@@ -91,23 +91,28 @@
     },
     "T010": {
       "commit": "667f7d2",
-      "rodadas": 2,
-      "situacao": "encerrada: H8 reprovada, simulador corrigido, sem divergência"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergência; H8 reprovada"
     },
     "T011": {
       "commit": "2de61ea",
-      "rodadas": 1,
-      "situacao": "achados aceitos e corrigidos na V1.46 (faf62b3); aguarda conferência da diferença"
+      "rodadas": 2,
+      "situacao": "rodada 2 corrigida na V1.47 (b478e28); falta conferir faf62b3..b478e28 na rodada 3"
     },
     "T012": {
       "commit": "d666f5f",
-      "rodadas": 1,
-      "situacao": "H9 e H10 reprovadas; aguarda conferência"
+      "rodadas": 2,
+      "situacao": "H9 e H10 reprovadas; simulador da conta corrigido"
     },
     "M003": {
       "commit": "150a0a2",
       "rodadas": 1,
-      "situacao": "Meta de acordo com o consenso; ajuste aceito"
+      "situacao": "Meta e Codex de acordo; falta Copilot"
+    },
+    "T013": {
+      "commit": "b478e28",
+      "rodadas": 0,
+      "situacao": "H11 (G006) registrada antes dos retornos"
     }
   },
   "versao_atual": {

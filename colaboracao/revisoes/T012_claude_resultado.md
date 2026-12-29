@@ -23,16 +23,16 @@ Conta de US$ 2.342, 0,25%, três ativos, M5, 2023–nov/26:
 | | Sinais (já sem os do spread) | Recusa por lote mínimo | Posição aberta | Travas | Entradas | Por dia útil | Mediana | Dias zerados | Dias com 10+ | Saldo final |
 |---|---|---|---|---|---|---|---|---|---|---|
 | H9 | 5.196 | 2.467 | 3 | 0 | 2.726 | 1,90 | 2 | 17% | 0% | US$ 290 |
-| H10 | 3.775 | 1.624 | 24 | 0 | 2.127 | 1,54 | 1 | 24% | 0% | US$ 566 |
-| **H9 + H10** | 8.971 | 5.933 | 185 | 28 | 2.825 | **1,96** | 1 | 30% | 0,2% | **US$ 189** |
+| H10 | 3.775 | 1.623 | 25 | 0 | 2.127 | 1,54 | 1 | 24% | 0% | US$ 566 |
+| **H9 + H10** | 8.971 | 5.918 | 192 | 28 | 2.833 | **1,97** | 1 | 30% | 0,2% | **US$ 190** |
 
-Conforme o saldo cai, o lote mínimo recusa mais; por isso as duas juntas quase não aumentam as entradas. Dias com 15+: nenhum. Fim de semana: 2,01 por dia na conjunta.
+Conforme o saldo cai, o lote mínimo recusa mais; por isso as duas juntas quase não aumentam as entradas. Dias com 15+: nenhum. Fim de semana: 2,02 por dia na conjunta.
 
 ## Por que perdem (diagnóstico feito depois; não aprova nada)
 Com spread e deslize **zerados**, a média das duas fica perto de zero: de −0,095R a +0,030R, e nenhum caso é positivo com segurança. O custo tira cerca de 0,2 a 0,3R por operação no M5, mas **sem custo também não há vantagem**. Corretora mais barata não salvaria estas regras.
 
 ## O que foi conferido
-- 22 casos montados: reteste, prazo de 60 minutos, horário de verão de Londres e Nova York, inclusive a semana em que só um mudou, sinal recusado sem ocupar posição, travas e corte dos dados sem olhar o futuro. `T012_testes.txt`.
+- 25 casos montados: reteste, prazo de 60 minutos, horário de verão de Londres e Nova York, inclusive a semana em que só um mudou, sinal recusado sem ocupar posição, travas e corte dos dados sem olhar o futuro. `T012_testes.txt`.
 - Segundo programa, escrito à parte (`65_h9_h10_conferencia.py`): 230 operações de dezembro iguais, uma por uma. Ele usa os mesmos arquivos de minutos e a mesma leitura da regra: não pega erro nos dados nem na regra.
 - Saída fora do horário: 1 em H9, 2 em H10 e nenhuma na conjunta em 2023–nov/26, por falta de cotação; a perda ficou na conta.
 
@@ -40,7 +40,7 @@ Com spread e deslize **zerados**, a média das duas fica perto de zero: de −0,
 Preço por minuto, não por tick: stop e alvo no mesmo minuto contam como stop. Travas sobre perda fechada. Períodos já vistos. Na segunda-feira, o "dia anterior" do ouro é a noite de domingo.
 
 ## Arquivos
-`T012_tabela.csv`, `T012_conta.csv`, `T012_sinais_M5.csv` (sinal a sinal, para a Meta conferir o calendário), `T012_resultado.txt`, `T012_diagnostico_e_conferencia.txt`.
+`T012_extrato_conta_M5.csv` (decisão da conta conjunta, sinal a sinal), `T012_tabela.csv`, `T012_conta.csv`, `T012_sinais_M5.csv` (sinal a sinal, para a Meta conferir o calendário), `T012_resultado.txt`, `T012_diagnostico_e_conferencia.txt`.
 
 ## O que falta para a entrega única
 1. Codex ou Copilot conferir `2de61ea..faf62b3`.

@@ -57,26 +57,26 @@ def h10(o, h, l, c, A, N):
 
 @njit(cache=True)
 def isolada(E, J, s, st0, med, fecha, usamed):
-    """Cada sinal sozinho; quem ocupa a posicao se decide depois. Saida: vela, R, j entrada, j saida, risco por unidade com custo, pior R aberto, distancia, 1 se saiu mais de 2 min depois do horario."""
+    """Cada sinal sozinho; quem ocupa a posicao se decide depois. Saida: vela, R, j entrada, j saida, risco por unidade com custo, pior R aberto, distancia, 1 se saiu mais de 2 min depois do horario, segundos ate a posicao contar como livre (0 = saiu na abertura do minuto; 60 = tocou dentro dele, hora exata desconhecida)."""
     o = []; n = len(E); canc = 0; inv = 0
     for i in range(len(s)):
         D = float(s[i]); j = J[i]
         if D == 0: continue
         if j >= n: inv += 1; continue
         if usamed and E[j, 6] - E[j, 1] > med[i] * (1 + 1e-9): canc += 1; continue
-        e = E[j, 6] if D > 0 else E[j, 1]; st = st0[i]; Q = (e - st) * D
+        e = E[j, 6] if D > 0 else E[j, 1]; st = st0[i]; Q = (e - st) * D; ab1 = False
         if not Q > 0 or ((E[j, 1] if D > 0 else E[j, 6]) - st) * D <= 0: inv += 1; continue
         tg = e + D * 2 * Q; k = j; al = False; pi = 0.; fim = E[j, 0] - E[j, 0] % 86400 + fecha
         while True:
             ab = E[k, 1] if D > 0 else E[k, 6]; ru = E[k, 3] if D > 0 else E[k, 7]; bo = E[k, 2] if D > 0 else E[k, 8]
-            if k > j and E[k, 0] >= fim: x = ab; break
-            if (ru - st) * D <= 0: x = ab if k > j and (ab - st) * D < 0 else st; break
+            if k > j and E[k, 0] >= fim: x = ab; ab1 = True; break
+            if (ru - st) * D <= 0: ab1 = k > j and (ab - st) * D <= 0; x = ab if ab1 else st; break
             pi = min(pi, (ru - e) * D / Q)
             if (bo - tg) * D >= 0: x = tg; al = True; break
             if k + 1 >= n: x = E[k, 4] if D > 0 else E[k, 4] + E[k, 5]; break
             k += 1
-        o.append((float(i), ((x - e) * D - (1 if al else 2) * SL * e) / Q, float(j), float(k), Q + 2 * SL * e, min(pi, (x - e) * D / Q), Q, 1. if E[k, 0] > fim + 120 else 0.))
-    return (np.array(o) if len(o) else np.zeros((0, 8))), canc, inv
+        o.append((float(i), ((x - e) * D - (1 if al else 2) * SL * e) / Q, float(j), float(k), Q + 2 * SL * e, min(pi, (x - e) * D / Q), Q, 1. if E[k, 0] > fim + 120 else 0., 0. if ab1 else 60.))
+    return (np.array(o) if len(o) else np.zeros((0, 9))), canc, inv
 
 @njit(cache=True)
 def fila(j, x):
@@ -114,28 +114,32 @@ def tarefa(z):
                 for nc, k in cx.items():
                     if cst == 'nov/26' and nc != 'sem': continue
                     v = (s if k is None else np.where(k == s, s, 0)).astype(np.int64).copy(); v[:300] = 0; v[(b['t'] < t0) | (f >= t1)] = 0; r, canc, inv = isolada(E, b['J'], v, st, med, FECHA[at], cst == 'epoca')
-                    ou.append(pd.DataFrame(dict(t=E[r[:, 2].astype(int), 0], x=E[r[:, 3].astype(int), 0], R=r[:, 1], q=r[:, 4], pior=r[:, 5], dist=r[:, 6], tarde=r[:, 7], lado=v[r[:, 0].astype(int)], usa=fila(r[:, 2], r[:, 3]))).assign(ativo=at, p=p, custo=cst, tf=mn, hip=hp, ctx=nc, sinais=int((v != 0).sum()), canc=canc, inval=inv))
+                    ou.append(pd.DataFrame(dict(t=E[r[:, 2].astype(int), 0], x=E[r[:, 3].astype(int), 0], R=r[:, 1], q=r[:, 4], pior=r[:, 5], dist=r[:, 6], tarde=r[:, 7], livre=E[r[:, 3].astype(int), 0] + r[:, 8], lado=v[r[:, 0].astype(int)], usa=fila(r[:, 2], r[:, 3]))).assign(ativo=at, p=p, custo=cst, tf=mn, hip=hp, ctx=nc, sinais=int((v != 0).sum()), canc=canc, inval=inv))
         if cst == 'epoca': cob = len(np.unique(E[(E[:, 0] >= t0) & (E[:, 0] < t1), 0])) / ((t1 - t0) / 60)
     return pd.concat(ou), (at, PER[p][0], round(cob, 3))
 
 def conta(y, t0, t1, saldo=2342., risco=.0025):
-    """Tres ativos na mesma conta: virada, saidas, entradas, nesta ordem. y traz os sinais isolados: so quem entra ocupa posicao. No mesmo minuto e ativo, H9 antes de H10."""
+    """Tres ativos na mesma conta: virada, saidas, entradas, nesta ordem. y traz os sinais isolados: so quem entra ocupa posicao. Saida dentro do minuto so libera posicao e saldo no fim dele (conservador). No mesmo minuto e ativo, H9 antes de H10."""
     y = y.assign(pr=(y.hip != 'H9').astype(int)).sort_values(['t', 'pr'], kind='stable'); ev = [(d, 0, i, None) for i, d in enumerate(range(t0, t1, 86400))] + [(r.t, 2, i, r) for i, r in enumerate(y.itertuples())]; heapq.heapify(ev)
-    bal = pico = bd = bs = saldo; dd = 0.; ab = {}; oc = lote = trv = 0; cd = {}; en = []
+    bal = pico = bd = bs = saldo; dd = 0.; ab = {}; oc = lote = trv = 0; cd = {}; en = []; de = []
     while ev:
         t, tp, i, r = heapq.heappop(ev)
         if tp == 0:
             bd = bal
             if (t // 86400 + 3) % 7 == 0: bs = bal
         elif tp == 1: bal += r[1]; del ab[r[0]]; pico = max(pico, bal); dd = max(dd, 1 - bal / pico)
-        elif r.ativo in ab: oc += 1
-        elif bal <= bd * .98 + 1e-9 or bal <= bs * .96 + 1e-9: trv += 1
+        elif r.ativo in ab: oc += 1; de.append((r, 'posicao aberta'))
+        elif bal <= bd * .98 + 1e-9 or bal <= bs * .96 + 1e-9: trv += 1; de.append((r, 'trava'))
         else:
             mn, ct = LOTE[r.ativo]; lt = np.floor(risco * bal / (r.q * ct) / mn + 1e-9) * mn
-            if lt <= 0: lote += 1; continue
-            qd = lt * ct * r.dist; ab[r.ativo] = r.pior * qd; heapq.heappush(ev, (r.x, 1, i, (r.ativo, r.R * qd))); d = t // 86400; cd[d] = cd.get(d, 0) + 1; en.append(r); dd = max(dd, 1 - (bal + sum(ab.values())) / pico)
+            if lt <= 0: lote += 1; de.append((r, 'lote minimo')); continue
+            qd = lt * ct * r.dist; ab[r.ativo] = r.pior * qd; heapq.heappush(ev, (r.livre, 1, i, (r.ativo, r.R * qd))); d = t // 86400; cd[d] = cd.get(d, 0) + 1; en.append(r); de.append((r, 'entrou')); dd = max(dd, 1 - (bal + sum(ab.values())) / pico)
     ds = np.arange(t0 // 86400, t1 // 86400); u = np.array([cd.get(d, 0) for d in ds]); w = (ds + 3) % 7 < 5; k = u[w]; R = np.array([r.R for r in en]) if en else np.zeros(1)
-    return dict(sinais=len(y), pos_aberta=oc, lote=lote, trava=trv, entradas=len(en), R=R.mean(), PF=R[R > 0].sum() / max(-R[R < 0].sum(), 1e-9), por_dia_util=k.mean(), mediana=np.median(k), dias0=100 * (k == 0).mean(), dias10=100 * (k >= 10).mean(), dias15=100 * (k >= 15).mean(), max_dia=u.max(), por_dia_fds=u[~w].mean(), falha_saida=int(sum(r.tarde for r in en)), saldo=bal, queda=100 * dd)
+    return dict(sinais=len(y), pos_aberta=oc, lote=lote, trava=trv, entradas=len(en), R=R.mean(), PF=R[R > 0].sum() / max(-R[R < 0].sum(), 1e-9), por_dia_util=k.mean(), mediana=np.median(k), dias0=100 * (k == 0).mean(), dias10=100 * (k >= 10).mean(), dias15=100 * (k >= 15).mean(), max_dia=u.max(), por_dia_fds=u[~w].mean(), falha_saida=int(sum(r.tarde for r in en)), saldo=bal, queda=100 * dd), de
+
+def extrato(X9, de, p, nm):
+    if nm == 'H9+H10 M5' and p != 'v': f = lambda t: pd.to_datetime(t, unit='s').strftime('%Y-%m-%d %H:%M'); X9.append(pd.DataFrame([dict(hip=r.hip, ativo=r.ativo, entrada=f(r.t), saida=f(r.x), saida_na_abertura=int(r.livre == r.x), lado=r.lado, R=round(r.R, 3), decisao=q) for r, q in de]))
+    return X9
 
 def testa():
     ok = lambda nm, v, e: print('PASSOU' if v == e else 'FALHOU', nm, v)
@@ -156,9 +160,10 @@ def testa():
     ok('H10 nivel serve uma vez', len(r10([(100.2, 101, 99, 100.5)] * 3, 100)), 1)
     ok('H10 topo: venda', r10([(101.8, 103, 101, 101.5)], 102, 1), [(0, -1, 103.1)])
     for nm, t, e in (('Londres no verao abre 07h UTC', '2026-07-01 07:00', 0), ('Londres no inverno abre 08h UTC', '2026-12-01 08:00', 0), ('Nova York no verao abre 13h30 UTC', '2026-07-01 13:30', 0), ('Nova York no inverno abre 14h30 UTC', '2026-12-01 14:30', 0), ('semana em que so Nova York mudou (10/03/2026)', '2026-03-10 13:30', 0)): se, m = aberturas(np.array([ts(t)])); ok(nm, int(m[0]) if se[0] > 0 else -1, e)
-    d0 = ts('2026-01-05'); L = lambda h, x, R=0., at='XAUUSDm', q=1., hp='H9': dict(t=d0 + h * 3600, x=d0 + x * 3600, R=R, q=q, pior=min(R, 0), dist=1., ativo=at, hip=hp, tarde=0.); ct = lambda y: conta(pd.DataFrame(y), d0, d0 + 7 * 86400, 1000., 1.)
+    d0 = ts('2026-01-05'); L = lambda h, x, R=0., at='XAUUSDm', q=1., hp='H9', dentro=0: dict(t=d0 + h * 3600, x=d0 + x * 3600, R=R, q=q, pior=min(R, 0), dist=1., ativo=at, hip=hp, tarde=0., livre=d0 + x * 3600 + dentro); ct = lambda y: conta(pd.DataFrame(y), d0, d0 + 7 * 86400, 1000., 1.)[0]
     u = ct([L(8, 12, q=1e9), L(9, 10)]); ok('sinal recusado por lote nao ocupa posicao', (u['lote'], u['entradas']), (1, 1)); u = ct([L(8, 12), L(9, 10), L(12, 13)]); ok('posicao aberta recusa; na hora da saida ja pode', (u['pos_aberta'], u['entradas']), (1, 2))
     u = ct([L(8, 9, 0., hp='H10'), L(8, 10)]); ok('mesmo minuto: H9 tem preferencia', (u['entradas'], u['pos_aberta']), (1, 1)); u = ct([L(8, 9, -.02), L(10, 11), L(34, 35)]); ok('perda de 2% trava o dia e libera no seguinte', (u['trava'], u['entradas']), (1, 2))
+    u = ct([L(8, 9, dentro=60), L(9, 10)]); ok('saiu dentro do minuto das 9h: entrada das 9h recusada', u['pos_aberta'], 1); u = ct([L(8, 8, -.01, dentro=60), L(8, 9, hp='H10')]); ok('H9 e H10 juntas, a primeira sai na propria vela: a segunda e recusada', (u['entradas'], u['pos_aberta']), (1, 1)); u = ct([L(8, 9, -.02, dentro=60), L(9, 10, at='BTCUSDm')]); ok('perda de 2% dentro do minuto das 9h ainda nao e saldo as 9h', u['trava'], 0)
     E = C.carrega('XAUUSDm', 'd'); H = C.velas(E, 60); H['prox'] = H['t'] + 3600; b = C.velas(E, 5); b['prox'] = b['t'] + 300; T = sinais(b, H); er = 0
     for f in (.5, .7, .9):
         k = int(len(E) * f); e2 = E[:k]; h2 = C.velas(e2, 60); h2['prox'] = h2['t'] + 3600; b2 = C.velas(e2, 5); b2['prox'] = b2['t'] + 300; n = len(b2['c']) - 1; X = sinais(b2, h2)
@@ -176,8 +181,8 @@ if __name__ == '__main__':
     T = pd.DataFrame(T).round(3); T.to_csv(OUT + 'T012_tabela.csv', index=False); print('cobertura:', [x[1] for x in r]); c1 = 'periodo ativo n R ic0 ic1 PF acerto queda_R dia_util horas'.split()
     for hp in ('H9', 'H10'): print(f'\n{hp}, M5, sem contexto, spread da epoca (PRINCIPAL)\n' + T[(T.hip == hp) & (T.tf == 'M5') & (T.ctx == 'sem') & (T.custo == 'epoca')][c1].to_string(index=False))
     q = T[(T.periodo == PER['m'][0])]; print('\nMedia em R, 2023-nov/26, todas as versoes\n' + q.pivot_table(index=['hip', 'custo', 'ctx', 'tf'], columns='ativo', values='R').to_string()); print('\nOperacoes\n' + q.pivot_table(index=['hip', 'custo', 'ctx', 'tf'], columns='ativo', values='n').to_string())
-    M = []; e = X[(X.ctx == 'sem') & (X.custo == 'epoca')]
+    M = []; X9 = []; e = X[(X.ctx == 'sem') & (X.custo == 'epoca')]
     for p in 'vmd':
         for nm, z in [(f'{h} M{tf}', e[(e.hip == h) & (e.tf == tf)]) for h in ('H9', 'H10') for tf in TFS] + [('H9+H10 M5', e[e.tf == 5])]:
-            z = z[z.p == p]; cn = z.drop_duplicates(['ativo', 'hip']); M.append(dict(periodo=PER[p][0], conta=nm, brutos=cn.sinais.sum(), spread=cn.canc.sum(), invalido=cn.inval.sum(), **conta(z, ts(PER[p][1]), ts(PER[p][2]))))
-    M = pd.DataFrame(M).round(2); M.to_csv(OUT + 'T012_conta.csv', index=False); print('\nConta de US$ 2.342, tres ativos, 0,25% por entrada\n' + M.to_string(index=False))
+            z = z[z.p == p]; cn = z.drop_duplicates(['ativo', 'hip']); u, de = conta(z, ts(PER[p][1]), ts(PER[p][2])); M.append(dict(periodo=PER[p][0], conta=nm, brutos=cn.sinais.sum(), spread=cn.canc.sum(), invalido=cn.inval.sum(), **u)); X9 = extrato(X9, de, p, nm)
+    pd.concat(X9).to_csv(OUT + 'T012_extrato_conta_M5.csv', index=False); M = pd.DataFrame(M).round(2); M.to_csv(OUT + 'T012_conta.csv', index=False); print('\nConta de US$ 2.342, tres ativos, 0,25% por entrada\n' + M.to_string(index=False))

@@ -14,3 +14,18 @@ Um ponto do parecer do Copilot: os 18 testes que ele rodou são os meus cenário
 
 Reproduzir: `cd SMC_SmartGrid && tests/run_tests.sh v145_t011 v145_pendente v145_preset`.
 Pedido: conferir só `2de61ea..faf62b3`.
+
+---
+
+# Rodada 2 · Resposta ao Codex (`f674bc5`)
+
+Correção em `b478e28`, V1.47. Resultado: `SMC_SmartGrid/docs/V147_RESULTADO.md`.
+
+| Achado | Resposta |
+|---|---|
+| **Alta.** Histórico abre, mas o registro não se lê | **Aceito e reproduzido**, com o caso proposto: aberta e fechada, ticket zero por 125 s. Eu ainda estendi para 12 min. Leitura incompleta reinicia a espera e preserva a marca. Estendido a ordens e posições ilegíveis |
+| **Média.** Gráfico dado como encerrado pela idade | **Aceito e reproduzido** com 599 e 601 s. Ao fechar, o gráfico apaga a própria hora: só isso vale como prova. Hora parada pede segundo RESET em até 60 s. Se A volta, repõe a marca |
+
+**Não corrigi:** o cálculo do resultado de uma cesta fechada (`Realized`) e o ajuste por depósito ou saque também pulam registro com ticket zero. Isso pode errar conta ou referência, mas não libera ordem. Fica em aberto; digam se consideram impeditivo.
+
+Pedido: conferir só `faf62b3..b478e28`. A próxima é a rodada 3, a última desta tarefa.

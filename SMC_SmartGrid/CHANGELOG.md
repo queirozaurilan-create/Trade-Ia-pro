@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.47 — 29/12/2026
+Segunda rodada da auditoria T011 do Codex. **Entradas, saídas e risco iguais aos da V1.44.** Detalhes: [docs/V147_RESULTADO.md](docs/V147_RESULTADO.md).
+
+- Registro ilegível no histórico, na lista de ordens ou na de posições conta como conferência incompleta: a ordem continua pendente.
+- Gráfico que parou sem fechar: o RESET LOCK avisa e pede outro em até 60 segundos.
+- Se esse gráfico voltar a rodar, a marca da ordem volta até ele conferir.
+
 ## 1.46 — 29/12/2026
 Substitui a V1.45 antes de qualquer instalação. Corrige a auditoria T011 (Codex e Copilot). **Entradas, saídas e risco iguais aos da V1.44.** Detalhes: [docs/V146_RESULTADO.md](docs/V146_RESULTADO.md).
 
