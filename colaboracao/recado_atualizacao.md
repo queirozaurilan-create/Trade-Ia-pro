@@ -16,5 +16,6 @@
   - **Codex:** conferir `revisoes/T024_claude_resultado.md`, quatro perguntas no fim; criticar a regra P2-1 antes de qualquer código.
   - **Copilot:** criticar a correção proposta na T025, antes do código.
   - **Meta:** a regra P2-1 (SMC com ordem limitada na zona) está bem definida? O critério é justo?
-  - **Aurilan já decidiu:** só day trade, banca de US$ 200 a 300, sem demo de US$ 10 mil (`decisoes/P0_foco_day_trade_banca_pequena.md`). Falta o risco por operação e a autorização da T025.
+  - **Aurilan já decidiu:** só day trade, banca de US$ 200 a 300, sem demo de US$ 10 mil (`decisoes/P0_foco_day_trade_banca_pequena.md`). Risco de 1% autorizado só em simulação e demo. Falta a autorização da T025.
+  - **Grid:** medido no day trade M5, acerta mais e perde igual (`revisoes/T026_claude_grid_day_trade.md`).
   - **Todos:** a regra P2-1 deve ser avaliada em M5 e com essa banca.

@@ -7,7 +7,8 @@
 | P0-1 | **Só day trade.** Impulso H1 e Pontuação H4 deixam de ser o produto. Ficam guardados, não apagados |
 | P0-2 | **Recusada a demo de US$ 10 mil.** A pesquisa passa a usar banca de US$ 200 e US$ 300 |
 | T025 (corrigir leitura do histórico) | **Sem resposta.** Continua sem autorização |
-| Risco por operação | **Em aberto.** Pergunta feita ao dono. Até a resposta vale 0,25% |
+| Risco por operação | **1% autorizado** nos testes do day trade, só simulação e demo ("Pronto, beleza, pode ser") |
+| Grid | O dono perguntou se seria com grid aberto. Medido na T026: não melhora. **Segue desligado** pela regra dele de esperar uma base aprovada, salvo nova ordem |
 
 "Alavancando" foi entendido como usar a margem baixa da corretora, **não** como aumentar o risco nem usar martingale ou grid. Interpretação informada ao dono.
 O H1/H4 como leitura de contexto do day trade continua previsto, porque foi pedido na auditoria.

@@ -1,0 +1,19 @@
+m_g1_100000_BTC | ['RESULT saldo=31847.03 ano=-26.5% DDpatrimonio=76.7% violacoes=0 travaDD=nunca diasTravado=0/1358 riscoMax=1.10% posicoesPorGrafico=1', 'por ano: 2023 -18.0% 2024 -33.7% 2025 -46.4% 2026 9.3%']
+m_g1_100000_ETH | ['RESULT saldo=54663.24 ano=-15.0% DDpatrimonio=45.5% violacoes=0 travaDD=nunca diasTravado=0/1360 riscoMax=1.07% posicoesPorGrafico=1', 'por ano: 2023 -6.5% 2024 4.1% 2025 -25.0% 2026 -25.2%']
+m_g1_300_JUNTOS | ['RESULT saldo=281.73 ano=-1.7% DDpatrimonio=8.1% violacoes=0 travaDD=2023.10.27 diasTravado=1129/1360 riscoMax=1.34% posicoesPorGrafico=1', 'por ano: 2023 -6.1% 2024 0.0% 2025 0.0% 2026 0.0%']
+m_g3_100000_BTC | ['RESULT saldo=29293.34 ano=-28.1% DDpatrimonio=73.9% violacoes=0 travaDD=nunca diasTravado=0/1358 riscoMax=1.11% posicoesPorGrafico=3', 'por ano: 2023 -14.8% 2024 -30.9% 2025 -42.4% 2026 -13.5%']
+m_g3_100000_ETH | ['RESULT saldo=48661.93 ano=-17.6% DDpatrimonio=51.3% violacoes=0 travaDD=nunca diasTravado=0/1360 riscoMax=1.07% posicoesPorGrafico=3', 'por ano: 2023 -5.6% 2024 -0.0% 2025 -26.8% 2026 -29.5%']
+m_g3_300_JUNTOS | ['RESULT saldo=284.00 ano=-1.5% DDpatrimonio=8.1% violacoes=0 travaDD=2023.10.27 diasTravado=1129/1360 riscoMax=1.49% posicoesPorGrafico=1', 'por ano: 2023 -5.3% 2024 0.0% 2025 0.0% 2026 0.0%']
+m_smc_300_JUNTOS | ['RESULT saldo=276.98 ano=-2.1% DDpatrimonio=8.0% violacoes=0 travaDD=2023.04.01 diasTravado=1338/1360 riscoMax=1.43% posicoesPorGrafico=1', 'por ano: 2023 -7.7% 2024 0.0% 2025 0.0% 2026 0.0%']
+v_g1_100000_BTC | ['RESULT saldo=86592.65 ano=-2.9% DDpatrimonio=20.8% violacoes=0 travaDD=nunca diasTravado=0/1757 riscoMax=1.04% posicoesPorGrafico=1', 'por ano: 2018 -1.3% 2019 1.0% 2020 -9.8% 2021 -4.2% 2022 0.6%']
+v_g1_100000_ETH | ['RESULT saldo=87455.63 ano=-2.7% DDpatrimonio=22.4% violacoes=0 travaDD=nunca diasTravado=0/1757 riscoMax=1.05% posicoesPorGrafico=1', 'por ano: 2018 0.0% 2019 0.0% 2020 0.0% 2021 6.9% 2022 -18.2%']
+v_g1_300_JUNTOS | ['RESULT saldo=277.71 ano=-1.6% DDpatrimonio=8.0% violacoes=0 travaDD=2020.03.24 diasTravado=1012/1757 riscoMax=0.99% posicoesPorGrafico=1', 'por ano: 2018 -1.1% 2019 0.2% 2020 -6.6% 2021 0.0% 2022 0.0%']
+v_g3_100000_BTC | ['RESULT saldo=87133.72 ano=-2.8% DDpatrimonio=18.3% violacoes=0 travaDD=nunca diasTravado=0/1757 riscoMax=1.06% posicoesPorGrafico=2', 'por ano: 2018 -0.5% 2019 0.2% 2020 -7.5% 2021 -4.5% 2022 -1.0%']
+v_g3_100000_ETH | ['RESULT saldo=87368.50 ano=-2.8% DDpatrimonio=19.1% violacoes=0 travaDD=nunca diasTravado=0/1757 riscoMax=1.05% posicoesPorGrafico=2', 'por ano: 2018 0.0% 2019 0.0% 2020 0.0% 2021 2.9% 2022 -15.1%']
+v_g3_300_JUNTOS | ['RESULT saldo=277.35 ano=-1.6% DDpatrimonio=8.0% violacoes=0 travaDD=2020.05.15 diasTravado=960/1757 riscoMax=1.01% posicoesPorGrafico=2', 'por ano: 2018 -0.7% 2019 -0.5% 2020 -6.4% 2021 0.0% 2022 0.0%']
+v_smc_300_JUNTOS | ['RESULT saldo=277.18 ano=-1.6% DDpatrimonio=8.0% violacoes=0 travaDD=2020.03.18 diasTravado=1018/1757 riscoMax=1.00% posicoesPorGrafico=1', 'por ano: 2018 -3.3% 2019 1.4% 2020 -5.8% 2021 0.0% 2022 0.0%']
+['abertura', 'fechamento', 'simbolo', 'cesta', 'estrategia', 'modo', 'direcao', 'regime', 'sessao', 'posicoes', 'lotes', 'score', 'risco', 'resultado_bruto', 'custos', 'resultado_liquido', 'resultado_R', 'max_flutuante', 'min_flutuante', 'motivo_saida']
+m g1 n 2170 R -0.077 erro 0.020 acerto 42.2% pior -1.07
+m g3 n 2336 R -0.081 erro 0.015 acerto 48.3% pior -1.07
+v g1 n 372 R -0.071 erro 0.046 acerto 40.1% pior -1.00
+v g3 n 397 R -0.066 erro 0.036 acerto 46.3% pior -1.00

@@ -184,6 +184,11 @@
       "commit": "bfe7ee4",
       "rodadas": 0,
       "situacao": "3 defeitos de historico reproduzidos; correcao espera autorizacao do dono"
+    },
+    "T026": {
+      "commit": "bfe7ee4",
+      "rodadas": 0,
+      "situacao": "diagnostico: grid nao melhora o day trade SMC em M5"
     }
   },
   "versao_atual": {
