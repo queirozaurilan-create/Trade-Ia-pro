@@ -9,12 +9,13 @@
 #undef string
 #ifndef SYNTAX_ONLY
 #include "gen_tail.inc"
+unsigned long long avisoDeal();
 extern "C" {
 int  ea_init(){ return OnInit(); }
 void ea_deinit(int r){ OnDeinit(r); }
 void ea_tick(){ OnTick(); }
 void ea_timer(){ OnTimer(); }
-void ea_deal(){ MqlTradeTransaction t{}; t.type=TRADE_TRANSACTION_DEAL_ADD; MqlTradeRequest q{}; MqlTradeResult r{}; OnTradeTransaction(t,q,r); }
+void ea_deal(){ MqlTradeTransaction t{}; t.type=TRADE_TRANSACTION_DEAL_ADD; t.deal=avisoDeal(); MqlTradeRequest q{}; MqlTradeResult r{}; OnTradeTransaction(t,q,r); }
 void ea_click(const char* n){ OnChartEvent(CHARTEVENT_OBJECT_CLICK,0,0.0,MString(n)); }
 double ea_tester(){ return OnTester(); }
 double ea_get(const char* k){

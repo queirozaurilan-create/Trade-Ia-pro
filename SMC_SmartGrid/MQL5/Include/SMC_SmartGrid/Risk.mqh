@@ -72,6 +72,7 @@ private:
    datetime          m_balSince;
    bool              m_cashBlind;                    // o saldo mudou e o historico nao se le: nao da para saber se foi saque, deposito ou resultado
    bool              m_dealNew;                      // chegou aviso de negocio ainda nao conferido
+   ulong             m_dealMax;                      // maior registro ja avisado pelo MT5
    datetime          m_dealAt,m_lastLook;
    bool              m_gap;                          // historico legivel, mas falta registro que explique o saldo
    double            m_cashId,m_cashT,m_cashBal;     // ponto conferido que acompanha as referencias, para o arquivo de estado
@@ -209,6 +210,15 @@ private:
         }
       //--- historico legivel, mas falta algum registro: nao aplica parte nem avanca, senao o atrasado se perderia
       if(ref>=0.0 && !m_accept && MathAbs(bal-ref-all)>=0.02) { m_gap=true; return false; }
+      //--- registro avisado que ainda nao apareceu: dois ausentes podem se anular e o saldo bater
+      ulong told=(ulong)GV("NOTIFIED",0.0);
+      if(m_dealMax>told) told=m_dealMax;
+      if(told>last)
+        {
+         if(!m_accept) { m_gap=true; return false; }
+         if(!SV("NOTIFIED",0.0)) return false;
+         m_dealMax=0;
+        }
       if(last==cashId && ref>=0.0 && MathAbs(bal-ref)<0.005) return true;       // outro grafico ja conferiu
       return CommitFlow(cash,last,newest,bal);
      }
@@ -259,7 +269,7 @@ private:
 
 public:
                      CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_uncVar(""),m_askRest(""),m_askTime(0),m_start(0),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_pendAdd(0),m_lockSeen(false),m_lockUnread(false),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
-                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_dealNew(false),m_dealAt(0),m_lastLook(0),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_accept(false) {}
+                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_dealNew(false),m_dealMax(0),m_dealAt(0),m_lastLook(0),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_accept(false) {}
 
    bool              Init(const double token)
      {
@@ -403,7 +413,14 @@ public:
    //--- reativacao manual: emergencia, drawdown e pausa por perdas.
    //--- limites diario e semanal so liberam na virada do periodo.
    //--- saldo que o historico nao explica ha mais de 10 s; so o usuario pode aceitar como resultado da conta
-   void              MarkDeal() { m_dealNew=true; m_dealAt=TimeCurrent(); }
+   //--- o MT5 avisa o numero do registro antes de ele aparecer no historico: guarda o maior, para todos os graficos (V1.52)
+   void              MarkDeal(const ulong id)
+     {
+      m_dealNew=true;
+      m_dealAt=TimeCurrent();
+      if(id>m_dealMax) m_dealMax=id;
+      if(m_pre!="" && (double)m_dealMax>GV("NOTIFIED",0.0)) SV("NOTIFIED",(double)m_dealMax);
+     }
    bool              BalanceGap() const { return m_cashBlind && m_gap && m_balSince>0 && TimeCurrent()-m_balSince>=10; }
    void              AcceptBalance() { m_accept=true; g_log.Event(LOG_BASIC,"SALDO_ACEITO","diferença de saldo sem registro aceita manualmente como resultado da conta"); }
    bool              ResetLocks(string &msg)

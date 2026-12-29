@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.51"
+#property version   "1.52"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -414,7 +414,7 @@ void OnChartEvent(const int id,const long &lparam,const double &dparam,const str
 
 void OnTradeTransaction(const MqlTradeTransaction &trans,const MqlTradeRequest &request,const MqlTradeResult &result)
   {
-   if(trans.type==TRADE_TRANSACTION_DEAL_ADD || trans.type==TRADE_TRANSACTION_HISTORY_ADD) { g_basket.MarkHistory(); g_risk.MarkDeal(); }
+   if(trans.type==TRADE_TRANSACTION_DEAL_ADD || trans.type==TRADE_TRANSACTION_HISTORY_ADD) { g_basket.MarkHistory(); g_risk.MarkDeal(trans.type==TRADE_TRANSACTION_DEAL_ADD ? trans.deal : 0); }
   }
 
 double OnTester()

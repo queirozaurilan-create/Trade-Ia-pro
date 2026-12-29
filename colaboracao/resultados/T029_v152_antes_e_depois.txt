@@ -1,0 +1,13 @@
+# V1.51 (antes)
+FALHOU V1.52 avisados e ausentes os dois por 15 s, dois graficos: bloqueia e depois trava com a perda certa — bloqueou nao/nao, dia -11.29/-11.29
+FALHOU V1.52 avisados e ausentes os dois por 15 s, dois graficos, um reiniciado: bloqueia e depois trava com a perda certa — bloqueou nao/nao, dia -11.29/-11.29
+FALHOU V1.52 avisados e ausentes os dois por 65 s, dois graficos: bloqueia e depois trava com a perda certa — bloqueou nao/nao, dia -11.29/-11.29
+FALHOU V1.52 avisados e ausentes os dois por 65 s, dois graficos, um reiniciado: bloqueia e depois trava com a perda certa — bloqueou nao/nao, dia -11.29/-11.29
+FALHOU V1.52 aviso de registro que nunca aparece: bloqueia ate DESTRAVAR com dois cliques — 0
+
+# V1.52 (depois)
+PASSOU V1.52 avisados e ausentes os dois por 15 s, dois graficos: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
+PASSOU V1.52 avisados e ausentes os dois por 15 s, dois graficos, um reiniciado: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
+PASSOU V1.52 avisados e ausentes os dois por 65 s, dois graficos: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
+PASSOU V1.52 avisados e ausentes os dois por 65 s, dois graficos, um reiniciado: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
+PASSOU V1.52 aviso de registro que nunca aparece: bloqueia ate DESTRAVAR com dois cliques — 0

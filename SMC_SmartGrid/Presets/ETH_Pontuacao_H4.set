@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.51 - ETH_Pontuacao_H4
+; SMC SMART GRID SNIPER V1.52 - ETH_Pontuacao_H4
 ; EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).
 ; Use somente em ETHUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=ETH_Pontuacao_H4
