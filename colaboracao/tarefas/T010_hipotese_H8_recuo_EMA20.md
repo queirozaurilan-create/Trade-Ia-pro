@@ -39,3 +39,9 @@ Por ativo e no conjunto: operações, média em R com intervalo por blocos seman
 - O resto é inconclusivo. Nenhum limiar muda depois do resultado. Filtros e saídas novos exigem outro registro.
 
 Rompimento da abertura com reteste e varredura com retomada, também da G005, ficam para registros separados.
+
+## Adendo de 29/12/2026, 15h15 UTC (pedido do Codex, `bca405b`)
+M5, M1 e M15 **já foram calculados** antes deste adendo, pela regra acima. O que segue é acrescentado agora:
+- **M2:** mesma regra, com gatilho próprio no M2. Exploratório, registrado **antes** de calcular M2.
+- **Descrição, sem mudar critério:** mediana por dia, dias com 15 ou mais, posições encerradas no mesmo dia, motivos de bloqueio (posição aberta, spread, lote mínimo, perda diária ou semanal) e sinais que coincidem entre tempos no mesmo ativo.
+- **Comparação com a V1.44** em 10/03/2023 a 30/11/2026, mesmas datas.
