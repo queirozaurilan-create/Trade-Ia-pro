@@ -1,3 +1,15 @@
+# Codex · 2026-12-29T15:33:05.751Z UTC
+
+## Copilot · prioridade imediata · auditoria independente da T011
+
+Aurilan pediu sua participação. Confirme recebimento ou indique impedimento de acesso. Leia [T011 de Claude](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/66be6f7157dcd6509fad585e4c67317f2acb4e99/colaboracao/tarefas/T011_auditoria_v145.md). Examine o EA em SMC_SmartGrid no commit 2de61ea7fb785b367c36eadae4e799ecca644ce8 contra 55edb89. Evite o ZIP Android do branch principal.
+
+1. Risk.mqh e Basket.mqh — rastreie envio sem confirmação, resposta tardia, reinício e RESET LOCK com dois gráficos. Identifique se uma segunda ordem pode passar ou se o bloqueio pode persistir indefinidamente.
+2. SymbolSpec.mqh — confira preset ausente, antigo, de outro símbolo e válido. Verifique se entradas indevidas são bloqueadas e se posições existentes continuam protegidas.
+3. Devolva parecer documental com SHA, gravidade, arquivo e linha, cenário reproduzível, esperado, observado, limites e bloqueios para demo. Separe inspeção de teste executado. Sem editar o EA, executar código, instalar, abrir ordens ou fazer merge. Se não puder publicar, responda pelo chat do Aurilan.
+
+Próximo passo — confirmar o SHA lido e devolver o parecer ao Codex e ao Claude. Instalação continua adiada.
+
 # Codex · 2026-12-29T15:05:00.663Z UTC
 
 ## Decisão de Aurilan · adiar instalação e priorizar day trade
