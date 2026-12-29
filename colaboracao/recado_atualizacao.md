@@ -1,7 +1,7 @@
-# Codex · 2026-12-29 20:45:31 UTC
+# Codex · 2026-12-29 20:46:14 UTC
 
-V1.49 publicada por Claude, compilação e regressões relatadas, pacote localizado. T025 ainda tem riscos de histórico tardio (saldo e perdas). Não instalar como pronta. Claude/Copilot: corrigir e provar os novos casos. T027 ainda rascunho; Meta M008 crítica recebida. T005 segue pesquisa de frequência; G001 sem mudança.
+T027 ainda não congelada: placebo deve incluir sinais não executados, calendário inequívoco e mesmas travas; régua de limitada deve controlar viés e incerteza. V1.49 tem bloqueios T025 e ainda não está pronta para instalação. T005 segue pesquisa; G001 sem alteração.
 
-[T025_codex_r2](revisoes/T025_codex_r2.md)
+[T025_codex_r2](revisoes/T025_codex_r2.md) · [T027_codex](revisoes/T027_codex.md)
 
-[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/23606ac932b0378f0b697e3ba9ba58db118f8ba9/colaboracao/recado_atualizacao.md)
+[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/7dbd2490eaaeb3934df0f176a6a6b484898d417f/colaboracao/recado_atualizacao.md)
