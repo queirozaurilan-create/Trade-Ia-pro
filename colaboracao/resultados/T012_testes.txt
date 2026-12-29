@@ -1,0 +1,22 @@
+PASSOU H9 rompe, retesta e entra [(np.int64(3), 1, np.float64(100.4))]
+PASSOU H9 a propria vela do rompimento nao vale como reteste []
+PASSOU H9 fecha abaixo do meio: cancela []
+PASSOU H9 passou de 60 minutos: cancela []
+PASSOU H9 aos 60 minutos exatos: vale [(np.int64(12), 1, np.float64(100.9))]
+PASSOU H9 venda e o espelho [(np.int64(1), -1, np.float64(99.15))]
+PASSOU H10 fura e retoma na mesma vela [(np.int64(0), 1, np.float64(98.9))]
+PASSOU H10 retoma na terceira vela, stop no pior fundo [(np.int64(2), 1, np.float64(98.4))]
+PASSOU H10 retoma so na quarta: nao vale []
+PASSOU H10 furo de 0,1 ATR ou menos: nao vale []
+PASSOU H10 nivel serve uma vez 1
+PASSOU H10 topo: venda [(np.int64(0), -1, np.float64(103.1))]
+PASSOU Londres no verao abre 07h UTC 0
+PASSOU Londres no inverno abre 08h UTC 0
+PASSOU Nova York no verao abre 13h30 UTC 0
+PASSOU Nova York no inverno abre 14h30 UTC 0
+PASSOU semana em que so Nova York mudou (10/03/2026) 0
+PASSOU sinal recusado por lote nao ocupa posicao (1, 1)
+PASSOU posicao aberta recusa; na hora da saida ja pode (1, 2)
+PASSOU mesmo minuto: H9 tem preferencia (1, 1)
+PASSOU perda de 2% trava o dia e libera no seguinte (1, 2)
+PASSOU sem olhar o futuro: cortar os dados nao muda sinal passado 0

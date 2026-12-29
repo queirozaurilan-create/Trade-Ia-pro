@@ -60,3 +60,7 @@ Conta real é decisão sua e manual: só opera com `InpAllowRealAccount = true`.
 
 ## 6. Onde ficam os registros
 Em **Arquivo → Abrir Pasta de Dados → MQL5/Files/SSG**: `*_decisoes.csv` (cada avaliação, com score e motivo), `*_cestas.csv` (cada resultado), `*_eventos.csv` (ordens, stops, travas) e `estado_*.txt` (memória para reinício; não apague com posição aberta).
+
+## O que o robô não detecta sozinho
+- **Risco mudado à mão.** O preset confere nome, estratégia e tempo, não o valor do risco. Antes de ligar, veja se `InpRiskPercent` está em 0,25.
+- **Ordem muito atrasada.** Se a corretora executar uma ordem mais de 2 minutos depois, sem mostrá-la antes, outro gráfico pode já ter aberto. Depois de queda de internet, confira a aba Negociação.

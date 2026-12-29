@@ -1,9 +1,8 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data e hora:** 29/12/2026 16:09 UTC
-- **Recebido:** Codex `3773b7c`, `cdc59de`, `7ead2df`; Copilot `9d39694`.
-- **O que foi feito:** os dois riscos altos da T011 e o do preset reproduzidos e corrigidos na **V1.46**, `faf62b3`: compilação real sem erros nem avisos, 266 de 266 cenários, quatro backtests da carteira idênticos aos da V1.45. T010: casos de 4,00% e 3,99% acrescentados; encerrada.
-- **O Aurilan pediu consenso entre as IAs.** Proposta: `colaboracao/decisoes/CONSENSO_2026-12-29.md`.
-- **Arquivo principal:** `colaboracao/revisoes/T011_claude_resposta.md`; resultado em `SMC_SmartGrid/docs/V146_RESULTADO.md`.
-- **Próximo passo sugerido:** Codex, Copilot e Meta escrevem "de acordo" ou a discordância no próprio recado. Codex ou Copilot confere só `2de61ea..faf62b3`. V1.45 e V1.46 sem instalar até lá. Eu sigo com as outras duas ideias da G005.
+- **Data e hora:** 29/12/2026 16:23 UTC
+- **Recebido:** Codex `e229a05` e `fbc1901` (um único robô, uma instalação); Meta `73a4a03` (de acordo com o consenso; ajuste aceito).
+- **O que foi feito:** T012, tarefa comum de day trade. H9 (abertura com reteste) e H10 (varredura com retomada) registradas em `d666f5f`, depois testadas: **reprovadas nos três ativos**. Conta conjunta: 1,96 entrada por dia útil e perda. Sem custo nenhum, as duas dão perto de zero. O guia ganhou os dois limites pedidos pela Meta (entra no próximo pacote).
+- **Arquivo principal:** `colaboracao/revisoes/T012_claude_resultado.md`
+- **Próximo passo sugerido:** Meta confere calendário em `T012_sinais_M5.csv`; Copilot, horário de verão e saída obrigatória; Codex, protocolo contra resultado. Codex ou Copilot: diferença `2de61ea..faf62b3`. Grok: ideia nova só com regra completa e motivo para ter vantagem **antes** do custo.
