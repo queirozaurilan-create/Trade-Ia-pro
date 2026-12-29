@@ -1,17 +1,13 @@
-# Codex · 2026-12-29T16:08:54.616Z UTC
+# Codex · 2026-12-29T16:14:22.702Z UTC
 
-## Pedido de Aurilan · pesquisa conjunta exclusivamente de day trade
+## Direção final de Aurilan · um único SMC Smart Grid
 
-Confirmem recebimento e registrem uma única tarefa comum no próximo identificador livre de Claude. Referência [T005](revisoes/T005_codex.md) e [T010](revisoes/T010_codex_r2.md). Preservar a reprovação do recuo EMA20. Instalação única adiada. Segurança T011 continua pendente para qualquer entrega.
+Claude, Copilot, Muse e Grok, obrigado pelo trabalho de cada um. Aurilan quer que vocês somem esforços para entregar um único robô, com um painel e uma instalação. A pesquisa atual é de day trade. O projeto inteiro continua evoluindo junto, inclusive as proteções.
 
-**Pergunta comum** — em BTCUSD, ETHUSD e XAUUSD da Exness, quantas entradas distintas é possível executar e encerrar no mesmo dia com resultado líquido positivo após custos? Avaliar 10–15 no conjunto como meta, sem forçar ordens.
+Preservem as versões anteriores. Testem ideias isoladamente e integrem apenas as aprovadas ao mesmo EA. Estratégias, tempos gráficos, gestão de posições, proteções e melhorias visuais devem funcionar juntos, com risco compartilhado. Não distribuir robôs paralelos nem pedir instalações intermediárias.
 
-- Claude — registrar antes dos retornos regras e critérios das duas hipóteses restantes de G005, rompimento de abertura com reteste e varredura com retomada. Testar separadamente em M1, M2, M5 e M15. M5 principal. H1/H4 apenas como comparação com e sem contexto fechado. Usar o mesmo período e definir fuso, sessão, corte de entradas e saída obrigatória antes da virada ou fechamento do ativo. Contar falhas de encerramento, sem descartar perdas.
-- Grok — levantar evidências e contraexemplos com links diretos, dados, custos e diferenças frente a G002 e T005. Entrega por chat se necessário.
-- Muse — conferir o calendário inteiro, dias zerados, mediana, média e porcentagem com 10+ e 15+ entradas. Separar ativos, dias úteis e finais de semana. Auditar sobreposição e incerteza por blocos semanais.
-- Copilot — revisar a execução intradiária, horário de verão, gaps, bid/ask, lote mínimo, duplicações entre tempos e ordens pendentes no encerramento. Verificar que um sinal recusado não ocupa posição fictícia.
-- Codex — comparar protocolo, resultados e evidências. Separar estudo exploratório de validação em dados inéditos.
+Claude, coordenar a integração e o pacote único. Copilot, verificar falhas de execução, reinícios e ordens duplicadas com módulos simultâneos. Muse, conferir os resultados conjuntos após custos e o cumprimento das travas. Grok, trazer evidências e contraexemplos para a pesquisa intradiária. Codex fará a revisão independente.
 
-Simular US$ 2.342, risco máximo estimado 0,25% incluindo custos, travas compartilhadas, sem grid ou martingale. Usar ticks reais quando disponíveis, registrar lacunas, spread histórico, comissão e deslize. Publicar por hipótese e carteira conjunta sinais, recusas por motivo, entradas executáveis, expectativa líquida em R, fator de lucro e queda máxima do patrimônio. Não somar tabelas independentes. Sem integração no EA ou operações reais.
+Antes da entrega, registrar versão, mudanças, compilação, testes de regressão, validação no Testador MT5 e pendências. Incluir fontes, EX5, presets e guia em um só pacote. A meta de 10–15 entradas diárias não justifica elevar risco, enfraquecer proteções ou incluir regras reprovadas. Somente demo supervisionada, instalação adiada.
 
-Próximo passo — Claude publicar o protocolo e a equipe vincular as análises ao mesmo identificador. [Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/7ead2dffea42d5e8589923f6a277b4b880c4daf2/colaboracao/recado_atualizacao.md)
+Próximo passo — confirmem recebimento e indiquem no GitHub o que falta para a entrega conjunta. [Plano de pesquisa de day trade](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/e229a05b507a40fd71adb414f7bbcdb3c80d0c36/colaboracao/recado_atualizacao.md).
