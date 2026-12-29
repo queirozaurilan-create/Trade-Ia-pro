@@ -1,0 +1,98 @@
+DADOS
+  EURUSDm    3297606 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0073%, buracos >5 dias 0, maior salto 1.2%
+  GBPUSDm    3316660 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0076%, buracos >5 dias 0, maior salto 1.6%
+  USDJPYm    3311935 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0063%, buracos >5 dias 0, maior salto 1.4%
+  AUDUSDm    3318265 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0134%, buracos >5 dias 0, maior salto 1.4%
+  USDCADm    3296921 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0112%, buracos >5 dias 0, maior salto 1.3%
+  USDCHFm    3287409 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0156%, buracos >5 dias 0, maior salto 2.8%
+  NZDUSDm    3304862 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0254%, buracos >5 dias 0, maior salto 1.9%
+  EURJPYm    3337684 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0091%, buracos >5 dias 0, maior salto 1.6%
+  GBPJPYm    3335317 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0095%, buracos >5 dias 0, maior salto 1.7%
+  AUDJPYm    3337166 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0103%, buracos >5 dias 0, maior salto 3.5%
+  EURAUDm    3337493 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0104%, buracos >5 dias 0, maior salto 1.4%
+  EURGBPm    3291218 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0156%, buracos >5 dias 0, maior salto 1.1%
+  XAGUSDm    3126748 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0488%, buracos >5 dias 0, maior salto 7.3%
+  LTCUSDm    4522110 min, 04/03/2018 a 28/12/2026, spread nov/26 4.0314%, buracos >5 dias 0, maior salto 462.8%
+  BCHUSDm    4514439 min, 04/03/2018 a 28/12/2026, spread nov/26 7.2324%, buracos >5 dias 1, maior salto 232.2%
+  SOLUSDm    2095357 min, 18/09/2021 a 28/12/2026, spread nov/26 0.8132%, buracos >5 dias 2, maior salto 28.9%
+  XRPUSDm    4542933 min, 04/03/2018 a 28/12/2026, spread nov/26 1.0163%, buracos >5 dias 0, maior salto 21.5%
+  BNBUSDm    2067482 min, 04/10/2021 a 28/12/2026, spread nov/26 0.3377%, buracos >5 dias 2, maior salto 72.4%
+  BTCUSDm    4708381 min, 01/01/2018 a 28/12/2026, spread nov/26 0.0099%, buracos >5 dias 0, maior salto 7.5%
+  ETHUSDm    4624569 min, 04/03/2018 a 28/12/2026, spread nov/26 0.0550%, buracos >5 dias 0, maior salto 30.4%
+  XAUUSDm    3170310 min, 02/01/2018 a 28/12/2026, spread nov/26 0.0061%, buracos >5 dias 0, maior salto 2.4%
+
+===== spread epoca
+PRINCIPAL 18 novos  2018-22:  12138 ( 9.30/dia util) -0.092R soma   -1122 t -2.6 | 2023-nov/26:   9338 ( 9.15/dia util) -0.101R soma    -948 t -4.3 | dez/26:    182 ( 9.58/dia util) -0.022R soma      -4 t -0.2 | juntos -0.096R t -4.33
+com BTC, ETH, ouro  2018-22:  14559 (11.16/dia util) -0.083R soma   -1212 t -2.7 | 2023-nov/26:  12157 (11.91/dia util) -0.056R soma    -679 t -2.4 | dez/26:    245 (12.89/dia util) -0.015R soma      -4 t -0.1 | juntos -0.071R t -3.61
+so BTC, ETH, ouro   2018-22:   2421 ( 1.86/dia util) -0.037R soma     -91 t -1.1 | 2023-nov/26:   2819 ( 2.76/dia util) +0.095R soma    +269 t +2.1 | dez/26:     63 ( 3.32/dia util) +0.006R soma      +0 t +0.1 | juntos +0.034R t +1.16
+  Impulso H1   moedas   2018-22:   7498 ( 5.75/dia util) -0.109R soma    -816 t -2.2 | 2023-nov/26:   5752 ( 5.63/dia util) -0.096R soma    -553 t -3.4 | dez/26:     95 ( 5.00/dia util) +0.004R soma      +0 t +0.0 | juntos -0.103R t -3.35
+  Impulso H1   prata    2018-22:     23 ( 0.02/dia util) -0.401R soma      -9 t -2.1 | 2023-nov/26:    183 ( 0.18/dia util) +0.119R soma     +22 t +1.0 | dez/26:     12 ( 0.63/dia util) -0.237R soma      -3 t -0.9 | juntos +0.061R t +0.59
+  Impulso H1   cripto   2018-22:    664 ( 0.51/dia util) -0.084R soma     -56 t -1.5 | 2023-nov/26:    341 ( 0.33/dia util) -0.210R soma     -72 t -3.1 | dez/26:      1 ( 0.33/dia util) -0.284R soma      -0 t +nan | juntos -0.127R t -2.85
+  Impulso H1   atuais   2018-22:   1549 ( 1.19/dia util) -0.022R soma     -35 t -0.5 | 2023-nov/26:   1842 ( 1.80/dia util) +0.078R soma    +144 t +1.6 | dez/26:     40 ( 2.11/dia util) -0.096R soma      -4 t -0.5 | juntos +0.032R t +0.99
+  Pontuacao H4 moedas   2018-22:   3540 ( 2.71/dia util) -0.051R soma    -180 t -1.6 | 2023-nov/26:   2769 ( 2.71/dia util) -0.125R soma    -345 t -4.2 | dez/26:     72 ( 3.79/dia util) +0.011R soma      +1 t +0.0 | juntos -0.083R t -3.79
+  Pontuacao H4 prata    2018-22:      9 ( 0.01/dia util) -0.467R soma      -4 t +nan | 2023-nov/26:    117 ( 0.11/dia util) +0.220R soma     +26 t +1.6 | dez/26:      2 ( 0.14/dia util) -1.025R soma      -2 t +nan | juntos +0.171R t +1.32
+  Pontuacao H4 cripto   2018-22:    404 ( 0.31/dia util) -0.138R soma     -56 t -2.3 | 2023-nov/26:    176 ( 0.22/dia util) -0.146R soma     -26 t -1.4 | dez/26:      0 (-0.00/dia util) +nanR soma      +0 t +nan | juntos -0.140R t -2.66
+  Pontuacao H4 atuais   2018-22:    872 ( 0.67/dia util) -0.064R soma     -56 t -1.4 | 2023-nov/26:    977 ( 0.96/dia util) +0.128R soma    +125 t +2.1 | dez/26:     23 ( 1.44/dia util) +0.183R soma      +4 t +1.3 | juntos +0.037R t +0.96
+SECUNDARIO 8 pares positivos em 2018-22 2018-22:   1934 ( 1.48/dia util) +0.048R soma     +93 t +1.2 | 2023-nov/26:   1519 ( 1.49/dia util) -0.095R soma    -144 t -2.4 | dez/26:     37 ( 1.95/dia util) -0.123R soma      -5 t -0.6 | juntos -0.015R t -0.53
+  + 2018-22:   4355 ( 3.34/dia util) +0.001R soma      +3 t +0.0 | 2023-nov/26:   4338 ( 4.25/dia util) +0.029R soma    +125 t +0.8 | dez/26:    100 ( 5.26/dia util) -0.042R soma      -4 t -0.3 | juntos +0.015R t +0.67
+teto de 6 abertas    2018-22:   8049 ( 6.17/dia util) -0.117R soma    -941 t -2.5 | 2023-nov/26:   6599 ( 6.46/dia util) -0.041R soma    -271 t -1.5 | dez/26:    115 ( 6.05/dia util) -0.015R soma      -2 t -0.1 | juntos -0.083R t -2.92
+
+===== spread nov/26
+PRINCIPAL 18 novos  2018-22:  12914 ( 9.90/dia util) -0.059R soma    -767 t -1.7 | 2023-nov/26:   9672 ( 9.47/dia util) -0.079R soma    -768 t -3.3 | dez/26:    186 ( 9.79/dia util) -0.030R soma      -6 t -0.3 | juntos -0.068R t -3.08
+com BTC, ETH, ouro  2018-22:  16550 (12.68/dia util) -0.028R soma    -465 t -1.0 | 2023-nov/26:  12640 (12.38/dia util) -0.034R soma    -426 t -1.5 | dez/26:    249 (13.11/dia util) -0.020R soma      -5 t -0.2 | juntos -0.031R t -1.60
+so BTC, ETH, ouro   2018-22:   3636 ( 2.79/dia util) +0.083R soma    +302 t +2.5 | 2023-nov/26:   2968 ( 2.91/dia util) +0.115R soma    +342 t +2.5 | dez/26:     63 ( 3.32/dia util) +0.007R soma      +0 t +0.1 | juntos +0.098R t +3.55
+  Impulso H1   moedas   2018-22:   8099 ( 6.21/dia util) -0.075R soma    -606 t -1.6 | 2023-nov/26:   6010 ( 5.89/dia util) -0.084R soma    -506 t -3.0 | dez/26:     97 ( 5.11/dia util) +0.009R soma      +1 t +0.1 | juntos -0.079R t -2.62
+  Impulso H1   prata    2018-22:    630 ( 0.48/dia util) -0.104R soma     -66 t -1.8 | 2023-nov/26:    479 ( 0.47/dia util) +0.056R soma     +27 t +0.8 | dez/26:     12 ( 0.63/dia util) -0.240R soma      -3 t -0.9 | juntos -0.035R t -0.81
+  Impulso H1   cripto   2018-22:     47 ( 0.04/dia util) -0.120R soma      -6 t -1.0 | 2023-nov/26:     22 ( 0.02/dia util) -0.447R soma     -10 t -2.1 | dez/26:      2 ( 0.50/dia util) -0.632R soma      -1 t +nan | juntos -0.225R t -2.13
+  Impulso H1   atuais   2018-22:   2327 ( 1.78/dia util) +0.099R soma    +231 t +2.5 | 2023-nov/26:   1961 ( 1.92/dia util) +0.095R soma    +186 t +2.0 | dez/26:     40 ( 2.11/dia util) -0.094R soma      -4 t -0.5 | juntos +0.097R t +3.21
+  Pontuacao H4 moedas   2018-22:   3808 ( 2.92/dia util) -0.027R soma    -102 t -0.9 | 2023-nov/26:   2896 ( 2.84/dia util) -0.104R soma    -301 t -3.6 | dez/26:     72 ( 3.79/dia util) +0.011R soma      +1 t +0.0 | juntos -0.060R t -2.88
+  Pontuacao H4 prata    2018-22:    299 ( 0.23/dia util) +0.016R soma      +5 t +0.2 | 2023-nov/26:    263 ( 0.26/dia util) +0.082R soma     +21 t +0.9 | dez/26:      2 ( 0.14/dia util) -1.025R soma      -2 t +nan | juntos +0.047R t +0.86
+  Pontuacao H4 cripto   2018-22:     31 ( 0.02/dia util) +0.257R soma      +8 t +1.1 | 2023-nov/26:      2 ( 0.00/dia util) -0.122R soma      -0 t +nan | dez/26:      1 ( 0.25/dia util) -1.009R soma      -1 t +nan | juntos +0.234R t +1.07
+  Pontuacao H4 atuais   2018-22:   1309 ( 1.00/dia util) +0.054R soma     +71 t +1.3 | 2023-nov/26:   1007 ( 0.99/dia util) +0.156R soma    +157 t +2.6 | dez/26:     23 ( 1.44/dia util) +0.183R soma      +4 t +1.3 | juntos +0.098R t +2.77
+SECUNDARIO 8 pares positivos em 2018-22 2018-22:   2005 ( 1.54/dia util) +0.080R soma    +161 t +2.1 | 2023-nov/26:   1539 ( 1.51/dia util) -0.080R soma    -123 t -2.0 | dez/26:     39 ( 2.05/dia util) -0.167R soma      -7 t -0.9 | juntos +0.011R t +0.38
+  + 2018-22:   5641 ( 4.32/dia util) +0.082R soma    +463 t +3.1 | 2023-nov/26:   4507 ( 4.41/dia util) +0.049R soma    +219 t +1.4 | dez/26:    102 ( 5.37/dia util) -0.060R soma      -6 t -0.5 | juntos +0.067R t +3.21
+teto de 6 abertas    2018-22:   8436 ( 6.46/dia util) -0.021R soma    -176 t -1.0 | 2023-nov/26:   6709 ( 6.57/dia util) -0.031R soma    -207 t -1.2 | dez/26:    119 ( 6.26/dia util) -0.044R soma      -5 t -0.4 | juntos -0.025R t -1.53
+
+                       2018-22  2023-nov/26  dez/26       n  spread_R
+ativo   modulo                                                      
+AUDJPYm Impulso H1      0.046       -0.010  -0.301  1121.0     0.056
+        Pontuacao H4   -0.014       -0.104  -0.640   557.0     0.056
+AUDUSDm Impulso H1     -0.098       -0.130   0.581  1090.0     0.055
+        Pontuacao H4    0.017       -0.158   0.780   568.0     0.053
+BCHUSDm Impulso H1     -0.115       -0.223     NaN   472.0     0.084
+        Pontuacao H4   -0.052       -0.330     NaN   252.0     0.083
+BNBUSDm Impulso H1      0.013       -0.334  -0.284    40.0     0.085
+        Pontuacao H4    0.058        0.505     NaN    20.0     0.084
+BTCUSDm Impulso H1     -0.025        0.107   0.353  1321.0     0.050
+        Pontuacao H4   -0.056        0.124   0.187   684.0     0.048
+ETHUSDm Impulso H1     -0.007        0.064  -0.375   985.0     0.057
+        Pontuacao H4   -0.216        0.074   0.283   526.0     0.053
+EURAUDm Impulso H1     -0.145       -0.166  -0.437  1120.0     0.057
+        Pontuacao H4   -0.081       -0.211  -0.062   598.0     0.056
+EURGBPm Impulso H1     -0.197       -0.167  -0.229   767.0     0.077
+        Pontuacao H4   -0.225       -0.450  -1.029   251.0     0.078
+EURJPYm Impulso H1     -0.025       -0.069  -0.432  1182.0     0.053
+        Pontuacao H4   -0.185       -0.093  -0.247   577.0     0.055
+EURUSDm Impulso H1     -0.120       -0.129   0.795  1287.0     0.038
+        Pontuacao H4   -0.051       -0.108   0.346   576.0     0.038
+GBPJPYm Impulso H1     -0.012       -0.074  -0.292  1164.0     0.047
+        Pontuacao H4    0.014       -0.158  -1.016   548.0     0.050
+GBPUSDm Impulso H1     -0.024       -0.099   0.585  1301.0     0.036
+        Pontuacao H4    0.043       -0.207  -0.166   597.0     0.034
+LTCUSDm Impulso H1      1.346          NaN     NaN     1.0     0.055
+NZDUSDm Impulso H1     -0.134       -0.149   0.152   834.0     0.072
+        Pontuacao H4   -0.064       -0.204   0.744   392.0     0.073
+SOLUSDm Impulso H1     -0.054        0.040     NaN   211.0     0.080
+        Pontuacao H4   -0.270        0.114     NaN   127.0     0.078
+USDCADm Impulso H1     -0.091       -0.085  -0.135  1143.0     0.063
+        Pontuacao H4   -0.183       -0.041  -1.020   549.0     0.063
+USDCHFm Impulso H1     -0.065       -0.086  -0.032  1229.0     0.061
+        Pontuacao H4   -0.091       -0.009   0.753   573.0     0.061
+USDJPYm Impulso H1     -0.501       -0.028  -0.228  1107.0     0.037
+        Pontuacao H4    0.114       -0.010   0.199   595.0     0.036
+XAGUSDm Impulso H1     -0.401        0.119  -0.237   218.0     0.045
+        Pontuacao H4   -0.467        0.220  -1.025   128.0     0.038
+XAUUSDm Impulso H1     -0.029        0.056  -0.356  1125.0     0.028
+        Pontuacao H4    0.012        0.189  -0.199   662.0     0.028
+XRPUSDm Impulso H1     -0.066       -0.269     NaN   282.0     0.090
+        Pontuacao H4   -0.187       -0.075     NaN   181.0     0.089
