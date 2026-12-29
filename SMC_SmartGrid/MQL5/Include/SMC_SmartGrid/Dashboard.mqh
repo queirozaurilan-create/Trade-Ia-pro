@@ -429,6 +429,7 @@ public:
          Row(i++,"Spread",DoubleToString(g_sym.SpreadPoints(),0)+" pts",cText);
          Row(i++,"Próxima notícia",g_news.NextText(TimeCurrent()),cYellow);
          Row(i++,"Operações hoje / sessão",IntegerToString(g_basket.DayCount())+" / "+IntegerToString(g_basket.SessionCount()),cText);
+         Row(i++,"Última entrada",g_basket.lastEntry!="" ? g_basket.lastEntry : "-",cText);
          Row(i++,"Último bloqueio",BlockToString(g_view.block),cBlue);
          Row(i++,"Conta",(g_sym.Hedging() ? "Hedging" : "Netting")+(g_sym.IsCent() ? " • Cent" : ""),cText);
          ClearRows(i);

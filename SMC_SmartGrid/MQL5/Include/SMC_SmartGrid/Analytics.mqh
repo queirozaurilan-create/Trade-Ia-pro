@@ -96,7 +96,8 @@ public:
       for(int i=0;i<n;i++)
         {
          ulong t=HistoryDealGetTicket(i);
-         if(t==0 || HistoryDealGetString(t,DEAL_SYMBOL)!=g_sym.Name()) continue;
+         if(t==0) { dirty=true; continue; }        // refaz na proxima leitura
+         if(HistoryDealGetString(t,DEAL_SYMBOL)!=g_sym.Name()) continue;
          long mg=HistoryDealGetInteger(t,DEAL_MAGIC);
          if(mg<InpMagicNumber || mg>=InpMagicNumber+SSG_MAGIC_SPAN) continue;
          double v=HistoryDealGetDouble(t,DEAL_PROFIT)+HistoryDealGetDouble(t,DEAL_SWAP)+HistoryDealGetDouble(t,DEAL_COMMISSION)+HistoryDealGetDouble(t,DEAL_FEE);

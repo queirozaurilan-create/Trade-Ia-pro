@@ -46,6 +46,7 @@ private:
    double            m_refBal;          // saldo ja conciliado com o historico
    ulong             m_refTicket;
    datetime          m_refTime,m_balSince;
+   bool              m_cashBlind;                    // o saldo mudou e o historico nao se le: nao da para saber se foi saque, deposito ou resultado
 
    double            GV(const string n,const double def) const
      { double v=0.0; if(GlobalVariableGet(m_pre+n,v)) return v; return def; }
@@ -116,7 +117,7 @@ private:
    bool              SyncBalance(const datetime now)
      {
       double bal=AccountInfoDouble(ACCOUNT_BALANCE)+AccountInfoDouble(ACCOUNT_CREDIT);
-      if(m_refBal>=0.0 && MathAbs(bal-m_refBal)<0.005) { m_balSince=0; return true; }
+      if(m_refBal>=0.0 && MathAbs(bal-m_refBal)<0.005) { m_balSince=0; m_cashBlind=false; return true; }
       if(m_balSince==0) m_balSince=now;
       bool first=(m_refBal<0.0);
       datetime from=(datetime)(long)GV("CASHT",0.0);
@@ -134,8 +135,10 @@ private:
       from=(datetime)(long)GV("CASHT",0.0);
       ulong cashId=(ulong)GV("CASHID",0.0);
       if(m_refTime>0 && m_refTime<from) from=m_refTime;
-      bool explained=true;
-      if(HistorySelect(from-120,now+86400))
+      bool explained=true,legible=HistorySelect(from-120,now+86400);
+      for(int i=HistoryDealsTotal()-1;i>=0 && legible;i--) legible=(HistoryDealGetTicket(i)!=0);
+      if(legible) m_cashBlind=false;
+      if(legible)
         {
          double cash=0.0,all=0.0;
          datetime newest=from;
@@ -159,7 +162,14 @@ private:
          if(explained || now-m_balSince>=10) { m_refBal=bal; m_refTicket=last; m_refTime=newest; m_balSince=0; explained=true; }
          else if(cash!=0.0) { m_refBal+=all; m_refTicket=last; m_refTime=newest; }
         }
-      else explained=(now-m_balSince>=10);
+      else
+        {
+         //--- sem ler o historico, um saque pareceria perda e um deposito esconderia perda. Nao decide:
+         //--- bloqueia entradas e espera; as posicoes seguem com o stop na corretora
+         explained=false;
+         m_cashBlind=true;
+         if(now-m_balSince>=10) g_log.EventOnce("blind",300,LOG_BASIC,"HISTORICO_ILEGIVEL","o saldo mudou e o histórico não pode ser lido; novas entradas suspensas até conferir");
+        }
       Unlock();
       return explained;
      }
@@ -175,7 +185,7 @@ private:
 
 public:
                      CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_uncVar(""),m_askRest(""),m_askTime(0),m_start(0),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_pendAdd(0),m_lockSeen(false),m_lockUnread(false),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
-                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_refTicket(0),m_refTime(0),m_balSince(0) {}
+                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_refTicket(0),m_refTime(0),m_balSince(0),m_cashBlind(false) {}
 
    bool              Init(const double token)
      {
@@ -448,7 +458,7 @@ public:
       if((m_locks & LOCK_WEEKLY)!=0)    return BLOCK_WEEKLY_LOSS;
       if((m_locks & LOCK_DAILY)!=0)     return BLOCK_DAILY_LOSS;
       if((m_locks & LOCK_DAYPROFIT)!=0) return BLOCK_DAILY_TARGET;
-      if(m_lockUnread || m_pendAdd!=0)  return BLOCK_DATA_UNAVAILABLE;   // trava compartilhada fora do ar
+      if(m_lockUnread || m_pendAdd!=0 || m_cashBlind) return BLOCK_DATA_UNAVAILABLE;   // trava compartilhada ou historico fora do ar
       if(m_pauseUntil>TimeCurrent())    return BLOCK_CONSECUTIVE_LOSSES;
       return BLOCK_NONE;
      }

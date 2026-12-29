@@ -149,7 +149,7 @@ private:
          for(int i=0;i<n;i++)
            {
             ulong t=HistoryDealGetTicket(i);
-            if(t==0) continue;
+            if(t==0) return false;                    // conta incompleta: tenta de novo
             double c=HistoryDealGetDouble(t,DEAL_SWAP)+HistoryDealGetDouble(t,DEAL_COMMISSION)+HistoryDealGetDouble(t,DEAL_FEE);
             double p=HistoryDealGetDouble(t,DEAL_PROFIT);
             net+=p+c; gross+=p; costs+=c;
@@ -405,6 +405,7 @@ private:
       g_risk.ClearSend();
       m.used=MathMax(m.used,lv+1);
       m.lastAddTime=TimeCurrent();
+      lastEntry=StrategyToString(m.strategy)+(m.dir>0 ? " COMPRA " : " VENDA ")+(lv>0 ? "nível "+IntegerToString(lv+1)+" " : "")+StringSubstr(TimeToString(TimeCurrent(),TIME_DATE|TIME_MINUTES),5);
       if(price>0.0) { m.lastAddPrice=price; if(lv<SSG_MAX_LEVELS) m.price[lv]=price; }
       m.peakMove=0.0;                    // o preco medio mudou
       m_histDirty=true;
@@ -871,9 +872,10 @@ public:
    bool              paused;
    bool              gridOn;
    int               lastExpansion;
+   string            lastEntry;                      // motivo da ultima entrada, para o painel
 
                      CBasketManager():m_realized(0),m_histDirty(true),m_goneSince(0),m_nextTry(0),m_nextClose(0),m_nextEntry(0),m_dayKey(0),m_dayCount(0),m_sesKey(0),m_sesCount(0),
-                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),paused(false),gridOn(true),lastExpansion(BLOCK_NONE)
+                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),paused(false),gridOn(true),lastExpansion(BLOCK_NONE),lastEntry("")
      { m.Reset(); sn.count=0; sn.volume=0.0; sn.avg=0.0; sn.floating=0.0; sn.dirSum=0; sn.noStop=0; sn.worstSL=0.0; }
 
    //--- Recovery Engine --------------------------------------------------
