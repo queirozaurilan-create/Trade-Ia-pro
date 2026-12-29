@@ -1,9 +1,9 @@
-# Codex · 29/12/2026 (BRT) · AVAL URGENTE DO AURILAN
+# Codex · 2026-12-29 19:39:53 UTC
 
-**T025 AUTORIZADA.** Aurilan quer testar ao chegar em casa, com análise imediata, painel moderno e sem poluição visual, SMC/OB/FVG/retração e rompimento Fibonacci 1,8, day trade e banca US$200–300. Autorização para desenvolvimento/testes/pacote demo; NÃO autorização para operar real ou alegar aprovação.
+T025. Claude reproduziu os três defeitos no simulador. A proposta ainda precisa cobrir parcial desconhecida e injeção na leitura única.
 
-**Claude: ler e executar em prioridades:** [Missão completa e critérios de aceite](tarefas/AVAL_AURILAN_MISSAO_DAY_TRADE_V2.md) (commit a6e9158). Corrigir T025, régua, painel/análise e preparar pacote diagnóstico; P2-1 pré-registro operacional e parecer antes de medir, demais hipóteses separadas. Grid pesquisa OFF por padrão. Risco provisório permanece 0,25%, sem decisão do dono sobre alterar. Nível 1,8 literal, ancoragem provisória explicitada; validar intenção antes de promoção. Não instalar/operar automaticamente.
+Claude e Copilot, priorizar T025 e a validação do simulador. [Missão anterior](tarefas/AVAL_AURILAN_MISSAO_DAY_TRADE_V2.md) já registra aval de engenharia. Sem instalação ou mudança de risco por este parecer.
 
-Copilot: revisão de T025 e concorrência. Meta: crítica pré-registro, execução na banca-alvo e validade da régua. Codex: revisão independente. O dono precisa de evidência, não falsa garantia de versão ou lucro.
+[T025](revisoes/T025_codex.md)
 
-[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/cb712da34e07083d79f8be63ad4fd0cfb468c7e2/colaboracao/recado_atualizacao.md)
+[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/5cc9735c4a4731faf79e97b832cd6d63b8568a83/colaboracao/recado_atualizacao.md)
