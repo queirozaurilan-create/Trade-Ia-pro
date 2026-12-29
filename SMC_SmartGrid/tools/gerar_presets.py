@@ -83,6 +83,7 @@ _m15 = dict(InpEntryTimeframe=15, InpRefineTimeframe=5, InpConfirmTimeframe=1638
 P['Recuo_M15'] = ({**P['Pontuacao_H4'][0], **_m15}, P['Pontuacao_H4'][1], P['Pontuacao_H4'][2])
 P['Impulso_H1'] = ({**P['Impulso_H4'][0], 'InpEntryTimeframe': 16385, 'InpConfirmTimeframe': 16385, 'InpImpulseH4Filter': 'true', 'InpMagicNumber': 260200}, P['Impulso_H4'][1], None)
 P['DayTrade_M5'] = ({**P['Impulso_H1'][0], 'InpEntryTimeframe': 5, 'InpRefineTimeframe': 1, 'InpEnableImpulse': 'false', 'InpImpulseH4Filter': 'false', 'InpEnableDay': 'true', 'InpStrategyMode': 8, 'InpMagicNumber': 260400, 'InpRiskPercent': 0.25, 'InpBasketRiskPercent': 0.25}, P['Impulso_H4'][1], None)
+TABELA = []
 RAIZ = ('Impulso_H4', 'Pontuacao_H4', 'Impulso_H1', 'DayTrade_M5')
 NOTA = {'DayTrade_M5': 'EXPERIMENTAL, somente demo e somente BTC. Nao passou no criterio de aprovacao; esta em observacao (docs/V140_RESULTADO.md).', 'Impulso_H1': 'EXPERIMENTAL, somente demo. Rode em um segundo grafico do mesmo ativo, junto com Pontuacao_H4 (docs/V130_RESULTADO.md).', 'Impulso_H4': 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.', 'Pontuacao_H4': 'EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).'}
 for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
@@ -91,14 +92,17 @@ for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
         nota = NOTA.get(n, 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.')
         o = {**base, **common, **(x if a == 'XAU' else b), 'InpPresetId': f'{a}_{n}'}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; SMC SMART GRID SNIPER V1.45 - {a}_{n}', f'; {nota}',
+        out = [f'; SMC SMART GRID SNIPER V1.46 - {a}_{n}', f'; {nota}',
                f'; Use somente em {a}USD. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')
+        cfg = dict(l.split('=', 1) for l in out[3:]); TABELA += [f"{a}_{n}{x}|{cfg['InpStrategyMode']}|{cfg['InpEntryTimeframe']}" for x in (['', '_R025'] if n in ('Pontuacao_H4', 'Impulso_H1') else [''])]
         if n in ('Pontuacao_H4', 'Impulso_H1'):      # mesma regra com metade do risco: a soma dos graficos fica abaixo da trava de 15% (docs/V141_CORRECOES.md)
             m = [l.replace('InpRiskPercent=0.5', 'InpRiskPercent=0.25').replace('InpBasketRiskPercent=0.5', 'InpBasketRiskPercent=0.25') for l in out]; m[0] += '_R025'; m = [l + '_R025' if l.startswith('InpPresetId=') else l for l in m]
             assert sum(x != y for x, y in zip(m, out)) == 4; (R / 'Presets/Risco_025').mkdir(exist_ok=True); (R / 'Presets/Risco_025' / f'{a}_{n}_R025.set').write_bytes(('\r\n'.join(m) + '\r\n').encode('ascii'))
         (R / 'Presets' / ('' if n in RAIZ else 'Estudo') / f'{a}_{n}.set').write_bytes(('\r\n'.join(out) + '\r\n').encode('ascii'))
+L = ['//+------------------------------------------------------------------+', '//| PresetList.mqh - gerado por tools/gerar_presets.py: nao editar     |', '//| nome | estrategia | tempo operacional                              |', '//+------------------------------------------------------------------+', '#ifndef SSG_PRESETLIST_MQH', '#define SSG_PRESETLIST_MQH', '', 'string PresetTable()', '  {', '   string t=";";'] + [f'   t+="{x};";' for x in sorted(TABELA)] + ['   return t;', '  }', '', '#endif']
+(INC / 'PresetList.mqh').write_bytes(b'\xef\xbb\xbf' + ('\r\n'.join(L) + '\r\n').encode('utf-8'))
 # --- documentacao de parametros
 prof = 'InpMinimumEntryScore InpMaxGridPositions InpRiskPercent InpBasketRiskPercent InpMaxOpenRiskPercent InpMaxDailyLossPercent InpMaxWeeklyLossPercent InpMaxDrawdownPercent InpMaxTradesPerDay InpMaxTradesPerSession InpCooldownMinutes'.split()
 d = ['# Parâmetros', '', 'Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos presets.', '',
@@ -117,7 +121,7 @@ for g, t, k, v, c in inputs:
     d.append(f'| `{k}`{"†" if k in prof else ""} | {c.replace("|", "/")} | {dv} | {op} |')
 (R / 'docs/PARAMETROS.md').write_text('\n'.join(d) + '\n', 'utf-8')
 txt = dict(re.findall(r'case (BLOCK_\w+):\s*return "([^"]+)"', dfn[dfn.index('string BlockToText'):]))
-HOW = {'BLOCK_NO_PRESET': 'Aperte F7, clique em Carregar e escolha o preset do ativo. Presets antigos não servem na V1.45.', 'BLOCK_REAL_ACCOUNT': 'Só libere `InpAllowRealAccount` depois do teste em demo.', 'BLOCK_TRADE_NOT_ALLOWED': 'Ligue o botão Algo Trading e a permissão do robô (F7).',
+HOW = {'BLOCK_NO_PRESET': 'Aperte F7, clique em Carregar e escolha o preset do ativo. Presets de versões anteriores à V1.45 não servem.', 'BLOCK_REAL_ACCOUNT': 'Só libere `InpAllowRealAccount` depois do teste em demo.', 'BLOCK_TRADE_NOT_ALLOWED': 'Ligue o botão Algo Trading e a permissão do robô (F7).',
  'BLOCK_DATA_UNAVAILABLE': 'Aguarde o download; se persistir, abra os gráficos M1, M5, M15, H1 e H4 do ativo.', 'BLOCK_RECOVERY': 'O arquivo de estado se perdeu com posição aberta: a cesta é gerenciada até fechar, sem novas entradas.',
  'BLOCK_EMERGENCY': 'RESET LOCK no painel (dois cliques).', 'BLOCK_DRAWDOWN': 'Exige RESET LOCK. Entenda a causa antes.', 'BLOCK_DAILY_LOSS': 'Libera sozinho na virada do dia do servidor.', 'BLOCK_WEEKLY_LOSS': 'Libera sozinho na virada da semana.',
  'BLOCK_CONSECUTIVE_LOSSES': 'Libera após `InpLossPauseMinutes`.', 'BLOCK_NEWS_UNAVAILABLE': 'Calendário do MT5 fora do ar: verifique a conexão ou mude `InpNewsUnavailablePolicy`.',

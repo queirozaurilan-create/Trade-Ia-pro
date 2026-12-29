@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.45 - BTC_Aggressive
+; SMC SMART GRID SNIPER V1.46 - BTC_Aggressive
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=BTC_Aggressive

@@ -313,7 +313,7 @@ public:
    //--- limites diario e semanal so liberam na virada do periodo.
    bool              ResetLocks(string &msg)
      {
-      bool had=((m_locks & (LOCK_DRAWDOWN|LOCK_EMERGENCY))!=0 || m_pauseUntil>TimeCurrent());
+      bool had=ManualLock();
       if(!ChangeLocks(0,LOCK_DRAWDOWN|LOCK_EMERGENCY))
         {
          msg="não foi possível liberar agora: falha ao acessar a trava compartilhada; tente de novo";
@@ -327,14 +327,20 @@ public:
       GlobalVariablesFlush();
       m_changed=true;
       msg=(left!=0 ? "travas diária/semanal permanecem até a virada do período" : (had ? "travas liberadas manualmente" : "nenhuma trava ativa"));
-      if(ReleaseDeadPending()>0) msg+="; ordem pendente de gráfico fechado liberada";
+      //--- um RESET, uma decisao: com trava ativa libera so a trava; a ordem pendente pede outro RESET
       string pend="";
-      if(PendingOrder(pend)) msg+="; "+pend+", ainda em conferência";
+      if(PendingOrder(pend))
+        {
+         if(had) msg+="; "+pend+": confira as posições e use RESET LOCK de novo para liberar";
+         else if(ReleaseDeadPending()>0 && !PendingOrder(pend)) msg="ordem pendente de gráfico fechado liberada manualmente";
+         else msg+="; "+pend+", ainda em conferência";
+        }
       GlobalVariablesFlush();
       g_log.Event(LOG_BASIC,"RESET_LOCK",msg);
       return (left==0);
      }
    int               Locks() const { return m_locks; }
+   bool              ManualLock() const { return ((m_locks & (LOCK_DRAWDOWN|LOCK_EMERGENCY))!=0 || m_pauseUntil>TimeCurrent()); }
    //--- le de novo as travas de todos os graficos; chamar com a trava de envio na mao
    int               FreshLockBlock(string &why)
      {
@@ -375,6 +381,17 @@ public:
         }
       return false;
      }
+   //--- so diz que o grafico acabou com prova: a hora dele nao esta na lista, ou foi lida e tem mais de 10 min.
+   //--- falha de leitura ou hora atrasada contam como ativo.
+   bool              InstanceGone(const string rest) const
+     {
+      string n=m_pre+"INST_"+rest+"_T";
+      bool listed=false;
+      for(int i=GlobalVariablesTotal()-1;i>=0 && !listed;i--) listed=(GlobalVariableName(i)==n);
+      if(!listed) return !GlobalVariableCheck(n);
+      double beat=0.0;
+      return (GlobalVariableGet(n,beat) && (double)(long)TimeLocal()-beat>600.0);
+     }
    //--- liberacao manual: so de grafico que nao esta mais rodando. O que esta ativo confere sozinho.
    int               ReleaseDeadPending()
      {
@@ -385,8 +402,7 @@ public:
          string n=GlobalVariableName(i);
          if(StringFind(n,pre)!=0) continue;
          string rest=StringSubstr(n,StringLen(pre));
-         double beat=0.0;
-         if(GlobalVariableGet(m_pre+"INST_"+rest+"_T",beat) && (double)(long)TimeLocal()-beat<20.0) continue;
+         if(!InstanceGone(rest)) continue;
          if(!GlobalVariableDel(n)) continue;
          freed++;
          g_log.Event(LOG_BASIC,"RESET_LOCK","ordem pendente de "+rest+" liberada manualmente");

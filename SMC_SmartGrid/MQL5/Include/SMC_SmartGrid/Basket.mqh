@@ -361,7 +361,8 @@ private:
          if(!same) same=((datetime)PositionGetInteger(POSITION_TIME)>=m.intentTime-5);
          if(same) { found=sn.tickets[i]; break; }
         }
-      if(found==0 && HistorySelect(m.intentTime-5,TimeCurrent()+86400))
+      bool hist=(found!=0 || HistorySelect(m.intentTime-5,TimeCurrent()+86400));
+      if(found==0 && hist)
         {
          //--- pode ter aberto e fechado antes da confirmacao
          int n=HistoryDealsTotal();
@@ -382,9 +383,9 @@ private:
          Filled(found,pr);
          return;
         }
-      //--- so desiste com conexao ativa, sem ordem em transito e apos 20 s
-      if(TerminalInfoInteger(TERMINAL_CONNECTED)==0) { m_waitFrom=TimeCurrent(); return; }
-      if(TimeCurrent()-MathMax(m.intentTime,m_waitFrom)<20 || g_exec.DeletePendings()>0) return;
+      //--- so desiste com conexao ativa, historico lido, sem ordem em transito e apos SSG_CONFIRM_SECONDS seguidos assim
+      if(!hist || TerminalInfoInteger(TERMINAL_CONNECTED)==0) { m_waitFrom=TimeCurrent(); return; }
+      if(TimeCurrent()-MathMax(m.intentTime,m_waitFrom)<SSG_CONFIRM_SECONDS || g_exec.DeletePendings()>0) return;
       g_log.Event(LOG_BASIC,"ORDEM_NAO_EXECUTADA","ordem "+m.intentComment+" não chegou à corretora; intenção cancelada");
       m.intent=false;
       g_risk.ClearSend();

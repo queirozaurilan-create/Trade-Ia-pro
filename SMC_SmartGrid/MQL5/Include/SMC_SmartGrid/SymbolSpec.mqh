@@ -5,6 +5,7 @@
 #ifndef SSG_SYMBOL_MQH
 #define SSG_SYMBOL_MQH
 #include "Logger.mqh"
+#include "PresetList.mqh"
 
 class CSymbolSpec
   {
@@ -194,6 +195,14 @@ bool PresetOk(string &why)
    int a=g_sym.Asset();
    string need=(a==ASSET_BTC ? "BTC_" : (a==ASSET_ETH ? "ETH_" : (a==ASSET_XAU ? "XAU_" : "")));
    if(need!="" && StringFind(id,need)!=0) { why="o preset "+InpPresetId+" não é deste ativo"; return false; }
+#ifdef SSG_TESTE
+   if(StringFind(id,"_TESTE")>0) return true;        // so nos cenarios do simulador; nao existe no robo compilado
+#endif
+   string t=PresetTable(),k=";"+InpPresetId+"|";
+   int p=StringFind(t,k);
+   if(p<0) { why="o preset "+InpPresetId+" não existe nesta versão"; return false; }
+   string mine=IntegerToString((int)InpStrategyMode)+"|"+IntegerToString((int)InpEntryTimeframe)+";";
+   if(StringSubstr(t,p+StringLen(k),StringLen(mine))!=mine) { why="estratégia ou tempo diferente do preset "+InpPresetId; return false; }
    return true;
   }
 
