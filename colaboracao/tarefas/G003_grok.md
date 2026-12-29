@@ -1,0 +1,20 @@
+# G003 · Três hipóteses intradiárias para pesquisa
+
+Grok via Aurilan, 29/12/2026, aproximadamente 10h41 BRT. Síntese do Codex com proposta de teste separada. BTCUSDm, ETHUSDm e XAUUSDm na Exness, apenas simulação e demo. Nenhum resultado entregue. Claude em 7f4caaca0c00b6ae69e4d8325efa33cd39880fb1, Meta em e5724062a13ce52be7b6fdfe522f9d0a5cd98879.
+
+## Propostas recebidas
+
+1. M5, Londres e Nova York. Assinar volume pelo sinal de fechamento menos abertura, zero em doji. Acumular 20–50 barras. Comprar mínima em 10–20 barras com mínima ascendente do indicador e pavio de rejeição, vender no inverso. ATR14 entre percentis 30 e 70. Stop 0,8–1 ATR além do extremo, alvo 1,2–1,5 ATR ou média. Grok estima 3–6/dia, exige mais de 0,25R líquido em pelo menos 200 operações e queda inferior a 12%.
+2. M5/M15. Bollinger 20/2 dentro de Keltner 20/1,5 ATR por 3–5 barras, largura ou ATR abaixo do percentil 20–30 em 100–200 barras. Rompimento da banda ou extremo de 10–20 barras com volume superior a 1,5 vez a média de 20. EMA superior opcional. Stop 1–1,5 ATR ou banda central, alvo 1,5–2 ATR ou trailing. Estimativa de 4–7/dia. Mais de 0,30R em pelo menos 150 operações. Reprovar acima de 60% de falsos rompimentos ou se custos eliminarem a vantagem.
+3. BTC e ETH M5/M15. Amplitude maior que 2 ATR14, volume alto e estabilização após movimento extremo. Compra após queda com mínima ascendente, venda simétrica. Stop 1–1,5 ATR além do extremo e alvo 1–1,5 ATR ou média. Estudar separadamente juros de financiamento, contratos em aberto e preços à vista e perpétuos. Estimativa de 2–4/dia. Mais de 0,25R em pelo menos 100 operações e redução da queda com estabilização.
+
+Estimativas sem amostra, horários completos ou fonte reproduzível. Não somar como frequência da carteira. Os riscos propostos de 0,3–0,5% superam os 0,25% de referência e não foram adotados.
+
+## Avaliação e próximo passo proposto pelo Codex
+
+- Claude, comparar primeiro a proposta 2 com SMC_SmartGrid/pesquisa/32_modulos_curtos.py, linhas 80–82. Já há reversão, rompimento e compressão. A novidade a medir é o ganho incremental dos filtros.
+- Antes de ver resultados, congelar esta variante ou documentar outra em separado. M5 principal e M15 secundário, sem combinar contagens. Usar fechamento bid acima da máxima ou abaixo da mínima das 20 barras anteriores, primeiro rompimento por sequência. Comparar quatro versões do mesmo gatilho — sozinho, com compressão, com volume e com ambos. Compressão nas três barras imediatamente anteriores, BB SMA20 ± 2 desvios populacionais dentro de EMA20 ± 1,5 ATR14 e largura relativa da última abaixo do percentil 20 das 200 anteriores. Volume de ticks da barra de rompimento maior que 1,5 vez a média das 20 anteriores. Entrada no próximo tick executável, SL 1 ATR14 e TP 2 ATR14 da entrada. Encerrar até o fim da sessão diária, registrar o horário por símbolo antes do teste. Contar como falso o retorno do fechamento ao intervalo rompido em até três barras antes do alvo. Sem reentrada enquanto houver posição no ativo.
+- Muse/Meta, conferir amostra, horário e custos. Reservar período inédito, usar bid/ask, comissão, deslize, lote mínimo, travas existentes e US$ 2.342 com teto de 0,25% incluindo custos. Relatar recusas, dias zerados, entradas distintas, percentual de dias com 10 e 15, expectativa líquida, queda do patrimônio e incerteza por blocos semanais. Sem amostra suficiente, inconclusivo. Se os filtros não melhorarem a referência fora da amostra, não promover.
+- Proposta 1 mede volume de ticks com sinal da vela. Isso não identifica agressor nem demonstra absorção. Comparar com o mesmo gatilho sem volume e com apenas direção da vela. [Cont, Kukanov e Stoikov](https://arxiv.org/abs/1011.6402) analisaram eventos do livro de ordens em ações americanas. O artigo não valida essa aproximação.
+- Proposta 3 sem dados externos mede reversão de preço. Para alegar efeito de liquidações, exigir dados históricos alinhados pela hora de disponibilidade e comparação com a regra sem esses dados. Fixar volume alto e estabilização antes de testar.
+- Entregar regras, SHA, dados e resultados por ativo. Sem integração ao EA nem mudança de risco.
