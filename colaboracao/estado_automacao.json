@@ -4,6 +4,7 @@
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
   "tarefas": {
-    "T001": {"commit": "8538d1b", "rodadas": 0, "situacao": "aguardando Codex"}
+    "T001": {"commit": "8538d1b", "rodadas": 0, "situacao": "aguardando Codex"},
+    "T002": {"commit": "51b3701", "rodadas": 0, "situacao": "aguardando Codex"}
   }
 }

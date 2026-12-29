@@ -68,7 +68,7 @@ def sessoes(b):
     for nm, a0, a1, f in (('asia', 0, 7, 13), ('londres', 7, 13, 20)): g = D[(D.hr >= a0) & (D.hr < a1)].groupby('d').agg(H=('h', 'max'), L=('l', 'min')); w = (hr >= a1) & (hr < f); o[nm] = np.where(w, S(d).map(g.H).values, np.nan), np.where(w, S(d).map(g.L).values, np.nan)
     g = D.groupby('d').agg(H=('h', 'max'), L=('l', 'min')); u = S(np.arange(len(g)), g.index); k = S(d).map(u).values.astype(int) - 1; o['ontem'] = np.where(k >= 0, g.H.values[np.maximum(k, 0)], np.nan), np.where(k >= 0, g.L.values[np.maximum(k, 0)], np.nan); return o
 def sinais(b):
-    """20 familias pedidas. Devolve {nome: vetor -1/0/+1} e o dicionario da estrutura."""
+    """21 familias. Devolve {nome: vetor -1/0/+1} e o dicionario da estrutura."""
     o, h, l, c, v, A = (b[k] for k in ('o', 'h', 'l', 'c', 'v', 'atr')); n = len(c); X = {}; corpo = c - o; am = np.where(h - l > 0, h - l, 1e-12); e9, e20, e50 = ema(c, 9), ema(c, 20), ema(c, 50); bos, cho, swp, fvg, ob, td, sh, sl, rr = smc(o, h, l, c, A, 5 if b['mn'] < 15 else 3); d = b['t'] // 86400; ph, pl = desl(h), desl(l)
     X['BOS'], X['CHoCH'], X['Varredura de liquidez'], X['FVG'], X['Order Block'], X['Rompimento e reteste'] = bos, cho, swp, fvg, ob, rr
     disp = par(corpo > 1.2 * desl(A), corpo < -1.2 * desl(A)); X['Impulso e continuacao'] = disp

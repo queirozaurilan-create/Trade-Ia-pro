@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.40 — 29/12/2026
+Pesquisa de tempos menores ([docs/V140_RESULTADO.md](docs/V140_RESULTADO.md)).
+
+- Módulo H, Day trade M15/M5, para BTC: experimental, desligado por padrão, magic 260400 e risco de 0,25% no preset.
+- Nenhuma das outras estratégias de M1 a H1 passou nas provas.
+- Estratégias da V1.30 sem mudança.
+
 ## 1.30 — 29/12/2026
 Mais retorno no mesmo robô ([docs/V130_RESULTADO.md](docs/V130_RESULTADO.md)).
 

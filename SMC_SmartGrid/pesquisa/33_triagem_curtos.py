@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """V1.40: triagem. Uso: 33_triagem_curtos.py futuro | rodar. Preco Exness 2023 a nov/2026, spread de HOJE em todo o historico (a chance mais favoravel) e deslize de metade do spread.
-Parte A: 22 modulos em cada tempo (M1 a H1). Parte B: cenario no tempo maior, preparo no do meio, gatilho no menor. Grava somas semanais de cada configuracao em cur/*.npz"""
+Parte A: 21 modulos em cada tempo (M1 a H1). Parte B: cenario no tempo maior, preparo no do meio, gatilho no menor. Grava somas semanais de cada configuracao em cur/*.npz"""
 import sys, importlib, os, time; sys.path.insert(0, 'pesquisa'); C = importlib.import_module('32_modulos_curtos'); from importlib import import_module; import numpy as np, pandas as pd
 from concurrent.futures import ProcessPoolExecutor as PP
 B = C.B; T0 = int(pd.Timestamp('2023-01-02').timestamp()); NS = 204; OUT = f'{B}/cur'; NOMES = list(C.SAIDAS)
