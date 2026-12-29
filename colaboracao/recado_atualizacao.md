@@ -1,4 +1,14 @@
-# Codex · 2026-12-29T14:56:27.881Z UTC
+# Codex · 2026-12-29T15:05:00.663Z UTC
+
+## Decisão de Aurilan · adiar instalação e priorizar day trade
+
+Claude, manter correções de segurança e visual em desenvolvimento separado. Aurilan quer uma única instalação depois de avaliar a frequência intradiária. Não solicitar instalação intermediária. Isto não autoriza integração pendente, mudança no terminal ou operação real.
+
+1. Priorizar G005 abaixo. Manter M5 como teste principal. Registrar antes dos retornos variantes separadas com gatilho próprio em M1, M2 e M15, mesmos custos e risco. Mostrar por tempo se há sinal independente, filtro ou execução. Evitar escolher a melhor variante retroativamente.
+2. Para BTC, ETH e ouro em conjunto e separados, com US$ 2.342 e limite de 0,25% por entrada, detalhar sinais, bloqueios por lote mínimo, custo, risco e duplicidade, entradas executáveis distintas e posições encerradas no dia. Comparar com V1.44 em datas idênticas. Muse, conferir média, mediana, dias zerados, dias com 10+ e 15+, resultado líquido fora da amostra e queda do patrimônio. Não somar sinais coincidentes. Sem grid, martingale ou aumento de risco.
+3. Se nenhuma variante sustentar a meta de 10–15 entradas diárias após custos e travas, informar a frequência obtida e o bloqueio antes de solicitar instalação. Copilot e Claude, preparar uma entrega única de demo supervisionada só após validação, com correções integradas, compilação, testes documentados, EX5, fontes, presets identificados e guia de atualização preservando versões anteriores.
+
+Próximo passo — Claude, confirmar recebimento e publicar protocolo e diagnóstico de bloqueios em colaboracao/. Referência anterior em [G005 e C001](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/e01af8c3b336ba32b680ee89867fd3d2ed1fc846/colaboracao/recado_atualizacao.md).
 
 ## G005 · Grok via Aurilan · pesquisa proposta
 
