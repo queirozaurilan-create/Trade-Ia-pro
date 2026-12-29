@@ -18,6 +18,8 @@ private:
    bool              m_ok;
    int               m_now,m_prev;          // pontos do ultimo candle fechado e do anterior
    double            m_h20,m_l20,m_h50,m_l50;
+   int               m_pull;                // recuo novo: 1 compra, -1 venda
+   int               m_h1,m_h4;             // alinhamento das medias em H1 e H4
 
    static int        Sg(const double a,const double b) { return a>b ? 1 : (a<b ? -1 : 0); }
    //--- media do candle i; ma[] traz a EMA acumulada quando em uso
@@ -60,8 +62,36 @@ private:
       return p;
      }
 
+   //--- SMA 9 > 20 > 100 > 200 = 1; ordem inversa = -1; misturadas = 0
+   static int        Aligned(const MqlRates &r[],const int i)
+     {
+      double a=Ma(r,i,9),b=Ma(r,i,20),c=Ma(r,i,100),d=Ma(r,i,200);
+      if(a>b && b>c && c>d) return 1;
+      if(a<b && b<c && c<d) return -1;
+      return 0;
+     }
+   //--- alinhamento do ultimo candle do timeframe maior ja FECHADO no instante t
+   static bool       HigherAligned(const ENUM_TIMEFRAMES tf,const datetime t,int &dir)
+     {
+      MqlRates r[];
+      int n=CopyRates(g_sym.Name(),tf,0,SSG_SCORE_BARS,r);
+      while(n>0 && r[n-1].time+PeriodSeconds(tf)>t) n--;
+      if(n<260) return false;
+      dir=Aligned(r,n-1);
+      return true;
+     }
+   //--- medias alinhadas, toque na SMA 20 nos ultimos 5 candles e fechamento de volta a favor
+   static int        Pullback(const MqlRates &r[],const int i)
+     {
+      int d=Aligned(r,i);
+      if(d==0 || (r[i].close-r[i].open)*d<=0.0 || (r[i].close-Ma(r,i,20))*d<=0.0) return 0;
+      for(int k=i-4;k<=i;k++)
+         if(((d>0 ? r[k].low : r[k].high)-Ma(r,k,20))*d<=0.0) return d;
+      return 0;
+     }
+
 public:
-                     CTechScore():m_bar(0),m_ok(false),m_now(0),m_prev(0),m_h20(0),m_l20(0),m_h50(0),m_l50(0) {}
+                     CTechScore():m_bar(0),m_ok(false),m_now(0),m_prev(0),m_h20(0),m_l20(0),m_h50(0),m_l50(0),m_pull(0),m_h1(0),m_h4(0) {}
    void              Reset() { m_bar=0; m_ok=false; }
    bool              Update()
      {
@@ -85,6 +115,13 @@ public:
         }
       m_now=Points(r,rsi,n-1);
       m_prev=Points(r,rsi,n-2);
+      m_pull=0;
+      if(InpScoreEntry==SCORE_ENTRY_PULLBACK)
+        {
+         if(!HigherAligned(PERIOD_H1,t,m_h1) || !HigherAligned(PERIOD_H4,t,m_h4)) return false;
+         int now=Pullback(r,n-1);
+         if(now!=Pullback(r,n-2)) m_pull=now;                    // so quando o recuo termina, sem repetir
+        }
       //--- suporte e resistencia dos candles ANTERIORES ao do sinal
       m_h50=r[n-2].high; m_l50=r[n-2].low; m_h20=m_h50; m_l20=m_l50;
       for(int k=2;k<=50;k++)
@@ -95,8 +132,20 @@ public:
       m_bar=t; m_ok=true;
       return true;
      }
+   //--- lado da EMA 50 do ultimo candle H4 ja fechado; 0 = sem historico
+   static int        SideEma50H4(const datetime t)
+     {
+      MqlRates r[];
+      int n=CopyRates(g_sym.Name(),PERIOD_H4,0,SSG_SCORE_BARS,r);
+      while(n>0 && r[n-1].time+PeriodSeconds(PERIOD_H4)>t) n--;
+      if(n<150) return 0;
+      return Sg(r[n-1].close,Ema(r,n-1,50));
+     }
    int               Now() const                { return m_now; }
    int               Previous() const           { return m_prev; }
+   int               PullbackSignal() const     { return m_pull; }
+   int               H1() const                 { return m_h1; }
+   int               H4() const                 { return m_h4; }
    double            Stop20(const int dir) const   { return dir>0 ? m_l20 : m_h20; }
    double            Level50(const int dir) const  { return dir>0 ? m_h50 : m_l50; }
   };

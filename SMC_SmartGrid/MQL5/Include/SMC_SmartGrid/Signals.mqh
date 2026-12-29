@@ -404,6 +404,7 @@ private:
       if(!g_sEntry.Bar(0,a) || atr<=0.0) return false;
       double body=(a.close-a.open)*dir;
       if(body<=InpImpulseBodyATR*atr) return false;
+      if(InpImpulseH4Filter && CTechScore::SideEma50H4(a.time+PeriodSeconds(InpEntryTimeframe))!=dir) { s.note="impulso contra a EMA 50 do H4"; return false; }
       s.sl=a.close-InpImpulseStopATR*atr*dir;
       s.note=StringFormat("deslocamento de %.1f ATR",body/atr);
       return true;
@@ -416,8 +417,13 @@ private:
       int p=g_score.Now()*dir;
       s.score=100.0*MathMax(0,p)/12.0;
       s.note=StringFormat("nota %+d de 12, mínimo %d",g_score.Now(),InpScoreForce);
-      if(p<InpScoreForce) return false;
-      if(!InpScoreReentry && g_score.Previous()*dir>=InpScoreForce) { s.note+=", sem transição nova"; return false; }
+      if(InpScoreEntry==SCORE_ENTRY_PULLBACK)
+        {
+         s.note=StringFormat("recuo %+d, H1 %+d, H4 %+d, nota %+d",g_score.PullbackSignal(),g_score.H1(),g_score.H4(),g_score.Now());
+         if(g_score.PullbackSignal()!=dir || g_score.H1()!=dir || g_score.H4()!=dir) return false;
+        }
+      else if(p<InpScoreForce) return false;
+      else if(!InpScoreReentry && g_score.Previous()*dir>=InpScoreForce) { s.note+=", sem transição nova"; return false; }
       //--- refPrice-sl so ordena o sinal; o stop final e recalculado na entrada (FinalStop)
       s.sl=MathMin((g_score.Stop20(dir)-InpScoreStopBufferATR*atr*dir)*dir,(s.refPrice-InpScoreMinStopATR*atr*dir)*dir)*dir;
       s.tpHint=g_score.Level50(dir);

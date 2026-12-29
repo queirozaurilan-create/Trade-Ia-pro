@@ -78,15 +78,19 @@ P['Impulso_H4'] = ({**custom(70, .5, .5, 1.5, 2, 4, 15, 1, 6, 3, 0), **ONLY(InpE
 _h4 = {k: v for k, v in P['Impulso_H4'][0].items() if k != 'InpEnableImpulse'}
 P['Pontuacao_H4'] = ({**_h4, **ONLY(InpEnableScore='true'), 'InpStrategyMode': 7, 'InpEnableSessionFilter': 'false'}, dict(InpLowLiquidityVolume=0), dict(InpCloseBeforeWeekend='false'))
 P['Pontuacao_Original_H4'] = ({**P['Pontuacao_H4'][0], 'InpScoreForce': 6, 'InpScoreReentry': 'false'}, P['Pontuacao_H4'][1], P['Pontuacao_H4'][2])
-RAIZ = ('Impulso_H4', 'Pontuacao_H4')
-NOTA = {'Impulso_H4': 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.', 'Pontuacao_H4': 'EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).'}
+_m15 = dict(InpEntryTimeframe=15, InpRefineTimeframe=5, InpConfirmTimeframe=16385, InpTrendTimeframe=16388, InpMacroTimeframe=16408, InpGridATRTimeframe=16385,
+            InpMagicNumber=260300, InpScoreEntry=1, InpScoreMaxSpreadATR=0.10, InpMaxSpreadStop=0.25, InpMaxCostPercent=40)
+P['Recuo_M15'] = ({**P['Pontuacao_H4'][0], **_m15}, P['Pontuacao_H4'][1], P['Pontuacao_H4'][2])
+P['Impulso_H1'] = ({**P['Impulso_H4'][0], 'InpEntryTimeframe': 16385, 'InpConfirmTimeframe': 16385, 'InpImpulseH4Filter': 'true', 'InpMagicNumber': 260200}, P['Impulso_H4'][1], None)
+RAIZ = ('Impulso_H4', 'Pontuacao_H4', 'Impulso_H1')
+NOTA = {'Impulso_H1': 'EXPERIMENTAL, somente demo. Rode em um segundo grafico do mesmo ativo, junto com Pontuacao_H4 (docs/V130_RESULTADO.md).', 'Impulso_H4': 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.', 'Pontuacao_H4': 'EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).'}
 for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
     for n, (common, b, x) in P.items():
-        if (x if a == 'XAU' else b) is None or (a == 'ETH' and not n.startswith('Pontuacao')): continue
+        if (x if a == 'XAU' else b) is None or (a == 'ETH' and not n.startswith(('Pontuacao', 'Recuo', 'Impulso_H1'))): continue
         nota = NOTA.get(n, 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.')
         o = {**base, **common, **(x if a == 'XAU' else b)}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; SMC SMART GRID SNIPER V1.20 - {a}_{n}', f'; {nota}',
+        out = [f'; SMC SMART GRID SNIPER V1.30 - {a}_{n}', f'; {nota}',
                f'; Use somente em {a}USD. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')

@@ -5,7 +5,7 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.20"
+#define SSG_VERSION      "1.30"
 #define SSG_NAME         "SMC SMART GRID"
 #define SSG_TAG          "SSG"
 #define SSG_MAX_LEVELS   6      // limite absoluto de posicoes por cesta
@@ -41,7 +41,13 @@ enum ENUM_SSG_STRATEGY_MODE
    STRATEGY_ONLY_BREAKOUT=4,// Somente D - Breakout
    STRATEGY_ONLY_REVERSAL=5,// Somente E - Liquidity Reversal
    STRATEGY_ONLY_IMPULSE=6, // Somente F - Impulso H4
-   STRATEGY_ONLY_SCORE=7    // Somente G - Pontuacao tecnica H4
+   STRATEGY_ONLY_SCORE=7    // Somente G - Pontuacao tecnica (H4 ou recuo em M15)
+  };
+
+enum ENUM_SSG_SCORE_ENTRY
+  {
+   SCORE_ENTRY_FORCE=0,     // Nota minima (H4)
+   SCORE_ENTRY_PULLBACK=1   // Recuo a SMA 20 com M15, H1 e H4 alinhados
   };
 
 enum ENUM_SSG_STRATEGY

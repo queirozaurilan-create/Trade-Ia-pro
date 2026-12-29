@@ -74,14 +74,17 @@ input bool                   InpBreakoutRetest       = false;            // Brea
 input bool                   InpReversalNeedStructure= true;             // Reversão: exigir BOS/CHoCH interno após a varredura
 input double                 InpRangeEdge            = 0.35;             // Grid lateral: fração da borda da faixa
 
-input group "04C - IMPULSO (use em H4)"
+input group "04C - IMPULSO (H4; ou H1 com filtro do H4)"
 input bool                   InpEnableImpulse        = true;             // F - Impulso: candle de deslocamento com trailing longo
 input double                 InpImpulseBodyATR       = 1.20;             // Corpo mínimo do candle (ATR)
 input double                 InpImpulseStopATR       = 2.00;             // Stop inicial (ATR)
+input bool                   InpImpulseH4Filter      = false;            // Só a favor da EMA 50 do H4 (use com H1)
 input double                 InpImpulseTrailATR      = 3.00;             // Trailing a partir do pico (ATR)
 
-input group "04D - PONTUAÇÃO TÉCNICA (use em H4)"
+input group "04D - PONTUAÇÃO TÉCNICA (H4 por nota; M15 por recuo)"
 input bool                   InpEnableScore          = false;            // G - Pontuação: médias, Bollinger, RSI, VWAP e volume (-12 a +12)
+input ENUM_SSG_SCORE_ENTRY   InpScoreEntry           = SCORE_ENTRY_FORCE; // Forma de entrada
+input double                 InpScoreMaxSpreadATR    = 0.0;              // Spread máximo para entrar, em ATR (0 = desligado; recuo: 0.10)
 input int                    InpScoreForce           = 12;               // Força mínima para entrar (1 a 12)
 input bool                   InpScoreUseEMA          = false;            // Usar EMA no lugar de SMA
 input bool                   InpScoreReentry         = true;             // Reentrar enquanto a força continuar (false = só na transição)
@@ -331,6 +334,7 @@ bool ValidateInputs(string &err)
            PeriodSeconds(InpConfirmTimeframe)>PeriodSeconds(InpTrendTimeframe)) err="Timeframes devem crescer: entrada <= confirmação <= tendência";
    else if(InpImpulseBodyATR<=0.0 || InpImpulseStopATR<0.5 || InpImpulseTrailATR<0.5) err="Impulso: corpo deve ser positivo; stop e trailing, no mínimo 0.5 ATR";
    else if(InpScoreForce<1 || InpScoreForce>12)            err="Pontuação: a força mínima deve estar entre 1 e 12";
+   else if(InpScoreMaxSpreadATR<0.0)                       err="Pontuação: o spread máximo não pode ser negativo";
    else if(InpScoreStopBufferATR<0.0 || InpScoreMinStopATR<0.1 || InpScoreMaxStopATR<InpScoreMinStopATR) err="Pontuação: stop máximo deve ser maior ou igual ao mínimo (0.1 ATR ou mais)";
    else if(InpDashboardScale<0.6 || InpDashboardScale>2.0) err="DashboardScale deve estar entre 0.6 e 2.0";
    double w=InpWeightAlignment+InpWeightStructure+InpWeightFVG+InpWeightOrderBlock+InpWeightSweep+InpWeightCandle+InpWeightRegime+InpWeightVolume+InpWeightPremium;

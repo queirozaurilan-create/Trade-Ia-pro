@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.20 - BTC_TrendFollowing
+; SMC SMART GRID SNIPER V1.30 - BTC_TrendFollowing
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpEnableTrading=true
@@ -62,8 +62,11 @@ InpRangeEdge=0.35
 InpEnableImpulse=false
 InpImpulseBodyATR=1.20
 InpImpulseStopATR=2.00
+InpImpulseH4Filter=false
 InpImpulseTrailATR=3.00
 InpEnableScore=false
+InpScoreEntry=0
+InpScoreMaxSpreadATR=0.0
 InpScoreForce=12
 InpScoreUseEMA=false
 InpScoreReentry=true

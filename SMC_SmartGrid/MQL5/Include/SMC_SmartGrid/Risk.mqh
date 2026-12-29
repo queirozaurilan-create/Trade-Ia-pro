@@ -612,6 +612,7 @@ public:
       double atr=(grid ? GridAtr() : (SelfManaged(s.strategy) ? g_sEntry.Atr() : g_iEntry.atr));
       if(atr<=0.0) { why="ATR indisponível"; return BLOCK_DATA_UNAVAILABLE; }
       p.atr=atr;
+      if(score && InpScoreMaxSpreadATR>0.0 && g_sym.Spread()>=InpScoreMaxSpreadATR*atr) { why=StringFormat("spread = %.0f%% do ATR",100.0*g_sym.Spread()/atr); return BLOCK_HIGH_SPREAD; }
       int code=FinalStop(s,entry,atr,grid ? InpGridMaxStopATR : (impulse ? MathMax(InpMaxStopATR,2.0*InpImpulseStopATR) : (score ? MathMax(InpMaxStopATR,2.0*InpScoreMaxStopATR) : InpMaxStopATR)),p.sl,why);
       if(code!=BLOCK_NONE) return code;
       double dist=MathAbs(entry-p.sl);

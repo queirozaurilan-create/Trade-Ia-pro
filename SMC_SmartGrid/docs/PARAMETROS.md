@@ -21,7 +21,7 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpMagicNumber` | Magic Number base (usa base..base+9) | 260100 |  |
 | `InpTradingProfile` | Perfil operacional | 2 | 0 = Personalizado (usa os inputs); 1 = Conservador; 2 = Moderado; 3 = Agressivo |
 | `InpTradingDirection` | Direção permitida | 0 | 0 = Compra e venda; 1 = Somente compra; 2 = Somente venda |
-| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal; 6 = Somente F - Impulso H4; 7 = Somente G - Pontuacao tecnica H4 |
+| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal; 6 = Somente F - Impulso H4; 7 = Somente G - Pontuacao tecnica (H4 ou recuo em M15) |
 | `InpEnableScalping` | A - SMC Scalping | false | true / false |
 | `InpEnableTrendFollowing` | B - Trend Following | false | true / false |
 | `InpEnableSmartGrid` | C - Smart Grid | false | true / false |
@@ -95,20 +95,23 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpReversalNeedStructure` | Reversão: exigir BOS/CHoCH interno após a varredura | true | true / false |
 | `InpRangeEdge` | Grid lateral: fração da borda da faixa | 0.35 |  |
 
-## 04C - IMPULSO (use em H4)
+## 04C - IMPULSO (H4; ou H1 com filtro do H4)
 
 | Parâmetro | Descrição | Padrão | Opções |
 |---|---|---|---|
 | `InpEnableImpulse` | F - Impulso: candle de deslocamento com trailing longo | true | true / false |
 | `InpImpulseBodyATR` | Corpo mínimo do candle (ATR) | 1.20 |  |
 | `InpImpulseStopATR` | Stop inicial (ATR) | 2.00 |  |
+| `InpImpulseH4Filter` | Só a favor da EMA 50 do H4 (use com H1) | false | true / false |
 | `InpImpulseTrailATR` | Trailing a partir do pico (ATR) | 3.00 |  |
 
-## 04D - PONTUAÇÃO TÉCNICA (use em H4)
+## 04D - PONTUAÇÃO TÉCNICA (H4 por nota; M15 por recuo)
 
 | Parâmetro | Descrição | Padrão | Opções |
 |---|---|---|---|
 | `InpEnableScore` | G - Pontuação: médias, Bollinger, RSI, VWAP e volume (-12 a +12) | false | true / false |
+| `InpScoreEntry` | Forma de entrada | 0 | 0 = Nota minima (H4); 1 = Recuo a SMA 20 com M15, H1 e H4 alinhados |
+| `InpScoreMaxSpreadATR` | Spread máximo para entrar, em ATR (0 = desligado; recuo: 0.10) | 0.0 |  |
 | `InpScoreForce` | Força mínima para entrar (1 a 12) | 12 |  |
 | `InpScoreUseEMA` | Usar EMA no lugar de SMA | false | true / false |
 | `InpScoreReentry` | Reentrar enquanto a força continuar (false = só na transição) | true | true / false |

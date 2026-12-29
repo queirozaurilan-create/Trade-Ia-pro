@@ -1,12 +1,12 @@
 ﻿//+------------------------------------------------------------------+
 //| SMC_SmartGrid_Sniper.mq5                                         |
-//| SMC SMART GRID SNIPER EA - V1.20                                 |
+//| SMC SMART GRID SNIPER EA - V1.30                                 |
 //|                                                                  |
 //| Sem DLL, sem WebRequest, sem licenca, sem prazo de expiracao.    |
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.20"
+#property version   "1.30"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -87,10 +87,13 @@ int OnInit()
    if(CSignalEngine::Enabled(STRAT_IMPULSE))
      {
       if(!g_sym.Crypto())                  g_log.Event(LOG_BASIC,"AVISO","a estratégia Impulso não mostrou vantagem no ouro (docs/PARECER_RESPOSTA.md)");
-      if(InpEntryTimeframe!=PERIOD_H4)     g_log.Event(LOG_BASIC,"AVISO","a estratégia Impulso foi validada em H4; timeframe atual "+EnumToString(InpEntryTimeframe));
+      if(InpEntryTimeframe!=PERIOD_H4 && !(InpEntryTimeframe==PERIOD_H1 && InpImpulseH4Filter))
+                                           g_log.Event(LOG_BASIC,"AVISO","a estratégia Impulso foi validada em H4, e em H1 com o filtro do H4; timeframe atual "+EnumToString(InpEntryTimeframe));
      }
-   if(CSignalEngine::Enabled(STRAT_SCORE) && InpEntryTimeframe!=PERIOD_H4)
-      g_log.Event(LOG_BASIC,"AVISO","a Pontuação perdeu dinheiro de M1 a H1 nos testes; use H4 (docs/PONTUACAO_RESULTADO.md)");
+   if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_FORCE && InpEntryTimeframe!=PERIOD_H4)
+      g_log.Event(LOG_BASIC,"AVISO","a Pontuação por nota perdeu dinheiro de M1 a H1 nos testes; use H4 (docs/PONTUACAO_RESULTADO.md)");
+   if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_PULLBACK && InpEntryTimeframe!=PERIOD_M15)
+      g_log.Event(LOG_BASIC,"AVISO","a entrada por recuo foi testada em M15; timeframe atual "+EnumToString(InpEntryTimeframe));
    return INIT_SUCCEEDED;
   }
 
