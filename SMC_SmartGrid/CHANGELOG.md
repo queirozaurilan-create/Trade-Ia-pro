@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.30 — 29/12/2026
+Mais retorno no mesmo robô ([docs/V130_RESULTADO.md](docs/V130_RESULTADO.md)).
+
+- Impulso em H1 com filtro da EMA 50 do H4, para rodar ao lado da Pontuação H4 em BTC e ETH.
+- Entrada por recuo em M15 e limite de spread em ATR, somente para estudo.
+- Teste novo com dois gráficos do mesmo ativo. Valores padrão e presets da V1.20 não mudaram.
+
 ## 1.20 — 29/12/2026
 Sistema de pontuação do indicador Pine v6 ([docs/PONTUACAO_RESULTADO.md](docs/PONTUACAO_RESULTADO.md)).
 

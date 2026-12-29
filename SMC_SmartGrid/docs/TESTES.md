@@ -2,7 +2,7 @@
 
 Engenharia e resultado financeiro são coisas separadas. A engenharia passou. **Só uma das regras, o Impulso em BTC H4, mostrou vantagem em dados que eu nunca tinha usado, e ela é pequena e irregular.**
 
-## 1. Engenharia: 185 de 185 verificações
+## 1. Engenharia: 197 de 197 verificações
 
 O código do robô foi traduzido para C++ e executado, sem alterar a lógica, em um simulador de corretora que provoca falhas. Lista completa em [`tests/resultados.txt`](../tests/resultados.txt).
 

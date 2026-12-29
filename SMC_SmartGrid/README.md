@@ -1,8 +1,10 @@
-# SMC Smart Grid Sniper EA — V1.20
+# SMC Smart Grid Sniper EA — V1.30
 
 Robô para MetaTrader 5 (MQL5) que opera **BTCUSD**, **ETHUSD** e **XAUUSD** com leitura SMC, sete estratégias e um Smart Grid de risco fechado. Só a estratégia **Impulso** (Bitcoin, H4) vem ligada.
 
-> **Novo na V1.20:** estratégia G (Pontuação técnica, do indicador Pine), desligada por padrão. Positiva em H4 com nota máxima em BTC, ETH e ouro; negativa de M1 a H1 e em 5 outros ativos. Ver [docs/PONTUACAO_RESULTADO.md](docs/PONTUACAO_RESULTADO.md).
+> **Novo na V1.30:** Impulso em H1 para BTC e ETH, em um segundo gráfico ao lado da Pontuação H4. Ver [docs/V130_RESULTADO.md](docs/V130_RESULTADO.md).
+>
+> **Desde a V1.20:** estratégia G (Pontuação técnica, do indicador Pine), desligada por padrão. Positiva em H4 com nota máxima em BTC, ETH e ouro; negativa de M1 a H1 e em 5 outros ativos. Ver [docs/PONTUACAO_RESULTADO.md](docs/PONTUACAO_RESULTADO.md).
 >
 > **Estratégia Impulso:** uma regra, o Impulso em BTC H4, foi positiva em dados que nunca tinham sido usados. A vantagem é **pequena e irregular**, e ficou perto de zero nos últimos 17 meses. As outras estratégias não mostraram vantagem e vêm desligadas. **Use somente em demo.** Números em [docs/TESTES.md](docs/TESTES.md). Compilado no MetaEditor com 0 erros e 0 avisos. Falta o Strategy Tester com ticks da corretora.
 
@@ -15,7 +17,7 @@ Robô para MetaTrader 5 (MQL5) que opera **BTCUSD**, **ETHUSD** e **XAUUSD** com
 | Pasta | Conteúdo |
 |---|---|
 | `MQL5/` | Código-fonte completo: 1 `.mq5` do robô, 18 `.mqh` e o script que exporta notícias |
-| `Presets/` | `BTC_Impulso_H4.set` (comece por ele), `*_Pontuacao_H4.set` (experimentais) e `Estudo/`, com 17 presets sem vantagem comprovada |
+| `Presets/` | `BTC_Impulso_H4.set` (comece por ele), `*_Pontuacao_H4.set` e `*_Impulso_H1.set` (experimentais) e `Estudo/`, com 20 presets sem vantagem comprovada |
 | `Noticias/` | Modelo do CSV de notícias |
 | `docs/` | Manuais (lista abaixo) |
 | `tools/` | `analisar.py` (robustez) e `gerar_presets.py` |

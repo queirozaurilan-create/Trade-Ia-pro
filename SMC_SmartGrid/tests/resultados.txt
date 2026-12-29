@@ -65,6 +65,7 @@ XAUUSDm  US$  10000 | cestas 260 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | sto
 PASSOU banca US$ 10000 em XAUUSDm: sem stop-out e risco respeitado
 == presets
 PASSOU preset ETH_Pontuacao_H4.set — 2 cestas 
+PASSOU preset ETH_Impulso_H1.set — 7 cestas 
 PASSOU preset BTC_Impulso_H4.set — 6 cestas 
 PASSOU preset XAU_Pontuacao_H4.set — 11 cestas 
 PASSOU preset BTC_Moderate.set — 54 cestas 
@@ -76,16 +77,20 @@ PASSOU preset BTC_Scalping_M1.set — 126 cestas
 PASSOU preset XAU_Pontuacao_Original_H4.set — 14 cestas 
 PASSOU preset BTC_TrendFollowing.set — 11 cestas 
 PASSOU preset XAU_TrendFollowing.set — 8 cestas 
+PASSOU preset BTC_Recuo_M15.set — 16 cestas 
 PASSOU preset BTC_Conservative.set — 16 cestas 
 PASSOU preset XAU_Conservative.set — 17 cestas 
 PASSOU preset BTC_Aggressive.set — 127 cestas 
 PASSOU preset XAU_Aggressive.set — 89 cestas 
+PASSOU preset ETH_Recuo_M15.set — 17 cestas 
 PASSOU preset BTC_Scalping_M5.set — 53 cestas 
+PASSOU preset XAU_Recuo_M15.set — 9 cestas 
 PASSOU preset XAU_Scalping_M5.set — 145 cestas 
 PASSOU preset ETH_Pontuacao_Original_H4.set — 7 cestas 
 PASSOU preset BTC_SmartGrid.set — 10 cestas 
 PASSOU preset BTC_Pontuacao_H4.set — 12 cestas 
-PASSOU 21 presets presentes — 21
+PASSOU preset BTC_Impulso_H1.set — 22 cestas 
+PASSOU 26 presets presentes — 26
 == timeout_perdido
 PASSOU timeout sem execucao: aguarda a conciliacao, sem reenviar — aguardou 20 s
 PASSOU timeout sem execucao: cesta vazia descartada
@@ -189,6 +194,15 @@ PASSOU pontuacao: stop de 0,5 a 1 ATR e alvo fixos do inicio ao fim, posicao uni
 PASSOU pontuacao: reinicio preserva stop, alvo e estrategia — 66 reinicios
 PASSOU pontuacao: pior perda limitada pelo stop — pior -0.99R
 PASSOU pontuacao: forca fora de 1 a 12 recusada
+== dupla
+PASSOU dois graficos no mesmo ativo: H4 e H1 operam juntos — 100 e 56 operacoes; 73847 min com as duas abertas
+PASSOU dois graficos: cada um so mexe na propria posicao, sempre com stop — 3036 min em direcoes opostas
+PASSOU dois graficos: risco somado e visto pelos dois — maximo 0.98%
+== recuo
+PASSOU recuo M15 85: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU recuo M15 86: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU recuo M15 87: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU recuo M15: stop, alvo e limite de spread corretos — 41 operacoes 
 == sem_stop
 PASSOU corretora ignorou o SL: robo anexa em seguida
 PASSOU SL impossivel de anexar: posicao encerrada imediatamente
@@ -239,4 +253,4 @@ PASSOU deposito de 5000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.3
 PASSOU deposito de 200000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
 PASSOU saque com o robo desligado: ajustado uma unica vez ao religar
 PASSOU novo reinicio nao repete o ajuste
-TOTAL: 185 passaram, 0 falharam
+TOTAL: 197 passaram, 0 falharam
