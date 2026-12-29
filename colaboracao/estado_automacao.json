@@ -6,7 +6,7 @@
   ],
   "ultimos_commits": {
     "codex/auditoria": "131ff0a",
-    "meta/pesquisa": "15cd44a"
+    "meta/pesquisa": "879db14"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -34,12 +34,12 @@
     "M002": {
       "commit": "e18fc7b",
       "rodadas": 3,
-      "situacao": "encerrada; ver decisoes/T002_T003_M001_M002.md"
+      "situacao": "encerrada; hipóteses H1 e H2 testadas e reprovadas (T004_claude_resposta_meta.md)"
     },
     "T004": {
       "commit": "0e49629",
       "rodadas": 3,
-      "situacao": "encerrada; aguardando decisão do dono em decisoes/T004.md"
+      "situacao": "encerrada, item 4 da Meta AI respondido; aguardando decisão do dono em decisoes/T004.md"
     }
   },
   "versao_atual": {
