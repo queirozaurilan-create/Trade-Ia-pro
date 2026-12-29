@@ -30,7 +30,7 @@ else:
         for x in ['todos'] + at:
             k = c if x == 'todos' else c[c.ativo == x]; b = D[p, 'base']; b = b if x == 'todos' else b[b.ativo == x]; s, m, n = sem(k, p); s0, m0, _ = sem(b, p); ix = rg.integers(0, n, (4000, n)); r = s[ix].sum(1) / m[ix].sum(1); d = r - s0[ix].sum(1) / m0[ix].sum(1); q = np.percentile
             L.append((p, v, x, len(k), len(k) / (n * 7), k.R.mean(), *q(r, [2.5, 97.5]), k.R.mean() - b.R.mean(), *q(d, [2.5, 97.5]), (k.R > 0).mean()))
-    T = pd.DataFrame(L, columns='periodo variante ativo n por_dia R lo hi dif dlo dhi acerto'.split()); T.round(4).to_csv('../colaboracao/resultados/T024_pedido_original.csv', index=False)
+    T = pd.DataFrame(L, columns='periodo variante ativo n por_dia R lo hi dif dlo dhi acerto'.split()); T.round(4).to_csv('../colaboracao/resultados/T024_pedido_original' + ('' if DN == '1' else '_dens' + DN) + '.csv', index=False)
     for p in PER: print('\n' + {'m': '2023-nov/26', 'v': '2018-22'}[p]); print(T[(T.periodo == p) & (T.ativo == 'todos')].drop(columns=['periodo', 'ativo']).round(3).to_string(index=False)); print(T[(T.periodo == p) & (T.ativo != 'todos')].pivot(index='variante', columns='ativo', values=['R', 'lo', 'hi', 'n']).round(3).to_string())
     print('\nPor estrategia, base e custo zero'); print(pd.concat({k: D[k].groupby('estrategia').R.agg(['size', 'mean', 'sem']) for k in D if k[1] in ('base', 'custo_zero', 'sem_gestao', 'M15')}).round(3).to_string())
     print('\nA nota de 0 a 100 preve o resultado? (variante nota_0)')

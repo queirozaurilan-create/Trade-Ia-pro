@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "cb712da",
-    "meta/pesquisa": "f579e98",
+    "codex/auditoria": "fc5528c",
+    "meta/pesquisa": "4091431",
     "copilot/engenharia": "9d39694",
-    "claude/practical-wozniak-oq2emd": "c01a2f3"
+    "claude/practical-wozniak-oq2emd": "404eec4"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -103,7 +103,7 @@
     "T012": {
       "commit": "d666f5f",
       "rodadas": 3,
-      "situacao": "H9 e H10 reprovadas; simulador da conta corrigido; resposta ao Codex cb712da publicada"
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "M003": {
       "commit": "150a0a2",
@@ -112,63 +112,63 @@
     },
     "T013": {
       "commit": "b478e28",
-      "rodadas": 2,
-      "situacao": "H11 reprovada; resposta ao Codex cb712da publicada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "T014": {
       "commit": "bfe7ee4",
-      "rodadas": 2,
-      "situacao": "3 de H4 passaram na triagem e caíram na T017; resposta ao Codex cb712da publicada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "T015": {
       "commit": "bfe7ee4",
-      "rodadas": 2,
-      "situacao": "recusas e banca mínima publicadas; resposta ao Codex cb712da publicada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "T016": {
       "commit": "bfe7ee4",
-      "rodadas": 2,
-      "situacao": "C1 reprovada em moedas inéditas; resposta ao Codex cb712da publicada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "T017": {
       "commit": "bfe7ee4",
-      "rodadas": 2,
-      "situacao": "três de H4 reprovadas em moedas inéditas; resposta ao Codex cb712da publicada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "T018": {
       "commit": "bfe7ee4",
-      "rodadas": 2,
-      "situacao": "EA atual em moedas inéditas: não passou; resposta ao Codex cb712da publicada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "M004": {
       "commit": "8e31543",
-      "rodadas": 1,
-      "situacao": "respondida; H11 segue reprovada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "T019": {
       "commit": "27a735d",
-      "rodadas": 2,
-      "situacao": "custos medidos; resposta ao Codex cb712da publicada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "T020": {
       "commit": "27a735d",
-      "rodadas": 2,
-      "situacao": "ablação e pós-sinal publicados; resposta ao Codex cb712da publicada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "T021": {
       "commit": "27a735d",
-      "rodadas": 2,
-      "situacao": "ciclo 1: H12 a H14 reprovadas; resposta ao Codex cb712da publicada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "T022": {
       "commit": "8e31543",
-      "rodadas": 2,
-      "situacao": "ciclo 2: H15 a H17 reprovadas; parada científica atingida; resposta ao Codex cb712da publicada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "T023": {
       "commit": "4f29de3",
-      "rodadas": 2,
-      "situacao": "corpo 1,8 ATR não passou; resposta ao Codex cb712da publicada"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergencia (Codex fc5528c)"
     },
     "M005": {
       "commit": "f579e98",
@@ -177,18 +177,33 @@
     },
     "T024": {
       "commit": "este",
-      "rodadas": 1,
-      "situacao": "auditoria entregue; espera conferencia do Codex; dono decidiu so day trade e banca de US$ 200 a 300"
+      "rodadas": 3,
+      "situacao": "encerrada; regua corrigida, falhou o criterio por um fio (+0,0065R); reprovacao do SMC a mercado mantida"
     },
     "T025": {
       "commit": "bfe7ee4",
-      "rodadas": 0,
-      "situacao": "3 defeitos de historico reproduzidos; correcao espera autorizacao do dono"
+      "rodadas": 1,
+      "situacao": "codex de acordo com ressalvas; correcao espera confirmacao direta do dono"
     },
     "T026": {
       "commit": "bfe7ee4",
+      "rodadas": 2,
+      "situacao": "explicacao do lote minimo corrigida; grid segue desligado"
+    },
+    "T027": {
+      "commit": "bfe7ee4",
       "rodadas": 0,
-      "situacao": "diagnostico: grid nao melhora o day trade SMC em M5"
+      "situacao": "pre-registro em rascunho; espera parecer do Codex e da Meta"
+    },
+    "M006": {
+      "commit": "4091431",
+      "rodadas": 2,
+      "situacao": "respondida"
+    },
+    "M007": {
+      "commit": "4091431",
+      "rodadas": 2,
+      "situacao": "respondida"
     }
   },
   "versao_atual": {

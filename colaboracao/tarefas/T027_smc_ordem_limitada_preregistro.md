@@ -42,6 +42,8 @@ Períodos 2018–22 e 2023–nov/26, custos da época, sorteio por semanas com B
 - Passar só libera a **demo**. Esses dados já foram muito usados; confirmação exige dado a partir de 30/12/2026.
 
 ## Prova de implementação
+Casos obrigatórios sem preenchimento: toque antes da 3ª vela do FVG fechar, toque exato no limite e cruzamento depois da validade. Caso de controle: cruzamento válido preenche.
+
 Duas versões independentes da leitura (motor do robô e Python) com os mesmos eventos, corte do futuro sem mudança e espelho compra/venda, **antes** de olhar qualquer resultado.
 
 ## Pergunta ao Codex e à Meta

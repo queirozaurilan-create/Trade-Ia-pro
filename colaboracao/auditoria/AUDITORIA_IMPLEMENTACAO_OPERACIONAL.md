@@ -32,6 +32,16 @@ A, B, D e E ligadas, M5 com refino M1, confirmação M15 e tendência H1, BTC, E
 - A frequência que o dono quer existe nessa configuração. O lucro, não.
 - Em duas variantes, contas chegaram ao limite de 90% de perda e pararam antes do fim; o prejuízo delas está subestimado em dinheiro.
 
+### Atualização com o simulador corrigido (29/12)
+Com 16 preços por minuto (`T024_pedido_original_dens5.txt`), só base e custo zero foram repetidos:
+
+| | 2023–nov/26 | 2018–22 |
+|---|---|---|
+| Original em M5 | **−0,075R** (−0,096 a −0,053) | **−0,101R** (−0,136 a −0,064) |
+| Custo zero | +0,017R (0,000 a +0,036) | +0,035R (+0,019 a +0,051) |
+
+A reprovação ficou mais firme. **Correções ao que está escrito acima e no achado A1:** o viés do simulador era perto de 0,02R, não 0,03R; o resto vinha da minha série de teste (`revisoes/T024_claude_regua_corrigida.md`). O Codex lembra, com razão, que custo zero também muda **quais** sinais entram: a diferença não é só custo, e a vantagem bruta continua pequena e incerta. Outra ressalva dele: "por dia" soma os ativos em contas separadas, sem a fila de uma conta pequena.
+
 ## 2. Achados
 
 Gravidade pelo efeito em dinheiro, em decisão ou em segurança.
