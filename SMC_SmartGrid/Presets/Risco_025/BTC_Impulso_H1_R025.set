@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.50 - BTC_Impulso_H1_R025
+; SMC SMART GRID SNIPER V1.51 - BTC_Impulso_H1_R025
 ; EXPERIMENTAL, somente demo. Rode em um segundo grafico do mesmo ativo, junto com Pontuacao_H4 (docs/V130_RESULTADO.md).
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=BTC_Impulso_H1_R025

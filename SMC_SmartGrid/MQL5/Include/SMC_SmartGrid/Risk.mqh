@@ -71,6 +71,8 @@ private:
    double            m_refBal;          // saldo ja conciliado com o historico
    datetime          m_balSince;
    bool              m_cashBlind;                    // o saldo mudou e o historico nao se le: nao da para saber se foi saque, deposito ou resultado
+   bool              m_dealNew;                      // chegou aviso de negocio ainda nao conferido
+   datetime          m_dealAt,m_lastLook;
    bool              m_gap;                          // historico legivel, mas falta registro que explique o saldo
    double            m_cashId,m_cashT,m_cashBal;     // ponto conferido que acompanha as referencias, para o arquivo de estado
    bool              m_accept;                       // o usuario aceitou a diferenca
@@ -145,16 +147,30 @@ private:
    //--- na mesma proporcao, preservando as porcentagens de perda e drawdown.
    //--- CASHBAL = saldo ja conferido ate o registro CASHID, igual para todos os graficos (V1.50).
    //--- Retorna false enquanto o historico nao explica o saldo: sem entradas e sem travas falsas.
+   double            Balance() const { return AccountInfoDouble(ACCOUNT_BALANCE)+AccountInfoDouble(ACCOUNT_CREDIT); }
    bool              SyncBalance(const datetime now)
      {
-      double bal=AccountInfoDouble(ACCOUNT_BALANCE)+AccountInfoDouble(ACCOUNT_CREDIT);
-      if(m_refBal>=0.0 && MathAbs(bal-m_refBal)<0.005) { m_balSince=0; m_cashBlind=false; m_gap=false; m_accept=false; return true; }
-      if(m_balSince==0) m_balSince=now;
+      double bal=Balance();
+      bool same=(m_refBal>=0.0 && MathAbs(bal-m_refBal)<0.005);
+      //--- saldo igual nao prova que nada aconteceu: um deposito pode cobrir exatamente uma perda (V1.51).
+      //--- Confere o historico a cada aviso de negocio, por 10 s depois dele (o registro pode atrasar) e a cada minuto
+      bool look=(m_dealNew || (now!=m_lastLook && (now-m_dealAt<=10 || now-m_lastLook>=60)));
+      if(same && !look && !m_cashBlind) { m_balSince=0; return true; }
+      bool must=(!same || m_dealNew || m_cashBlind);
+      if(m_balSince==0 && must) m_balSince=now;
       if(!Lock()) return false;
+      m_gap=false;
       bool ok=RedoFlow();
-      if(ok) { ReadShared(); ok=Conciliate(bal,now); }
+      if(ok)
+        {
+         ReadShared();
+         bal=Balance();                                // lido ja com a vez: outro grafico pode ter demorado
+         ok=Conciliate(bal,now);
+        }
       Unlock();
-      if(ok) { m_refBal=bal; m_balSince=0; m_cashBlind=false; m_gap=false; m_accept=false; return true; }
+      if(ok) { m_refBal=bal; m_balSince=0; m_cashBlind=false; m_gap=false; m_accept=false; m_dealNew=false; m_lastLook=now; return true; }
+      if(!must && !m_gap) return true;                 // conferencia de rotina, sem nada novo: tenta de novo no proximo segundo
+      if(m_balSince==0) m_balSince=now;
       m_cashBlind=true;
       if(now-m_balSince>=10)
          g_log.EventOnce("blind",300,LOG_BASIC,"HISTORICO_ILEGIVEL",m_gap ? "o saldo mudou e o histórico ainda não mostra por quê; novas entradas suspensas" : "o saldo mudou e o histórico não pode ser lido; novas entradas suspensas até conferir");
@@ -243,7 +259,7 @@ private:
 
 public:
                      CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_uncVar(""),m_askRest(""),m_askTime(0),m_start(0),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_pendAdd(0),m_lockSeen(false),m_lockUnread(false),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
-                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_accept(false) {}
+                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_dealNew(false),m_dealAt(0),m_lastLook(0),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_accept(false) {}
 
    bool              Init(const double token)
      {
@@ -387,6 +403,7 @@ public:
    //--- reativacao manual: emergencia, drawdown e pausa por perdas.
    //--- limites diario e semanal so liberam na virada do periodo.
    //--- saldo que o historico nao explica ha mais de 10 s; so o usuario pode aceitar como resultado da conta
+   void              MarkDeal() { m_dealNew=true; m_dealAt=TimeCurrent(); }
    bool              BalanceGap() const { return m_cashBlind && m_gap && m_balSince>0 && TimeCurrent()-m_balSince>=10; }
    void              AcceptBalance() { m_accept=true; g_log.Event(LOG_BASIC,"SALDO_ACEITO","diferença de saldo sem registro aceita manualmente como resultado da conta"); }
    bool              ResetLocks(string &msg)

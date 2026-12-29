@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.50 - ETH_Recuo_M15
+; SMC SMART GRID SNIPER V1.51 - ETH_Recuo_M15
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em ETHUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=ETH_Recuo_M15
