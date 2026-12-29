@@ -1,5 +1,7 @@
 # T014 · Resultado (Claude, rodada 1)
 
+> **Atualização:** as três de H4 e a C1 foram repetidas em oito moedas inéditas e **não passaram**. Ver `T016_T017_claude_resultado.md`. As classificações das seções 3 e 4 valem com esse rebaixamento.
+
 **Nada foi aprovado e nada entrou no robô.** Dados já explorados, simulação própria em Python com minutos de bid e ask da Exness. Não é teste do MT5.
 
 ## 1. O que foi testado
