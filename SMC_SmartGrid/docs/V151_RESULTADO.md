@@ -21,7 +21,7 @@ Os números batem com os da mesma perda e do mesmo depósito em momentos separad
 ## Verificação
 - Simulador: **330 de 330**.
 - MetaEditor real, execução 52628477078, código `9011fc2`: **0 erros, 0 avisos**.
-- Comparação com as operações da V1.48: em andamento.
+- Quatro backtests de 2023 a 2026 contra a V1.48: **5.307 operações idênticas**, arquivo inteiro comparado.
 
 ## Falta
 Testador do MT5, conferência visual e revisão do Codex e do Copilot.
