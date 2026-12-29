@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.44 — 29/12/2026
+Quarta leva da auditoria do Codex. Entradas, saídas, risco e presets iguais.
+
+- Depois de reiniciar o computador, um gráfico não descarta mais o risco publicado por outro cuja ordem ainda não apareceu.
+- Prazo da reserva sem posição visível: de 120 s para 600 s.
+
 ## 1.43 — 29/12/2026
 Terceira leva da auditoria do Codex. Entradas, saídas, risco e presets iguais aos da V1.42.
 

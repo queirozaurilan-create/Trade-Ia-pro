@@ -5,7 +5,7 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.43"
+#define SSG_VERSION      "1.44"
 #define SSG_NAME         "SMC SMART GRID"
 #define SSG_TAG          "SSG"
 #define SSG_MAX_LEVELS   6      // limite absoluto de posicoes por cesta

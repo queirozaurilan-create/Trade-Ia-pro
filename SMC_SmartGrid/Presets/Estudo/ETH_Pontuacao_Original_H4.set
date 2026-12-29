@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.43 - ETH_Pontuacao_Original_H4
+; SMC SMART GRID SNIPER V1.44 - ETH_Pontuacao_Original_H4
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em ETHUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpEnableTrading=true

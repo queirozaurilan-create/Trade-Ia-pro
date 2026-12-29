@@ -217,11 +217,12 @@ PASSOU trava: um dono por vez; quem travou perde a posse e nao envia — 1010100
 == queda_intradia
 PASSOU queda de 16% que se recupera no mesmo minuto: trava dispara, fica por 9 dias e nao abre nada — 044
 == envio_lento
-PASSOU envio lento: segundo grafico assume a trava ja contando o risco do primeiro (ate 120 s) — 700.00 700.00 0.00
+PASSOU envio lento: segundo grafico assume a trava ja contando o risco do primeiro (ate 600 s) — 700.00 700.00 0.00
 == relogio
 PASSOU relogio do Windows alterado: segundo grafico nao toma a trava ativa — 101
 == reserva
 PASSOU relogio adiantado ou atrasado nao apaga a reserva de risco sem confirmacao — 700.00 700.00 700.00 700.00 
+PASSOU PC reiniciado com ordem sem confirmacao: outro grafico conta a reserva por 600 s — 700.00 700.00 0.00 700.00 700.00 0.00 
 PASSOU ordem sem confirmacao: reserva de risco renovada a cada preco — 11 idade 0
 == deslize
 PASSOU deslize contra nas duas pontas, compra e venda, menos no alvo — Csl 0.0050/0.0050 Ctp 0.0050/0.0000 Cea 0.0050/0.0050 Vsl 0.0050/0.0050 Vtp 0.0050/-0.0000 Vea 0.0050/0.0050 
@@ -280,4 +281,4 @@ PASSOU deposito de 5000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.3
 PASSOU deposito de 200000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
 PASSOU saque com o robo desligado: ajustado uma unica vez ao religar
 PASSOU novo reinicio nao repete o ajuste
-TOTAL: 216 passaram, 0 falharam
+TOTAL: 217 passaram, 0 falharam

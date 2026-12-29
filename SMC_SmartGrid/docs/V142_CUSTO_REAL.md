@@ -53,7 +53,7 @@ Efeito: V1.30 e day trade praticamente iguais. Os 35 finalistas da V1.40 foram d
 
 ## O que mudou no robô
 
-A trava entre gráficos usava a hora do Windows. Agora usa o tempo desde que o computador ligou, igual para todos os gráficos. Se um envio demorar mais de 60 s, outro gráfico pode assumir, mas já conta o risco do primeiro por até 120 s. Falta ensaio no MT5 com gráficos simultâneos.
+A trava entre gráficos usava a hora do Windows. Agora usa o tempo desde que o computador ligou, igual para todos os gráficos. Se um envio demorar mais de 60 s, outro gráfico pode assumir, mas já conta o risco do primeiro por até 600 s (120 s até a V1.43). Falta ensaio no MT5 com gráficos simultâneos.
 
 ## Como repetir
 
