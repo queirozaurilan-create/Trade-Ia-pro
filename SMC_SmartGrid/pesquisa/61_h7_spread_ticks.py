@@ -67,3 +67,15 @@ if __name__ == '__main__':
                 f = [x for x in F if x['ativo'] == at]; c = np.array([x['cob'][tf] for x in f]); e = E[(E.ativo == at) & (E.tf == tf)]
                 T.append(dict(tf=f'M{tf}', ativo=at, meses=len(f), ticks_mi=round(sum(x['ticks'] for x in f) / 1e6, 1), horas=round(c[:, 0].sum()), cobertura=round(100 * c[:, 1].sum() / c[:, 0].sum(), 1), so_desloc=int(c[:, 3].sum()), eventos=len(e), indeterminado=int((e.motivo == 1).sum()), nao_normalizou=int((e.motivo == 2).sum()), stop_invalido=int((e.motivo == 3).sum()), fim=int((e.motivo == 4).sum()), A=int((e.ok_ent == 1).sum()), B=int(((e.ok_ent == 1) & (e.B == 1)).sum()), **{f'ev_{y}': int(e.mes.str.startswith(str(y)).sum()) for y in range(2023, 2027)}))
         print(pd.DataFrame(T).to_string(index=False))
+    elif sys.argv[1] == 'resultado':
+        F, E = ler(P); E['sem'] = ((E.t // 86400000 + 3) // 7).astype(int); rg = np.random.default_rng(1); L = []
+        for tf in (1, 2, 5):
+            for at in ('todos',) + AT:
+                e = E[(E.tf == tf) & ((E.ativo == at) | (at == 'todos'))]; ok = e.ok_ent == 1; G = {'A': ok, 'B': ok & (e.B == 1), 'A tardio': ok & (e.B == 0)}
+                dif = e[(e.motivo != 1) & (e.motivo != 4)]; x = np.where((dif.ok_ent == 1) & (dif.B == 0), -dif.R, 0.); w = pd.DataFrame(dict(s=dif['sem'].values, x=x, n=1)).groupby('s').sum(); q = rg.integers(0, len(w), (5000, len(w))); bs = w.x.values[q].sum(1) / w.n.values[q].sum(1)
+                for g, m in G.items():
+                    y = e[m]; c = np.cumsum(y.sort_values('t').R.values); k = y.usd <= .0025 * 2342 if at != 'todos' else pd.Series([u * LOTE[a] <= 5.855 for u, a in zip(y.usd, y.ativo)], index=y.index)
+                    if at != 'todos': k = y.usd * LOTE[at] <= 5.855
+                    ws = y.groupby('sem').R.agg(['sum', 'size']); q2 = rg.integers(0, len(ws), (5000, len(ws))); b2 = ws['sum'].values[q2].sum(1) / ws['size'].values[q2].sum(1)
+                    L.append(dict(tf=f'M{tf}', ativo=at, grupo=g, n=len(y), R=y.R.mean(), ic_min=np.quantile(b2, .025), ic_max=np.quantile(b2, .975), acerto=100 * (y.R > 0).mean(), total=y.R.sum(), queda_R=(np.maximum.accumulate(np.r_[0, c]) - np.r_[0, c]).max(), spread_R=(y.med / y.usd).mean(), lacuna=100 * y.lac.mean(), cabe=100 * k.mean(), R_cabe=y.R[k].mean(), BmenosA_evento=x.mean() if g == 'B' else np.nan, dmin=np.quantile(bs, .025) if g == 'B' else np.nan, dmax=np.quantile(bs, .975) if g == 'B' else np.nan))
+        T = pd.DataFrame(L).round(3); pd.set_option('display.width', 260); print(T.to_string(index=False)); e = E[(E.tf == 1) & (E.ok_ent == 1)]; print(e.assign(ano=e.mes.str[:4], g=np.where(e.B == 1, 'B', 'tardio')).groupby(['ativo', 'ano', 'g']).R.agg(['size', 'mean']).round(3).unstack().to_string())

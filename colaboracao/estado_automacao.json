@@ -8,7 +8,7 @@
   ],
   "ultimos_commits": {
     "codex/auditoria": "65762f0",
-    "meta/pesquisa": "e572406",
+    "meta/pesquisa": "46ccb35",
     "copilot/engenharia": "af5d4c9"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
@@ -86,8 +86,8 @@
     },
     "T009": {
       "commit": "9770a33",
-      "rodadas": 0,
-      "situacao": "H7 (velocidade do spread, G004): contagem de eventos em andamento"
+      "rodadas": 1,
+      "situacao": "H7 (velocidade do spread, G004) reprovada"
     }
   },
   "versao_atual": {
