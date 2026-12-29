@@ -8,7 +8,7 @@
   ],
   "ultimos_commits": {
     "codex/auditoria": "74fc4ec",
-    "meta/pesquisa": "ff7d295",
+    "meta/pesquisa": "30d8436",
     "copilot/engenharia": "9d39694",
     "claude/practical-wozniak-oq2emd": "372c83e"
   },
@@ -219,6 +219,11 @@
       "commit": "372c83e",
       "rodadas": 2,
       "situacao": "V1.52; aguarda Codex e Copilot"
+    },
+    "M009": {
+      "commit": "30d8436",
+      "rodadas": 2,
+      "situacao": "respondida; em aberto: ordens ligadas herdadas entre versoes"
     }
   },
   "versao_atual": {
