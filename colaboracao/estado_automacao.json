@@ -6,8 +6,8 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "beae762",
-    "meta/pesquisa": "3408bcd"
+    "codex/auditoria": "a5c603d",
+    "meta/pesquisa": "eb7fbc3"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -44,8 +44,13 @@
     },
     "T005": {
       "commit": "55edb89",
+      "rodadas": 2,
+      "situacao": "rodada 2 respondida; H3 reprovada; aguardando Codex e print das configurações do testador"
+    },
+    "G001": {
+      "commit": "55edb89",
       "rodadas": 1,
-      "situacao": "diagnóstico do Claude publicado; meta de 10 a 15 por dia reprovada; aguardando Meta AI e Codex"
+      "situacao": "filtro BTC para ETH testado e reprovado; aguardando Codex"
     }
   },
   "versao_atual": {
