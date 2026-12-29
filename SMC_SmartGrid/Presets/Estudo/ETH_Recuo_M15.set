@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.30 - ETH_Recuo_M15
+; SMC SMART GRID SNIPER V1.40 - ETH_Recuo_M15
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em ETHUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpEnableTrading=true
@@ -74,6 +74,15 @@ InpScoreTargetTP2=true
 InpScoreStopBufferATR=0.20
 InpScoreMinStopATR=0.50
 InpScoreMaxStopATR=1.00
+InpEnableDay=false
+InpDayBodyM15=1.20
+InpDayBodyM5=1.20
+InpDayWaitBars=3
+InpDayStartHour=7
+InpDayEndHour=20
+InpDayStopATR=3.00
+InpDayTargetR=5.00
+InpDayMaxMinutes=1440
 InpGridMode=5
 InpMaxGridPositions=1
 InpGridATRPeriod=14

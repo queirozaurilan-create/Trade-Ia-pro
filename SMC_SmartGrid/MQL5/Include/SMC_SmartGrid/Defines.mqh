@@ -5,13 +5,13 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.30"
+#define SSG_VERSION      "1.40"
 #define SSG_NAME         "SMC SMART GRID"
 #define SSG_TAG          "SSG"
 #define SSG_MAX_LEVELS   6      // limite absoluto de posicoes por cesta
 #define SSG_MAX_IDS      16     // historico de position ids por cesta
 #define SSG_COMPONENTS   9      // componentes do score
-#define SSG_STRATEGIES   7
+#define SSG_STRATEGIES   8
 #define SSG_REGIMES      6
 #define SSG_SESSIONS     4
 #define SSG_MAGIC_SPAN   10     // magic base .. base+9 pertencem ao EA
@@ -41,7 +41,8 @@ enum ENUM_SSG_STRATEGY_MODE
    STRATEGY_ONLY_BREAKOUT=4,// Somente D - Breakout
    STRATEGY_ONLY_REVERSAL=5,// Somente E - Liquidity Reversal
    STRATEGY_ONLY_IMPULSE=6, // Somente F - Impulso H4
-   STRATEGY_ONLY_SCORE=7    // Somente G - Pontuacao tecnica (H4 ou recuo em M15)
+   STRATEGY_ONLY_SCORE=7,   // Somente G - Pontuacao tecnica (H4 ou recuo em M15)
+   STRATEGY_ONLY_DAY=8      // Somente H - Day trade M15/M5
   };
 
 enum ENUM_SSG_SCORE_ENTRY
@@ -59,10 +60,11 @@ enum ENUM_SSG_STRATEGY
    STRAT_BREAKOUT=4,
    STRAT_REVERSAL=5,
    STRAT_IMPULSE=6,
-   STRAT_SCORE=7
+   STRAT_SCORE=7,
+   STRAT_DAY=8
   };
 //--- estrategias com stop, alvo e saida proprios (nao usam score SMC, parciais, break-even nem trailing geral)
-bool SelfManaged(const int strat) { return (strat==STRAT_IMPULSE || strat==STRAT_SCORE); }
+bool SelfManaged(const int strat) { return (strat==STRAT_IMPULSE || strat==STRAT_SCORE || strat==STRAT_DAY); }
 
 enum ENUM_SSG_REGIME
   {
@@ -374,6 +376,7 @@ string StrategyToString(const int s)
       case STRAT_REVERSAL: return "Liquidity Reversal";
       case STRAT_IMPULSE:  return "Impulso";
       case STRAT_SCORE:    return "Pontuação";
+      case STRAT_DAY:      return "Day trade M15/M5";
      }
    return "-";
   }

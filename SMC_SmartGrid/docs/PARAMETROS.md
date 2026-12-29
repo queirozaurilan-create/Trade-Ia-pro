@@ -21,7 +21,7 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpMagicNumber` | Magic Number base (usa base..base+9) | 260100 |  |
 | `InpTradingProfile` | Perfil operacional | 2 | 0 = Personalizado (usa os inputs); 1 = Conservador; 2 = Moderado; 3 = Agressivo |
 | `InpTradingDirection` | Direção permitida | 0 | 0 = Compra e venda; 1 = Somente compra; 2 = Somente venda |
-| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal; 6 = Somente F - Impulso H4; 7 = Somente G - Pontuacao tecnica (H4 ou recuo em M15) |
+| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal; 6 = Somente F - Impulso H4; 7 = Somente G - Pontuacao tecnica (H4 ou recuo em M15); 8 = Somente H - Day trade M15/M5 |
 | `InpEnableScalping` | A - SMC Scalping | false | true / false |
 | `InpEnableTrendFollowing` | B - Trend Following | false | true / false |
 | `InpEnableSmartGrid` | C - Smart Grid | false | true / false |
@@ -119,6 +119,20 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpScoreStopBufferATR` | Folga além do suporte/resistência de 20 candles (ATR) | 0.20 |  |
 | `InpScoreMinStopATR` | Stop mínimo (ATR) | 0.50 |  |
 | `InpScoreMaxStopATR` | Stop máximo (ATR) | 1.00 |  |
+
+## 04E - DAY TRADE M15/M5 (experimental; use em M5, só BTC)
+
+| Parâmetro | Descrição | Padrão | Opções |
+|---|---|---|---|
+| `InpEnableDay` | H - Day trade: impulso no M15 e gatilho no M5 | false | true / false |
+| `InpDayBodyM15` | Corpo mínimo do candle M15 (ATR) | 1.20 |  |
+| `InpDayBodyM5` | Corpo mínimo do gatilho M5 (ATR) | 1.20 |  |
+| `InpDayWaitBars` | Espera máxima pelo gatilho (candles M15) | 3 |  |
+| `InpDayStartHour` | Início das entradas (hora UTC) | 7 |  |
+| `InpDayEndHour` | Fim das entradas (hora UTC) | 20 |  |
+| `InpDayStopATR` | Stop (ATR do M15) | 3.00 |  |
+| `InpDayTargetR` | Alvo (vezes o stop) | 5.00 |  |
+| `InpDayMaxMinutes` | Tempo máximo da operação (min) | 1440 |  |
 
 ## 05 - SMART GRID
 

@@ -1,0 +1,9 @@
+{
+  "branch_vigiado": "codex/auditoria",
+  "codex_ultimo_commit": null,
+  "intervalo": "1 hora (mínimo aceito pelo agendador)",
+  "limite_rodadas": 3,
+  "tarefas": {
+    "T001": {"commit": "8538d1b", "rodadas": 0, "situacao": "aguardando Codex"}
+  }
+}

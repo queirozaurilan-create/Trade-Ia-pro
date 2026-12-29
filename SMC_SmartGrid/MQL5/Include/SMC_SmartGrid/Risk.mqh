@@ -448,6 +448,7 @@ public:
          dist=(entry-(g_score.Stop20(s.dir)-InpScoreStopBufferATR*atr*s.dir))*s.dir;
          dist=MathMin(MathMax(dist,InpScoreMinStopATR*atr),InpScoreMaxStopATR*atr);
         }
+      else if(s.strategy==STRAT_DAY) dist=InpDayStopATR*atr;
       else if(s.dir<0) dist+=g_sym.Spread();                         // venda e estopada pelo ask
       if(dist<=0.0) { why="preço já além do stop"; return BLOCK_INVALID_STOP; }
       double minD=MathMax(s.strategy==STRAT_SCORE ? 0.0 : InpMinStopATR*g_iEntry.atr,g_sym.StopsDistance()+2.0*g_sym.Spread());
@@ -609,11 +610,12 @@ public:
       double entry=g_sym.EntryPrice(s.dir);
       bool impulse=(s.strategy==STRAT_IMPULSE);
       bool score=(s.strategy==STRAT_SCORE);
-      double atr=(grid ? GridAtr() : (SelfManaged(s.strategy) ? g_sEntry.Atr() : g_iEntry.atr));
+      bool day=(s.strategy==STRAT_DAY);
+      double atr=(grid ? GridAtr() : day ? g_day.Atr() : (SelfManaged(s.strategy) ? g_sEntry.Atr() : g_iEntry.atr));
       if(atr<=0.0) { why="ATR indisponível"; return BLOCK_DATA_UNAVAILABLE; }
       p.atr=atr;
       if(score && InpScoreMaxSpreadATR>0.0 && g_sym.Spread()>=InpScoreMaxSpreadATR*atr) { why=StringFormat("spread = %.0f%% do ATR",100.0*g_sym.Spread()/atr); return BLOCK_HIGH_SPREAD; }
-      int code=FinalStop(s,entry,atr,grid ? InpGridMaxStopATR : (impulse ? MathMax(InpMaxStopATR,2.0*InpImpulseStopATR) : (score ? MathMax(InpMaxStopATR,2.0*InpScoreMaxStopATR) : InpMaxStopATR)),p.sl,why);
+      int code=FinalStop(s,entry,atr,grid ? InpGridMaxStopATR : (impulse ? MathMax(InpMaxStopATR,2.0*InpImpulseStopATR) : (score ? MathMax(InpMaxStopATR,2.0*InpScoreMaxStopATR) : (day ? 2.0*InpDayStopATR : InpMaxStopATR))),p.sl,why);
       if(code!=BLOCK_NONE) return code;
       double dist=MathAbs(entry-p.sl);
       if(InpMaxSpreadStop>0.0 && g_sym.Spread()>InpMaxSpreadStop*dist) { why=StringFormat("spread = %.0f%% do stop",100.0*g_sym.Spread()/dist); return BLOCK_HIGH_SPREAD; }
@@ -623,6 +625,7 @@ public:
       p.price[0]=entry; p.levels=1;
       if(grid) GridLevels(entry,p.sl,s.dir,g_prof.maxLevels,atr,p);
       else if(score) p.tp=ScoreTarget(s,entry,atr);
+      else if(day)   p.tp=g_sym.NormPrice(entry+InpDayTargetR*dist*s.dir);
       else if(!impulse)                                         // impulso nao tem alvo: sai pelo trailing
         {
          code=FinalTarget(s,entry,p.sl,p.tp,why);

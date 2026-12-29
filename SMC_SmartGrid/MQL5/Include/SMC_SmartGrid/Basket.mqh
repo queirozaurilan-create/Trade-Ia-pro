@@ -455,6 +455,7 @@ private:
    int               TimeLimit() const
      {
       if(m.mode==BASKET_GRID)      return InpGridMaximumDuration;
+      if(m.strategy==STRAT_DAY) return InpDayMaxMinutes;
       if(!InpEnableTimeStop || SelfManaged(m.strategy)) return 0;
       if(m.strategy==STRAT_TREND)  return InpTimeStopTrend;
       if(m.strategy==STRAT_SCALP)  return InpTimeStopScalping;
@@ -587,7 +588,7 @@ private:
          if(m.atr>0.0 && MoveStop(sn.avg+(m.peakMove-InpImpulseTrailATR*m.atr)*m.dir,false)) m.trail=true;
          return;
         }
-      if(m.strategy==STRAT_SCORE || !InpEnableTrailing) return;      // Pontuação: stop e alvo fixos
+      if(m.strategy==STRAT_SCORE || m.strategy==STRAT_DAY || !InpEnableTrailing) return;      // Pontuação e day trade: stop e alvo fixos
       if(InpTrailIndividually && sn.count>1)
         {
          if(TimeCurrent()-m_lastModify<2) return;
@@ -911,7 +912,7 @@ public:
       if(PositionSelectByTicket(sn.tickets[0]))
         {
          m.strategy=(int)(PositionGetInteger(POSITION_MAGIC)-InpMagicNumber);
-         if(m.strategy<STRAT_SCALP || m.strategy>STRAT_SCORE) m.strategy=STRAT_SCALP;
+         if(m.strategy<STRAT_SCALP || m.strategy>STRAT_DAY) m.strategy=STRAT_SCALP;
          m.openTime=(datetime)PositionGetInteger(POSITION_TIME);
          m.tp=PositionGetDouble(POSITION_TP);
          string f[];

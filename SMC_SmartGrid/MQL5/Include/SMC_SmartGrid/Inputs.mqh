@@ -93,6 +93,17 @@ input double                 InpScoreStopBufferATR   = 0.20;             // Folg
 input double                 InpScoreMinStopATR      = 0.50;             // Stop mínimo (ATR)
 input double                 InpScoreMaxStopATR      = 1.00;             // Stop máximo (ATR)
 
+input group "04E - DAY TRADE M15/M5 (experimental; use em M5, só BTC)"
+input bool                   InpEnableDay            = false;            // H - Day trade: impulso no M15 e gatilho no M5
+input double                 InpDayBodyM15           = 1.20;             // Corpo mínimo do candle M15 (ATR)
+input double                 InpDayBodyM5            = 1.20;             // Corpo mínimo do gatilho M5 (ATR)
+input int                    InpDayWaitBars          = 3;                // Espera máxima pelo gatilho (candles M15)
+input int                    InpDayStartHour         = 7;                // Início das entradas (hora UTC)
+input int                    InpDayEndHour           = 20;               // Fim das entradas (hora UTC)
+input double                 InpDayStopATR           = 3.00;             // Stop (ATR do M15)
+input double                 InpDayTargetR           = 5.00;             // Alvo (vezes o stop)
+input int                    InpDayMaxMinutes        = 1440;             // Tempo máximo da operação (min)
+
 input group "05 - SMART GRID"
 input ENUM_SSG_GRID_MODE     InpGridMode             = GRID_HYBRID;      // Modo do grid
 input int                    InpMaxGridPositions     = 3;                // Máximo de posições (perfil personalizado, até 6)
@@ -332,6 +343,8 @@ bool ValidateInputs(string &err)
    else if(InpHighVolRatio<=InpLowVolRatio)                err="HighVolRatio deve ser maior que LowVolRatio";
    else if(PeriodSeconds(InpEntryTimeframe)>PeriodSeconds(InpConfirmTimeframe) ||
            PeriodSeconds(InpConfirmTimeframe)>PeriodSeconds(InpTrendTimeframe)) err="Timeframes devem crescer: entrada <= confirmação <= tendência";
+   else if(InpDayBodyM15<=0.0 || InpDayBodyM5<=0.0 || InpDayStopATR<0.5 || InpDayTargetR<0.5) err="Day trade: corpos devem ser positivos; stop e alvo, no mínimo 0.5";
+   else if(InpDayWaitBars<1 || InpDayWaitBars>20 || InpDayMaxMinutes<5 || InpDayStartHour<0 || InpDayEndHour>24 || InpDayStartHour>=InpDayEndHour) err="Day trade: espera de 1 a 20 candles, tempo mínimo de 5 min e início antes do fim (0 a 24)";
    else if(InpImpulseBodyATR<=0.0 || InpImpulseStopATR<0.5 || InpImpulseTrailATR<0.5) err="Impulso: corpo deve ser positivo; stop e trailing, no mínimo 0.5 ATR";
    else if(InpScoreForce<1 || InpScoreForce>12)            err="Pontuação: a força mínima deve estar entre 1 e 12";
    else if(InpScoreMaxSpreadATR<0.0)                       err="Pontuação: o spread máximo não pode ser negativo";

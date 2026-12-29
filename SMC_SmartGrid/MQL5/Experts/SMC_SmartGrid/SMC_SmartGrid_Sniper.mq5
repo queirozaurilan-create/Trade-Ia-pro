@@ -1,12 +1,12 @@
 ﻿//+------------------------------------------------------------------+
 //| SMC_SmartGrid_Sniper.mq5                                         |
-//| SMC SMART GRID SNIPER EA - V1.30                                 |
+//| SMC SMART GRID SNIPER EA - V1.40                                 |
 //|                                                                  |
 //| Sem DLL, sem WebRequest, sem licenca, sem prazo de expiracao.    |
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.30"
+#property version   "1.40"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -90,6 +90,8 @@ int OnInit()
       if(InpEntryTimeframe!=PERIOD_H4 && !(InpEntryTimeframe==PERIOD_H1 && InpImpulseH4Filter))
                                            g_log.Event(LOG_BASIC,"AVISO","a estratégia Impulso foi validada em H4, e em H1 com o filtro do H4; timeframe atual "+EnumToString(InpEntryTimeframe));
      }
+   if(CSignalEngine::Enabled(STRAT_DAY) && (InpEntryTimeframe!=PERIOD_M5 || g_sym.Asset()!=ASSET_BTC))
+      g_log.Event(LOG_BASIC,"AVISO","o Day trade M15/M5 é experimental e só teve resultado no BTC, com entrada em M5 (docs/V140_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_FORCE && InpEntryTimeframe!=PERIOD_H4)
       g_log.Event(LOG_BASIC,"AVISO","a Pontuação por nota perdeu dinheiro de M1 a H1 nos testes; use H4 (docs/PONTUACAO_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_PULLBACK && InpEntryTimeframe!=PERIOD_M15)

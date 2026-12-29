@@ -11,6 +11,7 @@
 #ifndef SSG_SIGNALS_MQH
 #define SSG_SIGNALS_MQH
 #include "Score.mqh"
+#include "DayTrade.mqh"
 
 #define CK_NA    0
 #define CK_REQ   1
@@ -254,6 +255,7 @@ public:
          case STRAT_REVERSAL: return InpEnableReversal;
          case STRAT_IMPULSE:  return InpEnableImpulse;
          case STRAT_SCORE:    return InpEnableScore;
+         case STRAT_DAY:      return InpEnableDay;
         }
       return false;
      }
@@ -409,6 +411,18 @@ private:
       s.note=StringFormat("deslocamento de %.1f ATR",body/atr);
       return true;
      }
+   //--- day trade: impulso no M15, gatilho no M5, H1 a favor e horario
+   bool              SetupDay(const int dir,SSignal &s) const
+     {
+      if(!g_day.Update() || g_day.Atr()<=0.0) { s.note="aguardando histórico de M5, M15 e H1"; return false; }
+      s.note=StringFormat("%s, H1 %+d",g_day.Note(),g_day.H1());
+      if(g_day.Signal()!=dir) return false;
+      if(g_day.H1()!=dir) { s.note+=": H1 não confirma"; return false; }
+      int hour=(int)((long)g_time.ToUTC(g_day.Bar())%86400/3600);
+      if(hour<InpDayStartHour || hour>=InpDayEndHour) { s.note+=": fora do horário"; return false; }
+      s.sl=s.refPrice-InpDayStopATR*g_day.Atr()*dir;
+      return true;
+     }
    //--- pontuacao tecnica: forca minima no candle fechado; reentrada opcional
    bool              SetupScore(const int dir,SSignal &s) const
      {
@@ -468,7 +482,7 @@ public:
       SSignal blocked;
       blocked.Reset();
       double watch=-1.0;
-      for(int st=STRAT_SCALP;st<=STRAT_SCORE;st++)
+      for(int st=STRAT_SCALP;st<=STRAT_DAY;st++)
         {
          if(!Enabled(st)) continue;
          for(int dir=1;dir>=-1;dir-=2)
@@ -495,6 +509,7 @@ public:
                if(st==STRAT_REVERSAL) setup=SetupReversal(dir,s);
                if(st==STRAT_IMPULSE)  setup=SetupImpulse(dir,s);
                if(st==STRAT_SCORE)    setup=SetupScore(dir,s);
+               if(st==STRAT_DAY)      setup=SetupDay(dir,s);
               }
             int code=BLOCK_NONE,rank=0;
             if(allow!=BLOCK_NONE)            { code=allow;            rank=1; }
