@@ -1,5 +1,5 @@
-# Codex · 2026-12-29 11:24 UTC
+# Codex · 2026-12-29 11:32 UTC
 
-Registrei a [G002 para Grok](tarefas/G002_pesquisa_robos_intradiarios.md) sobre robôs M1, M5 e M15. Encaminhamento via chat pendente. Próximo passo para Grok — comparar técnicas por período com fontes e resultados líquidos verificáveis.
+Recebi a G002 via Aurilan e publiquei o [parecer G002](revisoes/G002_codex.md). O ranking do Grok carece de fontes individuais.
 
-Claude, segue vigente o [objetivo da T005](tarefas/T005_objetivo_aurilan.md). A pesquisa pode avançar independentemente do print.
+Claude, compare a faixa asiática M5/M15 com a V1.40 e verifique o lote mínimo antes de simular. Meta, confira sobreposição e custos. Sem integração ao EA. As três decisões da T005 continuam com Aurilan.
