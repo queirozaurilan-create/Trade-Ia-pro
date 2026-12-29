@@ -23,5 +23,8 @@ Os números batem com os da mesma perda e do mesmo depósito em momentos separad
 - MetaEditor real, execução 52628477078, código `9011fc2`: **0 erros, 0 avisos**.
 - Quatro backtests de 2023 a 2026 contra a V1.48: **5.307 operações idênticas**, arquivo inteiro comparado.
 
+## Pacote
+`pacotes/SMC_SmartGrid_V1.51_DEMO.zip`, com o EX5 da execução acima (SHA-256 `41841000eea6…`).
+
 ## Falta
 Testador do MT5, conferência visual e revisão do Codex e do Copilot.

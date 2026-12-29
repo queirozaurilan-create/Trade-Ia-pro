@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "8762bae",
+    "codex/auditoria": "d537f81",
     "meta/pesquisa": "ff7d295",
     "copilot/engenharia": "9d39694",
-    "claude/practical-wozniak-oq2emd": "139bb1b"
+    "claude/practical-wozniak-oq2emd": "9011fc2"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -183,7 +183,7 @@
     "T025": {
       "commit": "c71d98d",
       "rodadas": 3,
-      "situacao": "corrigida na V1.50, não instalada; última conferência do Codex e do Copilot"
+      "situacao": "encerrada; saldo igual virou a T029"
     },
     "T026": {
       "commit": "bfe7ee4",
@@ -191,9 +191,9 @@
       "situacao": "encerrada com acordo"
     },
     "T027": {
-      "commit": "752404c",
+      "commit": "f5d4f10",
       "rodadas": 3,
-      "situacao": "3ª redação, sem medição; congela se o Codex não tiver objeção alta"
+      "situacao": "medida; inconclusiva e negativa, nao vai para uso"
     },
     "M006": {
       "commit": "4091431",
@@ -209,6 +209,16 @@
       "commit": "ff7d295",
       "rodadas": 3,
       "situacao": "encerrada; pontos passaram para a T027"
+    },
+    "T028": {
+      "commit": "f5d4f10",
+      "rodadas": 1,
+      "situacao": "medida; 0 de 24, familia reprovada; aguarda Codex e Meta"
+    },
+    "T029": {
+      "commit": "9011fc2",
+      "rodadas": 1,
+      "situacao": "V1.51; aguarda Codex e Copilot"
     }
   },
   "versao_atual": {

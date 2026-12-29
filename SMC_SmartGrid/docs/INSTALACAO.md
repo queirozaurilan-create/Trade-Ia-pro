@@ -1,5 +1,7 @@
 # Instalação, teste em demo e VPS
 
+> **V1.51, foco em day trade:** siga o `LEIA-ME.txt` do pacote. Os presets de H1 e H4 citados abaixo ficam arquivados na pasta `Arquivo_H1_H4`.
+
 ## 1. Instalar (Windows)
 1. No MetaTrader 5: **Arquivo → Abrir Pasta de Dados**.
 2. Copie a pasta `MQL5` deste projeto por cima da `MQL5` que aparece. Os arquivos vão para `Experts/SMC_SmartGrid`, `Include/SMC_SmartGrid` e `Scripts/SMC_SmartGrid`.

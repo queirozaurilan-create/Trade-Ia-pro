@@ -1,0 +1,3 @@
+K=960: negativo -0.0054R (-0.0166 a +0.0058) passa | positivo menos negativo +0.0992R (+0.0883 a +0.1101) passa
+K=1920: negativo -0.0007R (-0.0129 a +0.0114) passa | positivo menos negativo +0.0951R (+0.0831 a +0.1071) passa
+REGUA PASSOU

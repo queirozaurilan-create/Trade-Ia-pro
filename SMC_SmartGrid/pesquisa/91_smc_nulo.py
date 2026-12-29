@@ -6,7 +6,7 @@ def um(a):
     d[:, 1] = np.exp(O); d[:, 4] = np.exp(C); d[:, 2] = np.maximum(np.exp(O + up), np.maximum(d[:, 1], d[:, 4])); d[:, 3] = np.minimum(np.exp(O - dn), np.minimum(d[:, 1], d[:, 4])); out = {}
     for T in M.MAPA:
         for z in range(3):
-            for al in range(2): x, _ = M.sinais(d, T, z, al, M.TICK[at]); R = M.roda(d, x, T, M.TICK[at], custo=False); f = M.fila(d, x, R); q = R[f]; q = q[q[:, 0] >= 0, 2]; out[T, z, al] = (len(q), q.sum(), (q * q).sum())
+            for al in range(2): x, _ = M.sinais(d, T, z, al, M.TICK[at]); x = x[np.abs(x[:, 2] - x[:, 3]) > M.TICK[at] / 2]; R = M.roda(d, x, T, M.TICK[at], custo=False); f = M.fila(d, x, R); q = R[f]; q = q[q[:, 0] >= 0, 2]; out[T, z, al] = (len(q), q.sum(), (q * q).sum())
     return out
 if __name__ == '__main__':
     with Pool(4) as p: L = p.map(um, [(a, q, s) for s in range(1, int(sys.argv[1]) + 1) for a in M.TICK for q in 'vm'], chunksize=1)
