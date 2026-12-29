@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.20 — 29/12/2026
+Sistema de pontuação do indicador Pine v6 ([docs/PONTUACAO_RESULTADO.md](docs/PONTUACAO_RESULTADO.md)).
+
+- **Nova estratégia G, Pontuação (H4)**, desligada por padrão e experimental: use somente em demo.
+- ETHUSD aceito como ativo, com as regras de mercado 24 horas do BTC.
+- Presets `BTC`, `ETH` e `XAU_Pontuacao_H4`, e a versão original em `Presets/Estudo`.
+- O Impulso e os valores padrão não mudaram. Os presets da V1.10 continuam funcionando.
+
 ## 1.10 — 28/12/2026
 Resposta ao parecer técnico ([docs/PARECER_RESPOSTA.md](docs/PARECER_RESPOSTA.md)).
 

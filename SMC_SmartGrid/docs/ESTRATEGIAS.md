@@ -33,6 +33,8 @@ A mudança de regime precisa de 2 candles, exceto alta volatilidade, que vale na
 ## As seis estratégias
 **F. Impulso (padrão, BTC em H4)** — candle fechado com corpo acima de 1,2 ATR; entra na direção dele. Stop de 2 ATR e trailing de 3 ATR a partir do pico, sem alvo, parcial ou break-even. Não usa score, zonas nem regime; as travas de risco, o filtro de notícias e o de spread continuam valendo. É a única com vantagem em dados intocados.
 
+**G. Pontuação técnica (experimental, H4, desligada)** — nota de −12 a +12 por médias, Bollinger, RSI, VWAP e volume, no candle fechado. Entra com força mínima 12. Stop de 0,5 a 1 ATR e alvo fixos, sem parcial, break-even ou trailing. Resultados em [PONTUACAO_RESULTADO.md](PONTUACAO_RESULTADO.md).
+
 As cinco abaixo vêm **desligadas**, por não terem mostrado vantagem ([PARECER_RESPOSTA.md](PARECER_RESPOSTA.md)).
 
 **A. SMC Scalping** — retorno a FVG ou Order Block com estrutura a favor e candle de confirmação. Stop além da zona.

@@ -1,8 +1,10 @@
-# SMC Smart Grid Sniper EA — V1.10
+# SMC Smart Grid Sniper EA — V1.20
 
-Robô para MetaTrader 5 (MQL5) que opera **BTCUSD** e **XAUUSD** com leitura SMC, seis estratégias e um Smart Grid de risco fechado. Só a estratégia **Impulso** (Bitcoin, H4) vem ligada.
+Robô para MetaTrader 5 (MQL5) que opera **BTCUSD**, **ETHUSD** e **XAUUSD** com leitura SMC, sete estratégias e um Smart Grid de risco fechado. Só a estratégia **Impulso** (Bitcoin, H4) vem ligada.
 
-> **Situação da V1.10:** uma regra, o Impulso em BTC H4, foi positiva em dados que nunca tinham sido usados. A vantagem é **pequena e irregular**, e ficou perto de zero nos últimos 17 meses. As outras estratégias não mostraram vantagem e vêm desligadas. **Use somente em demo.** Números em [docs/TESTES.md](docs/TESTES.md). Compilado no MetaEditor com 0 erros e 0 avisos. Falta o Strategy Tester com ticks da corretora.
+> **Novo na V1.20:** estratégia G (Pontuação técnica, do indicador Pine), desligada por padrão. Positiva em H4 com nota máxima em BTC, ETH e ouro; negativa de M1 a H1 e em 5 outros ativos. Ver [docs/PONTUACAO_RESULTADO.md](docs/PONTUACAO_RESULTADO.md).
+>
+> **Estratégia Impulso:** uma regra, o Impulso em BTC H4, foi positiva em dados que nunca tinham sido usados. A vantagem é **pequena e irregular**, e ficou perto de zero nos últimos 17 meses. As outras estratégias não mostraram vantagem e vêm desligadas. **Use somente em demo.** Números em [docs/TESTES.md](docs/TESTES.md). Compilado no MetaEditor com 0 erros e 0 avisos. Falta o Strategy Tester com ticks da corretora.
 
 ![Painel](docs/img/painel_btc.png)
 
@@ -12,8 +14,8 @@ Robô para MetaTrader 5 (MQL5) que opera **BTCUSD** e **XAUUSD** com leitura SMC
 
 | Pasta | Conteúdo |
 |---|---|
-| `MQL5/` | Código-fonte completo: 1 `.mq5` do robô, 17 `.mqh` e o script que exporta notícias |
-| `Presets/` | `BTC_Impulso_H4.set` (comece por ele) e `Estudo/`, com 14 presets sem vantagem comprovada |
+| `MQL5/` | Código-fonte completo: 1 `.mq5` do robô, 18 `.mqh` e o script que exporta notícias |
+| `Presets/` | `BTC_Impulso_H4.set` (comece por ele), `*_Pontuacao_H4.set` (experimentais) e `Estudo/`, com 17 presets sem vantagem comprovada |
 | `Noticias/` | Modelo do CSV de notícias |
 | `docs/` | Manuais (lista abaixo) |
 | `tools/` | `analisar.py` (robustez) e `gerar_presets.py` |
@@ -33,7 +35,8 @@ O `.ex5` é gerado pelo MetaEditor (abra o `.mq5` e aperte **F7**) ou baixado pr
 7. [Resultados dos testes técnicos](docs/TESTES.md)
 8. [Respostas técnicas e decisões de projeto](docs/RESPOSTAS.md)
 9. [Resposta ao parecer do analista](docs/PARECER_RESPOSTA.md)
-10. [Histórico de versões](CHANGELOG.md)
+10. [Sistema de pontuação: resultado](docs/PONTUACAO_RESULTADO.md)
+11. [Histórico de versões](CHANGELOG.md)
 
 ## Garantias verificadas no código
 
