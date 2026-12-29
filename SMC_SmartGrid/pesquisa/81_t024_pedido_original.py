@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """T024 parte 3: o pedido original (SMC A, B, D, E em M5/M1/M15/H1) no proprio EA, com precos e custos da Exness.
 Registro: colaboracao/tarefas/T024_auditoria_interpretacao_e_implementacao.md. Diagnostico; nao muda preset nem robo.
-Uso, em SMC_SmartGrid: B=<pasta com exr/> SIM=<pasta com sim e ea.so> python pesquisa/81_t024_pedido_original.py [lista | roda ATIVO PERIODO VARIANTE | resultado]"""
+Uso, em SMC_SmartGrid: B=<pasta com exr/> SIM=<pasta com sim e ea.so> python pesquisa/81_t024_pedido_original.py [lista | roda ATIVO PERIODO VARIANTE | resultado]
+DENS=5 repete com 16 precos por minuto (regua corrigida); sem DENS, como publicado na T024."""
 import sys, os, glob, subprocess, numpy as np, pandas as pd
-B = os.environ['B']; P = B + '/t24'; os.makedirs(P, exist_ok=True); a = sys.argv[1:]
+B = os.environ['B']; DN = os.environ.get('DENS', '1'); P = B + '/t24' + ('' if DN == '1' else 'd' + DN); os.makedirs(P, exist_ok=True); a = sys.argv[1:]
 SD = {'BTC': '0.012', 'ETH': '0.045', 'XAU': '0.007'}; PER = {'m': ('2023.03.10', '2026.12.01'), 'v': ('2018.03.10', '2023.01.01')}
 BASE = ['InpEnableTrendFollowing=true', 'InpEnableBreakout=true', 'InpEnableNewsFilter=false', 'InpMaximumLot=100000', 'InpMaxTotalLots=100000', 'InpMaxDrawdownPercent=90', 'InpMaxDailyLossPercent=90', 'InpMaxWeeklyLossPercent=90', 'InpMaxConsecutiveLosses=0']
 V = {'base': [], 'sem_sessao': ['InpEnableSessionFilter=false'], 'sem_spread': ['InpMaxSpreadATR=0', 'InpMaxSpreadStop=0', 'InpMaxCostPercent=1000'], 'sem_refino': ['InpUseRefinement=false'], 'nota_0': ['InpMinimumEntryScore=0'],
@@ -14,7 +15,7 @@ elif a[0] == 'roda':
     x, p, v = a[1:]; n = f'{P}/{x}_{p}_{v}'; z = v == 'custo_zero'
     if not os.path.exists(n + '.ok'):
         pr = f"Presets/Estudo/{'XAU' if x == 'XAU' else 'BTC'}_Scalping_{'M1' if v == 'M1' else 'M5'}.set"
-        r = subprocess.run([os.environ['SIM'] + '/sim', os.environ['SIM'] + '/ea.so', 'conta', n + '_d', '100000', 'from=' + PER[p][0], 'to=' + PER[p][1], 'swap=' + ('0' if z else '0.02'), 'slip=' + ('0' if z else '0.0001'), 'real=' + ('0' if z else '1'),
+        r = subprocess.run([os.environ['SIM'] + '/sim', os.environ['SIM'] + '/ea.so', 'conta', n + '_d', '100000', 'dens=' + DN, 'from=' + PER[p][0], 'to=' + PER[p][1], 'swap=' + ('0' if z else '0.02'), 'slip=' + ('0' if z else '0.0001'), 'real=' + ('0' if z else '1'),
                             f'extrato={n}.csv', f'InpPresetId={x}_TESTE'] + BASE + V[v] + [f'{x}USDm:{B}/exr/{x}USDm_{p}.csv:{pr}:' + ('0.0000001' if z else SD[x])], stdout=open(n + '.txt', 'w'), stderr=subprocess.STDOUT)
         t = open(n + '.txt').read()
         if r.returncode == 0 and 'RESULT' in t: open(n + '.ok', 'w').close()
