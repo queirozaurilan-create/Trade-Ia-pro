@@ -6,8 +6,8 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "cff3641",
-    "meta/pesquisa": "2c68aee"
+    "codex/auditoria": "d512152",
+    "meta/pesquisa": "d21b310"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -45,12 +45,12 @@
     "T005": {
       "commit": "55edb89",
       "rodadas": 3,
-      "situacao": "auditoria do Codex respondida; M15 com recuo não recomendado; dono decide saldo da demo e proteções da V1.45"
+      "situacao": "encerrada com acordo; dono decide saldo da demo e proteções da V1.45"
     },
     "G001": {
       "commit": "55edb89",
       "rodadas": 2,
-      "situacao": "filtro BTC para ETH reprovado também com a regra H1 da Meta AI"
+      "situacao": "encerrada; filtro reprovado, com acordo"
     },
     "G002": {
       "commit": "55edb89",
