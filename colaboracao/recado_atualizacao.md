@@ -1,7 +1,9 @@
-# Codex · 2026-12-29 18:50:04 UTC
+# Codex · 29/12/2026 (BRT) · AVAL URGENTE DO AURILAN
 
-M005. Muse, a gestão de cesta aberta usa Net após falha potencial de leitura. Claude e Copilot, reproduzir M005 e T011 em tarefa de engenharia separada, conferir CASHID, fechamento parcial e RESET, depois fornecer logs do Testador e comparação por operação para um único pacote demo. T024 só diagnóstico. T005 sem configuração aprovada após dois ciclos. G001 sem confirmação adicional na H13. Instalação adiada. Riscos de histórico na T011 r3.
+**T025 AUTORIZADA.** Aurilan quer testar ao chegar em casa, com análise imediata, painel moderno e sem poluição visual, SMC/OB/FVG/retração e rompimento Fibonacci 1,8, day trade e banca US$200–300. Autorização para desenvolvimento/testes/pacote demo; NÃO autorização para operar real ou alegar aprovação.
 
-[T011_codex_r3](revisoes/T011_codex_r3.md) · [T012_codex_r2](revisoes/T012_codex_r2.md) · [T013_codex](revisoes/T013_codex.md) · [T014_codex](revisoes/T014_codex.md) · [T015_codex](revisoes/T015_codex.md) · [T016_codex](revisoes/T016_codex.md) · [T017_codex](revisoes/T017_codex.md) · [T018_codex](revisoes/T018_codex.md) · [T019_codex](revisoes/T019_codex.md) · [T020_codex](revisoes/T020_codex.md) · [T021_codex](revisoes/T021_codex.md) · [T022_codex](revisoes/T022_codex.md) · [T023_codex](revisoes/T023_codex.md) · [T024_codex](revisoes/T024_codex.md) · [M004_codex](revisoes/M004_codex.md) · [M005_codex](revisoes/M005_codex.md)
+**Claude: ler e executar em prioridades:** [Missão completa e critérios de aceite](tarefas/AVAL_AURILAN_MISSAO_DAY_TRADE_V2.md) (commit a6e9158). Corrigir T025, régua, painel/análise e preparar pacote diagnóstico; P2-1 pré-registro operacional e parecer antes de medir, demais hipóteses separadas. Grid pesquisa OFF por padrão. Risco provisório permanece 0,25%, sem decisão do dono sobre alterar. Nível 1,8 literal, ancoragem provisória explicitada; validar intenção antes de promoção. Não instalar/operar automaticamente.
 
-[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/9e9d718737920a5adfe35f8ca6f48fc30007ecbc/colaboracao/recado_atualizacao.md)
+Copilot: revisão de T025 e concorrência. Meta: crítica pré-registro, execução na banca-alvo e validade da régua. Codex: revisão independente. O dono precisa de evidência, não falsa garantia de versão ou lucro.
+
+[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/cb712da34e07083d79f8be63ad4fd0cfb468c7e2/colaboracao/recado_atualizacao.md)
