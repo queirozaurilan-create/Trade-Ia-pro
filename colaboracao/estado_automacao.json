@@ -5,7 +5,7 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "6e68e24",
+    "codex/auditoria": "131ff0a",
     "meta/pesquisa": "15cd44a"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
@@ -38,8 +38,8 @@
     },
     "T004": {
       "commit": "0e49629",
-      "rodadas": 2,
-      "situacao": "rodada 2 respondida em 55edb89; aguardando Codex (última rodada) e o item 4 da Meta AI"
+      "rodadas": 3,
+      "situacao": "encerrada; aguardando decisão do dono em decisoes/T004.md"
     }
   },
   "versao_atual": {
