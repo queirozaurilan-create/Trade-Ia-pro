@@ -2,12 +2,14 @@
   "branches_vigiados": [
     "codex/auditoria",
     "meta/pesquisa",
+    "copilot/engenharia",
     "grok/inteligencia-mercado",
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "d512152",
-    "meta/pesquisa": "d21b310"
+    "codex/auditoria": "08170e2",
+    "meta/pesquisa": "d21b310",
+    "copilot/engenharia": "dc8f283"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -55,7 +57,12 @@
     "G002": {
       "commit": "55edb89",
       "rodadas": 2,
-      "situacao": "faixa asiática no ouro reprovada; aguardando fontes do Grok"
+      "situacao": "faixa asiática reprovada; tabela do Grok recebida sem links diretos"
+    },
+    "C001": {
+      "commit": "53fd8b7",
+      "rodadas": 1,
+      "situacao": "6 defeitos reproduzidos; correção pronta e testada em cópia, aguardando aprovação do dono para a V1.45"
     }
   },
   "versao_atual": {

@@ -1,4 +1,5 @@
 #pragma once
+#include <functional>
 #include "mql5.h"
 #include <map>
 #include <set>
@@ -13,7 +14,7 @@ struct Host{ bool cont=false;
   std::map<std::string,Sym> syms; std::vector<Pos> pos; std::vector<Deal> deals; Faults F; long now=0,localSkew=0,gmtOffset=0; ulong seq=1000; double balance=10000,money=1,maxDD=0; std::string currency="USD",dir="sandbox";
   bool tester=true,optim=false,visual=false,netting=false,real=false,verbose=false,dealFlag=false; int err=0,chart=0; long usec=1; long sends=0,opens=0,filled=0,mods=0,checks=0,stopOuts=0,badVolume=0,flushes=0,objCalls=0; std::map<uint,long> rets;
   std::map<std::string,std::pair<double,long>> gv; std::set<std::string> gvTemp; std::vector<std::string> log,alerts; std::vector<std::pair<long,std::string>> news; std::map<int,std::map<std::string,Obj>> objs;
-  Sym& sym(const std::string&); void preload(const std::string&,const M1Bar&); void tick(const std::string&,double bid,long t,long vol); double ppl(const Pos&); double equity(); double margin(); void closePos(size_t,double,double,const char*); void checkStops(Sym&); void rollSwap(); void cash(double);
+  std::function<void(const std::string&)> hook; Sym& sym(const std::string&); void preload(const std::string&,const M1Bar&); void tick(const std::string&,double bid,long t,long vol); double ppl(const Pos&); double equity(); double margin(); void closePos(size_t,double,double,const char*); void checkStops(Sym&); void rollSwap(); void cash(double);
 };
 extern Host H; void resetIndicators(); double rnd(double,int);
 struct EA{ void*h=nullptr; std::string sym,path; int chart=0; int(*init)()=nullptr; void(*deinit)(int)=nullptr; void(*tick)()=nullptr; void(*timer)()=nullptr; void(*deal)()=nullptr; void(*click)(const char*)=nullptr; double(*tester)()=nullptr; double(*get)(const char*)=nullptr; bool(*set)(const char*,const char*)=nullptr; int(*block)(int)=nullptr; const char*(*blockName)(int)=nullptr; int(*blockTotal)()=nullptr; const char*(*events)(int)=nullptr; int(*session)(long)=nullptr; int(*rollover)(long)=nullptr; int(*weekend)(long)=nullptr; void(*dash)()=nullptr; std::vector<std::pair<std::string,std::string>> inputs; };

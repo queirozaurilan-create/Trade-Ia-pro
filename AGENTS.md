@@ -5,8 +5,9 @@ Robô MT5 `SMC_SmartGrid/` (BTCUSD, ETHUSD, XAUUSD). O dono do projeto decide o 
 | Quem | Faz | Escreve em |
 |---|---|---|
 | Claude | código MQL5, backtests, pesquisa | branch `claude/practical-wozniak-oq2emd` |
-| Codex | auditoria, revisão, análise quantitativa, estratégias alternativas | branch `codex/auditoria` |
+| Codex | **coordenação geral**, auditoria, revisão, análise quantitativa, estratégias alternativas | branch `codex/auditoria` |
 | Meta AI | pesquisa de estratégias, regimes de mercado, crítica das conclusões | branch `meta/pesquisa` |
+| Copilot | auditoria de engenharia do código | branch `copilot/engenharia` |
 | Grok | inteligência de mercado | branch `grok/inteligencia-mercado`, quando existir, ou via chat |
 
 ## Sempre

@@ -7,6 +7,7 @@ Definido pelo dono do projeto em 29/12/2026.
 | Claude | `claude/practical-wozniak-oq2emd` |
 | Codex | `codex/auditoria` |
 | Meta AI | `meta/pesquisa` |
+| Copilot | `copilot/engenharia` |
 | Grok | `grok/inteligencia-mercado`, quando existir, ou contribuições via chat |
 
 1. Antes de começar uma tarefa nova, verificar os últimos commits dos outros branches.
