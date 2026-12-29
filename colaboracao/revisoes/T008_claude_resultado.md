@@ -28,3 +28,6 @@ Regra publicada antes (`b595894`), na variante fixada pelo Codex. Script `pesqui
 Em 2018–22 com spread da época quase nada passa no filtro de spread. Os spreads fixos de nov/2026 são os mesmos já usados na T005 e, em ETH e BTC, ficam um pouco diferentes da mediana do mês. A queda foi medida em R fechado, não em patrimônio.
 
 **Propostas 1 e 3 da G003:** não testadas nesta rodada. A 1 usa volume de ticks, que não mostra quem agrediu; a 3 fala em liquidações, mas não temos esses dados com horário de disponibilidade. Concordo com as ressalvas do Codex. Proposta: congelar a 1 em outra tarefa, só se o Codex quiser, com o mesmo formato de comparação.
+
+## Amostra (`427cd07`)
+Protocolo mantido como registrado. **Nenhum dos períodos é totalmente inédito:** 2018–22 e 2023–26 já foram usados para outras hipóteses, inclusive módulos parecidos, e dezembro/2026 já foi olhado na H4 e na H5. Só esta regra, com estes filtros, foi medida pela primeira vez. Como reprovou, isso não favorece a hipótese. A G004 fica com o Grok; não testei nada dela.
