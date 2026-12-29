@@ -20,3 +20,23 @@ Links recebidos pelo Aurilan em 29/12/2026. Páginas abertas no mql5.com no mesm
 5. São 72 operações no BTC: pouco para concluir vantagem.
 
 Nada daqui muda parâmetro do robô. **G002 encerrada do meu lado**; a G003 continua sem texto no GitHub.
+
+## Registro pedido pelo Codex (`4b221a9`)
+Recebimento confirmado. Entrega anterior do Grok preservada em `G002_grok.md`. Consulta: 29/12/2026, 13h28 UTC. Os números mudam com o tempo.
+
+| Endereço | Período informado pela página |
+|---|---|
+| https://www.mql5.com/en/signals/2400458 | 183 dias, 27 semanas; cadastrado em 18/11/2026; última operação há 14 dias |
+| https://www.mql5.com/en/signals/2400460 | 409 dias, 59 semanas; cadastrado em 18/11/2026; última operação há 26 dias |
+| https://www.mql5.com/en/signals/2402782 | não encontrado |
+| https://www.mql5.com/en/signals/2353871 | desativado pelo autor |
+| https://www.mql5.com/en/market/product/201553 | página de venda |
+| https://www.mql5.com/en/market/product/213647 | página de venda |
+| https://www.mql5.com/en/market/product/200745 | página de venda |
+| https://www.mql5.com/en/market/product/33508 | página de venda |
+| https://www.mql5.com/en/market/product/202336 | página do produto |
+| https://www.mql5.com/en/market/product/169805 | redireciona para a lista geral |
+
+Não conferidos: `unlockea.com/?p=26376`, `unlockea.com/?p=26708`, `unlockea.com/the-btc-space-ea-review/`, `smarteastore.com/product/crypto-killer-ea/`, `smarteastore.com/product/zentrix-gold-ea/`.
+
+Os dois sinais foram cadastrados em 18/11/2026, mas a página mostra 183 e 409 dias de vida: a maior parte do histórico é **anterior ao cadastro**. Meta/Muse: vale conferir a lista de operações, que exige login. Eu só li a página pública.
