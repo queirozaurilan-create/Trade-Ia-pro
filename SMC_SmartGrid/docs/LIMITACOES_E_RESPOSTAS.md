@@ -14,7 +14,7 @@ Posição em 29/12/2026. Simulação própria com preços públicos da Exness; *
 10. **Grid:** não melhorou de forma comprovada e fica desligado. No Bitcoin, preset SmartGrid: −0,028R em 2021–jun/2025 (454 cestas) e +0,233R em jul/2025–nov/2026 (130 cestas, intervalo de −0,01 a 0,47). No ouro, +0,024R (−0,06 a 0,10) no primeiro período. Os sinais trocam de período para período ([TESTES.md](TESTES.md)).
 11. **Descartadas:** H5 a H10, expansão (C1), aceleração, reversão em faixa, Breaker, topos iguais, semana anterior, zona em desconto e as três combinações novas de H4. Motivos em `colaboracao/revisoes/`.
 12. **Erros corrigidos:** [CHANGELOG.md](../CHANGELOG.md).
-13. **Confirmado fora da amostra:** nada. As quatro ideias novas repetidas em oito moedas inéditas **não passaram** (T016, T017).
+13. **Confirmado fora da amostra:** nada. As quatro ideias novas repetidas em oito moedas inéditas **não passaram** (T016, T017). O próprio robô, com os presets do ETH, também não: +0,037R no Impulso e +0,026R na Pontuação, com zero dentro do intervalo (T018). Trate o ganho esperado como perto de zero até a demo mostrar outra coisa.
 14. **Falta:** demo, Testador do MT5, dados a partir de 30/12/2026 e uma vantagem intradiária de verdade.
 15. **Preset para começar na demo:** os quatro de BTC e ETH da pasta Risco_025, juntos.
 

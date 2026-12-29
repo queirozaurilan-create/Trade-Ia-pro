@@ -97,7 +97,7 @@
     "T011": {
       "commit": "2de61ea",
       "rodadas": 2,
-      "situacao": "rodada 2 corrigida na V1.47 (b478e28); falta conferir faf62b3..b478e28 na rodada 3"
+      "situacao": "rodada 2 corrigida; falta conferir faf62b3..bfe7ee4 (V1.47 e V1.48) na rodada 3"
     },
     "T012": {
       "commit": "d666f5f",
@@ -111,12 +111,42 @@
     },
     "T013": {
       "commit": "b478e28",
-      "rodadas": 0,
-      "situacao": "H11 (G006) registrada antes dos retornos"
+      "rodadas": 1,
+      "situacao": "H11 reprovada"
+    },
+    "T014": {
+      "commit": "bfe7ee4",
+      "rodadas": 1,
+      "situacao": "3 de H4 passaram na triagem e caíram na T017"
+    },
+    "T015": {
+      "commit": "bfe7ee4",
+      "rodadas": 1,
+      "situacao": "recusas e banca mínima publicadas"
+    },
+    "T016": {
+      "commit": "bfe7ee4",
+      "rodadas": 1,
+      "situacao": "C1 reprovada em moedas inéditas"
+    },
+    "T017": {
+      "commit": "bfe7ee4",
+      "rodadas": 1,
+      "situacao": "três de H4 reprovadas em moedas inéditas"
+    },
+    "T018": {
+      "commit": "bfe7ee4",
+      "rodadas": 1,
+      "situacao": "EA atual em moedas inéditas: não passou"
     }
   },
   "versao_atual": {
     "versao": "1.44",
     "commit": "55edb89"
+  },
+  "candidata_demo": {
+    "versao": "1.48",
+    "commit": "bfe7ee4",
+    "situacao": "não instalada; aguarda conferência"
   }
 }

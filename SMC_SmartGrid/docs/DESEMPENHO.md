@@ -4,7 +4,7 @@ Carteira dos cinco presets `Risco_025`, saldo inicial de US$ 2.342. **Simulador 
 
 "Spread da época" usa o spread publicado em cada minuto. "Spread de hoje" aplica o atual ao passado: é o cenário otimista. Valores em dólar. O intervalo de 95% sorteia semanas inteiras. Estes dados já foram usados para escolher os presets, então **não** são confirmação fora da amostra.
 
-**Leitura curta:** com o spread da época, o intervalo da carteira inclui prejuízo nos dois períodos, e os 10 melhores negócios respondem por todo o lucro líquido.
+**Leitura curta:** com o spread da época, o intervalo da carteira inclui prejuízo nos dois períodos, e os 10 melhores negócios respondem por todo o lucro líquido. Em oito moedas nunca usadas na escolha, os presets do ETH ficaram em +0,037R e +0,026R, sem se distinguir de zero (`colaboracao/revisoes/T018_claude_resultado.md`).
 
 ## 2023–nov/26, spread da época
 

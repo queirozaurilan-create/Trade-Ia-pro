@@ -1,0 +1,24 @@
+
+ETH_Impulso_H1_R025
+  BNB   n  677  R +0.020  PF 1.04  | saldo=103004.92 ano=0.8% DDpatrimonio=7.7% | expR=0.019 678 BLOCK_HIGH_SPREAD 16
+  XRP   n  679  R +0.035  PF 1.07  | saldo=105732.24 ano=1.5% DDpatrimonio=7.4% | expR=0.043 679 BLOCK_HIGH_SPREAD 2
+  LTC   n  701  R -0.071  PF 0.86  | saldo=88020.61 ano=-3.4% DDpatrimonio=14.3% | expR=-0.071 701
+  ADA   n  677  R +0.028  PF 1.05  | saldo=104472.33 ano=1.2% DDpatrimonio=6.4% | expR=0.037 677 BLOCK_MAX_TRADES_SESSION 4
+  SOL   n  660  R +0.124  PF 1.25  | saldo=122172.85 ano=5.5% DDpatrimonio=5.6% | expR=0.121 660
+  DOGE  n  698  R +0.094  PF 1.19  | saldo=117159.65 ano=4.3% DDpatrimonio=6.0% | expR=0.092 699
+  LINK  n  651  R +0.066  PF 1.12  | saldo=110869.44 ano=2.8% DDpatrimonio=8.6% | expR=0.065 651
+  BCH   n  719  R +0.007  PF 1.01  | saldo=100831.82 ano=0.2% DDpatrimonio=8.8% | expR=0.005 719
+  JUNTAS n 5462  R +0.037  95% -0.028 a +0.107  moedas positivas 7/8  por ano {2023: 0.029, 2024: 0.004, 2025: 0.092, 2026: 0.023}  criterio [False, False, True] NAO PASSOU
+
+ETH_Pontuacao_H4_R025
+  BNB   n  332  R +0.022  PF 1.04  | saldo=101711.76 ano=0.5% DDpatrimonio=5.5% | expR=0.026 332 BLOCK_MAX_TRADES_SESSION 1
+  XRP   n  315  R +0.036  PF 1.07  | saldo=102736.14 ano=0.7% DDpatrimonio=4.1% | expR=0.034 315 BLOCK_MAX_TRADES_SESSION 4
+  LTC   n  284  R -0.124  PF 0.78  | saldo=91485.05 ano=-2.4% DDpatrimonio=10.9% | expR=-0.133 284 BLOCK_MAX_TRADES_SESSION 1
+  ADA   n  331  R +0.165  PF 1.36  | saldo=114484.60 ano=3.7% DDpatrimonio=3.1% | expR=0.180 331 BLOCK_MAX_TRADES_SESSION 5
+  SOL   n  396  R +0.078  PF 1.15  | saldo=107816.17 ano=2.0% DDpatrimonio=4.1% | expR=0.085 396 BLOCK_MAX_TRADES_SESSION 1
+  DOGE  n  347  R -0.023  PF 0.95  | saldo=97864.47 ano=-0.6% DDpatrimonio=6.8% | expR=-0.016 347 BLOCK_MAX_TRADES_SESSION 2
+  LINK  n  330  R +0.009  PF 1.01  | saldo=100569.47 ano=0.2% DDpatrimonio=4.4% | expR=0.006 330 BLOCK_MAX_TRADES_SESSION 2
+  BCH   n  273  R +0.012  PF 1.02  | saldo=100640.91 ano=0.2% DDpatrimonio=5.5% | expR=0.007 273 BLOCK_MAX_TRADES_SESSION 2
+  JUNTAS n 2608  R +0.026  95% -0.056 a +0.103  moedas positivas 6/8  por ano {2023: 0.04, 2024: -0.008, 2025: 0.051, 2026: 0.022}  criterio [False, False, True] NAO PASSOU
+
+[exited with code 0]

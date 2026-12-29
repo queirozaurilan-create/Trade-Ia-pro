@@ -5,6 +5,7 @@ Para retomar sem depender da conversa. Ordem do dono: missão V2.00 e a ordem de
 ## Concluído
 - **V1.48**, candidata única à demo: código `bfe7ee4`, pacote em `SMC_SmartGrid/pacotes/`, `docs/V148_RESULTADO.md`.
 - **Pesquisa de day trade:** T012 (H9, H10), T013 (H11, ticks), T014 (972 combinações), T016 e T017 (moedas inéditas). **Nada aprovado.**
+- **T018:** o próprio robô em oito moedas inéditas. Vantagem de +0,03R, não se distingue de zero.
 - **Recusas e banca mínima:** T015.
 - **Manual, segurança, desempenho, limitações e as 15 respostas:** `SMC_SmartGrid/docs/`.
 
@@ -26,8 +27,8 @@ Para retomar sem depender da conversa. Ordem do dono: missão V2.00 e a ordem de
 - **Conta cent:** não testada.
 
 ## Próxima pesquisa que faz sentido
-1. Custo e execução do Impulso e da Pontuação com ordem limitada, em vez de mais gatilhos em M1 e M5.
-2. Repetir o Impulso e a Pontuação do próprio robô nas oito moedas inéditas: mede se a base atual é geral ou sorte de BTC e ETH.
+1. Custo e execução do Impulso e da Pontuação com ordem limitada, em vez de mais gatilhos em M1 e M5. Registrar antes; as oito moedas já foram usadas e não servem mais como dado inédito.
+2. Demo: é o único dado novo que chega sozinho.
 
 ## Como retomar
 ```
