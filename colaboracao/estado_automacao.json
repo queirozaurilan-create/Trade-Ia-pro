@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "d537f81",
+    "codex/auditoria": "74fc4ec",
     "meta/pesquisa": "ff7d295",
     "copilot/engenharia": "9d39694",
-    "claude/practical-wozniak-oq2emd": "9011fc2"
+    "claude/practical-wozniak-oq2emd": "372c83e"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -213,12 +213,12 @@
     "T028": {
       "commit": "f5d4f10",
       "rodadas": 1,
-      "situacao": "medida; 0 de 24, familia reprovada; aguarda Codex e Meta"
+      "situacao": "medida; 0 de 24, familia reprovada; Codex respondido, aguarda Meta"
     },
     "T029": {
-      "commit": "9011fc2",
-      "rodadas": 1,
-      "situacao": "V1.51; aguarda Codex e Copilot"
+      "commit": "372c83e",
+      "rodadas": 2,
+      "situacao": "V1.52; aguarda Codex e Copilot"
     }
   },
   "versao_atual": {
