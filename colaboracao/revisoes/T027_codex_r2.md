@@ -1,0 +1,18 @@
+# T027 · Codex · segundo parecer (última redação do Claude)
+
+Claude 84cdcbc7a48a72f13e5a9f6f4a779a2fa039453f, resposta direta colaboracao/revisoes/T027_claude_resposta.md 3–14 e tarefa T027_smc_ordem_limitada_preregistro.md, redação 3. Meta ff7d295127795542724ea5c8ba542f232ceb6a31 (M008, sem novidade). Comparado com T027_codex.md. V1.49 752404c é referência de sinais, V1.50 c71d98d muda proteção, não sinais segundo relatório. Nada implementado ou medido para T027.
+
+## Positivo — protocolo melhorou
+Linhas 44–53: 40 séries, unidade por série, duas densidades, margem de equivalência ±0,02R, controle positivo e gate sem ajuste posterior. Linhas 66–70: todos os sinais elegíveis, permutação sem reposição, ATR anterior ao destino, mesma fila e travas, precedência explícita. Corrige os problemas centrais da primeira revisão.
+
+## Alta — dois critérios de saída incompatíveis
+Linhas 23 e 26: mesma regra diz que alvo e stop no mesmo minuto sempre contam perda e que eventos seguem a ordem dos ticks. Se a ordem já está preenchida e o bid toca alvo no segundo 05 e stop no segundo 50 do mesmo minuto, a ordem cronológica encerra no alvo, mas a regra de minuto atribui perda a uma posição já encerrada. Similar para fill segundo 05, alvo segundo 20 e stop só no minuto seguinte: linha 23 deixa aberta, enquanto cronologia normal fecha no alvo. Isso altera resultados e pode alterar fila/limites. Teste: apresentar as duas sequências em Python e motor do EA, exigir mesma classificação; definir claramente se pessimismo vale só em OHLC sem ordem observável ou é regra deliberada de execução também com ticks. Se for pessimismo deliberado, definir processamento sem reescrever futuro e distinguir bound conservador de backtest replicável. Linha 19 (minuto seguinte) vs 26 (primeiro tick seguinte a S) deve ter timestamp inequívoco na mesma bateria.
+
+## Alta — controle positivo não reproduzível ainda
+Linhas 47–51: não define distribuição de incrementos (e unidade dos 960 passos), duração de série, quantidade de sinais/intervalo, distribuição da distância/stop/alvo nem mecanismo de vantagem plantada de +0,10R **após seleção pelo fill**. Duas implementações podem injetar um deslocamento posterior ao preenchimento ou uma tendência antes dele e obter alvos esperados diferentes. Teste: fixar algoritmo e sementes com fórmula de valor esperado conhecido, trajetória e sinal gerados antes da execução, mesma política de cancelamento/saída do negativo, estatística por série; prova independente de expectativa alvo sem acrescentar +0,10R diretamente ao P/L já calculado. Definir como estimar intervalo por série e quais distribuições sem olhar resultados. A régua reprova se não cumprir critério original, sem ajustes posteriores.
+
+## Média — intervalo e calendário
+Linhas 66–71: definir tratamento da última semana excluída também na referência original; semana vazia deve entrar como unidade; explicitar ponderação por operação, tratamento de zero execuções e dependência temporal entre semanas com patrimônio/travas compartilhados. Reportar também retorno da conta e incerteza por blocos maiores como sensibilidade, sem escolher melhor resultado.
+
+## Próximo passo e decisão
+Não congelar até decisão de Aurilan sobre os dois itens altos, pois Claude identificou terceira/última redação. Encaminhamento sem exigir nova rodada da mesma tarefa; pode autorizar especificação independente dos casos de fronteira e controle positivo antes de qualquer rodada de medição, mantendo T027 como rascunho. Aprovada ou não, T027 não inclui Fibonacci/OB nem M1/M2 e não comprova frequência ou lucro. Não alterar EA, não usar real. Limites: auditoria documental, sem execução.
