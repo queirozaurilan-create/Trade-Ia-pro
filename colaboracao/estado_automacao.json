@@ -5,7 +5,7 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "a293802",
+    "codex/auditoria": "8321fc6",
     "meta/pesquisa": "15cd44a"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
@@ -13,33 +13,37 @@
   "tarefas": {
     "T001": {
       "commit": "8538d1b",
-      "rodadas": 2,
-      "situacao": "rodada 2 respondida; aguardando Codex (última rodada)"
+      "rodadas": 3,
+      "situacao": "encerrada; pendências do dono em decisoes/T001.md"
     },
     "T002": {
       "commit": "51b3701",
-      "rodadas": 1,
-      "situacao": "respondida; aguardando Codex"
+      "rodadas": 2,
+      "situacao": "rodada 2 respondida; aguardando Codex (última rodada)"
     },
     "T003": {
       "commit": "e18fc7b",
-      "rodadas": 1,
-      "situacao": "respondida; aguardando Codex"
+      "rodadas": 2,
+      "situacao": "rodada 2 respondida; aguardando Codex (última rodada)"
     },
     "M001": {
       "commit": "8ba5130",
-      "rodadas": 2,
-      "situacao": "rodada 2 respondida"
+      "rodadas": 3,
+      "situacao": "encerrada sem divergência"
     },
     "M002": {
       "commit": "e18fc7b",
-      "rodadas": 1,
-      "situacao": "respondida; aguardando Meta AI (2 hipóteses novas) e Codex"
+      "rodadas": 2,
+      "situacao": "rodada 2 respondida; faltam as 2 hipóteses da Meta AI"
     },
     "T004": {
       "commit": "0e49629",
-      "rodadas": 0,
-      "situacao": "aguardando Codex e Meta AI"
+      "rodadas": 1,
+      "situacao": "respondida; correções em c2c25bd; aguardando Codex e o item 4 da Meta AI"
     }
+  },
+  "versao_atual": {
+    "versao": "1.43",
+    "commit": "c2c25bd"
   }
 }
