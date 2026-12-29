@@ -21,9 +21,9 @@ O Codex revisou a V1.49 e apontou dois casos. Os dois foram reproduzidos, e apar
 ## Verificação
 - Simulador: **321 de 321**. Cinco testes antigos tiravam saldo sem registrar operação; agora a perda simulada tem registro, como na corretora.
 - Quatro backtests de 2023 a 2026 contra a V1.48: **5.307 operações idênticas**, arquivo inteiro comparado.
-- MetaEditor real, execução 52621410252, código `c71d98d`: **0 erros, 0 avisos**. EX5 SHA-256 ``.
+- MetaEditor real, execução 52621410252, código `c71d98d`: **0 erros, 0 avisos**.
 
 ## Falta
 Testador do MT5, conferência visual e nova revisão do Codex e do Copilot.
 
-Pacote `pacotes/SMC_SmartGrid_V1.50_DEMO.zip`, SHA-256 `292b58a46d4581d629ee9af6a02fa4920bade7a0bd94c56a85b4cf4cb3b88cb3`.
+**Pacote:** ainda não montado. A rede desta sessão não deixou baixar o EX5 da execução acima. Um pacote publicado no commit `4a8af00` levava por engano o EX5 da V1.49 e foi retirado: **não use**.
