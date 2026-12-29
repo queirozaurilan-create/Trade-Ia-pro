@@ -42,6 +42,6 @@ if __name__ == '__main__':
             for p, i0, i1 in (('v', '2018-01-01', '2023-01-01'), ('m', '2023-01-02', '2026-12-01')):
                 w = dict(hipotese=h, ativo=a, periodo='2018-22' if p == 'v' else '2023-26')
                 for c in ('zero', 'hoje', 'real'):
-                    g = [z for z in Z if z[0] == h and z[2] == p and z[3] == c and a in (z[1], 'conjunto')]; t, R = np.concatenate([z[4] for z in g]), np.concatenate([z[5] for z in g]); t0, t1 = (int(pd.Timestamp(x).timestamp()) for x in (i0, i1)); m = (t >= t0) & (t < t1); t, R = t[m], R[m]; s = np.bincount(((t - t0) // 604800).astype(int), R, (t1 - t0 - 1) // 604800 + 1); w.update({f'n_{c}': len(R), f'R_{c}': R.mean(), f't_{c}': s.mean() / s.std(ddof=1) * len(s) ** .5})
+                    g = [z for z in Z if z[0] == h and z[2] == p and z[3] == c and a in (z[1], 'conjunto')]; t, R = np.concatenate([z[4] for z in g]), np.concatenate([z[5] for z in g]); t0, t1 = (int(pd.Timestamp(x).timestamp()) for x in (i0, i1)); m = (t >= t0) & (t < t1); t, R = t[m], R[m]; s = np.bincount(((t - t0) // 604800).astype(int), R, (t1 - t0 - 1) // 604800 + 1); w.update({f'n_{c}': len(R), f'R_{c}': R.mean(), f't_{c}': s.mean() / s.std(ddof=1) * len(s) ** .5 if len(R) > 1 else np.nan})
                 L.append(w)
     L = pd.DataFrame(L).round(3); L.to_csv('../colaboracao/resultados/V144_hipoteses_meta.csv', index=False); print(L.to_string(index=False))
