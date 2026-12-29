@@ -1,10 +1,23 @@
 {
   "branch_vigiado": "codex/auditoria",
-  "codex_ultimo_commit": null,
+  "codex_ultimo_commit": "9d67144",
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
   "tarefas": {
-    "T001": {"commit": "8538d1b", "rodadas": 0, "situacao": "aguardando Codex"},
-    "T002": {"commit": "51b3701", "rodadas": 0, "situacao": "aguardando Codex"}
+    "T001": {
+      "commit": "8538d1b",
+      "rodadas": 1,
+      "situacao": "respondida pelo Claude; aguardando Codex conferir (rodada 2)"
+    },
+    "T002": {
+      "commit": "51b3701",
+      "rodadas": 0,
+      "situacao": "aguardando Codex"
+    },
+    "T003": {
+      "commit": "e18fc7b",
+      "rodadas": 0,
+      "situacao": "aguardando Codex"
+    }
   }
 }
