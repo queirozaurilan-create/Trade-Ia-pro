@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.48 — 29/12/2026
+Revisão de engenharia da missão. **Entradas, saídas e risco iguais aos da V1.44.** Detalhes: [docs/V148_RESULTADO.md](docs/V148_RESULTADO.md).
+
+- Saldo mudou e o histórico não pode ser lido: o robô suspende entradas até conferir. Antes, depois de 10 segundos, um saque podia virar perda falsa (e travar) e um depósito, lucro falso.
+- Registro ilegível no resultado da cesta e nas estatísticas: refaz a conta em vez de fechar incompleta.
+- Painel, aba CONTA: última entrada (estratégia, lado e hora).
+- Manual, relatório de segurança, relatório de desempenho e as 15 respostas.
+
 ## 1.47 — 29/12/2026
 Segunda rodada da auditoria T011 do Codex. **Entradas, saídas e risco iguais aos da V1.44.** Detalhes: [docs/V147_RESULTADO.md](docs/V147_RESULTADO.md).
 

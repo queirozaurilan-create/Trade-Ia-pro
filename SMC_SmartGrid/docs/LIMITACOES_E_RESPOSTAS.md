@@ -26,7 +26,7 @@ Mesma carteira, 0,25% por operação, spread da época, mar/2023 a nov/2026:
 | US$ 2.342 | 3,9% | 6,9% |
 | US$ 5.000 | 9,3% | 8,2% |
 | US$ 10.000 | 10,8% | 9,3% |
-| US$ 25.000 | @25 | @D25 |
+| US$ 25.000 | 12,4% | 10,2% |
 
 O motivo é o lote mínimo: com US$ 2.342 a maior parte dos sinais do BTC é recusada. **Ganho maior com banca maior é resultado de simulação no mesmo período, não promessa, e a perda em dólar cresce junto.**
 

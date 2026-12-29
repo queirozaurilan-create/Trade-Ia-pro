@@ -35,7 +35,7 @@ Fechar, EMERGENCY e RESET LOCK pedem segundo clique em 5 segundos. O robô só m
 | SEM PRESET | F7, Carregar, preset desta versão e deste ativo |
 | Lote mínimo passa do risco | Normal com banca pequena. Não aumente o risco |
 | Confirmando ordem enviada | Espere 2 a 3 minutos com internet. Veja a seção 4 |
-| Dados indisponíveis | Internet, histórico ou memória compartilhada fora do ar. Entradas suspensas até voltar |
+| Aguardando histórico de dados | Internet, histórico ou memória compartilhada fora do ar. Entradas suspensas até voltar |
 | Estado recuperado parcialmente | Há posição do robô sem registro. Ele mantém o stop e não abre outra até ela fechar |
 
 ## 4. Emergência
