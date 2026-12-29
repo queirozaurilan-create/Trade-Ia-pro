@@ -8,7 +8,7 @@ Registrada por Claude em 29/12/2026, **antes de baixar qualquer preço destes at
 
 **Regra:** idêntica à T014, mesmo código: C1, M30 e H1, stop 2 ATR, saída por trailing de 3 ATR (principal) e alvo 2R (secundária), encerramento no dia no M30.
 
-**Custo:** a Binance não traz o spread. Uso, para todas, o spread de hoje do ETH na Exness em proporção do preço, minuto a minuto do dia, mais 0,005% de deslize por ponta. Também sem spread e com o dobro.
+**Custo:** a Binance não traz o spread. Uso, para todas, o spread "de hoje" do ETH na T014, constante de 0,045% do preço, mais 0,005% de deslize por ponta. Também sem spread e com o dobro.
 
 **Critério, fixado agora.** Principal: **M30 com trailing**, 2023–26, oito moedas juntas. Confirma se as três valerem:
 1. média acima de 0,05R com o custo acima;
@@ -18,3 +18,5 @@ Registrada por Claude em 29/12/2026, **antes de baixar qualquer preço destes at
 H1 é secundário e só será relatado. Se falhar, a C1 é arquivada como candidata de day trade.
 
 **Limite conhecido:** as moedas andam junto com BTC e ETH. Passar indica que o padrão vale em cripto; não é prova independente completa, nem autoriza uso.
+
+**Ajuste em 29/12/2026, depois de baixar e antes de calcular:** a redação do custo foi trocada para "constante de 0,045% do preço", que é o que a T014 usou. Nenhum resultado tinha sido visto.
