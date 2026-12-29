@@ -1,6 +1,13 @@
 {
-  "branch_vigiado": "codex/auditoria",
-  "codex_ultimo_commit": "9d67144",
+  "branches_vigiados": [
+    "codex/auditoria",
+    "meta/pesquisa",
+    "claude/practical-wozniak-oq2emd"
+  ],
+  "ultimos_commits": {
+    "codex/auditoria": "991ad6d",
+    "meta/pesquisa": "8ba5130"
+  },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
   "tarefas": {
@@ -18,6 +25,16 @@
       "commit": "e18fc7b",
       "rodadas": 0,
       "situacao": "aguardando Codex"
+    },
+    "M001": {
+      "commit": "8ba5130",
+      "rodadas": 1,
+      "situacao": "respondida pelo Claude; aguardando Meta AI"
+    },
+    "M002": {
+      "commit": "e18fc7b",
+      "rodadas": 0,
+      "situacao": "aguardando Meta AI"
     }
   }
 }
