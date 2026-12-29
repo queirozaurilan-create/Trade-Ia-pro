@@ -59,7 +59,7 @@ Gravidade pelo efeito em dinheiro, em decisão ou em segurança.
 | C2 | **Alta potencial · P1** | A falha de leitura zera o lucro já realizado, e o stop financeiro usa esse valor no mesmo instante | `Basket.mqh`, `Realized`, `Net`, `ExitByTick` | **Procede**, para operações com saída parcial. Impulso e Pontuação não fazem parcial, então nos presets de uso o efeito é mínimo. O stop na corretora continua valendo |
 | C3 | Alta potencial · P1 | O histórico é lido duas vezes, e a segunda ignora falha | `Risk.mqh`, `SyncBalance` | **Procede** na leitura. Pode perder um depósito ou saque no ajuste |
 
-Nenhum dos três foi visto acontecendo. **Não corrigi:** a ordem é não mexer no robô nesta fase.
+**Atualização de 29/12, 19h40 UTC:** os três foram **reproduzidos** no simulador (`colaboracao/tarefas/T025_leitura_incompleta_do_historico.md`). No C3, um saque com uma única falha de leitura vira "perda" e aciona as travas. Nenhum foi visto no MT5. **Não corrigi:** a ordem é não mexer no robô nesta fase.
 
 ### Procurei e não achei problema
 

@@ -1,0 +1,12 @@
+== hist_c1
+PASSOU C1 duas saidas, a segunda legivel: uma perda no valor certo — certo -110.57; gravado -110.57, depois da volta -110.57; perdas seguidas 1 e 1
+FALHOU C1 duas saidas, a segunda ilegivel por 200 s: uma perda no valor certo — certo -110.57; gravado 73.71, depois da volta 73.71; perdas seguidas 0 e 0
+== hist_c2
+PASSOU C2 parcial perdida mais flutuante passam do limite, historico legivel: stop financeiro age — aberta durante 0; fechou em 1 s
+FALHOU C2 parcial perdida mais flutuante passam do limite, historico ilegivel por 60 s: stop financeiro age — aberta durante 1; fechou 1 s depois da volta
+== hist_c3
+PASSOU C3 deposito com leitura normal: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
+FALHOU C3 deposito com uma falha so na segunda leitura: nao vira lucro nem perda — falhas usadas 1, travas 0, dd 0.30->0.00, dia -0.30->33.19
+PASSOU C3 saque com leitura normal: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
+FALHOU C3 saque com uma falha so na segunda leitura: nao vira lucro nem perda — falhas usadas 1, travas 7, dd 0.30->40.31, dia -0.30->-67.54
+TOTAL: 4 passaram, 4 falharam

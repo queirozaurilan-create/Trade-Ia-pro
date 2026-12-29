@@ -9,7 +9,8 @@
   "ultimos_commits": {
     "codex/auditoria": "cb712da",
     "meta/pesquisa": "f579e98",
-    "copilot/engenharia": "9d39694"
+    "copilot/engenharia": "9d39694",
+    "claude/practical-wozniak-oq2emd": "c01a2f3"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -96,13 +97,13 @@
     },
     "T011": {
       "commit": "2de61ea",
-      "rodadas": 2,
-      "situacao": "rodada 2 corrigida; falta conferir faf62b3..bfe7ee4 (V1.47 e V1.48) na rodada 3"
+      "rodadas": 3,
+      "situacao": "encerrada; pendencias viraram a T025"
     },
     "T012": {
       "commit": "d666f5f",
-      "rodadas": 2,
-      "situacao": "H9 e H10 reprovadas; simulador da conta corrigido"
+      "rodadas": 3,
+      "situacao": "H9 e H10 reprovadas; simulador da conta corrigido; resposta ao Codex cb712da publicada"
     },
     "M003": {
       "commit": "150a0a2",
@@ -111,33 +112,33 @@
     },
     "T013": {
       "commit": "b478e28",
-      "rodadas": 1,
-      "situacao": "H11 reprovada"
+      "rodadas": 2,
+      "situacao": "H11 reprovada; resposta ao Codex cb712da publicada"
     },
     "T014": {
       "commit": "bfe7ee4",
-      "rodadas": 1,
-      "situacao": "3 de H4 passaram na triagem e caíram na T017"
+      "rodadas": 2,
+      "situacao": "3 de H4 passaram na triagem e caíram na T017; resposta ao Codex cb712da publicada"
     },
     "T015": {
       "commit": "bfe7ee4",
-      "rodadas": 1,
-      "situacao": "recusas e banca mínima publicadas"
+      "rodadas": 2,
+      "situacao": "recusas e banca mínima publicadas; resposta ao Codex cb712da publicada"
     },
     "T016": {
       "commit": "bfe7ee4",
-      "rodadas": 1,
-      "situacao": "C1 reprovada em moedas inéditas"
+      "rodadas": 2,
+      "situacao": "C1 reprovada em moedas inéditas; resposta ao Codex cb712da publicada"
     },
     "T017": {
       "commit": "bfe7ee4",
-      "rodadas": 1,
-      "situacao": "três de H4 reprovadas em moedas inéditas"
+      "rodadas": 2,
+      "situacao": "três de H4 reprovadas em moedas inéditas; resposta ao Codex cb712da publicada"
     },
     "T018": {
       "commit": "bfe7ee4",
-      "rodadas": 1,
-      "situacao": "EA atual em moedas inéditas: não passou"
+      "rodadas": 2,
+      "situacao": "EA atual em moedas inéditas: não passou; resposta ao Codex cb712da publicada"
     },
     "M004": {
       "commit": "8e31543",
@@ -146,28 +147,28 @@
     },
     "T019": {
       "commit": "27a735d",
-      "rodadas": 1,
-      "situacao": "custos medidos"
+      "rodadas": 2,
+      "situacao": "custos medidos; resposta ao Codex cb712da publicada"
     },
     "T020": {
       "commit": "27a735d",
-      "rodadas": 1,
-      "situacao": "ablação e pós-sinal publicados"
+      "rodadas": 2,
+      "situacao": "ablação e pós-sinal publicados; resposta ao Codex cb712da publicada"
     },
     "T021": {
       "commit": "27a735d",
-      "rodadas": 1,
-      "situacao": "ciclo 1: H12 a H14 reprovadas"
+      "rodadas": 2,
+      "situacao": "ciclo 1: H12 a H14 reprovadas; resposta ao Codex cb712da publicada"
     },
     "T022": {
       "commit": "8e31543",
-      "rodadas": 1,
-      "situacao": "ciclo 2: H15 a H17 reprovadas; parada científica atingida"
+      "rodadas": 2,
+      "situacao": "ciclo 2: H15 a H17 reprovadas; parada científica atingida; resposta ao Codex cb712da publicada"
     },
     "T023": {
       "commit": "4f29de3",
-      "rodadas": 1,
-      "situacao": "corpo 1,8 ATR não passou"
+      "rodadas": 2,
+      "situacao": "corpo 1,8 ATR não passou; resposta ao Codex cb712da publicada"
     },
     "M005": {
       "commit": "f579e98",
@@ -178,6 +179,11 @@
       "commit": "este",
       "rodadas": 1,
       "situacao": "auditoria entregue; espera conferencia do Codex e duas decisoes do dono (P0-1 e P0-2)"
+    },
+    "T025": {
+      "commit": "bfe7ee4",
+      "rodadas": 0,
+      "situacao": "3 defeitos de historico reproduzidos; correcao espera autorizacao do dono"
     }
   },
   "versao_atual": {

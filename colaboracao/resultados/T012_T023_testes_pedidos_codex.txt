@@ -1,0 +1,59 @@
+T015 extrato inteiro
+                 size   mean
+decisao                    
+entrou          2999 -0.452
+lote minimo     5958 -0.145
+posicao aberta   209 -0.436
+trava             35 -0.298 
+somente jan/2023 a nov/2026
+                 size   mean
+decisao                    
+entrou          2833 -0.468
+lote minimo     5918 -0.145
+posicao aberta   192 -0.540
+trava             28 -0.478
+
+T016 C1 M30: blocos de 1 semana(s) n 8914 R -0.003 95% -0.051 a +0.047
+T016 C1 M30: blocos de 4 semana(s) n 8914 R -0.003 95% -0.049 a +0.049
+
+T018 Impulso: blocos de 1 semana(s) n 5462 R +0.037 95% -0.027 a +0.106
+T018 Impulso: blocos de 4 semana(s) n 5462 R +0.037 95% -0.021 a +0.097
+T018 Pontuacao: blocos de 1 semana(s) n 2608 R +0.026 95% -0.056 a +0.103
+T018 Pontuacao: blocos de 4 semana(s) n 2608 R +0.026 95% -0.060 a +0.101
+T023 corpo 1,8: blocos de 1 semana(s) n 2222 R +0.079 95% -0.014 a +0.177
+T023 corpo 1,8: blocos de 4 semana(s) n 2222 R +0.079 95% -0.009 a +0.176
+
+T018 ADA: fator novo/antigo 1.122; operacoes 677 x 677, mesma entrada 677, |dif R| mediana 0.0045 maxima 0.213; R medio +0.028 x +0.028; so em um: []
+T018 BCH: fator novo/antigo 2.754; operacoes 719 x 718, mesma entrada 718, |dif R| mediana 0.0112 maxima 0.339; R medio +0.007 x +0.009; so em um: ['2025.08.24 18:00']
+T018 BNB: fator novo/antigo 2.015; operacoes 677 x 677, mesma entrada 677, |dif R| mediana 0.0052 maxima 0.228; R medio +0.020 x +0.019; so em um: []
+T018 DOGE: fator novo/antigo 1.231; operacoes 698 x 699, mesma entrada 698, |dif R| mediana 0.0051 maxima 0.625; R medio +0.094 x +0.091; so em um: ['2024.09.20 04:00']
+T018 LINK: fator novo/antigo 1.903; operacoes 651 x 651, mesma entrada 651, |dif R| mediana 0.0072 maxima 0.261; R medio +0.066 x +0.066; so em um: []
+T018 LTC: fator novo/antigo 0.910; operacoes 701 x 702, mesma entrada 701, |dif R| mediana 0.0033 maxima 0.321; R medio -0.071 x -0.071; so em um: ['2023.08.08 02:00']
+T018 SOL: fator novo/antigo 5.317; operacoes 660 x 659, mesma entrada 659, |dif R| mediana 0.0215 maxima 0.715; R medio +0.124 x +0.118; so em um: ['2025.01.19 05:00']
+T018 XRP: fator novo/antigo 2.677; operacoes 679 x 678, mesma entrada 677, |dif R| mediana 0.0087 maxima 0.664; R medio +0.035 x +0.037; so em um: ['2025.01.11 11:00', '2025.01.11 17:00', '2025.10.10 22:00']
+
+T019 custo em R (stop 2 ATR), jun-nov/2026: mediana, media, acerto de empate com alvo 2R
+BTCUSDm M1: 0.195 0.237 | 39.8% 41.2%
+BTCUSDm M5: 0.079 0.096 | 36.0% 36.5%
+BTCUSDm M15: 0.043 0.052 | 34.8% 35.1%
+BTCUSDm M60: 0.020 0.023 | 34.0% 34.1%
+ETHUSDm M1: 0.420 0.534 | 47.3% 51.1%
+ETHUSDm M5: 0.159 0.189 | 38.6% 39.6%
+ETHUSDm M15: 0.084 0.099 | 36.1% 36.6%
+ETHUSDm M60: 0.039 0.044 | 34.6% 34.8%
+XAUUSDm M1: 0.170 0.178 | 39.0% 39.3%
+XAUUSDm M5: 0.073 0.075 | 35.8% 35.8%
+XAUUSDm M15: 0.041 0.041 | 34.7% 34.7%
+XAUUSDm M60: 0.020 0.020 | 34.0% 34.0%
+
+poder: unilateral 5% e 80% = 2.49; bilateral 99% e 80% = 3.42; razao de n 1.89
+T021 H13 v: todas n 5323 R -0.728 | sem cotacao preenchida n 5323 R -0.728 | com preenchida n 0 R +nan
+T021 H13 m: todas n 3068 R -0.222 | sem cotacao preenchida n 3066 R -0.222 | com preenchida n 2 R -0.431
+
+T022 H15: operacoes que reabrem no mesmo minuto da saida
+BTCUSDm v: n 5726 R -0.075 | reabre mesmo lado 1390 R -0.100 | vira a mao 11 | sem as do mesmo lado R -0.067
+BTCUSDm m: n 4590 R -0.020 | reabre mesmo lado 1043 R -0.011 | vira a mao 11 | sem as do mesmo lado R -0.023
+ETHUSDm v: n 5610 R -0.159 | reabre mesmo lado 1376 R -0.167 | vira a mao 11 | sem as do mesmo lado R -0.156
+ETHUSDm m: n 4509 R -0.027 | reabre mesmo lado 1089 R -0.023 | vira a mao 12 | sem as do mesmo lado R -0.029
+XAUUSDm v: n 3984 R -0.044 | reabre mesmo lado 461 R -0.067 | vira a mao 16 | sem as do mesmo lado R -0.041
+XAUUSDm m: n 3042 R -0.007 | reabre mesmo lado 445 R -0.026 | vira a mao 15 | sem as do mesmo lado R -0.003

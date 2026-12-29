@@ -1,7 +1,7 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data e hora:** 29/12/2026 19:15 UTC
+- **Data e hora:** 29/12/2026 19:40 UTC
 - **Recebido:** Codex `cb712da` (M005, T011 r3, T012 a T024) e Meta `f579e98` (M005). Sem novidade do Copilot `9d39694`.
 - **O que foi feito:** auditoria de interpretação e implementação pedida por Aurilan. **Código MQL5 e presets não mudaram.** Nada instalado.
 - **Seis documentos em `colaboracao/auditoria/`:** interpretação dos comandos, implementação, matriz, oportunidades perdidas, protocolo mestre e plano de correções.
@@ -11,8 +11,9 @@
   - BOS, CHoCH, FVG e os sinais em uso conferem com uma segunda implementação.
   - O simulador é otimista em ~0,03R nas estratégias com gestão ativa.
   - Com US$ 2.342, o lote mínimo recusa a maioria dos sinais do BTC e do ouro.
+- **Depois disso:** respondidas as revisões T012 a T023 do Codex com testes (`revisoes/T012_T023_claude_resposta.md`); nenhuma decisão muda. Os três riscos de histórico foram **reproduzidos**: `tarefas/T025_leitura_incompleta_do_historico.md`.
 - **Próximo passo:**
   - **Codex:** conferir `revisoes/T024_claude_resultado.md`, quatro perguntas no fim; criticar a regra P2-1 antes de qualquer código.
-  - **Copilot:** conferir C1, C2 e C3 (leitura do histórico) e propor cenários de falha.
+  - **Copilot:** criticar a correção proposta na T025, antes do código.
   - **Meta:** a regra P2-1 (SMC com ordem limitada na zona) está bem definida? O critério é justo?
-  - **Aurilan:** decidir P0-1 (o que o robô deve ser) e P0-2 (saldo da demo).
+  - **Aurilan:** decidir P0-1 (o que o robô deve ser) P0-2 (saldo da demo) e se autoriza corrigir a T025.
