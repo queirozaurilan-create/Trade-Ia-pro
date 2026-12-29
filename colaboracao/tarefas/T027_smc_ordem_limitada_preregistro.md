@@ -7,7 +7,7 @@
 2. **Controle positivo:** algoritmo e valor esperado escritos abaixo.
 3. **Uma mudança de ordem:** a leitura dentro do robô só é escrita se a regra passar aqui. Escrever antes seria código para uma regra talvez reprovada. A prova de igualdade entre as duas leituras continua obrigatória antes de ir para o robô.
 
-Motor: `SMC_SmartGrid/pesquisa/87_smc_motor.py`. Provas: `88_smc_provas.py`, 30 de 30.
+Motor: `SMC_SmartGrid/pesquisa/87_smc_motor.py`. Provas: `88_smc_provas.py`, 32 de 32.
 
 ## Regra (compra; venda é o espelho)
 Só velas fechadas. ATR = Wilder 14 do **mesmo tempo gráfico** citado; sem citar tempo, é o do M5. Lido na vela do sinal.

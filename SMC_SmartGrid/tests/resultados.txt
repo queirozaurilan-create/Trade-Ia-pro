@@ -338,17 +338,17 @@ PASSOU C2 parcial perdida mais flutuante passam do limite, historico legivel: st
 PASSOU C2 parcial perdida mais flutuante passam do limite, historico ilegivel por 60 s: stop financeiro age — aberta durante 0; fechou 0 s depois da volta
 == hist_c3
 PASSOU C3 deposito com leitura normal: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
-PASSOU C3 deposito com uma falha so na segunda leitura: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
+PASSOU C3 deposito com uma falha so na segunda leitura: nao vira lucro nem perda — falhas usadas 1, travas 0, dd 0.30->0.31, dia -0.30->-0.31
 PASSOU C3 saque com leitura normal: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
-PASSOU C3 saque com uma falha so na segunda leitura: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
+PASSOU C3 saque com uma falha so na segunda leitura: nao vira lucro nem perda — falhas usadas 1, travas 0, dd 0.30->0.31, dia -0.30->-0.31
 == v149_fluxo
 PASSOU V1.49 deposito, uma falha: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 1, ajustes 1, dia -0.30->-0.31
 PASSOU V1.49 deposito, falha por 60 s: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 60, ajustes 1, dia -0.30->-0.31
-PASSOU V1.49 deposito, falha intermitente: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 2, ajustes 1, dia -0.30->-0.31
+PASSOU V1.49 deposito, falha intermitente: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 8, ajustes 1, dia -0.30->-0.31
 PASSOU V1.49 deposito, campo ilegivel por 60 s: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 60, ajustes 1, dia -0.30->-0.31
 PASSOU V1.49 saque, uma falha: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 1, ajustes 1, dia -0.30->-0.31
 PASSOU V1.49 saque, falha por 60 s: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 60, ajustes 1, dia -0.30->-0.31
-PASSOU V1.49 saque, falha intermitente: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 2, ajustes 1, dia -0.30->-0.31
+PASSOU V1.49 saque, falha intermitente: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 8, ajustes 1, dia -0.30->-0.31
 PASSOU V1.49 saque, campo ilegivel por 60 s: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 60, ajustes 1, dia -0.30->-0.31
 PASSOU V1.49 dois graficos, saque ilegivel por 30 s: um so ajusta e nenhum trava — ajustes 1, dia 0.00->0.00/0.00, segundo do dia 90
 == v149_pendente
@@ -382,6 +382,16 @@ PASSOU V1.50 saque com o robo desligado que falta no historico na volta: bloquei
 PASSOU V1.50 saque com o robo desligado e memoria compartilhada apagada: o arquivo de estado resolve — dd 0.30->0.30
 PASSOU V1.50 diferenca de saldo que o historico nunca explica: DESTRAVAR aceita como resultado
 PASSOU V1.50 queda do robo em cada gravacao do ajuste de saque, com outro grafico: ajusta uma unica vez — 44 casos, 42 cortes, errados 0
+== v151_compensa
+PASSOU V1.51 perda e deposito iguais, em momentos separados (referencia): o dia mostra o resultado e trava — dia -11.11, travas 7
+PASSOU V1.51 perda e deposito iguais, no mesmo instante: o dia mostra o resultado e trava — dia -11.11, travas 7
+PASSOU V1.51 perda e deposito iguais, no mesmo instante e sem aviso do MT5, em ate 70 s: o dia mostra o resultado e trava — dia -11.11, travas 7
+PASSOU V1.51 lucro e saque iguais, em momentos separados (referencia): o dia mostra o resultado — dia 9.09, travas 0
+PASSOU V1.51 lucro e saque iguais, no mesmo instante: o dia mostra o resultado — dia 9.09, travas 0
+PASSOU V1.51 lucro e saque iguais, no mesmo instante e sem aviso do MT5, em ate 70 s: o dia mostra o resultado — dia 9.09, travas 0
+PASSOU V1.51 saldo igual, mas falta a perda no historico: bloqueia, e trava pela perda quando aparece — dia -11.11, antes 0
+PASSOU V1.51 saldo igual, mas falta o deposito no historico: bloqueia, e trava pela perda quando aparece — dia -11.11, antes 0
+PASSOU V1.51 perda e deposito iguais, dois graficos, com queda em cada gravacao: os dois travam e mostram a mesma perda — 44 cortes, errados 0
 == c001_travas
 PASSOU travas: emergencia e depois perda diaria, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: emergencia e depois perda diaria, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
@@ -410,4 +420,4 @@ PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua —
 PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
 PASSOU leitura e existencia falham juntas depois de ja ter lido: a emergencia do outro grafico nao e trocada — gravada 8 e 8, depois 8/11, entradas em 12 dias 0
 PASSOU trava apagada a mao no MT5: para de entrar; reiniciar o robo volta ao normal — entradas antes de reiniciar 0, depois 10
-TOTAL: 321 passaram, 0 falharam
+TOTAL: 330 passaram, 0 falharam

@@ -1,0 +1,23 @@
+# V1.50 (antes da correção), mesmos casos
+PASSOU V1.51 perda e deposito iguais, em momentos separados (referencia): o dia mostra o resultado e trava — dia -11.11, travas 7
+FALHOU V1.51 perda e deposito iguais, no mesmo instante: o dia mostra o resultado e trava — dia 0.00, travas 0
+FALHOU V1.51 perda e deposito iguais, no mesmo instante e sem aviso do MT5, em ate 70 s: o dia mostra o resultado e trava — dia 0.00, travas 0
+PASSOU V1.51 lucro e saque iguais, em momentos separados (referencia): o dia mostra o resultado — dia 9.09, travas 0
+FALHOU V1.51 lucro e saque iguais, no mesmo instante: o dia mostra o resultado — dia 0.00, travas 0
+FALHOU V1.51 lucro e saque iguais, no mesmo instante e sem aviso do MT5, em ate 70 s: o dia mostra o resultado — dia 0.00, travas 0
+FALHOU V1.51 saldo igual, mas falta a perda no historico: bloqueia, e trava pela perda quando aparece — dia 0.00, antes 0
+FALHOU V1.51 saldo igual, mas falta o deposito no historico: bloqueia, e trava pela perda quando aparece — dia 0.00, antes 0
+FALHOU V1.51 perda e deposito iguais, dois graficos, com queda em cada gravacao: os dois travam e mostram a mesma perda — 0 cortes, errados 22 0(0.00/0.00) 1(0.00/0.00) 2(0.00/0.00) 3(0.00/0.00) 4(0.00/0.00) 5(0.00/0.00) 6(0.00/
+TOTAL: 2 passaram, 7 falharam
+
+# V1.51 (depois)
+PASSOU V1.51 perda e deposito iguais, em momentos separados (referencia): o dia mostra o resultado e trava — dia -11.11, travas 7
+PASSOU V1.51 perda e deposito iguais, no mesmo instante: o dia mostra o resultado e trava — dia -11.11, travas 7
+PASSOU V1.51 perda e deposito iguais, no mesmo instante e sem aviso do MT5, em ate 70 s: o dia mostra o resultado e trava — dia -11.11, travas 7
+PASSOU V1.51 lucro e saque iguais, em momentos separados (referencia): o dia mostra o resultado — dia 9.09, travas 0
+PASSOU V1.51 lucro e saque iguais, no mesmo instante: o dia mostra o resultado — dia 9.09, travas 0
+PASSOU V1.51 lucro e saque iguais, no mesmo instante e sem aviso do MT5, em ate 70 s: o dia mostra o resultado — dia 9.09, travas 0
+PASSOU V1.51 saldo igual, mas falta a perda no historico: bloqueia, e trava pela perda quando aparece — dia -11.11, antes 0
+PASSOU V1.51 saldo igual, mas falta o deposito no historico: bloqueia, e trava pela perda quando aparece — dia -11.11, antes 0
+PASSOU V1.51 perda e deposito iguais, dois graficos, com queda em cada gravacao: os dois travam e mostram a mesma perda — 44 cortes, errados 0
+TOTAL: 330 passaram, 0 falharam

@@ -128,6 +128,7 @@ def executa(t, o, h, l, c, sp, sg, S, lim, st, tp, valid, tick, slip, custo, fim
             if fim and t[j] >= dia:
                 if on: sai = o[j] + (e if g < 0 else 0.); R[k, 3] = 3
                 break
+            if not on and t[j] >= S[k] + valid: break      # minutos que faltam nos dados nao ressuscitam ordem vencida
             if g > 0: pior, mel, ab = l[j], h[j], o[j]; ent = l[j] + e <= lim[k] - max(.1 * e, tick)
             else: pior, mel, ab = h[j] + e, l[j] + e, o[j] + e; ent = h[j] >= lim[k] + max(.1 * e, tick)
             if not on:

@@ -25,6 +25,10 @@ r = caso([A, (103, 103, 99, 101), (101, 101, 98.5, 99)], g=-1, sp=[.1, .1, .6], 
 r = caso([A, F], sp=.5, custo=True); ok(r[3] == 4, 'custo acima de 20% do stop: recusa')
 r = caso([A, F, N], sp=.1, custo=True, S=72000, t0=72000); ok(r[3] == 5, 'sem ordem nova a partir das 20h UTC')
 r = caso([A, F, N, N, (101, 101, 101, 101)], S=75060, t0=75060, fim=False); k = M.executa(75060 + 60. * np.arange(5), *np.array([A, F, N, N, (101, 101, 101, 101)], float).T, np.zeros(5), np.array([1]), np.array([71940.]), np.array([100.]), np.array([98.]), np.array([106.]), 6000., .01, 0., False, True)[0]; ok(k[3] == 3 and k[1] == 4 and abs(k[2] - .5) < 1e-9, 'fecha as 20h55 UTC, no preco de abertura do minuto')
+for g, n in ((1, 'compra'), (-1, 'venda')):
+    v = np.array([A, F, N], float); L = np.array([100., 98., 106.])
+    if g < 0: v = np.c_[200 - v[:, 0], 200 - v[:, 2], 200 - v[:, 1], 200 - v[:, 3]]; L = 200 - L
+    k = M.executa(np.array([0., 7200, 7260]), *(np.ascontiguousarray(c) for c in v.T), np.zeros(3), np.array([g]), np.array([0.]), L[:1], L[1:2], L[2:], 3600., .01, 0., False, False)[0]; ok(k[0] < 0, f'{n}: falha nos dados maior que a validade nao preenche ordem vencida')
 rg = np.random.default_rng(3); n = 60 * 24 * 60; x = 20000 * np.exp(np.cumsum(rg.standard_t(4, (n, 8)) * 1.6e-4, 0)[:, 0] * 0 + np.cumsum(rg.standard_t(4, n) * 5e-4)); o = np.r_[20000, x[:-1]]; w = np.abs(rg.standard_normal((n, 2))) * 3e-4 * x[:, None]
 d = np.c_[1.6e9 // 86400 * 86400 + 60. * np.arange(n), o, np.maximum(o, x) + w[:, 0], np.minimum(o, x) - w[:, 1], x, np.ones(n), np.full(n, 2.)]; tot = 0
 e = d.copy(); C = 40000; e[:, 1] = C - d[:, 1]; e[:, 2] = C - d[:, 3]; e[:, 3] = C - d[:, 2]; e[:, 4] = C - d[:, 4]
