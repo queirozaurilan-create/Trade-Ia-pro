@@ -29,6 +29,27 @@ O +0,039R do H4 ainda pode ser acaso (t 0,9). Em 5 outros ativos (Nasdaq, Dow, S
 
 Testados como filtro, sozinhos e em pares: MACD, ADX/DMI, EMA, Fibonacci, OTE, BOS, CHoCH, varredura, FVG, Order Block, SMC, Premium/Discount, divergência de RSI, volume relativo, momentum, rompimento, pullback, tempo maior e fluxo de ordens. **Nenhum tornou M1 a M30 lucrativo de forma confiável.** O melhor em M15 foi volume relativo acima de 1,5 e ainda perdeu 0,018R. Trocar SMA por EMA quase não muda. Permitir reentrada não salva os tempos curtos.
 
+### Confirmação em M30, H1 e H4 ao mesmo tempo
+
+| Entrada (sinal original) | Sem filtro | Médias alinhadas nos três | Nota 6 ou mais nos três |
+|---|---|---|---|
+| M1 | −1,038R | −0,704R | −0,801R |
+| M5 | −0,409R | −0,176R | −0,296R |
+| M15 | −0,193R | +0,009R (1,4 por dia) | −0,139R |
+
+O filtro ajuda, mas corta quase todas as entradas. O melhor caso, M15 com médias alinhadas, fica no zero a zero (t 0,2): −0,055R até junho de 2025 e +0,106R depois.
+
+### Atualizar os alvos depois do TP1
+
+| | Alvo TP2 fixo | Alvos atualizados | Atualizados + stop na entrada |
+|---|---|---|---|
+| M15 original | −0,193R | −0,196R | −0,197R |
+| H1 original | −0,064R | −0,068R | −0,063R |
+| H4 original | +0,039R | +0,056R | +0,034R |
+| H4 força 12 com reentrada | +0,148R | +0,159R | +0,116R |
+
+Diferença pequena demais para justificar a troca. O robô ficou com alvo fixo, que é também a regra pedida.
+
 ## 3. O que ficou positivo: H4, força 12, com reentrada, alvo TP2
 
 | Período ou ativo | Resultado por operação |
