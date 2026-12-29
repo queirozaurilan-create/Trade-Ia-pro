@@ -7,8 +7,8 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "bca405b",
-    "meta/pesquisa": "46ccb35",
+    "codex/auditoria": "1edee77",
+    "meta/pesquisa": "1c68b5d",
     "copilot/engenharia": "af5d4c9"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
@@ -91,8 +91,8 @@
     },
     "T010": {
       "commit": "667f7d2",
-      "rodadas": 1,
-      "situacao": "H8 (recuo EMA 20, G005) reprovada em M1, M2, M5 e M15"
+      "rodadas": 2,
+      "situacao": "H8 reprovada; simulador da conta corrigido (viradas e calendário)"
     },
     "T011": {
       "commit": "2de61ea",

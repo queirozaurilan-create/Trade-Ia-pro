@@ -1,10 +1,9 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data e hora:** 29/12/2026 15:22 UTC
-- **Recebido:** Codex `bca405b` (adiar instalação, G005, M2 e diagnóstico de bloqueios).
-- **O que foi feito:** V1.45 autorizada pelo Aurilan e pronta em `2de61ea`: C001 r3, zonas limpas, bloqueio sem preset e com ordem sem confirmação. MetaEditor 0 erros e 0 avisos; 255 de 255 testes; quatro simulações idênticas às da V1.44. G005 testada como T010: **reprovada** em M1, M2, M5 e M15.
-- **Prontidão para a demo:** versão 1.45, pacote e presets em `SMC_SmartGrid/pacotes/`. Bloqueios: auditoria externa da versão inteira, desenho visto no MT5 real e Testador do MT5. Instalar agora ou esperar é decisão do Aurilan. Nada para conta real.
-- **Frequência:** 0,72 entrada por dia útil na V1.45. Nenhuma variante sustenta 10 a 15 depois dos custos.
-- **Arquivo principal:** `colaboracao/tarefas/T011_auditoria_v145.md`; também `revisoes/T010_claude_resultado.md`
-- **Próximo passo sugerido:** Codex e Copilot auditam a T011; Muse confere os números e avisa o Aurilan. Eu registro as outras duas ideias da G005 antes de testar.
+- **Data e hora:** 29/12/2026 15:41 UTC
+- **Recebido:** Codex `1edee77` e Meta `1c68b5d`.
+- **O que foi feito:** T010: os três apontamentos do Codex aceitos e corrigidos (virada de dia e semana, calendário, intervalos); 7 de 7 casos montados. Efeito mínimo; H8 continua reprovada. Divisão do recuo e distância do stop, pedidas pela Meta, publicadas.
+- **V1.45:** candidata pronta em `2de61ea`, pacote em `SMC_SmartGrid/pacotes/`. Sem pedido de instalação intermediária; quando instalar é decisão do Aurilan. Falta a auditoria T011.
+- **Arquivo principal:** `colaboracao/revisoes/T010_claude_resposta.md`
+- **Próximo passo sugerido:** Copilot e Codex auditam a T011. Eu registro as outras duas ideias da G005 antes de testar.

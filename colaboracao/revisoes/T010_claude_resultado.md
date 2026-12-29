@@ -7,9 +7,9 @@ Versão E completa, M5 (principal), 2023 a nov/2026, custos da época, R líquid
 
 | Ativo | Operações | Média | Intervalo de 95% | Fator de lucro |
 |---|---|---|---|---|
-| BTC | 1.940 | **−0,111R** | −0,175 a −0,042 | 0,85 |
-| ETH | 2.095 | **−0,195R** | −0,257 a −0,133 | 0,74 |
-| Ouro | 1.483 | **−0,039R** | −0,109 a +0,033 | 0,95 |
+| BTC | 1.940 | **−0,111R** | −0,175 a −0,041 | 0,85 |
+| ETH | 2.095 | **−0,195R** | −0,258 a −0,133 | 0,74 |
+| Ouro | 1.483 | **−0,039R** | −0,112 a +0,029 | 0,95 |
 
 Ouro: média negativa com mais de 200 operações, reprova pelo critério; o intervalo inclui zero. 2018–22 foi pior: −0,281, −0,380 e −0,157R.
 
@@ -21,9 +21,9 @@ Três ativos, dias úteis. "Conta" é a simulação conjunta com US$ 2.342, 0,25
 
 | Tempo | Brutas por dia | Mediana | Dias zerados | Dias 10+ | Dias 15+ | R médio | **Conta: por dia** | Conta: dias 10+ | Conta: saldo final |
 |---|---|---|---|---|---|---|---|---|---|
-| M1 | 17,3 | 17 | 4% | 76% | 59% | **−0,304** | **2,5** | 11% | US$ 82 |
+| M1 | 17,3 | 17 | 4% | 76% | 59% | **−0,304** | **2,49** | 11% | US$ 82 |
 | M2 | 9,5 | 9 | 5% | 48% | 20% | **−0,215** | **2,2** | 6% | US$ 185 |
-| **M5** | 4,5 | 4 | 8% | 6% | 0,1% | **−0,123** | **2,0** | 0,4% | US$ 797 |
+| **M5** | 4,5 | 4 | 8% | 6% | 0,1% | **−0,123** | **2,0** | 0,4% | US$ 798 |
 | M15 | 1,9 | 2 | 19% | 0% | 0% | **−0,031** | **1,0** | 0% | US$ 1.952 |
 | V1.45 (igual à V1.44), 10/03/2023 a 30/11/2026 | | 0 | 58% | 0% | 0% | | **0,72** | 0% | US$ 2.701 |
 
@@ -39,7 +39,7 @@ Três ativos, dias úteis. "Conta" é a simulação conjunta com US$ 2.342, 0,25
 | M5 | 21.315 | 12.992 | 2.796 | 5.518 | 4.405 |
 | M15 | 7.459 | 3.888 | 1.221 | 2.348 | 1.515 |
 
-O resto é stop inválido ou falta de cotação. Na conta conjunta do M5, o lote mínimo recusou 2.751 e as perdas diária e semanal, 15.
+O resto é stop inválido ou falta de cotação. Na conta conjunta do M5, o lote mínimo recusou 2.750 e as perdas diária e semanal, 16. (Números da simulação corrigida na rodada 2; ver `T010_claude_resposta.md`.)
 
 ## Conferência
 Programa refeito com laços simples, sem a biblioteca, em dez/2026: BTC 59 operações e ouro 21, com os mesmos horários e a mesma soma.

@@ -73,18 +73,18 @@ M15       2018-22 BTCUSDm   895 -0.233 -0.319 -0.146 0.690  26.034  222.018     
 M15       2018-22 ETHUSDm   871 -0.209 -0.300 -0.116 0.718  26.636  181.694     0.504 61.149   0.000   0.000      0.0     810  -0.238     0.469        0.000        0.000           0.0    13.892  2.150
 M15       2018-22 XAUUSDm   671 -0.053 -0.160  0.058 0.924  32.787   57.697     0.514 62.375   0.000   0.000      0.0     396  -0.168     0.303        0.000        0.000           0.0    25.931  3.117
 M15       2018-22   todos  2437 -0.175 -0.228 -0.119 0.762  28.108  442.639     1.552 25.824   0.000   0.000      1.0    1987  -0.226     1.234        0.000        0.000           1.0    16.660  2.500
-conta US$ 2.342, E, M5, 2018-22 {'ops': 2732.0, 'recusa_lote': 3323.0, 'recusa_trava': 18.0, 'por_dia_util': 1.67, 'dias10': 0.38, 'dias15': 0.0, 'saldo': 202.71, 'queda': 91.4}
-conta US$ 2.342, E, M1, 2018-22 {'ops': 3477.0, 'recusa_lote': 16328.0, 'recusa_trava': 1513.0, 'por_dia_util': 2.37, 'dias10': 9.2, 'dias15': 2.38, 'saldo': 45.82, 'queda': 98.06}
-conta US$ 2.342, E, M2, 2018-22 {'ops': 3250.0, 'recusa_lote': 8738.0, 'recusa_trava': 360.0, 'por_dia_util': 2.1, 'dias10': 4.53, 'dias15': 0.46, 'saldo': 62.1, 'queda': 97.37}
-conta US$ 2.342, E, M15, 2018-22 {'ops': 1467.0, 'recusa_lote': 970.0, 'recusa_trava': 0.0, 'por_dia_util': 0.89, 'dias10': 0.0, 'dias15': 0.0, 'saldo': 993.19, 'queda': 58.96}
-conta US$ 2.342, E, M5, 2023-nov/26 {'ops': 2752.0, 'recusa_lote': 2751.0, 'recusa_trava': 15.0, 'por_dia_util': 2.0, 'dias10': 0.39, 'dias15': 0.0, 'saldo': 797.27, 'queda': 66.46}
-conta US$ 2.342, E, M1, 2023-nov/26 {'ops': 3052.0, 'recusa_lote': 15668.0, 'recusa_trava': 2609.0, 'por_dia_util': 2.52, 'dias10': 11.07, 'dias15': 5.19, 'saldo': 82.41, 'queda': 96.51}
-conta US$ 2.342, E, M2, 2023-nov/26 {'ops': 2974.0, 'recusa_lote': 8255.0, 'recusa_trava': 511.0, 'por_dia_util': 2.2, 'dias10': 6.27, 'dias15': 1.18, 'saldo': 185.25, 'queda': 92.18}
-conta US$ 2.342, E, M15, 2023-nov/26 {'ops': 1317.0, 'recusa_lote': 1031.0, 'recusa_trava': 0.0, 'por_dia_util': 0.99, 'dias10': 0.0, 'dias15': 0.0, 'saldo': 1951.6, 'queda': 25.38}
-conta US$ 2.342, E, M5, dez/26 ate 28 {'ops': 99.0, 'recusa_lote': 29.0, 'recusa_trava': 0.0, 'por_dia_util': 3.65, 'dias10': 0.0, 'dias15': 0.0, 'saldo': 2238.96, 'queda': 6.33}
-conta US$ 2.342, E, M1, dez/26 ate 28 {'ops': 363.0, 'recusa_lote': 31.0, 'recusa_trava': 58.0, 'por_dia_util': 14.55, 'dias10': 70.0, 'dias15': 60.0, 'saldo': 2183.61, 'queda': 10.79}
-conta US$ 2.342, E, M2, dez/26 ate 28 {'ops': 215.0, 'recusa_lote': 31.0, 'recusa_trava': 11.0, 'por_dia_util': 8.1, 'dias10': 45.0, 'dias15': 10.0, 'saldo': 2145.77, 'queda': 11.07}
-conta US$ 2.342, E, M15, dez/26 ate 28 {'ops': 27.0, 'recusa_lote': 21.0, 'recusa_trava': 0.0, 'por_dia_util': 0.95, 'dias10': 0.0, 'dias15': 0.0, 'saldo': 2326.67, 'queda': 1.8}
+conta US$ 2.342, E, M5, 2018-22 {'ops': 2731.0, 'recusa_lote': 3323.0, 'recusa_trava': 19.0, 'por_dia_util': 1.67, 'mediana': 1.0, 'dias0': 47.28, 'dias10': 0.38, 'dias15': 0.0, 'saldo': 202.71, 'queda': 91.4}
+conta US$ 2.342, E, M1, 2018-22 {'ops': 3479.0, 'recusa_lote': 16329.0, 'recusa_trava': 1510.0, 'por_dia_util': 2.37, 'mediana': 0.0, 'dias0': 64.44, 'dias10': 9.27, 'dias15': 2.38, 'saldo': 45.85, 'queda': 98.06}
+conta US$ 2.342, E, M2, 2018-22 {'ops': 3251.0, 'recusa_lote': 8726.0, 'recusa_trava': 371.0, 'por_dia_util': 2.1, 'mediana': 0.0, 'dias0': 56.55, 'dias10': 4.44, 'dias15': 0.46, 'saldo': 62.14, 'queda': 97.37}
+conta US$ 2.342, E, M15, 2018-22 {'ops': 1467.0, 'recusa_lote': 970.0, 'recusa_trava': 0.0, 'por_dia_util': 0.89, 'mediana': 1.0, 'dias0': 48.81, 'dias10': 0.0, 'dias15': 0.0, 'saldo': 993.19, 'queda': 58.96}
+conta US$ 2.342, E, M5, 2023-nov/26 {'ops': 2752.0, 'recusa_lote': 2750.0, 'recusa_trava': 16.0, 'por_dia_util': 2.0, 'mediana': 2.0, 'dias0': 31.64, 'dias10': 0.39, 'dias15': 0.0, 'saldo': 797.62, 'queda': 66.44}
+conta US$ 2.342, E, M1, 2023-nov/26 {'ops': 3023.0, 'recusa_lote': 15718.0, 'recusa_trava': 2588.0, 'por_dia_util': 2.49, 'mediana': 0.0, 'dias0': 65.03, 'dias10': 11.07, 'dias15': 5.09, 'saldo': 82.29, 'queda': 96.51}
+conta US$ 2.342, E, M2, 2023-nov/26 {'ops': 2985.0, 'recusa_lote': 8247.0, 'recusa_trava': 508.0, 'por_dia_util': 2.2, 'mediana': 0.0, 'dias0': 52.6, 'dias10': 6.17, 'dias15': 1.18, 'saldo': 185.37, 'queda': 92.17}
+conta US$ 2.342, E, M15, 2023-nov/26 {'ops': 1317.0, 'recusa_lote': 1031.0, 'recusa_trava': 0.0, 'por_dia_util': 0.98, 'mediana': 1.0, 'dias0': 41.43, 'dias10': 0.0, 'dias15': 0.0, 'saldo': 1951.6, 'queda': 25.38}
+conta US$ 2.342, E, M5, dez/26 ate 28 {'ops': 99.0, 'recusa_lote': 29.0, 'recusa_trava': 0.0, 'por_dia_util': 3.65, 'mediana': 4.0, 'dias0': 10.0, 'dias10': 0.0, 'dias15': 0.0, 'saldo': 2238.96, 'queda': 6.33}
+conta US$ 2.342, E, M1, dez/26 ate 28 {'ops': 363.0, 'recusa_lote': 31.0, 'recusa_trava': 58.0, 'por_dia_util': 14.55, 'mediana': 16.5, 'dias0': 5.0, 'dias10': 70.0, 'dias15': 60.0, 'saldo': 2183.61, 'queda': 10.79}
+conta US$ 2.342, E, M2, dez/26 ate 28 {'ops': 215.0, 'recusa_lote': 31.0, 'recusa_trava': 11.0, 'por_dia_util': 8.1, 'mediana': 8.0, 'dias0': 10.0, 'dias10': 45.0, 'dias15': 10.0, 'saldo': 2145.77, 'queda': 11.07}
+conta US$ 2.342, E, M15, dez/26 ate 28 {'ops': 27.0, 'recusa_lote': 21.0, 'recusa_trava': 0.0, 'por_dia_util': 0.95, 'mediana': 1.0, 'dias0': 45.0, 'dias10': 0.0, 'dias15': 0.0, 'saldo': 2326.67, 'queda': 1.8}
 
 Por que os sinais de E nao viram entrada (2023-nov/26)
             sinais  posicao_aberta  spread  invalido  entradas  cabe
@@ -103,3 +103,23 @@ tf ativo
    XAUUSDm    2001            1287      60         0       654   170
 
 Entradas de E em 2023-nov/26, somando M1, M2, M5 e M15: 40935 ; distintas (um ativo, um bloco de 15 min): 29733
+
+Fundo do recuo nas cinco velas, E M5 2023-nov/26
+                                          n      R   pct
+ativo   furou                                           
+BTCUSDm furou ate 0,3 ATR               256 -0.175  13.2
+        nao tocou a EMA                 222 -0.007  11.4
+        passou de 0,3 ATR alem da EMA  1462 -0.115  75.4
+ETHUSDm furou ate 0,3 ATR               263 -0.248  12.6
+        nao tocou a EMA                 226 -0.077  10.8
+        passou de 0,3 ATR alem da EMA  1606 -0.202  76.7
+XAUUSDm furou ate 0,3 ATR               166 -0.093  11.2
+        nao tocou a EMA                 175 -0.056  11.8
+        passou de 0,3 ATR alem da EMA  1142 -0.028  77.0
+
+Distancia do stop em ATR, E M5 2023-nov/26
+          0.1   0.5   0.9
+ativo                    
+BTCUSDm  1.41  2.27  3.72
+ETHUSDm  1.39  2.32  3.82
+XAUUSDm  1.41  2.25  3.71
