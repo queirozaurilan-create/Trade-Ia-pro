@@ -1,0 +1,25 @@
+T024 parte 1: a regua (simulador). Custo zero; o certo e 0R. Erro padrao ao lado. Um cenario por linha.
+serie | estrategia | pontos por minuto | gestao | operacoes | R medio | erro
+BTC puro5 | A,B,D,E em M5 | 4 | semgestao | 9464 | +0.027 | 0.013
+BTC puro5 | A,B,D,E em M5 | 4 | semparcial | 11349 | +0.021 | 0.010
+BTC puro5 | A,B,D,E em M5 | 16 | normal | 10544 | +0.030 | 0.010
+BTC puro7 | A,B,D,E em M5 | 4 | semgestao | 9560 | +0.023 | 0.013
+BTC puro7 | A,B,D,E em M5 | 16 | normal | 10550 | +0.024 | 0.010
+ETH puro6 | A,B,D,E em M5 | 4 | semgestao | 9636 | -0.018 | 0.013
+ETH puro6 | A,B,D,E em M5 | 16 | normal | 10733 | -0.002 | 0.010
+BTC nul1 | Impulso H1 | 4 | normal | 678 | +0.001 | 0.053
+BTC nul1 | Pontuacao H4 | 4 | normal | 293 | +0.020 | 0.071
+BTC nul1 | A,B,D,E em M5 | 4 | normal | 10326 | +0.024 | 0.010
+BTC nul3 | Impulso H1 | 4 | normal | 693 | -0.033 | 0.051
+BTC puro5 | Impulso H1 | 4 | normal | 695 | +0.020 | 0.052
+BTC puro5 | A,B,D,E em M5 | 4 | normal | 10651 | +0.045 | 0.010
+BTC puro7 | Impulso H1 | 4 | normal | 715 | -0.011 | 0.053
+BTC puro7 | A,B,D,E em M5 | 4 | normal | 10678 | +0.036 | 0.010
+ETH nul2 | Impulso H1 | 4 | normal | 704 | +0.014 | 0.055
+ETH nul2 | Pontuacao H4 | 4 | normal | 307 | -0.089 | 0.066
+ETH nul2 | A,B,D,E em M5 | 4 | normal | 10801 | +0.039 | 0.010
+ETH pos4 | Impulso H1 | 4 | normal | 683 | +0.983 | 0.094
+ETH pos4 | A,B,D,E em M5 | 4 | normal | 11215 | +0.300 | 0.011
+ETH puro6 | Impulso H1 | 4 | normal | 744 | -0.113 | 0.046
+ETH puro6 | A,B,D,E em M5 | 4 | normal | 10802 | +0.014 | 0.010
+Ordem do minuto sorteada em 30% das velas (espelho 1 e 2): +0,021 e +0,037R, contra +0,024 e +0,039R. A ordem nao explica o vies.

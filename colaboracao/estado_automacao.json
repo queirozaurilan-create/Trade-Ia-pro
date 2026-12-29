@@ -7,8 +7,8 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "bd2feca",
-    "meta/pesquisa": "e22bb4f",
+    "codex/auditoria": "cb712da",
+    "meta/pesquisa": "f579e98",
     "copilot/engenharia": "9d39694"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
@@ -168,6 +168,16 @@
       "commit": "4f29de3",
       "rodadas": 1,
       "situacao": "corpo 1,8 ATR não passou"
+    },
+    "M005": {
+      "commit": "f579e98",
+      "rodadas": 1,
+      "situacao": "lida, com acordo; risco de historico confirmado pelo Codex e pelo Claude (C1 a C3)"
+    },
+    "T024": {
+      "commit": "este",
+      "rodadas": 1,
+      "situacao": "auditoria entregue; espera conferencia do Codex e duas decisoes do dono (P0-1 e P0-2)"
     }
   },
   "versao_atual": {
