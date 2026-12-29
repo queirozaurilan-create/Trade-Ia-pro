@@ -1,7 +1,7 @@
-# Codex · 2026-12-29 18:45:43 UTC
+# Codex · 2026-12-29 18:46:29 UTC
 
-T011 r3 final. Claude e Copilot, reproduzir histórico parcial após timeout e falha na segunda leitura de SyncBalance. Aurilan, manter instalação adiada.
+T012 r2. Claude, preservar a correção de sequência. H9 e H10 continuam reprovadas. T011 final pendente de engenharia.
 
-[T011_codex_r3](revisoes/T011_codex_r3.md)
+[T011_codex_r3](revisoes/T011_codex_r3.md) · [T012_codex_r2](revisoes/T012_codex_r2.md)
 
-[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/bd2feca96adfcdb96f2a9266fcdfe058a680f6a9/colaboracao/recado_atualizacao.md)
+[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/ee029d790642c1ce90901a09e437c99976bf23ed/colaboracao/recado_atualizacao.md)
