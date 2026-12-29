@@ -355,7 +355,6 @@ PASSOU V1.49 dois graficos, saque ilegivel por 30 s: um so ajusta e nenhum trava
 PASSOU V1.49 resultado ilegivel por 20 min, sem reinicio: fica pendente, nao abre nada e conta a perda uma vez — certo -110.57, durante 0.00, depois -110.57, cestas 1, novas 0
 PASSOU V1.49 resultado ilegivel por 20 min, com reinicio normal e queda no meio: fica pendente, nao abre nada e conta a perda uma vez — certo -110.57, durante 0.00, depois -110.57, cestas 1, novas 0
 PASSOU V1.49 resultado ilegivel por 20 min, campo ilegivel: fica pendente, nao abre nada e conta a perda uma vez — certo -110.57, durante 0.00, depois -110.57, cestas 1, novas 0
-PASSOU V1.49 saida que nunca aparece no historico legivel: libera depois de 10 min, com aviso e sem contar resultado — liquido 0.00, cestas 0
 == v149_cega
 PASSOU V1.49 parcial que falta em historico legivel: tratada como ilegivel, fecha o resto e conta uma vez — fechou em 16 s, cestas 1
 PASSOU V1.49 parcial ilegivel por 8 s: espera, posicao e stop mantidos — aberta 1, 8 s
@@ -370,6 +369,19 @@ PASSOU V1.49 SO ANALISE: para de abrir e continua assim depois de reiniciar — 
 PASSOU V1.49 trocou de preset: volta para so analise — 0
 PASSOU V1.49 SO ANALISE com posicao aberta: ela segue protegida ate fechar
 PASSOU V1.49 no testador opera sem clique — 43
+== v150_saida
+PASSOU V1.50 saida que chega depois de 35 min: espera, nao abre nada e conta a perda uma vez — certo -110.57, gravado -110.57, perdas 1, novas 0
+PASSOU V1.50 saida que chega depois de 35 min, com queda do robo no segundo 599: espera, nao abre nada e conta a perda uma vez — certo -110.57, gravado -110.57, perdas 1, novas 0
+PASSOU V1.50 saida que nunca aparece: so DESTRAVAR com dois cliques libera, sem contar resultado
+== v150_fluxo
+PASSOU V1.50 saque que falta no historico por 40 s: bloqueia entradas, nao trava, e acerta quando chega — travas 0, dd 0.30->0.30, dia -0.30->-0.30
+PASSOU V1.50 saque que falta no historico por 40 s, com outro lancamento mais novo visivel: bloqueia entradas, nao trava, e acerta quando chega — travas 0, dd 0.30->0.30, dia -0.30->-0.30
+PASSOU V1.50 deposito que falta no historico por 40 s: bloqueia entradas, nao trava, e acerta quando chega — travas 0, dd 0.30->0.30, dia -0.30->-0.30
+PASSOU V1.50 deposito que falta no historico por 40 s, com outro lancamento mais novo visivel: bloqueia entradas, nao trava, e acerta quando chega — travas 0, dd 0.30->0.30, dia -0.30->-0.30
+PASSOU V1.50 saque com o robo desligado que falta no historico na volta: bloqueia, nao trava, e acerta — travas 0, dd 0.30->0.30
+PASSOU V1.50 saque com o robo desligado e memoria compartilhada apagada: o arquivo de estado resolve — dd 0.30->0.30
+PASSOU V1.50 diferenca de saldo que o historico nunca explica: DESTRAVAR aceita como resultado
+PASSOU V1.50 queda do robo em cada gravacao do ajuste de saque, com outro grafico: ajusta uma unica vez — 44 casos, 42 cortes, errados 0
 == c001_travas
 PASSOU travas: emergencia e depois perda diaria, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: emergencia e depois perda diaria, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
@@ -398,4 +410,4 @@ PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua —
 PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
 PASSOU leitura e existencia falham juntas depois de ja ter lido: a emergencia do outro grafico nao e trocada — gravada 8 e 8, depois 8/11, entradas em 12 dias 0
 PASSOU trava apagada a mao no MT5: para de entrar; reiniciar o robo volta ao normal — entradas antes de reiniciar 0, depois 10
-TOTAL: 311 passaram, 0 falharam
+TOTAL: 321 passaram, 0 falharam

@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.50 — 29/12/2026
+Segunda revisão da T025 (Codex). **Entradas, saídas e risco iguais aos da V1.48.** Detalhes: [docs/V150_RESULTADO.md](docs/V150_RESULTADO.md).
+
+- Operação cuja saída demora a aparecer no histórico espera o tempo que for. Só DESTRAVAR, com dois cliques, libera sem resultado.
+- Saldo que o histórico não explica bloqueia entradas em vez de ser aceito depois de 10 segundos.
+- Queda do robô no meio do ajuste de depósito ou saque não estraga mais as referências de risco.
+
 ## 1.49 — 29/12/2026
 Correção da T025 e painel novo. **Entradas, saídas e risco iguais aos da V1.48.** Detalhes: [docs/V149_RESULTADO.md](docs/V149_RESULTADO.md).
 

@@ -2,7 +2,7 @@
 
 Posição em 29/12/2026. Simulação própria com preços públicos da Exness; **não é o Testador do MT5 nem conta demo**.
 
-1. **Melhor versão:** V1.49, candidata à demo. Entradas e saídas iguais às da V1.44; o que mudou foi segurança e painel.
+1. **Melhor versão:** V1.50, candidata à demo. Entradas e saídas iguais às da V1.44; o que mudou foi segurança e painel.
 2. **Estratégia mais robusta:** nenhuma está comprovada. A Pontuação e o Impulso em BTC e ETH têm os melhores números, mas com o spread de cada época o intervalo de 95% da carteira inclui prejuízo.
 3. **Melhor tempo para day trade:** nenhum de M1 a M15 mostrou vantagem líquida. A vantagem, quando aparece, está em H1 e H4.
 4. **Melhor ativo:** em 2023–26, Bitcoin por operação e Ethereum em quantidade. Ouro quase não abre com esta banca.

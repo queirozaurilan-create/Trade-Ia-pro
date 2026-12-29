@@ -5,10 +5,10 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.49"
+#define SSG_VERSION      "1.50"
 #define SSG_CONFIRM_SECONDS 120    // espera minima, com conexao e historico no ar, antes de dar uma ordem como perdida
 #define SSG_BLIND_SECONDS 15          // historico ilegivel com parte da posicao ja encerrada: fecha o resto
-#define SSG_INCOMPLETE_SECONDS 600    // historico legivel, mas sem todas as saidas: encerra sem contar resultado
+#define SSG_INCOMPLETE_SECONDS 60     // operacao saiu sem resultado no historico: a partir daqui o painel avisa e aceita DESTRAVAR
 #define SSG_NAME         "SMC SMART GRID"
 #define SSG_TAG          "SSG"
 #define SSG_MAX_LEVELS   6      // limite absoluto de posicoes por cesta

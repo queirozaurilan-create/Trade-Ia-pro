@@ -1,0 +1,16 @@
+== v150_saida
+PASSOU V1.50 saida que chega depois de 35 min: espera, nao abre nada e conta a perda uma vez — certo -110.57, gravado -110.57, perdas 1, novas 0
+PASSOU V1.50 saida que chega depois de 35 min, com queda do robo no segundo 599: espera, nao abre nada e conta a perda uma vez — certo -110.57, gravado -110.57, perdas 1, novas 0
+PASSOU V1.50 saida que nunca aparece: so DESTRAVAR com dois cliques libera, sem contar resultado
+== v150_fluxo
+PASSOU V1.50 saque que falta no historico por 40 s: bloqueia entradas, nao trava, e acerta quando chega — travas 0, dd 0.30->0.30, dia -0.30->-0.30
+PASSOU V1.50 saque que falta no historico por 40 s, com outro lancamento mais novo visivel: bloqueia entradas, nao trava, e acerta quando chega — travas 0, dd 0.30->0.30, dia -0.30->-0.30
+PASSOU V1.50 deposito que falta no historico por 40 s: bloqueia entradas, nao trava, e acerta quando chega — travas 0, dd 0.30->0.30, dia -0.30->-0.30
+PASSOU V1.50 deposito que falta no historico por 40 s, com outro lancamento mais novo visivel: bloqueia entradas, nao trava, e acerta quando chega — travas 0, dd 0.30->0.30, dia -0.30->-0.30
+PASSOU V1.50 saque com o robo desligado que falta no historico na volta: bloqueia, nao trava, e acerta — travas 0, dd 0.30->0.30
+PASSOU V1.50 saque com o robo desligado e memoria compartilhada apagada: o arquivo de estado resolve — dd 0.30->0.30
+PASSOU V1.50 diferenca de saldo que o historico nunca explica: DESTRAVAR aceita como resultado
+PASSOU V1.50 queda do robo em cada gravacao do ajuste de saque, com outro grafico: ajusta uma unica vez — 44 casos, 42 cortes, errados 0
+TOTAL: 11 passaram, 0 falharam
+Os mesmos cenarios na V1.49 (752404c), antes da correcao:
+9 falharam, 1 passou; detalhe em revisoes/T025_claude_resposta_r3.md

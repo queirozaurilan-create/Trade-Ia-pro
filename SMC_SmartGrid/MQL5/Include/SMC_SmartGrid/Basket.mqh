@@ -843,7 +843,7 @@ private:
       LogExpansion(c,what,why,score,lots,comp);
      }
 
-   void              Finalize()
+   void              Finalize(const bool force=false)
      {
       double net=0.0,gross=0.0,costs=0.0,volIn=0.0,volOut=0.0;
       bool ok=Realized(net,gross,costs,volIn,volOut);
@@ -855,15 +855,15 @@ private:
          if(m_goneSince==0) { m_goneSince=TimeCurrent(); Save(); }
          long wait=(long)(TimeCurrent()-m_goneSince);
          if(wait>=15) g_log.EventOnce("pend",300,LOG_BASIC,"HISTORICO_PENDENTE","cesta "+IntegerToString(m.id)+" saiu, mas o resultado ainda não pode ser lido; novas entradas suspensas");
-         if(!ok || wait<SSG_INCOMPLETE_SECONDS || TerminalInfoInteger(TERMINAL_CONNECTED)==0) return;
-         g_log.Alarm("HISTORICO_INCOMPLETO","cesta "+IntegerToString(m.id)+" encerrada sem histórico completo; fica fora das estatísticas e da contagem de perdas");
+         if(!force) return;
+         g_log.Alarm("SEM_RESULTADO","cesta "+IntegerToString(m.id)+" liberada manualmente sem histórico completo; fica fora das estatísticas e da contagem de perdas");
         }
       m_goneSince=0;
       SBasketResult r;
       r.id=m.id; r.strategy=m.strategy; r.mode=m.mode; r.dir=m.dir; r.regime=m.regime; r.session=m.session; r.positions=m.idCount;
       r.lots=volIn; r.net=net; r.gross=gross; r.costs=costs; r.risk=m.risk; r.r=(m.risk>0.0 ? net/m.risk : 0.0); r.score=m.score;
       r.maxFloatProfit=m.maxProfit; r.maxFloatLoss=m.maxLoss; r.openTime=m.openTime; r.closeTime=TimeCurrent();
-      r.reason=m.closing;
+      r.reason=(full ? m.closing : "SEM_RESULTADO");
       if(r.reason=="")
         {
          if(m.trail && net>0.0)   r.reason="TRAILING_STOP";
@@ -877,7 +877,7 @@ private:
       if(full) g_risk.OnBasketClosed(net);
       int cool=g_prof.cooldownMin;
       if(m.mode==BASKET_GRID) cool=MathMax(cool,InpGridCooldownMinutes);
-      if(net<0.0)
+      if(net<0.0 || !full)
         {
          cool+=InpLossCooldownMinutes;
          if(m.zoneTop>m.zoneBottom) g_signals.BanZone(m.dir,m.zoneTop,m.zoneBottom,TimeCurrent()+86400);
@@ -896,6 +896,9 @@ private:
      }
 
 public:
+   //--- a operacao saiu, mas o resultado nao aparece no historico. So o usuario pode liberar sem resultado
+   bool              PendingResult() const { return m.active && m_goneSince>0 && TimeCurrent()-m_goneSince>=SSG_INCOMPLETE_SECONDS; }
+   void              ReleasePending() { Snapshot(); if(PendingResult() && sn.count==0) Finalize(true); }
    bool              paused;
    bool              armed;             // o usuario clicou em LIGAR ORDENS com este preset
    bool              gridOn;

@@ -1,5 +1,7 @@
 # V1.49: resultado conferido e painel novo
 
+> **Substituída pela [V1.50](V150_RESULTADO.md):** o Codex achou dois casos em que o registro atrasado ainda se perdia. Não instale esta.
+
 Só para demo. **Não instalada.** Ainda não é a V2.00: continua faltando estratégia de day trade aprovada. Esta versão melhora segurança e leitura, **não o lucro**.
 
 ## Defeitos corrigidos (T025)

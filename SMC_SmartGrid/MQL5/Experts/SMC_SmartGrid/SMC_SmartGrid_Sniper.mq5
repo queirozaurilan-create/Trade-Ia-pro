@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.49"
+#property version   "1.50"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -364,7 +364,10 @@ void RunCommand(const int cmd)
       case CMD_CLOSE_SELL:  g_basket.CmdCloseDir(-1); g_view.decision="Encerrando vendas próprias."; break;
       case CMD_CLOSE_PROFIT:g_view.decision=IntegerToString(g_basket.CmdCloseProfit())+" posições lucrativas encerradas."; break;
       case CMD_EMERGENCY:   g_pending.active=false; g_risk.Emergency("acionada pelo painel"); g_basket.CmdCloseAll("EMERGENCY_STOP"); g_view.decision="PARADA DE EMERGÊNCIA. Use DESTRAVAR, na aba POSIÇÃO, para reativar."; break;
-      case CMD_RESET:       if(g_recovered && !g_basket.WaitingOrder() && !g_risk.ManualLock()) g_risk.ClearSend(); g_risk.ResetLocks(msg); g_view.decision=msg+"."; break;
+      case CMD_RESET:
+         if(!g_risk.ManualLock() && g_basket.PendingResult()) { g_basket.ReleasePending(); g_view.decision="Operação liberada sem resultado. Ela não entra nas estatísticas."; break; }
+         if(!g_risk.ManualLock() && g_risk.BalanceGap())      { g_risk.AcceptBalance(); g_view.decision="Diferença de saldo aceita como resultado da conta."; break; }
+         if(g_recovered && !g_basket.WaitingOrder() && !g_risk.ManualLock()) g_risk.ClearSend(); g_risk.ResetLocks(msg); g_view.decision=msg+"."; break;
      }
    if(cmd!=CMD_REFRESH && g_recovered) g_basket.RequestSave();
    g_dash.Update();

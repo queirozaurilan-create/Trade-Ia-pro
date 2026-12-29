@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "23606ac",
+    "codex/auditoria": "8762bae",
     "meta/pesquisa": "ff7d295",
     "copilot/engenharia": "9d39694",
-    "claude/practical-wozniak-oq2emd": "b71d2dd"
+    "claude/practical-wozniak-oq2emd": "139bb1b"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -178,22 +178,22 @@
     "T024": {
       "commit": "este",
       "rodadas": 3,
-      "situacao": "encerrada; regua corrigida, falhou o criterio por um fio (+0,0065R); reprovacao do SMC a mercado mantida"
+      "situacao": "encerrada com acordo"
     },
     "T025": {
-      "commit": "752404c",
-      "rodadas": 2,
-      "situacao": "corrigida na V1.49, não instalada; aguarda revisão do Codex e do Copilot"
+      "commit": "V1.50",
+      "rodadas": 3,
+      "situacao": "corrigida na V1.50, não instalada; última conferência do Codex e do Copilot"
     },
     "T026": {
       "commit": "bfe7ee4",
-      "rodadas": 2,
-      "situacao": "explicacao do lote minimo corrigida; grid segue desligado"
+      "rodadas": 3,
+      "situacao": "encerrada com acordo"
     },
     "T027": {
       "commit": "752404c",
-      "rodadas": 2,
-      "situacao": "2ª redação; aguarda parecer do Codex para congelar"
+      "rodadas": 3,
+      "situacao": "3ª redação, sem medição; congela se o Codex não tiver objeção alta"
     },
     "M006": {
       "commit": "4091431",
@@ -207,8 +207,8 @@
     },
     "M008": {
       "commit": "ff7d295",
-      "rodadas": 2,
-      "situacao": "respondida em revisoes/M008_claude_resposta.md"
+      "rodadas": 3,
+      "situacao": "encerrada; pontos passaram para a T027"
     }
   },
   "versao_atual": {

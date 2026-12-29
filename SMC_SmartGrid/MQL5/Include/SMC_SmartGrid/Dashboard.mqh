@@ -416,7 +416,11 @@ public:
            {
             Set(iDecT,g_view.ready && (g_view.block!=BLOCK_NONE || (g_view.gate!=BLOCK_NONE && g_view.gate!=BLOCK_PAUSED)) ? "Por que não entra" : "Situação",cMuted);
             Set(iDecS,g_view.ready && g_view.score>0.0 ? "nota "+DoubleToString(g_view.score,0) : "",cMuted);
-            if(lk!=BLOCK_NONE)      Card(BlockToText(lk)+(g_risk.CriticalLock() ? ". Só volta com DESTRAVAR, na aba POSIÇÃO." : "."),42,cYellow);
+            if(g_basket.PendingResult() && !g_risk.ManualLock())
+               Card("Operação fechou, mas o MT5 não mostrou o resultado. Espere. Se não voltar, confira o Histórico e use DESTRAVAR.",42,cYellow);
+            else if(g_risk.BalanceGap() && !g_risk.ManualLock())
+               Card("O saldo mudou e o histórico não diz por quê. Espere. Se não voltar, confira a conta e use DESTRAVAR.",42,cYellow);
+            else if(lk!=BLOCK_NONE) Card(BlockToText(lk)+(g_risk.CriticalLock() ? ". Só volta com DESTRAVAR, na aba POSIÇÃO." : "."),42,cYellow);
             else if(!g_view.ready)  Card("Carregando histórico do MT5"+(wait!="" ? " ("+wait+")" : "")+". A análise aparece sozinha quando chegar.",42,cBlue);
             else                    Card(g_view.decision,42,cText);
            }
@@ -508,7 +512,7 @@ public:
       Caption(iBtn[CMD_PAUSE],g_basket.paused ? "● SÓ ANÁLISE" : "SÓ ANÁLISE",g_basket.paused ? cBlueBtn() : gray);
       Confirmable(CMD_CLOSE_ALL,"FECHAR TUDO",gray);     Confirmable(CMD_EMERGENCY,"EMERGÊNCIA",C'120,48,48');
       Confirmable(CMD_CLOSE_BUY,"FECHA COMPRA",gray);    Confirmable(CMD_CLOSE_SELL,"FECHA VENDA",gray);
-      Confirmable(CMD_CLOSE_PROFIT,"FECHA LUCRO",gray);  Confirmable(CMD_RESET,"DESTRAVAR",g_risk.LockBlock()!=BLOCK_NONE ? C'140,96,30' : gray);
+      Confirmable(CMD_CLOSE_PROFIT,"FECHA LUCRO",gray);  Confirmable(CMD_RESET,"DESTRAVAR",g_risk.LockBlock()!=BLOCK_NONE || g_basket.PendingResult() ? C'140,96,30' : gray);
       ChartRedraw(0);
      }
    void              Confirmable(const int cmd,const string text,const color bg)

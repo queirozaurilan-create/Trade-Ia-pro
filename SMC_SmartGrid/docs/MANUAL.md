@@ -36,7 +36,8 @@ Fechar, EMERGÊNCIA e DESTRAVAR pedem segundo clique em 5 segundos. O robô só 
 |---|---|
 | SEM PRESET | F7, Carregar, preset desta versão e deste ativo |
 | Lote mínimo excede o risco | Normal com banca pequena. Não aumente o risco |
-| HISTORICO_PENDENTE (aba Experts) | A operação fechou, mas o MT5 ainda não mostrou o resultado. Entradas esperam; não reinicie por isso |
+| HISTORICO_PENDENTE (aba Experts) | A operação fechou, mas o MT5 ainda não mostrou o resultado. Entradas esperam. Se passar de alguns minutos, confira o Histórico do MT5 e use DESTRAVAR |
+| O saldo mudou e o histórico não diz por quê | Confira a conta. Se estiver certa, use DESTRAVAR; a diferença conta como resultado |
 | Confirmando ordem enviada | Espere 2 a 3 minutos com internet. Veja a seção 4 |
 | Aguardando histórico de dados | Internet, histórico ou memória compartilhada fora do ar. Entradas suspensas até voltar |
 | Estado recuperado parcialmente | Há posição do robô sem registro. Ele mantém o stop e não abre outra até ela fechar |

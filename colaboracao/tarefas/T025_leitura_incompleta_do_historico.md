@@ -29,3 +29,6 @@ Rodar: `cd SMC_SmartGrid && tests/run_tests.sh hist_c1 hist_c2 hist_c3`. Antes: 
 **Pontos para a revisão criticar:**
 1. 15 s é prazo bom para fechar o resto? Curto demais fecha à toa; longo demais deixa o limite financeiro cego.
 2. Histórico legível sem a saída por 10 minutos: libera sem contar o resultado. A alternativa é bloquear até ação manual.
+
+## V1.50, depois da revisão do Codex
+Os dois pontos acima foram respondidos: o prazo de 10 minutos **saiu** (só o usuário libera) e os 15 s para fechar o resto continuam, sem objeção do Codex. Ver `revisoes/T025_claude_resposta_r3.md`.
