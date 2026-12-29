@@ -1,5 +1,7 @@
 # Plano de correções priorizadas
 
+**Decisão do dono em 29/12:** só day trade, banca de US$ 200 a 300; P0-2 recusada. Ver `colaboracao/decisoes/P0_foco_day_trade_banca_pequena.md`.
+
 Nada daqui foi aplicado ao robô. **P0** = decisão do dono · **P1** = antes de instalar qualquer versão · **P2** = depois · **P3** = quando houver outra mudança no mesmo arquivo.
 
 | Ordem | Correção | Achado | Por que agora | Pronto quando | O que pode piorar | Quem |
