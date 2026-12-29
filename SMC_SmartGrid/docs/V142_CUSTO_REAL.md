@@ -34,12 +34,12 @@ Os períodos já foram vistos durante a pesquisa. Só a demo dá dado novo.
 
 ## Mês de início
 
-95 inícios mensais, 0,25%, resultado por dia:
+96 inícios mensais, 0,25%, resultado por dia (corrigido na V1.43: faltava dezembro de 2025). As janelas se sobrepõem: não são 96 anos independentes, e as 22 travas caem em 11 datas, quase todas entre fevereiro de 2019 e julho de 2020.
 
 | | Spread de hoje | Spread da época |
 |---|---|---|
-| Travou em 12 meses | 0 de 95 | 22 de 95 |
-| 12 meses negativos | 16 de 95 | 59 de 95 |
+| Travou em 12 meses | 0 de 96 | 22 de 96 |
+| 12 meses negativos | 16 de 96 | 59 de 96 |
 | Mediana de 12 meses | +19% | −5% |
 | Pior | −10% | −15% |
 

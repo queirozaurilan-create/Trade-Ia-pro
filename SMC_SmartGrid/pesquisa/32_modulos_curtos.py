@@ -9,7 +9,7 @@ def desl(x, k=1): r = np.full(len(x), np.nan); r[k:] = x[:-k]; return r
 def carrega(at, pasta='m', custo=None):
     """E: t, bid o h l c, spread medio, ask abertura, ask max, ask min, ticks. custo: None = spread real; numero = spread fixo em fracao do preco."""
     x = np.vstack([np.load(f) for f in sorted(glob.glob(f'{B}/ex/{pasta}/{at}_*.npy'))]); x = x[np.argsort(x[:, 0], kind='stable')]
-    if at == 'ETHUSDm': m = (x[:, 0] >= 1520673240) & (x[:, 0] < 1562889600); x[m, 1:9] *= 10      # de 10/03/2018 09:34 a 11/07/2019 o arquivo publico traz o ETH dividido por 10
+    if at == 'ETHUSDm': m = (x[:, 0] >= 1520673240) & (x[:, 0] < 1562889600); x[m, 1:9] *= 10      # de 10/03/2018 09:34 (nao ha registro das 07:01 as 09:33) a 11/07/2019 23:59 o arquivo publico traz o ETH dividido por 10
     if custo: s = x[:, 1] * custo; x[:, 5] = s; x[:, 6] = x[:, 1] + s; x[:, 7] = x[:, 2] + s; x[:, 8] = x[:, 3] + s
     return x
 def velas(E, mn):

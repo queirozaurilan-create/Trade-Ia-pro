@@ -25,7 +25,7 @@ double Host::equity(){ double e=balance; for(auto&p:pos) e+=ppl(p)+p.swap; retur
 double Host::margin(){ double m=0; for(auto&p:pos){ Sym&s=sym(p.sym); m+=p.vol*s.contract*p.open*money/s.lev; } return m; }
 void Host::closePos(size_t i,double vol,double price,const char*why){
   Pos p=pos[i]; Sym&s=sym(p.sym); vol=std::min(vol,p.vol); if(std::string(why)!="tp") price-=p.dir*F.slippage*s.point; double pr=(price-p.open)*p.dir*vol*s.contract*money; double c=-s.commission*vol*money; double sw=p.swap*vol/p.vol;
-  Deal d; d.ticket=++seq; d.pos=p.ticket; d.sym=p.sym; d.t=now; d.type=p.dir>0?DEAL_TYPE_SELL:DEAL_TYPE_BUY; d.entry=DEAL_ENTRY_OUT; d.vol=vol; d.price=price; d.profit=rnd(pr,2); d.comm=rnd(c,2); d.swap=rnd(sw,2); d.magic=p.magic; d.comment=why; deals.push_back(d);
+  Deal d; d.ticket=++seq; d.pos=p.ticket; d.sym=p.sym; d.t=now; d.type=p.dir>0?DEAL_TYPE_SELL:DEAL_TYPE_BUY; d.entry=DEAL_ENTRY_OUT; d.vol=vol; d.price=price; d.profit=rnd(pr,2); d.comm=rnd(c,2); d.swap=rnd(sw,2); d.magic=p.magic; d.comment=why; d.spr=s.ask-s.bid; d.slip=std::string(why)!="tp"?F.slippage*s.point:0; deals.push_back(d);
   balance+=d.profit+d.comm+d.swap; pos[i].swap-=sw; pos[i].vol=rnd(p.vol-vol,8); if(pos[i].vol<1e-9) pos.erase(pos.begin()+(long)i); dealFlag=true; }
 // cont: o preco andou de forma continua desde o ponto anterior (mesmo minuto): executa no nivel.
 // Na abertura do minuto pode haver gap: executa no preco disponivel, como na corretora.
@@ -106,7 +106,7 @@ bool OrderSend(const MqlTradeRequest&r,MqlTradeResult&o){ o={}; H.sends++;
   if(H.F.requote>0){ H.F.requote--; return res(o,TRADE_RETCODE_REQUOTE);} if(H.F.timeoutLost>0){ H.F.timeoutLost--; return res(o,TRADE_RETCODE_TIMEOUT);}
   double vol=r.volume; bool part=false; if(H.F.partial>0&&vol>2*s.vmin){ H.F.partial--; vol=std::max(s.vmin,std::floor(vol/2/s.vstep)*s.vstep); part=true; }
   Pos p; p.ticket=++H.seq; p.sym=s.name; p.dir=r.type==ORDER_TYPE_BUY?1:-1; p.vol=rnd(vol,8); p.open=rnd((p.dir>0?s.ask:s.bid)+p.dir*H.F.slippage*s.point,s.digits); p.sl=H.F.dropSL>0?0:r.sl; if(H.F.dropSL>0)H.F.dropSL--; p.tp=r.tp; p.magic=(long)r.magic; p.comment=r.comment.s.substr(0,31); p.t=H.now; H.pos.push_back(p);
-  Deal d; d.ticket=++H.seq; d.pos=p.ticket; d.sym=p.sym; d.t=H.now; d.type=p.dir>0?DEAL_TYPE_BUY:DEAL_TYPE_SELL; d.entry=DEAL_ENTRY_IN; d.vol=p.vol; d.price=p.open; d.comm=rnd(-s.commission*p.vol*H.money,2); d.magic=p.magic; d.comment=p.comment; H.balance+=d.comm; H.deals.push_back(d); H.dealFlag=true; H.filled++;
+  Deal d; d.ticket=++H.seq; d.pos=p.ticket; d.sym=p.sym; d.t=H.now; d.type=p.dir>0?DEAL_TYPE_BUY:DEAL_TYPE_SELL; d.entry=DEAL_ENTRY_IN; d.vol=p.vol; d.price=p.open; d.comm=rnd(-s.commission*p.vol*H.money,2); d.magic=p.magic; d.comment=p.comment; d.spr=s.ask-s.bid; d.slip=H.F.slippage*s.point; H.balance+=d.comm; H.deals.push_back(d); H.dealFlag=true; H.filled++;
   if(H.F.timeoutDone>0){ H.F.timeoutDone--; return res(o,TRADE_RETCODE_TIMEOUT);} 
   o.order=p.ticket; o.deal=d.ticket; o.volume=p.vol; o.price=p.open; return res(o,part?TRADE_RETCODE_DONE_PARTIAL:TRADE_RETCODE_DONE); }
 static Pos cur; 

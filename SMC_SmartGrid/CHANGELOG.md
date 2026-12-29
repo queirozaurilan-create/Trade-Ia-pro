@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.43 — 29/12/2026
+Terceira leva da auditoria do Codex. Entradas, saídas, risco e presets iguais aos da V1.42.
+
+- A reserva de risco de um gráfico não depende mais da hora do Windows.
+- Enquanto uma ordem está sem confirmação, a reserva é renovada; antes, podia vencer em 120 s.
+- Extrato por operação na simulação conjunta, com spread, deslize e swap separados.
+
 ## 1.42 — 29/12/2026
 Segunda rodada das auditorias do Codex e da Meta AI ([docs/V142_CUSTO_REAL.md](docs/V142_CUSTO_REAL.md)). Entradas, saídas, risco e presets iguais aos da V1.41.
 

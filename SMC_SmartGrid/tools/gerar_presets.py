@@ -91,7 +91,7 @@ for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
         nota = NOTA.get(n, 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.')
         o = {**base, **common, **(x if a == 'XAU' else b)}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; SMC SMART GRID SNIPER V1.42 - {a}_{n}', f'; {nota}',
+        out = [f'; SMC SMART GRID SNIPER V1.43 - {a}_{n}', f'; {nota}',
                f'; Use somente em {a}USD. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')

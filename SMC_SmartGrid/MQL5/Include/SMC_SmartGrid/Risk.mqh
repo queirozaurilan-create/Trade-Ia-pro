@@ -21,6 +21,7 @@ class CRiskEngine
 private:
    string            m_pre;             // prefixo das variaveis globais
    string            m_riskVar;
+   string            m_riskTick;
    double            m_token;
    double            m_lock;            // valor com que esta instancia tomou a trava
    int               m_gridAtrHandle;
@@ -126,7 +127,7 @@ private:
      }
 
 public:
-                     CRiskEngine():m_pre(""),m_riskVar(""),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
+                     CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
                      m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_refTicket(0),m_refTime(0),m_balSince(0) {}
 
    bool              Init(const double token)
@@ -134,6 +135,7 @@ public:
       m_token=token;
       m_pre=SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_";
       m_riskVar=m_pre+"RISK_"+IntegerToString(InpMagicNumber)+"_"+g_sym.Name();
+      m_riskTick=m_pre+"RT_"+IntegerToString(InpMagicNumber)+"_"+g_sym.Name();
       m_gridAtrHandle=iATR(g_sym.Name(),InpGridATRTimeframe,InpGridATRPeriod);
       ReadShared();
       if(m_initial<=0.0) { m_initial=AccountInfoDouble(ACCOUNT_BALANCE); SV("INITIAL",m_initial); }
@@ -326,8 +328,22 @@ public:
    //--- risco publicado ----------------------------------------------
    void              Publish(const double risk) const
      {
-      if(risk<=0.0) { if(GlobalVariableCheck(m_riskVar)) GlobalVariableDel(m_riskVar); return; }
+      if(risk<=0.0)
+        {
+         if(GlobalVariableCheck(m_riskVar)) GlobalVariableDel(m_riskVar);
+         if(GlobalVariableCheck(m_riskTick)) GlobalVariableDel(m_riskTick);
+         return;
+        }
+      GlobalVariableSet(m_riskTick,LockClock());      // antes do risco: quem le nunca ve risco novo com hora velha
       if(GlobalVariableSet(m_riskVar,risk)==0) Print("SSG: falha ao publicar risco");
+     }
+   //--- segundos desde a ultima publicacao, sem depender da hora do Windows
+   double            RiskAge(const string riskName,const string rest) const
+     {
+      double t=0.0;
+      if(!GlobalVariableGet(m_pre+"RT_"+rest,t)) return (double)(TimeLocal()-GlobalVariableTime(riskName));   // publicado por versao anterior
+      double d=LockClock()-t;
+      return d<0.0 ? DBL_MAX : d;                     // o computador reiniciou depois da publicacao
      }
    static bool       HasPositions(const string sym,const long magic)
      {
@@ -354,7 +370,7 @@ public:
          string rest=StringSubstr(n,plen);
          int p=StringFind(rest,"_");
          if(p<=0) continue;
-         if(!HasPositions(StringSubstr(rest,p+1),StringToInteger(StringSubstr(rest,0,p))) && TimeLocal()-GlobalVariableTime(n)>120) continue;   // registro orfao
+         if(!HasPositions(StringSubstr(rest,p+1),StringToInteger(StringSubstr(rest,0,p))) && RiskAge(n,rest)>120.0) continue;   // registro orfao
          if(GlobalVariableGet(n,v)) sum+=v;
         }
       return sum;

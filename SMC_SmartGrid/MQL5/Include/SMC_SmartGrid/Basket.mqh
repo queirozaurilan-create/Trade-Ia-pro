@@ -948,7 +948,7 @@ public:
       if(!m.active) return;
       if(sn.count==0)
         {
-         if(m.intent) return;
+         if(m.intent) { g_risk.Publish(m.risk); return; }      // ordem sem confirmacao: a reserva de risco continua valendo
          if(m.idCount==0) { Discard(); return; }
          Finalize();
          return;
