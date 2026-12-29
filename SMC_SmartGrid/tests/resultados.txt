@@ -98,7 +98,7 @@ PASSOU preset BTC_Pontuacao_H4.set — 12 cestas
 PASSOU preset BTC_Impulso_H1.set — 22 cestas 
 PASSOU 32 presets presentes — 32
 == timeout_perdido
-PASSOU timeout sem execucao: aguarda a conciliacao, sem reenviar — aguardou 20 s
+PASSOU timeout sem execucao: aguarda a conciliacao, sem reenviar — aguardou 120 s
 PASSOU timeout sem execucao: cesta vazia descartada
 PASSOU timeout sem execucao: robo volta a operar
 PASSOU timeout sem execucao: nenhuma ordem duplicada — 1 ordens distintas
@@ -290,6 +290,10 @@ PASSOU V1.45 preset do ouro no BTC: nao abre nada e o painel mostra o motivo —
 PASSOU V1.45 preset do BTC no ouro: nao abre nada e o painel mostra o motivo — entradas 0
 PASSOU V1.45 preset certo no BTC: opera — entradas 11
 PASSOU V1.45 preset certo no ouro: opera — entradas 15
+PASSOU V1.46 nome inventado do ativo certo: nao abre — entradas 0
+PASSOU V1.46 preset certo com o tempo trocado: nao abre — entradas 0
+PASSOU V1.46 preset certo com a estrategia trocada: nao abre — entradas 0
+PASSOU V1.46 preset certo sem alteracao: opera — entradas 11
 PASSOU V1.45 operacao aberta e o preset some no reinicio: cuida dela ate fechar e nao abre outra — entradas novas 0
 PASSOU V1.45 sem preset com operacao aberta: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 == v145_pendente
@@ -303,6 +307,14 @@ PASSOU V1.45 marca perdida no reinicio do computador: volta do arquivo quando o 
 PASSOU V1.45 marca existe e o arquivo de estado se perdeu: fica parado ate o RESET LOCK — entradas antes 0, depois 3
 PASSOU V1.45 nao consegue registrar a ordem antes de enviar: nao envia; depois volta sozinho — entradas durante 0, depois 4
 PASSOU V1.45 operacao normal: a marca nunca sobra e nunca bloqueia — entradas 20, bloqueios 0
+== v145_t011
+PASSOU V1.46 T011 RESET de B com A ativo e leitura da hora de A falhando: a marca de A continua — marcas 1
+PASSOU V1.46 T011 RESET de B com A ativo e leitura e existencia da hora de A falhando: a marca de A continua — marcas 1
+PASSOU V1.46 T011 RESET de B com A ativo e hora de A atrasada 60 s: a marca de A continua — marcas 1
+PASSOU V1.46 T011 historico fora do ar por 25 s e a posicao aparece aos 30 s: a marca fica ate la e a ordem e reconhecida — marca aos 25 s 1, reconhecida 1
+PASSOU V1.46 T011 historico no ar, sem a ordem, e ela aparece aos 60 s: a marca ainda esta la — marca aos 60 s 1, reconhecida 1
+PASSOU V1.46 T011 historico fora do ar por 10 min: nada e liberado; quando volta, confere e libera — marca durante 1, depois 0
+PASSOU V1.46 T011 emergencia e ordem pendente juntas: o 1o RESET libera so a emergencia; o 2o, a ordem do grafico fechado — marcas 1 e 0
 == c001_travas
 PASSOU travas: emergencia e depois perda diaria, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: emergencia e depois perda diaria, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
@@ -331,4 +343,4 @@ PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua —
 PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
 PASSOU leitura e existencia falham juntas depois de ja ter lido: a emergencia do outro grafico nao e trocada — gravada 8 e 8, depois 8/11, entradas em 12 dias 0
 PASSOU trava apagada a mao no MT5: para de entrar; reiniciar o robo volta ao normal — entradas antes de reiniciar 0, depois 10
-TOTAL: 255 passaram, 0 falharam
+TOTAL: 266 passaram, 0 falharam

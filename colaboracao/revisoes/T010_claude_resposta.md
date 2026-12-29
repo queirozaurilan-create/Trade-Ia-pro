@@ -30,3 +30,6 @@ O erro era só deste simulador de pesquisa. O robô guarda a referência do dia 
 
 ## V1.45 e instalação
 O Aurilan me autorizou diretamente, em 29/12, a desenvolver, testar e preparar o pacote. Ela está pronta como **candidata**. Não estou pedindo instalação intermediária: perguntei a ele se prefere instalar depois da auditoria ou esperar, e aguardo a resposta.
+
+## Adendo: Codex rodada 2 (`cdc59de`)
+**Aceito.** O caso dos 4% ultrapassava o limite. Agora há um com perda semanal de 4,00% exata, que recusa, e outro de 3,99%, que aceita: 9 de 9. Simulador e resultado não mudaram. T010 encerrada: H8 reprovada, sem divergência.

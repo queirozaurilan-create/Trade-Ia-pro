@@ -14,7 +14,7 @@ O MetaTrader do celular não roda robôs. Ele só acompanha as posições; o rob
 2. Abra o gráfico do ativo com o nome da sua corretora (`BTCUSD`, `BTCUSDm`, `XAUUSD`, `XAUUSDm`...). O timeframe do gráfico não importa: os timeframes vêm dos parâmetros.
 3. Ligue **Algo Trading** e arraste o robô para o gráfico.
 4. Na aba de parâmetros, clique em **Carregar** e escolha o preset. Use um gráfico para cada: `ETH_Pontuacao_H4_R025`, `ETH_Impulso_H1_R025`, `BTC_Pontuacao_H4_R025` e `BTC_Impulso_H1_R025`. O `BTC_DayTrade_M5` é opcional e está em observação.
-   **Sem carregar o preset, a V1.45 não abre operação** e o painel mostra "SEM PRESET". Preset de versão anterior ou de outro ativo também não serve.
+   **Sem carregar o preset, o robô não abre operação** e o painel mostra "SEM PRESET". Preset antigo, de outro ativo, ou com estratégia ou tempo trocados também não serve.
 5. O limite de risco é somado entre os gráficos. Não use `BTC_Impulso_H4` junto com estes.
 
 Por que 0,25% e não 0,5%: [V141_CORRECOES.md](V141_CORRECOES.md).
@@ -29,11 +29,11 @@ Se usar só o `BTC_Impulso_H4`: ele abre cerca de 5 operações por mês, cada u
 | BREAK EVEN | Leva o stop da cesta ao zero a zero, se o preço permitir |
 | CLOSE ALL / BUY / SELL / PROFIT | Fecha posições do robô |
 | EMERGENCY | Fecha tudo do robô e trava |
-| RESET LOCK | Libera as travas de emergência, drawdown e perdas seguidas. Também libera a ordem pendente de um gráfico que foi fechado |
+| RESET LOCK | Libera as travas de emergência, drawdown e perdas seguidas. Sem nenhuma dessas travas ativa, libera a ordem pendente de um gráfico que foi fechado |
 
 Botões de fechar, EMERGENCY e RESET LOCK pedem **um segundo clique em até 5 segundos**. As travas diária e semanal só saem na virada do período.
 
-**"Confirmando ordem enviada":** uma ordem, deste ou de outro gráfico, está sem resposta da corretora. Ninguém abre outra até conferir; costuma se resolver sozinho em menos de um minuto com internet. Se o gráfico daquela ordem foi fechado, abra-o de novo com o mesmo preset. Se não puder, confira as posições na aba Negociação e use RESET LOCK. Atenção: o RESET LOCK também libera a emergência.
+**"Confirmando ordem enviada":** uma ordem, deste ou de outro gráfico, está sem resposta da corretora. Ninguém abre outra até conferir; costuma se resolver sozinho em 2 a 3 minutos com internet. Se o gráfico daquela ordem foi fechado, abra-o de novo com o mesmo preset. Se não puder, confira as posições na aba Negociação e use RESET LOCK. Se houver emergência ativa, o primeiro RESET libera só a emergência; o segundo, a ordem pendente.
 
 **Contornos no gráfico:** azul = FVG, laranja = Order Block. São referência visual; os presets principais não decidem por eles. Para esconder: `InpShowSMCZones = false`. Para o desenho antigo: `InpCleanZones = false`.
 

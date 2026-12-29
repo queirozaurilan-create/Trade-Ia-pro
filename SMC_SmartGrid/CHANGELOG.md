@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.46 — 29/12/2026
+Substitui a V1.45 antes de qualquer instalação. Corrige a auditoria T011 (Codex e Copilot). **Entradas, saídas e risco iguais aos da V1.44.** Detalhes: [docs/V146_RESULTADO.md](docs/V146_RESULTADO.md).
+
+- RESET LOCK não apaga mais a marca de ordem de um gráfico que pode estar ativo: falha de leitura ou hora atrasada contam como ativo.
+- Histórico fora do ar não vira mais "ordem perdida": o robô espera 2 minutos seguidos com internet e histórico no ar.
+- RESET LOCK com emergência ativa libera só a emergência; a ordem pendente pede outro RESET.
+- Preset conferido pelo nome completo, pela estratégia e pelo tempo, não só pelo começo do nome.
+
 ## 1.45 — 29/12/2026
 Autorizada pelo dono, só para demo. **Entradas, saídas e risco iguais aos da V1.44.** Detalhes: [docs/V145_RESULTADO.md](docs/V145_RESULTADO.md).
 

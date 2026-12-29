@@ -3,5 +3,7 @@ PASSOU perda de 2,0% exata: recusa 1
 PASSOU perda de 1,99%: aceita 0
 PASSOU perda de ontem nao trava hoje 0
 PASSOU 4% na semana, em dias diferentes: recusa 1
+PASSOU semana com perda de 4,00% exata: recusa 1
+PASSOU semana com perda de 3,99%: aceita 0
 PASSOU virada sem sinal no dia: a base e a do proprio dia 1
 PASSOU semana com 5 entradas so na quarta = 1 por dia 1.0
