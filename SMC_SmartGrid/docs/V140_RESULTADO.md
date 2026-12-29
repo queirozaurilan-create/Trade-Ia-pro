@@ -120,13 +120,15 @@ Mesmas entradas, média de 2026: stop de 3 ATR com alvo de 5R **+0,004R**; 3 ATR
 
 | | 2018-22 ao ano | Queda | 2023-26 ao ano | Queda |
 |---|---|---|---|---|
-| V1.30, 0,5% cada | +33% | 18% | +45% | 20% |
-| V1.30 0,5% + day trade 0,25% | +45% | 22% | +57% | 20% |
-| V1.30, 0,25% cada | +16% | 9% | +21% | 10% |
-| V1.30 0,25% + day trade 0,25% | +27% | 14% | +32% | 11% |
+| V1.30, 0,5% cada | +32% | 19% | +43% | 21% |
+| V1.30 0,5% + day trade 0,25% | +44% | 23% | +55% | 21% |
+| V1.30, 0,25% cada | +16% | 10% | +21% | 11% |
+| V1.30 0,25% + day trade 0,25% | +27% | 14% | +31% | 11% |
 | Só day trade, 0,25% | +10% | 8% | +9% | 4% |
 
-Correlação semanal com a V1.30: 0,35 e 0,46. No sorteio, os 5% piores casos da V1.30 a 0,5% com o day trade chegam a 37% de queda.
+Tabela corrigida na V1.41 (faltava o deslize do Impulso H1) e **sem a trava de 15%**; com ela, ver [V141_CORRECOES.md](V141_CORRECOES.md).
+
+Correlação semanal com a V1.30: 0,35 e 0,46. No sorteio, os 5% piores casos da V1.30 a 0,5% com o day trade chegam a 38% de queda.
 
 ### Com US$ 2.342, dezembro de 2025 a novembro de 2026, sem swap
 
@@ -151,7 +153,7 @@ Ticks da Exness de 2018 a 2022, que a V1.30 nunca tinha visto, com o custo de ho
 
 *Sem uma operação causada por cotação errada em 11/07/2019 (US$ 26 no lugar de US$ 267).
 
-**A Pontuação H4 é mais fraca do que parecia no ouro e no ETH.** 2021 e 2022 foram negativos para a V1.30 (−7% e −5% com 0,5%). Com o spread real da época, quase tudo ficou perto de zero, e o ETH perdeu.
+**A Pontuação H4 é mais fraca do que parecia no ouro e no ETH.** 2021 e 2022 foram negativos para a V1.30 (−8% e −6% com 0,5%). Com o spread real da época, quase tudo ficou perto de zero, e o ETH perdeu.
 
 ## 9. Conferência do robô
 

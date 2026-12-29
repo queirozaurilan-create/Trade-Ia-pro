@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.41 — 29/12/2026
+Correções da auditoria T001 do Codex ([docs/V141_CORRECOES.md](docs/V141_CORRECOES.md)). Nenhuma regra de entrada ou saída mudou.
+
+- Trava entre gráficos refeita: hora e dono em um só valor, tomada atômica e posse conferida logo antes do envio.
+- Presets novos em `Presets/Risco_025`, com 0,25% por operação. Os de 0,5% continuam iguais.
+- Fiscal dos testes passa a cobrir todos os magics do robô; simulação de todos os gráficos na mesma conta.
+- Números corrigidos na pesquisa: deslize do Impulso H1 e sorteio de sequências.
+
 ## 1.40 — 29/12/2026
 Pesquisa de tempos menores ([docs/V140_RESULTADO.md](docs/V140_RESULTADO.md)).
 

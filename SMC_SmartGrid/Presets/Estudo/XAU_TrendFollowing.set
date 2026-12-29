@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.40 - XAU_TrendFollowing
+; SMC SMART GRID SNIPER V1.41 - XAU_TrendFollowing
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpEnableTrading=true

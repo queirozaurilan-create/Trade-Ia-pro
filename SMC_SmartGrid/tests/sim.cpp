@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <functional>
 #include <unistd.h>
+#include <climits>
 namespace fs=std::filesystem;
 static std::string SO; static int soN=0;
 #define L(n) *(void**)(&e.n)=dlsym(e.h,"ea_" #n)
@@ -31,10 +32,11 @@ void setupSym(const std::string&n){ Sym s; s.name=n; if(n.find("BTC")!=std::stri
 struct Watch{ std::map<ulong,double> sl; std::map<std::string,std::vector<double>> lots; std::map<std::string,std::set<ulong>> seen; std::map<std::string,double> risk,bal; std::vector<std::string> bad; double worstR=0; int maxPos=0; double maxOpenRisk=0; long ticks=0; int maxLv=0; std::map<std::string,int> dirs; };
 struct Run{ std::vector<EA*> eas; Watch w; bool noCheckSL=false; double peak=0; };
 void fail(Run&r,const std::string&s){ if(r.w.bad.size()<20) r.w.bad.push_back(TimeToString(H.now,7).s+" "+s); }
+// cada grafico (simbolo + base do magic) e fiscalizado a parte: 260100 = H4, 260200 = H1, 260300 = recuo, 260400 = day trade
 void check(Run&r){ Watch&w=r.w; w.ticks++; std::map<std::string,int> cnt,dir; int own=0;
-  for(auto&p:H.pos){ if(p.magic<260100||p.magic>=260110) continue; own++; cnt[p.sym]++; if(dir.count(p.sym)&&dir[p.sym]!=p.dir) fail(r,"duas direcoes em "+p.sym); dir[p.sym]=p.dir; if(p.sl<=0&&!r.noCheckSL) fail(r,"posicao sem SL "+std::to_string(p.ticket));
+  for(auto&p:H.pos){ if(p.magic<260100||p.magic>=261000) continue; own++; std::string g=p.sym+(p.magic<260200?"":"/"+std::to_string(p.magic/100*100)); cnt[g]++; if(dir.count(g)&&dir[g]!=p.dir) fail(r,"duas direcoes em "+g); dir[g]=p.dir; if(p.sl<=0&&!r.noCheckSL) fail(r,"posicao sem SL "+std::to_string(p.ticket));
     if(w.sl.count(p.ticket)&&p.sl>0&&(p.sl-w.sl[p.ticket])*p.dir<-1e-6) fail(r,"SL afastado "+std::to_string(p.ticket)); if(p.sl>0) w.sl[p.ticket]=p.sl;
-    if(!w.seen[p.sym].count(p.ticket)){ auto&l=w.lots[p.sym]; if(!l.empty()&&w.seen[p.sym].size()&&p.vol>l.front()+1e-9) fail(r,"lote maior que o primeiro da cesta (martingale?)"); l.push_back(p.vol); w.seen[p.sym].insert(p.ticket);} }
+    if(!w.seen[g].count(p.ticket)){ auto&l=w.lots[g]; if(!l.empty()&&w.seen[g].size()&&p.vol>l.front()+1e-9) fail(r,"lote maior que o primeiro da cesta (martingale?)"); l.push_back(p.vol); w.seen[g].insert(p.ticket);} }
   for(auto&k:w.seen) if(!cnt.count(k.first)){ k.second.clear(); w.lots[k.first].clear(); }
   for(auto&k:cnt){ w.maxLv=std::max(w.maxLv,k.second); if(k.second>6) fail(r,"mais de 6 posicoes"); }
   w.maxPos=std::max(w.maxPos,own); double eq=H.equity(); r.peak=std::max(r.peak,eq); H.maxDD=std::max(H.maxDD,100*(r.peak-eq)/r.peak);
@@ -56,4 +58,4 @@ bool logHas(const std::string&k,size_t from=0){ for(size_t i=from;i<H.log.size()
 int logCount(const std::string&k){ int n=0; for(auto&s:H.log) if(s.find(k)!=std::string::npos) n++; return n; }
 void inv(Run&r,const std::string&n){ std::string d; for(auto&b:r.w.bad) d+="["+b+"] "; ok(r.w.bad.empty(),n+": invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)",d); }
 #include "scenarios.inc"
-int main(int c,char**v){ setvbuf(stdout,nullptr,_IOLBF,0); SO=v[1]; std::string mode=v[2]; H.dir=std::string(v[3]); if(mode=="tests"){ rep.open(c>4?v[4]:"/dev/null"); tests(c>5?v[5]:""); std::string s="\nTOTAL: "+std::to_string(passes)+" passaram, "+std::to_string(fails)+" falharam"; std::cout<<s<<"\n"; rep<<s<<"\n"; return fails?1:0; } if(mode=="render"){ render(v[4]); return 0; } if(mode=="back") return back(c-4,v+4); return 2; }
+int main(int c,char**v){ setvbuf(stdout,nullptr,_IOLBF,0); SO=v[1]; std::string mode=v[2]; H.dir=std::string(v[3]); if(mode=="tests"){ rep.open(c>4?v[4]:"/dev/null"); tests(c>5?v[5]:""); std::string s="\nTOTAL: "+std::to_string(passes)+" passaram, "+std::to_string(fails)+" falharam"; std::cout<<s<<"\n"; rep<<s<<"\n"; return fails?1:0; } if(mode=="render"){ render(v[4]); return 0; } if(mode=="back") return back(c-4,v+4); if(mode=="conta") return conta(c-4,v+4); return 2; }

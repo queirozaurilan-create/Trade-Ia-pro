@@ -83,6 +83,7 @@ public:
             if(ck.retcode==TRADE_RETCODE_INVALID_FILL && fill<2) { fill++; continue; }
             return EXEC_FAIL;
            }
+         if(!g_risk.RenewLock()) { lastText="outro gráfico assumiu a trava de envio"; return EXEC_FAIL; }
          ResetLastError();
          bool sent=OrderSend(rq,rs);
          lastRetcode=rs.retcode; lastText=rs.comment;

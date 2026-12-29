@@ -89,9 +89,14 @@ PASSOU preset XAU_Recuo_M15.set — 9 cestas
 PASSOU preset XAU_Scalping_M5.set — 145 cestas 
 PASSOU preset ETH_Pontuacao_Original_H4.set — 7 cestas 
 PASSOU preset BTC_SmartGrid.set — 10 cestas 
+PASSOU preset XAU_Pontuacao_H4_R025.set — 11 cestas 
+PASSOU preset BTC_Impulso_H1_R025.set — 22 cestas 
+PASSOU preset BTC_Pontuacao_H4_R025.set — 12 cestas 
+PASSOU preset ETH_Pontuacao_H4_R025.set — 0 cestas 
+PASSOU preset ETH_Impulso_H1_R025.set — 0 cestas 
 PASSOU preset BTC_Pontuacao_H4.set — 12 cestas 
 PASSOU preset BTC_Impulso_H1.set — 22 cestas 
-PASSOU 27 presets presentes — 27
+PASSOU 32 presets presentes — 32
 == timeout_perdido
 PASSOU timeout sem execucao: aguarda a conciliacao, sem reenviar — aguardou 20 s
 PASSOU timeout sem execucao: cesta vazia descartada
@@ -204,6 +209,11 @@ PASSOU day trade 91: invariantes (SL sempre presente e nunca afastado, uma direc
 PASSOU day trade 92: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU day trade 93: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU day trade M15/M5: magic, alvo de 5R, horario, stop fixo e tempo maximo — 229 operacoes 
+== fiscal
+PASSOU fiscal: acusa posicao sem stop em H4, H1 e day trade, e ignora magic de fora — 2024.03.01 23:59:59 posicao sem SL 900001 2024.03.01 23:59:59 posicao sem SL 900002 2024.03.01 23:59:59 posicao sem SL 900003 
+== mutex
+PASSOU trava: dois graficos iniciam
+PASSOU trava: um dono por vez; quem travou perde a posse e nao envia — 101010011
 == recuo
 PASSOU recuo M15 85: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU recuo M15 86: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
@@ -259,4 +269,4 @@ PASSOU deposito de 5000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.3
 PASSOU deposito de 200000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
 PASSOU saque com o robo desligado: ajustado uma unica vez ao religar
 PASSOU novo reinicio nao repete o ajuste
-TOTAL: 202 passaram, 0 falharam
+TOTAL: 210 passaram, 0 falharam

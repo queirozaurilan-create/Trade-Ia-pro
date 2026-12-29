@@ -91,10 +91,13 @@ for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
         nota = NOTA.get(n, 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.')
         o = {**base, **common, **(x if a == 'XAU' else b)}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; SMC SMART GRID SNIPER V1.40 - {a}_{n}', f'; {nota}',
+        out = [f'; SMC SMART GRID SNIPER V1.41 - {a}_{n}', f'; {nota}',
                f'; Use somente em {a}USD. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')
+        if n in ('Pontuacao_H4', 'Impulso_H1'):      # mesma regra com metade do risco: a soma dos graficos fica abaixo da trava de 15% (docs/V141_CORRECOES.md)
+            m = [l.replace('InpRiskPercent=0.5', 'InpRiskPercent=0.25').replace('InpBasketRiskPercent=0.5', 'InpBasketRiskPercent=0.25') for l in out]; m[0] += '_R025'
+            assert sum(x != y for x, y in zip(m, out)) == 3; (R / 'Presets/Risco_025').mkdir(exist_ok=True); (R / 'Presets/Risco_025' / f'{a}_{n}_R025.set').write_bytes(('\r\n'.join(m) + '\r\n').encode('ascii'))
         (R / 'Presets' / ('' if n in RAIZ else 'Estudo') / f'{a}_{n}.set').write_bytes(('\r\n'.join(out) + '\r\n').encode('ascii'))
 # --- documentacao de parametros
 prof = 'InpMinimumEntryScore InpMaxGridPositions InpRiskPercent InpBasketRiskPercent InpMaxOpenRiskPercent InpMaxDailyLossPercent InpMaxWeeklyLossPercent InpMaxDrawdownPercent InpMaxTradesPerDay InpMaxTradesPerSession InpCooldownMinutes'.split()

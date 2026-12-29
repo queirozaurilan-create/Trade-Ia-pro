@@ -16,7 +16,7 @@ def um(f):
         if mn == 240: s = M.transicao(p, 12)[1]
         else: s = G.sinais(b, p, al)['reentrada em pullback']; s = np.where((h == s) & (sp < .1 * A), s, 0)
         x = M.opera(E, J, s.astype(np.int64), A, H, L, HI, LO, 1, SWAP); o['G H4' if mn == 240 else 'M15 pullback'] = np.column_stack([x[:, 0], x[:, 1] - SL * x[:, 3]])
-    if 'XAU' not in f and 'PAXG' not in f: b, s = T8.imp(a, 60, True); x = X13.seq(E, b['prox'], s, 2 * b['atr'], 0., 1.5, 10 ** 9, SWAP); o['Impulso H1'] = np.column_stack([x[:, 0], x[:, 1] - SL * x[:, 2] / (CUSTO[f[0]] if ATUAL else 2e-4)])
+    if 'XAU' not in f and 'PAXG' not in f: b, s = T8.imp(a, 60, True); x = X13.seq(E, b['prox'], s, 2 * b['atr'], 0., 1.5, 10 ** 9, SWAP); o['Impulso H1'] = np.column_stack([x[:, 0], x[:, 1] - SL * x[:, 3]])
     G.K.ex = orig; return f, o
 if __name__ == '__main__':
     with PP(4) as ex: Z = dict(ex.map(um, G3 + ANT))
@@ -29,4 +29,4 @@ if __name__ == '__main__':
     for c in (ks[:1], ks[1:2], ks[2:], (ks[0], ks[1]), (ks[0], ks[2]), ks):
         y = sum(S_[k] for k in c); print(f"\n{' + '.join(c)}: {sum(N_[k] for k in c):.1f}/dia desde 2023")
         for r in (.25, .35, .5):
-            q = r * y / 100; z = q[rec]; mc = [dd(z[(rg.integers(0, len(z) - 20, len(z) // 20)[:, None] + np.arange(20)).ravel()]) for _ in range(500)]; print(f"   risco {r}%: 2023-26 {ano(z):+.0f}%/ano queda {dd(z):.0f}% razao {ano(z) / dd(z):.1f} (sorteio 5% piores {np.quantile(mc, .95):.0f}%) | 2017-22 {ano(q[~rec]):+.0f}%/ano queda {dd(q[~rec]):.0f}% | " + ' '.join(f'{g % 100} {100 * (np.prod(1 + q[an == g]) - 1):+.0f}' for g in range(2017, 2027)))
+            q = r * y / 100; z = q[rec]; mc = [dd(z[(rg.integers(0, len(z) - 19, len(z) // 20)[:, None] + np.arange(20)).ravel()]) for _ in range(500)]; print(f"   risco {r}%: 2023-26 {ano(z):+.0f}%/ano queda {dd(z):.0f}% razao {ano(z) / dd(z):.1f} (sorteio 5% piores {np.quantile(mc, .95):.0f}%) | 2017-22 {ano(q[~rec]):+.0f}%/ano queda {dd(q[~rec]):.0f}% | " + ' '.join(f'{g % 100} {100 * (np.prod(1 + q[an == g]) - 1):+.0f}' for g in range(2017, 2027)))

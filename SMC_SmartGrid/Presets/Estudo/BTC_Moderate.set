@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.40 - BTC_Moderate
+; SMC SMART GRID SNIPER V1.41 - BTC_Moderate
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpEnableTrading=true

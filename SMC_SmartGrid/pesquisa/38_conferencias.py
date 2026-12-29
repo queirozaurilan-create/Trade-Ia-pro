@@ -5,7 +5,7 @@ LARG = ['ATR3 2R', 'ATR3 5R', 'ATR2 3R', 'ATR2 mudanca de estrutura']; M, G, T8,
 def v130(z):
     at, pasta, cus = z; E = C.carrega(at, pasta, C.HOJE[at] if cus == 'hoje' else None); orig = G.K.ex; G.K.ex = lambda a: E; o = {}
     E_, a, b, p, al, J, h, (LO, HI), sp = G.dados(at, 240); A = b['atr']; H, L = P31.desl(P31.mx(b['h'], 50)), P31.desl(P31.mn_(b['l'], 50)); x = M.opera(E, J, M.transicao(p, 12)[1].astype(np.int64), A, H, L, HI, LO, 1, C.SWAP); o['Pontuacao H4'] = np.column_stack([x[:, 0], x[:, 1] - 1e-4 * x[:, 3]])
-    if at != 'XAUUSDm': b, s = T8.imp(a, 60, True); x = X13.seq(E, b['prox'], s, 2 * b['atr'], 0., 1.5, 10 ** 9, C.SWAP); o['Impulso H1'] = x[:, :2]
+    if at != 'XAUUSDm': b, s = T8.imp(a, 60, True); x = X13.seq(E, b['prox'], s, 2 * b['atr'], 0., 1.5, 10 ** 9, C.SWAP); o['Impulso H1'] = np.column_stack([x[:, 0], x[:, 1] - 1e-4 * x[:, 3]])
     G.K.ex = orig; return z, o
 def perto(z):
     """19 = BTC H1+M15+M5 impulso no M15 e no M5, media do H1 a favor, 7-20h UTC; 29 = falso rompimento M30, media do H1 a favor"""

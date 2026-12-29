@@ -25,6 +25,7 @@ double ea_get(const char* k){
   Q("locks",g_risk.Locks()) Q("lockblock",g_risk.LockBlock()) Q("total",g_stats.Total()) Q("wins",g_stats.Wins()) Q("pf",g_stats.ProfitFactor()) Q("net",g_stats.Net()) Q("expR",g_stats.ExpectancyR()) Q("sumR",g_stats.SumR())
   Q("regime",g_regime.Current()) Q("regimedir",g_regime.RegimeDir()) Q("nextEntry",g_basket.NextEntry()) Q("openrisk",g_risk.OpenRisk(true)) Q("paused",g_basket.paused) Q("gridOn",g_basket.gridOn) Q("block",g_view.block) Q("gate",g_view.gate) Q("ready",g_view.ready)
   Q("prof.riskBasket",g_prof.riskBasket) Q("prof.riskOpen",g_prof.riskOpen) Q("prof.maxLevels",g_prof.maxLevels) Q("base",g_risk.SizingBase()) Q("dd",g_risk.MaxDD()) Q("ddnow",g_risk.Drawdown()) Q("day",g_risk.DayResult()*100/AccountInfoDouble(ACCOUNT_EQUITY)) Q("evals",g_log.Evaluations()) Q("lastExp",g_basket.lastExpansion)
+  Q("try.lock",g_risk.Lock()) Q("try.renew",g_risk.RenewLock()) if(!strcmp(k,"try.unlock")){ g_risk.Unlock(); return 0; }
   Q("evtotal",g_sEntry.EventTotal()) Q("moneyFactor",g_sym.MoneyFactor()) Q("lossseq",g_stats.MaxLossSeq())
   return NAN; }
 int ea_block(int c){ return g_log.BlockCount(c); }

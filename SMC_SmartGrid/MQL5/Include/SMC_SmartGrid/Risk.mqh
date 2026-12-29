@@ -14,6 +14,7 @@
 #define LOCK_DRAWDOWN   4
 #define LOCK_EMERGENCY  8
 #define LOCK_DAYPROFIT  16
+#define SSG_LOCK_SECONDS 60.0      // trava entre graficos sem renovacao: dono travou
 
 class CRiskEngine
   {
@@ -21,6 +22,7 @@ private:
    string            m_pre;             // prefixo das variaveis globais
    string            m_riskVar;
    double            m_token;
+   double            m_lock;            // valor com que esta instancia tomou a trava
    int               m_gridAtrHandle;
    double            m_gridAtr;
 
@@ -124,7 +126,7 @@ private:
      }
 
 public:
-                     CRiskEngine():m_pre(""),m_riskVar(""),m_token(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
+                     CRiskEngine():m_pre(""),m_riskVar(""),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
                      m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_refTicket(0),m_refTime(0),m_balSince(0) {}
 
    bool              Init(const double token)
@@ -139,21 +141,38 @@ public:
      }
    void              Deinit() { if(m_gridAtrHandle!=INVALID_HANDLE) IndicatorRelease(m_gridAtrHandle); m_gridAtrHandle=INVALID_HANDLE; }
 
-   //--- exclusao mutua entre graficos para conferir limite + enviar ordem
-   bool              Lock() const
+   //--- exclusao mutua entre graficos para conferir limite + enviar ordem.
+   //--- hora e dono ficam no MESMO valor (hora*2^20 + dono): adquirir, renovar e tomar de
+   //--- quem travou sao uma unica troca atomica, sem intervalo em que dois sejam donos.
+   double            LockStamp() const
+     { return (double)(long)TimeLocal()*1048576.0+(double)((long)m_token%1048575+1); }
+   bool              Lock()
      {
-      string n=m_pre+"MUTEX",tn=m_pre+"MUTEXT";
-      if(!GlobalVariableCheck(n)) { if(!GlobalVariableTemp(n)) return false; }
+      string n=m_pre+"MUTEX";
+      if(!GlobalVariableCheck(n) && !GlobalVariableTemp(n) && !GlobalVariableCheck(n)) return false;
       for(int i=0;i<20;i++)
         {
-         if(GlobalVariableSetOnCondition(n,m_token,0.0)) { GlobalVariableSet(tn,(double)(long)TimeLocal()); return true; }
-         double t=0.0;
-         if(GlobalVariableGet(tn,t) && (double)(long)TimeLocal()-t>30.0) GlobalVariableSet(n,0.0);   // dono travou
+         double mine=LockStamp(),cur=0.0;
+         if(GlobalVariableSetOnCondition(n,mine,0.0)) { m_lock=mine; return true; }
+         if(GlobalVariableGet(n,cur) && cur!=0.0 && MathAbs((double)(long)TimeLocal()-MathFloor(cur/1048576.0))>SSG_LOCK_SECONDS)
+            if(GlobalVariableSetOnCondition(n,mine,cur)) { m_lock=mine; return true; }     // dono anterior travou
          Sleep(25);
         }
       return false;
      }
-   void              Unlock() const { GlobalVariableSetOnCondition(m_pre+"MUTEX",0.0,m_token); }
+   //--- confirma a posse e renova a hora; false = outro grafico assumiu, nao enviar
+   bool              RenewLock()
+     {
+      double mine=LockStamp();
+      if(m_lock==0.0 || !GlobalVariableSetOnCondition(m_pre+"MUTEX",mine,m_lock)) return false;
+      m_lock=mine;
+      return true;
+     }
+   void              Unlock()
+     {
+      if(m_lock!=0.0) GlobalVariableSetOnCondition(m_pre+"MUTEX",0.0,m_lock);
+      m_lock=0.0;
+     }
 
    double            GridAtr()
      {

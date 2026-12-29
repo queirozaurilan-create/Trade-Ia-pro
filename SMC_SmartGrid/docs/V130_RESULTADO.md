@@ -22,7 +22,7 @@ Ano a ano com 0,5% em cada: 2018 +110%, 2019 +55%, 2020 +56%, **2021 −1%, 2022
 
 **Leitura correta:** entre 2023 e 2026, com a mesma queda, o ganho é quase o mesmo da H4 sozinha. O retorno dobra porque o risco total também dobra. A melhora de verdade está em operar mais do que o dobro e em depender menos de uma regra só, o que apareceu em 2017 a 2022.
 
-Com o spread real de cada época, o conjunto a 0,25% rendeu +14% ao ano com queda de 16% em 2023–26, contra +9% e 6% da H4 sozinha.
+Com o spread real de cada época, o conjunto a 0,25% rendeu +16% ao ano com queda de 14% em 2023–26 (corrigido em 29/12/2026: antes constava +14% e 16%, por erro na unidade do deslize apontado na auditoria T001), contra +9% e 6% da H4 sozinha.
 
 ## Correção sobre o M15
 
@@ -47,6 +47,6 @@ Cada linha foi simulada em separado e sem swap. Foram 12 meses bons e não serve
 ## Cuidados
 
 - 2021 e 2022 ficaram perto de zero ou negativos. Pode acontecer de novo.
-- A queda de 21% passa da trava de 15% do robô. Se ela disparar, ele para até você usar RESET LOCK.
+- **Os +43% ao ano são sem a trava de 15%.** Com ela ligada e 0,5% em cada gráfico, a conta conjunta começada em fevereiro de 2023 pararia em 31/07/2023, com −7,5%. Ver [V141_CORRECOES.md](V141_CORRECOES.md).
 - No sorteio de sequências, os 5% piores casos chegaram a 37% de queda com 0,5% em cada operação.
 - O Impulso H1 não ganhou nos 6 outros ativos testados antes. Use só em BTC e ETH, e só em demo.
