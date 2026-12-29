@@ -119,7 +119,7 @@ int OrdersTotal(){ return 0; } ulong OrderGetTicket(int){ return 0; } long Order
 static std::vector<size_t> sel;
 bool HistorySelect(datetime a,datetime b){ if(H.F.noHist) return false;  sel.clear(); auto it=std::lower_bound(H.deals.begin(),H.deals.end(),a,[](const Deal&d,long x){return d.t<x;}); for(size_t i=(size_t)(it-H.deals.begin());i<H.deals.size();i++) if(H.deals[i].t<=b) sel.push_back(i); return true; }
 bool HistorySelectByPosition(long id){ sel.clear(); for(size_t i=H.deals.size();i-->0;){ if(H.deals[i].pos==(ulong)id) sel.insert(sel.begin(),i); if(H.deals[i].ticket<(ulong)id) break; } return true; }
-int HistoryDealsTotal(){ return (int)sel.size(); } ulong HistoryDealGetTicket(int i){ return H.deals[sel[(size_t)i]].ticket; }
+int HistoryDealsTotal(){ return (int)sel.size(); } ulong HistoryDealGetTicket(int i){ if(H.F.noTicket) return 0; return H.deals[sel[(size_t)i]].ticket; }
 static Deal& dl(ulong t){ auto it=std::lower_bound(H.deals.begin(),H.deals.end(),t,[](const Deal&d,ulong x){return d.ticket<x;}); return *it; }
 long HistoryDealGetInteger(ulong t,ENUM_DEAL_PROPERTY_INTEGER p){ Deal&d=dl(t); switch(p){case DEAL_TYPE:return d.type;case DEAL_TIME:return d.t;case DEAL_MAGIC:return d.magic;case DEAL_ENTRY:return d.entry;default:return (long)d.pos;} }
 double HistoryDealGetDouble(ulong t,ENUM_DEAL_PROPERTY_DOUBLE p){ Deal&d=dl(t); switch(p){case DEAL_PROFIT:return d.profit;case DEAL_SWAP:return d.swap;case DEAL_COMMISSION:return d.comm;case DEAL_VOLUME:return d.vol;default:return 0;} }

@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.46 - BTC_DayTrade_M5
+; SMC SMART GRID SNIPER V1.47 - BTC_DayTrade_M5
 ; EXPERIMENTAL, somente demo e somente BTC. Nao passou no criterio de aprovacao; esta em observacao (docs/V140_RESULTADO.md).
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=BTC_DayTrade_M5

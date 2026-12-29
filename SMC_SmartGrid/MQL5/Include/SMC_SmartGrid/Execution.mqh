@@ -200,7 +200,8 @@ public:
       for(int i=OrdersTotal()-1;i>=0;i--)
         {
          ulong t=OrderGetTicket(i);
-         if(t==0 || OrderGetString(ORDER_SYMBOL)!=g_sym.Name()) continue;
+         if(t==0) { left++; continue; }              // ordem ilegivel conta como em transito
+         if(OrderGetString(ORDER_SYMBOL)!=g_sym.Name()) continue;
          long m=OrderGetInteger(ORDER_MAGIC);
          if(m<InpMagicNumber || m>=InpMagicNumber+SSG_MAGIC_SPAN) continue;
          long type=OrderGetInteger(ORDER_TYPE);

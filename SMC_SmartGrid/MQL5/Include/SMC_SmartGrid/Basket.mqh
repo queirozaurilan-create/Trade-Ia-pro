@@ -352,6 +352,8 @@ private:
    void              ReconcileIntent()
      {
       if(!m.intent) return;
+      string other;
+      if(!g_risk.PendingOrder(other)) g_risk.MarkSend();   // marca liberada a mao enquanto este grafico estava parado: volta ate conferir
       ulong found=0;
       for(int i=0;i<sn.count;i++)
         {
@@ -369,7 +371,8 @@ private:
          for(int i=n-1;i>=0;i--)
            {
             ulong t=HistoryDealGetTicket(i);
-            if(t==0 || HistoryDealGetInteger(t,DEAL_ENTRY)!=DEAL_ENTRY_IN) continue;
+            if(t==0) { hist=false; continue; }       // registro ilegivel: a busca ficou incompleta e nao prova ausencia
+            if(HistoryDealGetInteger(t,DEAL_ENTRY)!=DEAL_ENTRY_IN) continue;
             if(HistoryDealGetString(t,DEAL_COMMENT)!=m.intentComment || HistoryDealGetString(t,DEAL_SYMBOL)!=g_sym.Name()) continue;
             ulong pid=(ulong)HistoryDealGetInteger(t,DEAL_POSITION_ID);
             if(!KnownId(pid)) { found=pid; break; }
@@ -383,6 +386,7 @@ private:
          Filled(found,pr);
          return;
         }
+      for(int i=PositionsTotal()-1;i>=0 && hist;i--) if(PositionGetTicket(i)==0) hist=false;
       //--- so desiste com conexao ativa, historico lido, sem ordem em transito e apos SSG_CONFIRM_SECONDS seguidos assim
       if(!hist || TerminalInfoInteger(TERMINAL_CONNECTED)==0) { m_waitFrom=TimeCurrent(); return; }
       if(TimeCurrent()-MathMax(m.intentTime,m_waitFrom)<SSG_CONFIRM_SECONDS || g_exec.DeletePendings()>0) return;

@@ -24,6 +24,8 @@ private:
    string            m_riskVar;
    string            m_riskTick;
    string            m_uncVar;          // ordem deste grafico enviada e ainda sem confirmacao
+   string            m_askRest;                      // graficos parados a espera do segundo RESET LOCK
+   datetime          m_askTime;
    double            m_start;           // relogio da trava quando este grafico iniciou
    double            m_token;
    double            m_lock;            // valor com que esta instancia tomou a trava
@@ -172,7 +174,7 @@ private:
      }
 
 public:
-                     CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_uncVar(""),m_start(0),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_pendAdd(0),m_lockSeen(false),m_lockUnread(false),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
+                     CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_uncVar(""),m_askRest(""),m_askTime(0),m_start(0),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_pendAdd(0),m_lockSeen(false),m_lockUnread(false),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
                      m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_refTicket(0),m_refTime(0),m_balSince(0) {}
 
    bool              Init(const double token)
@@ -332,8 +334,14 @@ public:
       if(PendingOrder(pend))
         {
          if(had) msg+="; "+pend+": confira as posições e use RESET LOCK de novo para liberar";
-         else if(ReleaseDeadPending()>0 && !PendingOrder(pend)) msg="ordem pendente de gráfico fechado liberada manualmente";
-         else msg+="; "+pend+", ainda em conferência";
+         else
+           {
+            string ask="";
+            int freed=ReleaseDeadPending(ask);
+            if(ask!="") msg="o gráfico "+ask+" parou sem fechar: confira as posições na aba Negociação e use RESET LOCK de novo em até 60 s para liberar a ordem dele";
+            else if(freed>0 && !PendingOrder(pend)) msg="ordem pendente de gráfico fechado liberada manualmente";
+            else msg+="; "+pend+", ainda em conferência";
+           }
         }
       GlobalVariablesFlush();
       g_log.Event(LOG_BASIC,"RESET_LOCK",msg);
@@ -381,20 +389,27 @@ public:
         }
       return false;
      }
-   //--- so diz que o grafico acabou com prova: a hora dele nao esta na lista, ou foi lida e tem mais de 10 min.
-   //--- falha de leitura ou hora atrasada contam como ativo.
-   bool              InstanceGone(const string rest) const
+   //--- so diz que o grafico acabou com prova: ao fechar, ele apaga a propria hora. Falha de leitura ou hora
+   //--- atrasada contam como ativo. Hora parada ha mais de 10 min (terminal travou ou caiu) nao e prova: idle=true
+   //--- e a liberacao exige um segundo RESET LOCK em ate 60 s, depois de conferir as posicoes.
+   bool              InstanceGone(const string rest,bool &idle) const
      {
+      idle=false;
       string n=m_pre+"INST_"+rest+"_T";
       bool listed=false;
       for(int i=GlobalVariablesTotal()-1;i>=0 && !listed;i--) listed=(GlobalVariableName(i)==n);
       if(!listed) return !GlobalVariableCheck(n);
       double beat=0.0;
-      return (GlobalVariableGet(n,beat) && (double)(long)TimeLocal()-beat>600.0);
+      idle=(GlobalVariableGet(n,beat) && (double)(long)TimeLocal()-beat>600.0);
+      return false;
      }
    //--- liberacao manual: so de grafico que nao esta mais rodando. O que esta ativo confere sozinho.
-   int               ReleaseDeadPending()
+   int               ReleaseDeadPending(string &ask)
      {
+      ask="";
+      string asked=m_askRest;
+      bool fresh=(m_askTime>0 && TimeLocal()-m_askTime<=60);
+      m_askRest=""; m_askTime=0;
       string pre=m_pre+"UNC_";
       int freed=0;
       for(int i=GlobalVariablesTotal()-1;i>=0;i--)
@@ -402,7 +417,12 @@ public:
          string n=GlobalVariableName(i);
          if(StringFind(n,pre)!=0) continue;
          string rest=StringSubstr(n,StringLen(pre));
-         if(!InstanceGone(rest)) continue;
+         bool idle=false;
+         if(!InstanceGone(rest,idle))
+           {
+            if(!idle) continue;
+            if(!fresh || StringFind(asked,"|"+rest+"|")<0) { ask=rest; m_askRest+="|"+rest+"|"; m_askTime=TimeLocal(); continue; }
+           }
          if(!GlobalVariableDel(n)) continue;
          freed++;
          g_log.Event(LOG_BASIC,"RESET_LOCK","ordem pendente de "+rest+" liberada manualmente");

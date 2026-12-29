@@ -33,7 +33,7 @@ Se usar só o `BTC_Impulso_H4`: ele abre cerca de 5 operações por mês, cada u
 
 Botões de fechar, EMERGENCY e RESET LOCK pedem **um segundo clique em até 5 segundos**. As travas diária e semanal só saem na virada do período.
 
-**"Confirmando ordem enviada":** uma ordem, deste ou de outro gráfico, está sem resposta da corretora. Ninguém abre outra até conferir; costuma se resolver sozinho em 2 a 3 minutos com internet. Se o gráfico daquela ordem foi fechado, abra-o de novo com o mesmo preset. Se não puder, confira as posições na aba Negociação e use RESET LOCK. Se houver emergência ativa, o primeiro RESET libera só a emergência; o segundo, a ordem pendente.
+**"Confirmando ordem enviada":** uma ordem, deste ou de outro gráfico, está sem resposta da corretora. Ninguém abre outra até conferir; costuma se resolver sozinho em 2 a 3 minutos com internet. Se o gráfico daquela ordem foi fechado, abra-o de novo com o mesmo preset. Se não puder, confira as posições na aba Negociação e use RESET LOCK. Se o gráfico travou sem fechar, o robô pede um segundo RESET LOCK em até 60 segundos. Se houver emergência ativa, o primeiro RESET libera só a emergência; o segundo, a ordem pendente.
 
 **Contornos no gráfico:** azul = FVG, laranja = Order Block. São referência visual; os presets principais não decidem por eles. Para esconder: `InpShowSMCZones = false`. Para o desenho antigo: `InpCleanZones = false`.
 
