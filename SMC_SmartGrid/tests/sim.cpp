@@ -25,7 +25,7 @@ std::vector<M1Bar> synth(uint seed,long t0,int days,double p0,double volM1,bool 
     if(left--<=0){ double r=u(g); left=(long)(240+u(g)*2600); anchor=p; vm=0.8+u(g)*0.5; mr=0; drift=0; if(r<0.45){ drift=(u(g)<0.5?-1:1)*volM1*(0.035+0.05*u(g)); } else if(r<0.85){ mr=0.006+0.01*u(g);} else if(r<0.93){ vm=2.2+u(g); left/=4; } else { vm=0.45; left/=3; } if(rw){ drift=0; mr=0; } }
     if(u(g)<0.0004) shock=3+4*u(g); shock=1+(shock-1)*0.97; double sea=gold?(h>=7&&h<17?1.25:0.65):(h>=12&&h<21?1.2:0.85); double s=volM1*vm*sea*shock*p; double o0=p,hi=p,lo=p; for(int k=0;k<6;k++){ p+=n(g)*s/2.449+(drift*p-mr*(p-anchor)*(mr>0))/6; hi=std::max(hi,p); lo=std::min(lo,p);} o.push_back({t,o0,hi,lo,p,(long)(60*vm*sea*shock*(0.7+0.6*u(g)))}); }
   return o; }
-std::vector<M1Bar> csvBars(const std::string&f){ std::ifstream i(f); std::string l; std::vector<M1Bar> o; while(getline(i,l)){ M1Bar b; if(sscanf(l.c_str(),"%ld,%lf,%lf,%lf,%lf,%ld",&b.t,&b.o,&b.h,&b.l,&b.c,&b.v)==6) o.push_back(b);} return o; }
+std::vector<M1Bar> csvBars(const std::string&f){ std::ifstream i(f); std::string l; std::vector<M1Bar> o; while(getline(i,l)){ M1Bar b; if(sscanf(l.c_str(),"%ld,%lf,%lf,%lf,%lf,%ld,%lf",&b.t,&b.o,&b.h,&b.l,&b.c,&b.v,&b.sp)>=6) o.push_back(b);} return o; }
 void setupSym(const std::string&n){ Sym s; s.name=n; if(n.find("BTC")!=std::string::npos){ s.spread=18; s.contract=1; s.digits=2; s.point=0.01; s.lev=400; s.vstep=0.01; s.vmin=0.01; } else if(n.find("ETH")!=std::string::npos){ s.spread=1.5; s.contract=1; s.digits=2; s.point=0.01; s.lev=400; s.vstep=0.1; s.vmin=0.1; } else { s.spread=0.20; s.contract=100; s.digits=3; s.point=0.001; s.lev=500; s.is24x7=false; s.swapL=-40; } H.syms[n]=s; }
 
 // ---------- invariantes ----------

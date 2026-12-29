@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.42 — 29/12/2026
+Segunda rodada das auditorias do Codex e da Meta AI ([docs/V142_CUSTO_REAL.md](docs/V142_CUSTO_REAL.md)). Entradas, saídas, risco e presets iguais aos da V1.41.
+
+- Trava entre gráficos usa o tempo desde que o Windows ligou: acertar o relógio não a libera mais.
+- Simulação conjunta com spread da época e deslize; swap sem preço futuro; ordem dos ativos testada.
+- Escala do ETH corrigida nos preços de março de 2018 a julho de 2019 (o arquivo público vem dividido por 10).
+
 ## 1.41 — 29/12/2026
 Correções da auditoria T001 do Codex ([docs/V141_CORRECOES.md](docs/V141_CORRECOES.md)). Nenhuma regra de entrada ou saída mudou.
 

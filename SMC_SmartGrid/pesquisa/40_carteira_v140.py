@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V1.40: V1.30 com e sem o Day trade M15/M5 (BTC, stop 3 ATR, alvo 5R) na carteira, spread de hoje. 2018-22 (Exness, sem a cotacao errada do ETH de 11/07/2019) e 2023-26. Monte Carlo da queda em blocos de 20 dias."""
+"""V1.40: V1.30 com e sem o Day trade M15/M5 (BTC, stop 3 ATR, alvo 5R) na carteira, spread de hoje. 2018-22 (Exness) e 2023-26. Monte Carlo da queda em blocos de 20 dias."""
 import sys, importlib; sys.path.insert(0, 'pesquisa'); K = importlib.import_module('38_conferencias'); C, np, pd, Q = K.C, K.np, K.pd, K.Q; from concurrent.futures import ProcessPoolExecutor as PP
 def dt(p):
     E = C.carrega('BTCUSDm', p, C.HOJE['BTCUSDm']); b, g, t = (C.velas(E, m) for m in (5, 15, 60)); s = Q.sinalB(b, g, C.sinais(g)[0]['Impulso e continuacao'], C.sinais(b)[0]['Impulso e continuacao']); P = Q.prepara(E, b, s, C.maior(b, g, g['atr']), Q.estrut(b, s, 15), np.zeros(len(s))); i, d, J = P[:3]; hr = (E[J, 0] % 86400) // 3600; m = (C.maior(b, t, C.contexto(t)['media'])[i] == d) & (hr >= 7) & (hr < 20); z = np.zeros(len(E), np.int8); R, X, fr = Q.roda(E, P, [z] * 3, 'ATR3 5R'); k = C.fila(J, X, R, m, 9., fr); return np.column_stack([E[J[k], 0], R[k] - 1e-4 * E[J[k], 1] / (P[3][k] * 3)])

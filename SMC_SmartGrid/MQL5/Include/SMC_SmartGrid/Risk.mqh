@@ -144,8 +144,10 @@ public:
    //--- exclusao mutua entre graficos para conferir limite + enviar ordem.
    //--- hora e dono ficam no MESMO valor (hora*2^20 + dono): adquirir, renovar e tomar de
    //--- quem travou sao uma unica troca atomica, sem intervalo em que dois sejam donos.
+   //--- segundos desde que o Windows ligou: iguais para todos os graficos e imunes a acerto de relogio
+   static double     LockClock() { return (double)(long)(GetTickCount64()/1000); }
    double            LockStamp() const
-     { return (double)(long)TimeLocal()*1048576.0+(double)((long)m_token%1048575+1); }
+     { return LockClock()*1048576.0+(double)((long)m_token%1048575+1); }
    bool              Lock()
      {
       string n=m_pre+"MUTEX";
@@ -154,7 +156,7 @@ public:
         {
          double mine=LockStamp(),cur=0.0;
          if(GlobalVariableSetOnCondition(n,mine,0.0)) { m_lock=mine; return true; }
-         if(GlobalVariableGet(n,cur) && cur!=0.0 && MathAbs((double)(long)TimeLocal()-MathFloor(cur/1048576.0))>SSG_LOCK_SECONDS)
+         if(GlobalVariableGet(n,cur) && cur!=0.0 && MathAbs(LockClock()-MathFloor(cur/1048576.0))>SSG_LOCK_SECONDS)
             if(GlobalVariableSetOnCondition(n,mine,cur)) { m_lock=mine; return true; }     // dono anterior travou
          Sleep(25);
         }

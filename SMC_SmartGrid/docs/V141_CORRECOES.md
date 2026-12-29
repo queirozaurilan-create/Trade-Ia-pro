@@ -1,5 +1,7 @@
 # V1.41: correções da auditoria e risco com a trava ligada
 
+> Os números abaixo usam o spread de hoje e nenhum deslize. Com o custo da época, ver [V142_CUSTO_REAL.md](V142_CUSTO_REAL.md).
+
 As regras de entrada e saída são as mesmas da V1.40.
 
 ## O que a auditoria mudou na conclusão

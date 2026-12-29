@@ -43,7 +43,7 @@ void TimeToStruct(datetime t,MqlDateTime&s){ time_t x=t; tm g; gmtime_r(&x,&g); 
 datetime StructToTime(MqlDateTime&s){ tm g{}; g.tm_year=s.year-1900; g.tm_mon=s.mon-1; g.tm_mday=s.day; g.tm_hour=s.hour; g.tm_min=s.min; g.tm_sec=s.sec; return timegm(&g); }
 MString TimeToString(datetime t,int f){ MqlDateTime s; TimeToStruct(t,s); char b[64]; std::string r; if(f&TIME_DATE){ snprintf(b,64,"%04d.%02d.%02d",s.year,s.mon,s.day); r=b; } if(f&(TIME_MINUTES|TIME_SECONDS)){ if(!r.empty()) r+=" "; snprintf(b,64,(f&TIME_SECONDS)?"%02d:%02d:%02d":"%02d:%02d",s.hour,s.min,s.sec); r+=b; } return r; }
 datetime StringToTime(const MString&x){ MqlDateTime s{}; if(sscanf(x.s.c_str(),"%d.%d.%d %d:%d",&s.year,&s.mon,&s.day,&s.hour,&s.min)<3) return 0; return StructToTime(s); }
-ulong GetMicrosecondCount(){ return (ulong)(H.usec+=1234); } void Sleep(int){}
+ulong GetTickCount64(){ return (ulong)H.now*1000; } ulong GetMicrosecondCount(){ return (ulong)(H.usec+=1234); } void Sleep(int){}
 // ---------- texto (UTF-8, indices por caractere) ----------
 static size_t bpos(const std::string&s,int n){ size_t i=0; while(n>0&&i<s.size()){ i++; while(i<s.size()&&((unsigned char)s[i]&0xC0)==0x80) i++; n--; } return i; }
 int StringLen(const MString&x){ int n=0; for(char c:x.s) if(((unsigned char)c&0xC0)!=0x80) n++; return n; }

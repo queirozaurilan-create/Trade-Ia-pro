@@ -109,7 +109,7 @@ API extern MString g_curSymbol;
 API datetime TimeCurrent(); API datetime TimeLocal(); API datetime TimeTradeServer(); API datetime TimeGMT();
 API void TimeToStruct(datetime,MqlDateTime&); API datetime StructToTime(MqlDateTime&);
 API MString TimeToString(datetime,int f=TIME_DATE|TIME_MINUTES); API datetime StringToTime(const MString&);
-API ulong GetMicrosecondCount(); API void Sleep(int);
+API ulong GetMicrosecondCount(); API ulong GetTickCount64(); API void Sleep(int);
 // texto
 API int StringFind(const MString&,const MString&,int st=0); API MString StringSubstr(const MString&,int,int n=-1); API int StringLen(const MString&);
 API int StringReplace(MString&,const MString&,const MString&); API int StringTrimLeft(MString&); API int StringTrimRight(MString&);

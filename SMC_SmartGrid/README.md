@@ -1,7 +1,9 @@
-# SMC Smart Grid Sniper EA — V1.41
+# SMC Smart Grid Sniper EA — V1.42
 
 Robô para MetaTrader 5 (MQL5) que opera **BTCUSD**, **ETHUSD** e **XAUUSD** com leitura SMC, sete estratégias e um Smart Grid de risco fechado. Só a estratégia **Impulso** (Bitcoin, H4) vem ligada.
 
+> **V1.42:** trava entre gráficos independente do relógio do Windows e carteira testada com o custo da época. Ver [docs/V142_CUSTO_REAL.md](docs/V142_CUSTO_REAL.md).
+>
 > **V1.41:** correções da auditoria e presets de risco 0,25%, recomendados para rodar vários gráficos juntos. Ver [docs/V141_CORRECOES.md](docs/V141_CORRECOES.md).
 >
 > **Novo na V1.40:** módulo experimental Day trade M15/M5 para BTC, desligado por padrão, e pesquisa de M1 a H1. Ver [docs/V140_RESULTADO.md](docs/V140_RESULTADO.md).

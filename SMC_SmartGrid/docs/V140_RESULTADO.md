@@ -151,7 +151,7 @@ Ticks da Exness de 2018 a 2022, que a V1.30 nunca tinha visto, com o custo de ho
 | Pontuação H4, ETH | **+0,04R** | +0,14R |
 | Pontuação H4, ouro | **+0,04R** | +0,19R |
 
-*Sem uma operação causada por cotação errada em 11/07/2019 (US$ 26 no lugar de US$ 267).
+*Sem uma operação causada pela mudança de escala do ETH no arquivo, corrigida na V1.42 ([V142_CUSTO_REAL.md](V142_CUSTO_REAL.md)).
 
 **A Pontuação H4 é mais fraca do que parecia no ouro e no ETH.** 2021 e 2022 foram negativos para a V1.30 (−8% e −6% com 0,5%). Com o spread real da época, quase tudo ficou perto de zero, e o ETH perdeu.
 

@@ -3,7 +3,7 @@
 #include <map>
 #include <set>
 #include <dlfcn.h>
-struct M1Bar{ long t; double o,h,l,c; long v; };
+struct M1Bar{ long t; double o,h,l,c; long v; double sp=0; };   // sp: spread medio do minuto, quando o arquivo traz a 7a coluna
 struct Sym{ std::string name; int digits=2; double point=0.01,contract=1,vmin=0.01,vmax=200,vstep=0.01,spread=0.2,commission=0,lev=500,swapL=0,swapS=0; long stops=0,freeze=0,fill=3; bool is24x7=true; double bid=0,ask=0; long lastTick=0; std::map<ENUM_TIMEFRAMES,std::vector<MqlRates>> bars; };
 struct Pos{ ulong ticket=0; std::string sym; int dir=0; double vol=0,open=0,sl=0,tp=0,swap=0; long magic=0,t=0; std::string comment; };
 struct Deal{ ulong ticket=0,pos=0; std::string sym; long t=0; int type=0,entry=0; double vol=0,price=0,profit=0,comm=0,swap=0; long magic=0; std::string comment; };

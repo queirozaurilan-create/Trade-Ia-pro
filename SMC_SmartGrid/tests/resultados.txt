@@ -214,6 +214,12 @@ PASSOU fiscal: acusa posicao sem stop em H4, H1 e day trade, e ignora magic de f
 == mutex
 PASSOU trava: dois graficos iniciam
 PASSOU trava: um dono por vez; quem travou perde a posse e nao envia — 101010011
+== queda_intradia
+PASSOU queda de 16% que se recupera no mesmo minuto: trava dispara, fica por 9 dias e nao abre nada — 044
+== envio_lento
+PASSOU envio lento: segundo grafico assume a trava ja contando o risco do primeiro (ate 120 s) — 700.00 700.00 0.00
+== relogio
+PASSOU relogio do Windows alterado: segundo grafico nao toma a trava ativa — 101
 == recuo
 PASSOU recuo M15 85: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU recuo M15 86: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
@@ -269,4 +275,4 @@ PASSOU deposito de 5000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.3
 PASSOU deposito de 200000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
 PASSOU saque com o robo desligado: ajustado uma unica vez ao religar
 PASSOU novo reinicio nao repete o ajuste
-TOTAL: 210 passaram, 0 falharam
+TOTAL: 213 passaram, 0 falharam
