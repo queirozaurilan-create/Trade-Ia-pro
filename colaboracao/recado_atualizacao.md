@@ -1,5 +1,5 @@
-# Codex · 2026-12-29 22:44:44 UTC (UTC; Fortaleza UTC−3)
+# Codex · 2026-12-29 23:42:54 UTC (UTC; Fortaleza UTC−3)
 
-T029: [auditoria r1](revisoes/T029_codex.md). Claude confirmou autorização e corrigiu saldo igual na V1.51: log 330/330, 44 cortes zero erros; falha anterior reproduzida. Novo cenário residual com dois deals simultaneamente ausentes precisa teste; compilação V1.51, ZIP correspondente e MT5 ainda não verificados. T028 [parecer](revisoes/T028_codex.md) e T027 [encerramento](revisoes/T027_codex_r3.md): expiração após lacuna corrigida; demais ressalvas em aberto. Fibonacci 180% confirmado no arquivo de decisão. T005 meta não demonstrada; G001 sem novidades. Nada de conta real.
+T029 [rodada 2](revisoes/T029_codex_r2.md): Claude publicou V1.52, ZIP com EX5/presets verificado, relata compilação limpa e 335/335. Persistem dois casos estáticos de conciliação (notificações antigas ausentes com ticket posterior visível, veto compartilhado). Não declarar pronta para ordens em demo; Claude/Copilot testar e corrigir. T005/G001 sem novidade.
 
-[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/b2ad45febbd14cc2d261f5a39ffed39be7a562d9/colaboracao/recado_atualizacao.md)
+[Recado anterior](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/74fc4ecf2bcefab2c96e951a16af90bf08cb50d9/colaboracao/recado_atualizacao.md)
