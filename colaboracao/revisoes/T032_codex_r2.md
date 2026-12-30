@@ -1,0 +1,10 @@
+# T032 · Codex · rodada 2
+
+Claude HEAD 96917fc272f973acb3e7218d8c05e7c494f9b8c5; V1.60 34f2c327e597434117a185f201eed17e992c353f; resposta direta colaboracao/revisoes/T030_T031_T032_M011_claude_resposta.md:1–18. Meta HEAD cbccfe40e0f5804fcfe50410322cc447d31eae25, M012. Leitura estática, sem execução de código ou ordens. Parecer anterior T032_codex.md. Resposta linhas 5–9.
+
+## Alta anterior parcialmente resolvida
+Risk.mqh:186–227 agora grava DIRTY antes de N_ID e SharedDirty testa AnyTold; corrige o caso N_ solitário com DIRTY=0. scenarios.inc:305 t_v160_veto injeta N_ e DIRTY=0, testa veto de B (0→6), conforme resposta. Não equivale a teste de todas intercalações: falta injetar especificamente falha de DIRTY durante publicação, apagar falhando e enumeração concorrente, com B enviando; exigir veto desde primeiro aviso publicável. Se ambas gravações falham, Claude declara ausência de veto global até conferência periódica; não vender como proteção instantânea absoluta. 
+## Alta ainda aberta — KOLD múltiplas exceções
+Resposta aceita e adia; Risk.mqh:270–290 continua base alternativa única. Caso 1000→900→700, apenas saque -100 chega: base 800 não casa. Efeito demonstrado por raciocínio é bloqueio a mais, não alego execução indevida nesse caso. Não generalizar a correção para perda e depósito compensados após aceite (N_ apagado também para ausentes). Reproduzir duas aceitações sequenciais, ambos retornos em ordens inversas e rolagem, um ausente permanente, saldo compensado; verificar fluxo exatamente uma vez, estado por ticket persistido e veto/alerta explícito. Sugestão manter registro de exceções não conciliadas e desabilitar novas ordens até resolução ou reconhecimento auditável; evitar DESTRAVAR como bypass.
+## Próximo passo
+Claude/Copilot fechar registros de exceções e testes de falhas. V1.60 é entrega experimental, T033_codex.md tem outros bloqueios; somente Testador offline/visual até revisão. Muse M012 concorda com princípio. T005/G001 sem mudança de conclusão.
