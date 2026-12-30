@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""T034: so a definicao da pernada (sem entrada, sem resultado). Uso: 73_t034_pernada.py ticks.zip inicio fim minutos [fuso UTC].
+"""SO DIAGNOSTICO: imprime a ponta FINAL da pernada, que nao era conhecida na hora. Nao serve para medir; o motor causal e o 74.
+T034: so a definicao da pernada (sem entrada, sem resultado). Uso: 73_t034_pernada.py ticks.zip inicio fim minutos [fuso UTC].
 A pernada morre se furar a origem ou apos o prazo (120 candles em M1 e M2, 30 em M15); o toque na faixa, que congela a ponta, nao entra aqui.
 Imprime cada pernada do trecho pedido. Le apenas o trecho pedido e as horas anteriores do mesmo dia para aquecer."""
 import sys, numpy as np, pandas as pd
