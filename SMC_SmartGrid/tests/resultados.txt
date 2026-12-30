@@ -1,192 +1,17 @@
-== timeout_perdido
-PASSOU timeout sem execucao: aguarda a conciliacao, sem reenviar — aguardou 120 s
-PASSOU timeout sem execucao: cesta vazia descartada
-PASSOU timeout sem execucao: robo volta a operar
-PASSOU timeout sem execucao: nenhuma ordem duplicada — 1 ordens distintas
-PASSOU timeout sem execucao: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-== timeout_executado
-PASSOU timeout com execucao: posicao localizada e assumida — 12 vezes
-PASSOU timeout com execucao: nenhuma ordem duplicada — 12 ordens distintas
-PASSOU timeout com execucao: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-== requote_parcial
-PASSOU requote e execucao parcial tratados — 10 parciais, 20 requotes
-PASSOU requote: nenhuma ordem duplicada — 12 ordens distintas
-PASSOU requote/parcial: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU nenhum volume invalido enviado
-== conexao
-PASSOU queda de conexao de 90 min com cesta aberta, 8 vezes
-PASSOU queda de conexao: nenhuma ordem duplicada — 8 ordens distintas
-PASSOU queda de conexao: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-== spread
-PASSOU spread 12x maior: nenhuma ordem enviada — BLOCK_HIGH_SPREAD=2863
-PASSOU spread normalizado: volta a operar
-PASSOU spread elevado durante a cesta: grid nao expande
-== margem
-PASSOU alavancagem 1:1: nenhuma recusa por falta de dinheiro (limitado antes do envio)
-PASSOU margem usada dentro de 30% do patrimonio — maximo 29.72%
-PASSOU margem: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU margem insuficiente para o lote minimo: bloqueado com motivo — LOW_MARGIN=695 MIN_LOT=0
-== reinicio
 PASSOU reinicio do terminal com cesta aberta: estado identico apos recuperar — 60 reinicios 
 PASSOU reinicio do terminal com cesta aberta: nenhuma ordem duplicada — 23 ordens distintas
 PASSOU reinicio do terminal com cesta aberta: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU queda de energia com cesta aberta: estado identico apos recuperar — 60 reinicios 
 PASSOU queda de energia com cesta aberta: nenhuma ordem duplicada — 23 ordens distintas
 PASSOU queda de energia com cesta aberta: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-== estado_perdido
-PASSOU arquivo de estado apagado: posicao adotada com o stop preservado
-PASSOU estado parcial: nenhuma entrada ate encerrar a cesta adotada
-PASSOU apos encerrar, volta a operar
-PASSOU arquivo truncado: checksum rejeita e recupera do backup/comentario
-PASSOU estado corrompido: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-== queda_no_envio
-PASSOU energia cai entre o envio e a confirmacao: ordem reencontrada — 15/15
-PASSOU queda no envio: nenhuma ordem duplicada — 16 ordens distintas
-PASSOU queda no envio: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-== limite_diario
-PASSOU perda diaria: trava acionada e posicoes proprias encerradas
-PASSOU trava diaria sobrevive a reinicio
-PASSOU nenhuma entrada no resto do dia
-PASSOU trava diaria liberada no novo dia
-PASSOU limite diario: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-== limite_semanal
-PASSOU perda semanal: trava acionada
-PASSOU nenhuma entrada no resto da semana
-PASSOU trava semanal liberada na nova semana
-== drawdown
-PASSOU drawdown maximo: trava critica e encerramento
-PASSOU trava de drawdown persiste por dias e reinicio
-PASSOU variaveis globais apagadas: trava restaurada do arquivo
-PASSOU RESET LOCK exige segundo clique
-PASSOU RESET LOCK confirmado libera
-PASSOU volta a operar apos liberacao manual
-== botoes
-PASSOU EMERGENCY: primeiro clique nao executa
-PASSOU EMERGENCY: confirmacao expira em 5 s
-PASSOU EMERGENCY confirmado: fecha e trava
-PASSOU emergencia sobrevive a reinicio
-PASSOU PAUSE: sem novas entradas
-PASSOU PAUSE mantido por 3 dias — 1 ajustes de stop feitos durante a pausa
-PASSOU pausa sobrevive a reinicio
-PASSOU START: um clique so nao liga
-PASSOU START retoma
-PASSOU fechar lado oposto nao afeta a cesta
-PASSOU CLOSE BUY/SELL fecha a cesta do lado
-PASSOU CLOSE ALL
-PASSOU botoes: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-== grid_off
-PASSOU GRID OFF: nenhum nivel novo e nenhuma cesta nova — maximo 1, ordens 0
-PASSOU GRID ON de novo: volta a operar
-== noticias
-PASSOU noticias a cada 4 h: nenhuma ordem dentro das janelas — 139 ordens fora delas
-PASSOU stops continuam sendo ajustados durante noticias — 98 vezes
-PASSOU noticias: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU calendario indisponivel: politica de bloqueio aplicada
-== noticias_csv
-PASSOU CSV de noticias lido, com fuso convertido e linha invalida contada
-PASSOU CSV no tester: nenhuma ordem nas janelas — 67 ordens fora
-== simultaneo
-PASSOU BTC e ouro simultaneos — 55 e 44 cestas; 1034 min com ambos abertos
-PASSOU risco aberto conjunto respeita 2,00% — maximo 2.01%
-PASSOU limite global de posicoes — maximo 4
-PASSOU BTC + ouro: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU BTC + ouro: nenhuma ordem duplicada — 106 ordens distintas
-== isolamento
-PASSOU 5 posicoes manuais/de outros robos intactas apos 20 dias — 31 cestas proprias
-PASSOU CLOSE ALL e trava de drawdown tambem nao tocam em terceiros
-== impulso
-PASSOU impulso 80: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU impulso 81: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU impulso 82: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU impulso: stop de 2 ATR, sem alvo, posicao unica — 78 operacoes 
-PASSOU impulso: reinicio preserva stop, ATR e estrategia — 28 reinicios
-PASSOU impulso: pior perda limitada pelo stop — pior -0.99R
-== pontuacao
-PASSOU pontuacao 80: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU pontuacao 81: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU pontuacao 82: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU pontuacao 83: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU pontuacao: stop de 0,5 a 1 ATR e alvo fixos do inicio ao fim, posicao unica — 215 operacoes 
-PASSOU pontuacao: reinicio preserva stop, alvo e estrategia — 66 reinicios
-PASSOU pontuacao: pior perda limitada pelo stop — pior -0.99R
-PASSOU pontuacao: forca fora de 1 a 12 recusada
-== dupla
-PASSOU dois graficos no mesmo ativo: H4 e H1 operam juntos — 100 e 56 operacoes; 73847 min com as duas abertas
-PASSOU dois graficos: cada um so mexe na propria posicao, sempre com stop — 3036 min em direcoes opostas
-PASSOU dois graficos: risco somado e visto pelos dois — maximo 1.00%
-== daytrade
 PASSOU day trade 91: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU day trade 92: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU day trade 93: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU day trade M15/M5: magic, alvo de 5R, horario, stop fixo e tempo maximo — 229 operacoes 
-== fiscal
-PASSOU fiscal: acusa posicao sem stop em H4, H1 e day trade, e ignora magic de fora — 2024.03.01 23:59:59 posicao sem SL 900001 2024.03.01 23:59:59 posicao sem SL 900002 2024.03.01 23:59:59 posicao sem SL 900003 
-== mutex
-PASSOU trava: dois graficos iniciam
-PASSOU trava: um dono por vez; quem travou perde a posse e nao envia — 101010011
-== queda_intradia
-PASSOU queda de 16% que se recupera no mesmo minuto: trava dispara, fica por 9 dias e nao abre nada — 044
-== envio_lento
-PASSOU envio lento: segundo grafico assume a trava ja contando o risco do primeiro (ate 600 s) — 700.00 700.00 0.00
-== relogio
-PASSOU relogio do Windows alterado: segundo grafico nao toma a trava ativa — 101
-== reserva
-PASSOU relogio adiantado ou atrasado nao apaga a reserva de risco sem confirmacao — 700.00 700.00 700.00 700.00 
-PASSOU PC reiniciado com ordem sem confirmacao: outro grafico conta a reserva por 600 s — 700.00 700.00 0.00 700.00 700.00 0.00 
-PASSOU ordem sem confirmacao: reserva de risco renovada a cada preco — 11 idade 0
-== teto_reserva
-PASSOU teto de risco com ordem alheia incerta: barra ate 600 s; vencida ou sem registro, nao barra (limite conhecido) — 590s 300.00 600s 300.00 605s 1000.00 sem registro 1000.00 
-== deslize
-PASSOU deslize contra nas duas pontas, compra e venda, menos no alvo — Csl 0.0050/0.0050 Ctp 0.0050/0.0000 Cea 0.0050/0.0050 Vsl 0.0050/0.0050 Vtp 0.0050/-0.0000 Vea 0.0050/0.0050 
-== recuo
 PASSOU recuo M15 85: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU recuo M15 86: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU recuo M15 87: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU recuo M15: stop, alvo e limite de spread corretos — 41 operacoes 
-== sem_stop
-PASSOU corretora ignorou o SL: robo anexa em seguida
-PASSOU SL impossivel de anexar: posicao encerrada imediatamente
-PASSOU stop removido manualmente: reposto
-== falha_fechar
-PASSOU corretora recusa o fechamento
-PASSOU fechamento repetido automaticamente ate concluir
-== repintura
-PASSOU eventos BOS/CHoCH/sweep nunca mudam depois de confirmados — 1115 eventos em 20 dias
-PASSOU estrutura reconstruida apos reinicio coincide com a original — 28/30 eventos
-== cent
-PASSOU conta cent reconhecida (USC)
-PASSOU conta cent: mesmo risco e mesmo lote do patrimonio equivalente — 0.73% / 0.24 lote (10.000 USD) x 0.73% / 0.24 lote (1.000.000 USC)
-PASSOU conta cent: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-== netting
-PASSOU conta netting: sempre entrada unica — 128 cestas
-PASSOU netting com posicao manual no simbolo: nao mistura
-== conta_real
-PASSOU conta real bloqueada por padrao
-== instancia
-PASSOU segunda instancia no mesmo simbolo/magic recusada
-PASSOU recusa nao derruba a trava da instancia original
-PASSOU sufixo reconhecido: BTCUSD
-PASSOU sufixo reconhecido: XAUUSD
-PASSOU sufixo reconhecido: XAUUSDm
-PASSOU sufixo reconhecido: BTCUSD.r
-PASSOU sufixo reconhecido: XAUUSD#
-PASSOU sufixo reconhecido: GOLD
-PASSOU sufixo reconhecido: ETHUSDm
-PASSOU ativo fora da especificacao recusado: EURUSD
-PASSOU martingale por configuracao recusado (GridLotDecay 1.5)
-== fusos
-PASSOU inverno: Nova York abre 13:00 UTC
-PASSOU verao: Nova York abre 12:00 UTC
-PASSOU Londres segue o horario de verao europeu
-PASSOU rollover 17h NY nas duas epocas
-PASSOU semanas em que EUA e Europa divergem
-PASSOU contagem ate o fim de semana
-PASSOU servidor GMT+2/+3 com DST dos EUA
-== ouro_fds
-PASSOU ouro: nenhuma posicao no fim de semana — 260 cestas
-PASSOU ouro: nenhuma ordem na janela de rollover
-PASSOU ouro 60 dias: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-== grid
 PASSOU grid seed 30: invariantes
 PASSOU grid seed 31: invariantes
 PASSOU grid seed 32: invariantes
@@ -197,19 +22,16 @@ PASSOU grid exercitado — 684 cestas, 139 expansoes, ate 4 niveis
 PASSOU nenhuma expansao em alta volatilidade ou regime contrario; espacamento congelado
 PASSOU limite de niveis do perfil e absoluto
 PASSOU stop global: pior cesta dentro do risco planejado — pior -0.99R
-== modos_grid
 PASSOU modo de grid 1 com alvo 1 — 344 cestas, ate 4 niveis 
 PASSOU modo de grid 2 com alvo 2 — 223 cestas, ate 4 niveis 
 PASSOU modo de grid 3 com alvo 3 — 225 cestas, ate 4 niveis 
 PASSOU modo de grid 4 com alvo 4 — 206 cestas, ate 4 niveis 
 PASSOU modo de grid 5 com alvo 5 — 152 cestas, ate 3 niveis 
-== modos_saida
 PASSOU modos de SL/TP/BE/trailing 0 — 373 cestas 
 PASSOU modos de SL/TP/BE/trailing 1 — 516 cestas 
 PASSOU modos de SL/TP/BE/trailing 2 — 527 cestas 
 PASSOU modos de SL/TP/BE/trailing 3 — 341 cestas 
 PASSOU modos de SL/TP/BE/trailing 4 — 396 cestas 
-== modos_lote
 PASSOU modo de lote 0 — 112 cestas, risco aberto max 0.32% 
 PASSOU modo de lote 1 — 112 cestas, risco aberto max 1.49% 
 PASSOU modo de lote 2 — 112 cestas, risco aberto max 1.49% 
@@ -217,41 +39,12 @@ PASSOU modo de lote 3 — 112 cestas, risco aberto max 1.49%
 PASSOU modo de lote 4 — 112 cestas, risco aberto max 1.49% 
 PASSOU modo de lote 5 — 112 cestas, risco aberto max 1.49% 
 PASSOU modo de lote 6 — 112 cestas, risco aberto max 0.32% 
-== piramide
 PASSOU piramide adiciona posicoes a favor, ate o limite — maximo 3
 PASSOU piramide: risco aberto e lotes dentro das regras
-== fluxo_caixa
-PASSOU saque de 9000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
-PASSOU saque de 4000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
-PASSOU deposito de 5000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
-PASSOU deposito de 200000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
-PASSOU saque com o robo desligado: ajustado uma unica vez ao religar
-PASSOU novo reinicio nao repete o ajuste
-== bancas
-BANCAS (perfil moderado, 60 dias sinteticos, lote minimo 0,01):
-BTCUSDm  US$     10 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 304
 PASSOU banca US$ 10 em BTCUSDm: sem stop-out e risco respeitado
-BTCUSDm  US$     25 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 304
-BTCUSDm  US$     50 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 304
-BTCUSDm  US$    100 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 304
-BTCUSDm  US$    200 | cestas   0 | BLOCK_MIN_LOT_RISK 2293 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 304
-BTCUSDm  US$    500 | cestas 332 | BLOCK_MIN_LOT_RISK 1137 | max. niveis 2 | stop-outs 0 | risco aberto max 0.79% | menor patrimonio exigido observado 550
-BTCUSDm  US$   1000 | cestas 309 | BLOCK_MIN_LOT_RISK  622 | max. niveis 3 | stop-outs 0 | risco aberto max 0.82% | menor patrimonio exigido observado 1320
-BTCUSDm  US$   5000 | cestas 299 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.86% | menor patrimonio exigido observado 0
-BTCUSDm  US$  10000 | cestas 299 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.87% | menor patrimonio exigido observado 0
 PASSOU banca US$ 10000 em BTCUSDm: sem stop-out e risco respeitado
-XAUUSDm  US$     10 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
 PASSOU banca US$ 10 em XAUUSDm: sem stop-out e risco respeitado
-XAUUSDm  US$     25 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
-XAUUSDm  US$     50 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
-XAUUSDm  US$    100 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
-XAUUSDm  US$    200 | cestas   0 | BLOCK_MIN_LOT_RISK 1747 | max. niveis 0 | stop-outs 0 | risco aberto max 0.00% | menor patrimonio exigido observado 337
-XAUUSDm  US$    500 | cestas 198 | BLOCK_MIN_LOT_RISK 1045 | max. niveis 1 | stop-outs 0 | risco aberto max 0.62% | menor patrimonio exigido observado 495
-XAUUSDm  US$   1000 | cestas 285 | BLOCK_MIN_LOT_RISK 1159 | max. niveis 3 | stop-outs 0 | risco aberto max 0.85% | menor patrimonio exigido observado 996
-XAUUSDm  US$   5000 | cestas 263 | BLOCK_MIN_LOT_RISK    1 | max. niveis 3 | stop-outs 0 | risco aberto max 0.87% | menor patrimonio exigido observado 9300
-XAUUSDm  US$  10000 | cestas 260 | BLOCK_MIN_LOT_RISK    0 | max. niveis 3 | stop-outs 0 | risco aberto max 0.89% | menor patrimonio exigido observado 0
 PASSOU banca US$ 10000 em XAUUSDm: sem stop-out e risco respeitado
-== presets
 PASSOU preset ETH_Pontuacao_H4.set — 2 cestas 
 PASSOU preset BTC_DayTrade_M5.set — 25 cestas 
 PASSOU preset XAU_DayTrade_GRID_OFF.set — 23 cestas 
@@ -291,7 +84,6 @@ PASSOU preset ETH_Impulso_H1_R025.set — 0 cestas
 PASSOU preset BTC_Pontuacao_H4.set — 12 cestas 
 PASSOU preset BTC_Impulso_H1.set — 22 cestas 
 PASSOU 38 presets presentes — 38
-== v145_preset
 PASSOU V1.45 sem preset (ou preset antigo, que nao traz o nome): nao abre nada e o painel mostra o motivo — entradas 0
 PASSOU V1.45 preset do ETH no BTC: nao abre nada e o painel mostra o motivo — entradas 0
 PASSOU V1.45 preset do ouro no BTC: nao abre nada e o painel mostra o motivo — entradas 0
@@ -304,7 +96,6 @@ PASSOU V1.46 preset certo com a estrategia trocada: nao abre — entradas 0
 PASSOU V1.46 preset certo sem alteracao: opera — entradas 11
 PASSOU V1.45 operacao aberta e o preset some no reinicio: cuida dela ate fechar e nao abre outra — entradas novas 0
 PASSOU V1.45 sem preset com operacao aberta: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-== v145_pendente
 PASSOU V1.45 ordem sem confirmacao, perdida no caminho, e o grafico dela cai: o outro nao abre ate ela ser conferida — entradas em 15 dias 0, depois de reabrir 6
 PASSOU V1.45 pendente, perdida no caminho: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU V1.45 ordem sem confirmacao, executada na corretora, e o grafico dela cai: o outro nao abre ate ela ser conferida — entradas em 15 dias 0, depois de reabrir 6
@@ -315,7 +106,6 @@ PASSOU V1.45 marca perdida no reinicio do computador: volta do arquivo quando o 
 PASSOU V1.45 marca existe e o arquivo de estado se perdeu: fica parado ate o RESET LOCK — entradas antes 0, depois 3
 PASSOU V1.45 nao consegue registrar a ordem antes de enviar: nao envia; depois volta sozinho — entradas durante 0, depois 4
 PASSOU V1.45 operacao normal: a marca nunca sobra e nunca bloqueia — entradas 20, bloqueios 0
-== v145_t011
 PASSOU V1.46 T011 RESET de B com A ativo e leitura da hora de A falhando: a marca de A continua — marcas 1
 PASSOU V1.46 T011 RESET de B com A ativo e leitura e existencia da hora de A falhando: a marca de A continua — marcas 1
 PASSOU V1.46 T011 RESET de B com A ativo e hora de A atrasada 60 s: a marca de A continua — marcas 1
@@ -323,32 +113,183 @@ PASSOU V1.46 T011 historico fora do ar por 25 s e a posicao aparece aos 30 s: a 
 PASSOU V1.46 T011 historico no ar, sem a ordem, e ela aparece aos 60 s: a marca ainda esta la — marca aos 60 s 1, reconhecida 1
 PASSOU V1.46 T011 historico fora do ar por 10 min: nada e liberado; quando volta, confere e libera — marca durante 1, depois 0
 PASSOU V1.46 T011 emergencia e ordem pendente juntas: o 1o RESET libera so a emergencia; o 2o, a ordem do grafico fechado — marcas 1 e 0
-== v147_t011r2
+PASSOU V1.60 Fibonacci 70: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU V1.60 Fibonacci 71: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU V1.60 Fibonacci 72: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU V1.60 Fibonacci 73: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU V1.60 Fibonacci 74: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU V1.60 Fibonacci 75: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU V1.60 Fibonacci 61,8%: zona no nivel da pernada e stop alem da origem — 882 operacoes 
+PASSOU V1.60 GRID OFF: uma posicao por vez, risco ate 1% — 1357 operacoes, risco maximo planejado 1.000%, pior -0.99%
+PASSOU V1.60 GRID ON: risco planejado da cesta inteira ate 1%, lotes iguais, stop unico — 1572 cestas, 265 com mais de uma posicao, maximo 3, risco maximo planejado 1.000%, pior cesta -0.99%
+PASSOU V1.61 servidor muda no meio do candle com a cesta aberta: nenhum nivel novo e stop mantido — 495 cestas, niveis indevidos 0
+PASSOU V1.61 conta muda no meio do candle com a cesta aberta: nenhum nivel novo e stop mantido — 495 cestas, niveis indevidos 0
+PASSOU V1.61 Fibonacci: nenhuma entrada depois de o preco furar a origem da pernada — 882 operacoes, furadas 0
+PASSOU V1.62 servidor muda entre a recusa e a segunda tentativa, primeira entrada: a segunda tentativa nao sai — 929 recusas com troca, ordens indevidas 0
+PASSOU V1.62 servidor muda entre a recusa e a segunda tentativa, nivel do grid: a segunda tentativa nao sai — 1364 recusas com troca, ordens indevidas 0
+PASSOU V1.62 cesta inteira com comissao, spread mudando e preco piorando em cada envio, banca 50000: soma ate o stop nunca passa de 1% — 371 aberturas, 147 niveis extras, acima 0, maior 0.966%
+PASSOU V1.62 cesta inteira com comissao, spread mudando e preco piorando em cada envio, banca 2000: soma ate o stop nunca passa de 1% — 1696 aberturas, 415 niveis extras, acima 0, maior 0.994%
+PASSOU piramide: outro grafico ocupa todo o risco antes da trava; a expansao nao sai — enviadas sem disputa 95, com o risco ja ocupado 0
+PASSOU grid: outro grafico ocupa todo o risco antes da trava; a expansao nao sai — enviadas sem disputa 275, com o risco ja ocupado 0
+PASSOU timeout sem execucao: aguarda a conciliacao, sem reenviar — aguardou 120 s
+PASSOU timeout sem execucao: cesta vazia descartada
+PASSOU timeout sem execucao: robo volta a operar
+PASSOU timeout sem execucao: nenhuma ordem duplicada — 1 ordens distintas
+PASSOU timeout sem execucao: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU timeout com execucao: posicao localizada e assumida — 12 vezes
+PASSOU timeout com execucao: nenhuma ordem duplicada — 12 ordens distintas
+PASSOU timeout com execucao: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU requote e execucao parcial tratados — 10 parciais, 20 requotes
+PASSOU requote: nenhuma ordem duplicada — 12 ordens distintas
+PASSOU requote/parcial: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU nenhum volume invalido enviado
+PASSOU queda de conexao de 90 min com cesta aberta, 8 vezes
+PASSOU queda de conexao: nenhuma ordem duplicada — 8 ordens distintas
+PASSOU queda de conexao: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU spread 12x maior: nenhuma ordem enviada — BLOCK_HIGH_SPREAD=2863
+PASSOU spread normalizado: volta a operar
+PASSOU spread elevado durante a cesta: grid nao expande
+PASSOU alavancagem 1:1: nenhuma recusa por falta de dinheiro (limitado antes do envio)
+PASSOU margem usada dentro de 30% do patrimonio — maximo 29.72%
+PASSOU margem: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU margem insuficiente para o lote minimo: bloqueado com motivo — LOW_MARGIN=695 MIN_LOT=0
+PASSOU arquivo de estado apagado: posicao adotada com o stop preservado
+PASSOU estado parcial: nenhuma entrada ate encerrar a cesta adotada
+PASSOU apos encerrar, volta a operar
+PASSOU arquivo truncado: checksum rejeita e recupera do backup/comentario
+PASSOU estado corrompido: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU energia cai entre o envio e a confirmacao: ordem reencontrada — 15/15
+PASSOU queda no envio: nenhuma ordem duplicada — 16 ordens distintas
+PASSOU queda no envio: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU perda diaria: trava acionada e posicoes proprias encerradas
+PASSOU trava diaria sobrevive a reinicio
+PASSOU nenhuma entrada no resto do dia
+PASSOU trava diaria liberada no novo dia
+PASSOU limite diario: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU perda semanal: trava acionada
+PASSOU nenhuma entrada no resto da semana
+PASSOU trava semanal liberada na nova semana
+PASSOU drawdown maximo: trava critica e encerramento
+PASSOU trava de drawdown persiste por dias e reinicio
+PASSOU variaveis globais apagadas: trava restaurada do arquivo
+PASSOU RESET LOCK exige segundo clique
+PASSOU RESET LOCK confirmado libera
+PASSOU volta a operar apos liberacao manual
+PASSOU EMERGENCY: primeiro clique nao executa
+PASSOU EMERGENCY: confirmacao expira em 5 s
+PASSOU EMERGENCY confirmado: fecha e trava
+PASSOU emergencia sobrevive a reinicio
+PASSOU PAUSE: sem novas entradas
+PASSOU PAUSE mantido por 3 dias — 1 ajustes de stop feitos durante a pausa
+PASSOU pausa sobrevive a reinicio
+PASSOU START: um clique so nao liga
+PASSOU START retoma
+PASSOU fechar lado oposto nao afeta a cesta
+PASSOU CLOSE BUY/SELL fecha a cesta do lado
+PASSOU CLOSE ALL
+PASSOU botoes: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU GRID OFF: nenhum nivel novo e nenhuma cesta nova — maximo 1, ordens 0
+PASSOU GRID ON de novo: volta a operar
+PASSOU noticias a cada 4 h: nenhuma ordem dentro das janelas — 139 ordens fora delas
+PASSOU stops continuam sendo ajustados durante noticias — 98 vezes
+PASSOU noticias: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU calendario indisponivel: politica de bloqueio aplicada
+PASSOU CSV de noticias lido, com fuso convertido e linha invalida contada
+PASSOU CSV no tester: nenhuma ordem nas janelas — 67 ordens fora
+PASSOU BTC e ouro simultaneos — 55 e 44 cestas; 1034 min com ambos abertos
+PASSOU risco aberto conjunto respeita 2,00% — maximo 2.01%
+PASSOU limite global de posicoes — maximo 4
+PASSOU BTC + ouro: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU BTC + ouro: nenhuma ordem duplicada — 106 ordens distintas
+PASSOU 5 posicoes manuais/de outros robos intactas apos 20 dias — 31 cestas proprias
+PASSOU CLOSE ALL e trava de drawdown tambem nao tocam em terceiros
+PASSOU impulso 80: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU impulso 81: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU impulso 82: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU impulso: stop de 2 ATR, sem alvo, posicao unica — 78 operacoes 
+PASSOU impulso: reinicio preserva stop, ATR e estrategia — 28 reinicios
+PASSOU impulso: pior perda limitada pelo stop — pior -0.99R
+PASSOU pontuacao 80: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU pontuacao 81: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU pontuacao 82: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU pontuacao 83: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU pontuacao: stop de 0,5 a 1 ATR e alvo fixos do inicio ao fim, posicao unica — 215 operacoes 
+PASSOU pontuacao: reinicio preserva stop, alvo e estrategia — 66 reinicios
+PASSOU pontuacao: pior perda limitada pelo stop — pior -0.99R
+PASSOU pontuacao: forca fora de 1 a 12 recusada
+PASSOU dois graficos no mesmo ativo: H4 e H1 operam juntos — 100 e 56 operacoes; 73847 min com as duas abertas
+PASSOU dois graficos: cada um so mexe na propria posicao, sempre com stop — 3036 min em direcoes opostas
+PASSOU dois graficos: risco somado e visto pelos dois — maximo 1.00%
+PASSOU fiscal: acusa posicao sem stop em H4, H1 e day trade, e ignora magic de fora — 2024.03.01 23:59:59 posicao sem SL 900001 2024.03.01 23:59:59 posicao sem SL 900002 2024.03.01 23:59:59 posicao sem SL 900003 
+PASSOU trava: dois graficos iniciam
+PASSOU trava: um dono por vez; quem travou perde a posse e nao envia — 101010011
+PASSOU queda de 16% que se recupera no mesmo minuto: trava dispara, fica por 9 dias e nao abre nada — 044
+PASSOU envio lento: segundo grafico assume a trava ja contando o risco do primeiro (ate 600 s) — 700.00 700.00 0.00
+PASSOU relogio do Windows alterado: segundo grafico nao toma a trava ativa — 101
+PASSOU relogio adiantado ou atrasado nao apaga a reserva de risco sem confirmacao — 700.00 700.00 700.00 700.00 
+PASSOU PC reiniciado com ordem sem confirmacao: outro grafico conta a reserva por 600 s — 700.00 700.00 0.00 700.00 700.00 0.00 
+PASSOU ordem sem confirmacao: reserva de risco renovada a cada preco — 11 idade 0
+PASSOU teto de risco com ordem alheia incerta: barra ate 600 s; vencida ou sem registro, nao barra (limite conhecido) — 590s 300.00 600s 300.00 605s 1000.00 sem registro 1000.00 
+PASSOU deslize contra nas duas pontas, compra e venda, menos no alvo — Csl 0.0050/0.0050 Ctp 0.0050/0.0000 Cea 0.0050/0.0050 Vsl 0.0050/0.0050 Vtp 0.0050/-0.0000 Vea 0.0050/0.0050 
+PASSOU corretora ignorou o SL: robo anexa em seguida
+PASSOU SL impossivel de anexar: posicao encerrada imediatamente
+PASSOU stop removido manualmente: reposto
+PASSOU corretora recusa o fechamento
+PASSOU fechamento repetido automaticamente ate concluir
+PASSOU eventos BOS/CHoCH/sweep nunca mudam depois de confirmados — 1115 eventos em 20 dias
+PASSOU estrutura reconstruida apos reinicio coincide com a original — 28/30 eventos
+PASSOU conta cent reconhecida (USC)
+PASSOU conta cent: mesmo risco e mesmo lote do patrimonio equivalente — 0.73% / 0.24 lote (10.000 USD) x 0.73% / 0.24 lote (1.000.000 USC)
+PASSOU conta cent: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU conta netting: sempre entrada unica — 128 cestas
+PASSOU netting com posicao manual no simbolo: nao mistura
+PASSOU conta real bloqueada por padrao
+PASSOU segunda instancia no mesmo simbolo/magic recusada
+PASSOU recusa nao derruba a trava da instancia original
+PASSOU sufixo reconhecido: BTCUSD
+PASSOU sufixo reconhecido: XAUUSD
+PASSOU sufixo reconhecido: XAUUSDm
+PASSOU sufixo reconhecido: BTCUSD.r
+PASSOU sufixo reconhecido: XAUUSD#
+PASSOU sufixo reconhecido: GOLD
+PASSOU sufixo reconhecido: ETHUSDm
+PASSOU ativo fora da especificacao recusado: EURUSD
+PASSOU martingale por configuracao recusado (GridLotDecay 1.5)
+PASSOU inverno: Nova York abre 13:00 UTC
+PASSOU verao: Nova York abre 12:00 UTC
+PASSOU Londres segue o horario de verao europeu
+PASSOU rollover 17h NY nas duas epocas
+PASSOU semanas em que EUA e Europa divergem
+PASSOU contagem ate o fim de semana
+PASSOU servidor GMT+2/+3 com DST dos EUA
+PASSOU ouro: nenhuma posicao no fim de semana — 260 cestas
+PASSOU ouro: nenhuma ordem na janela de rollover
+PASSOU ouro 60 dias: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
+PASSOU saque de 9000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
+PASSOU saque de 4000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
+PASSOU deposito de 5000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
+PASSOU deposito de 200000 nao vira perda/lucro nem aciona travas — dd 0.30%->0.30%
+PASSOU saque com o robo desligado: ajustado uma unica vez ao religar
+PASSOU novo reinicio nao repete o ajuste
 PASSOU V1.47 T011 ordem que abriu e fechou, com o registro do historico ilegivel: fica pendente ate ler, e e reconhecida uma vez — marcas 1, 1 e 0
 PASSOU V1.47 T011 A suspenso por 599 s, RESET em B e A volta: nada e liberado — marcas 1, 1 e 1
 PASSOU V1.47 T011 A suspenso por 601 s, RESET em B e A volta: o 1o RESET so avisa, o 2o libera, e A repoe a marca ao voltar — marcas 1, 0 e 1
 PASSOU V1.47 T011 grafico parado: segundo RESET depois de 60 s nao vale como confirmacao — marcas 1
-== v148_orfa
 PASSOU V1.48 ordem sem stop que nao se consegue proteger nem fechar por 3 minutos: o robo cuida dela, nao abre outra, e protege ou fecha quando a corretora volta — posicoes 1/1, cuida 1, novas 0
 PASSOU V1.48 ordem sem stop que nao se consegue proteger nem fechar por 40 minutos: o robo cuida dela, nao abre outra, e protege ou fecha quando a corretora volta — posicoes 1/1, cuida 1, novas 0
-== v148_leitura
 PASSOU V1.48 saque com o registro ilegivel por 5 s: nao aciona trava nem vira lucro ou perda — travas 0/0, dd 0.30->0.30, dia -0.30->-0.30
 PASSOU V1.48 saque com o registro ilegivel por 180 s: nao aciona trava nem vira lucro ou perda — travas 0/0, dd 0.30->0.30, dia -0.30->-0.30
 PASSOU V1.48 deposito com o registro ilegivel por 5 s: nao aciona trava nem vira lucro ou perda — travas 0/0, dd 0.30->0.30, dia -0.30->-0.30
 PASSOU V1.48 deposito com o registro ilegivel por 180 s: nao aciona trava nem vira lucro ou perda — travas 0/0, dd 0.30->0.30, dia -0.30->-0.30
 PASSOU V1.48 saque com o MT5 fechado e registro ilegivel na volta: bloqueia entradas, nao trava por perda falsa, e normaliza — travas 0, bloqueio 6, dd 0.30->0.30
-== hist_c1
 PASSOU C1 duas saidas, a segunda legivel: uma perda no valor certo — certo -110.57; gravado -110.57, depois da volta -110.57; perdas seguidas 1 e 1
 PASSOU C1 duas saidas, a segunda ilegivel por 200 s: uma perda no valor certo — certo -110.57; gravado 0.00, depois da volta -110.57; perdas seguidas 0 e 1
-== hist_c2
 PASSOU C2 parcial perdida mais flutuante passam do limite, historico legivel: stop financeiro age — aberta durante 0; fechou em 1 s
 PASSOU C2 parcial perdida mais flutuante passam do limite, historico ilegivel por 60 s: stop financeiro age — aberta durante 0; fechou 0 s depois da volta
-== hist_c3
 PASSOU C3 deposito com leitura normal: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
 PASSOU C3 deposito com uma falha so na segunda leitura: nao vira lucro nem perda — falhas usadas 1, travas 0, dd 0.30->0.31, dia -0.30->-0.31
 PASSOU C3 saque com leitura normal: nao vira lucro nem perda — falhas usadas 0, travas 0, dd 0.30->0.31, dia -0.30->-0.31
 PASSOU C3 saque com uma falha so na segunda leitura: nao vira lucro nem perda — falhas usadas 1, travas 0, dd 0.30->0.31, dia -0.30->-0.31
-== v149_fluxo
 PASSOU V1.49 deposito, uma falha: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 1, ajustes 1, dia -0.30->-0.31
 PASSOU V1.49 deposito, falha por 60 s: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 60, ajustes 1, dia -0.30->-0.31
 PASSOU V1.49 deposito, falha intermitente: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 8, ajustes 1, dia -0.30->-0.31
@@ -358,17 +299,14 @@ PASSOU V1.49 saque, falha por 60 s: ajusta uma unica vez, sem trava, e o reinici
 PASSOU V1.49 saque, falha intermitente: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 8, ajustes 1, dia -0.30->-0.31
 PASSOU V1.49 saque, campo ilegivel por 60 s: ajusta uma unica vez, sem trava, e o reinicio nao repete — falhas usadas 60, ajustes 1, dia -0.30->-0.31
 PASSOU V1.49 dois graficos, saque ilegivel por 30 s: um so ajusta e nenhum trava — ajustes 1, dia 0.00->0.00/0.00, segundo do dia 90
-== v149_pendente
 PASSOU V1.49 resultado ilegivel por 20 min, sem reinicio: fica pendente, nao abre nada e conta a perda uma vez — certo -110.57, durante 0.00, depois -110.57, cestas 1, novas 0
 PASSOU V1.49 resultado ilegivel por 20 min, com reinicio normal e queda no meio: fica pendente, nao abre nada e conta a perda uma vez — certo -110.57, durante 0.00, depois -110.57, cestas 1, novas 0
 PASSOU V1.49 resultado ilegivel por 20 min, campo ilegivel: fica pendente, nao abre nada e conta a perda uma vez — certo -110.57, durante 0.00, depois -110.57, cestas 1, novas 0
-== v149_cega
 PASSOU V1.49 parcial que falta em historico legivel: tratada como ilegivel, fecha o resto e conta uma vez — fechou em 16 s, cestas 1
 PASSOU V1.49 parcial ilegivel por 8 s: espera, posicao e stop mantidos — aberta 1, 8 s
 PASSOU V1.49 nada saiu e o historico falha por 60 s: posicao e stop mantidos — aberta 1, 60 s
 PASSOU V1.49 parcial ilegivel por 60 s com queda do robo no meio: fecha o resto — aberta 0, 21 s
 PASSOU V1.49 parcial ilegivel e a corretora recusa 5 fechamentos: insiste ate fechar — aberta 0, 26 s
-== v149_analise
 PASSOU V1.49 analise pronta pelo relogio, antes do primeiro preco
 PASSOU V1.49 aberto so para analise: nenhuma ordem, nem com um clique so, nem depois de reiniciar — 0/0/0
 PASSOU V1.49 dois cliques em LIGAR ORDENS: opera, e continua ligado depois de reiniciar — 23/7
@@ -376,11 +314,9 @@ PASSOU V1.49 SO ANALISE: para de abrir e continua assim depois de reiniciar — 
 PASSOU V1.49 trocou de preset: volta para so analise — 0
 PASSOU V1.49 SO ANALISE com posicao aberta: ela segue protegida ate fechar
 PASSOU V1.49 no testador opera sem clique — 43
-== v150_saida
 PASSOU V1.50 saida que chega depois de 35 min: espera, nao abre nada e conta a perda uma vez — certo -110.57, gravado -110.57, perdas 1, novas 0
 PASSOU V1.50 saida que chega depois de 35 min, com queda do robo no segundo 599: espera, nao abre nada e conta a perda uma vez — certo -110.57, gravado -110.57, perdas 1, novas 0
 PASSOU V1.50 saida que nunca aparece: so DESTRAVAR com dois cliques libera, sem contar resultado
-== v150_fluxo
 PASSOU V1.50 saque que falta no historico por 40 s: bloqueia entradas, nao trava, e acerta quando chega — travas 0, dd 0.30->0.30, dia -0.30->-0.30
 PASSOU V1.50 saque que falta no historico por 40 s, com outro lancamento mais novo visivel: bloqueia entradas, nao trava, e acerta quando chega — travas 0, dd 0.30->0.30, dia -0.30->-0.30
 PASSOU V1.50 deposito que falta no historico por 40 s: bloqueia entradas, nao trava, e acerta quando chega — travas 0, dd 0.30->0.30, dia -0.30->-0.30
@@ -389,7 +325,6 @@ PASSOU V1.50 saque com o robo desligado que falta no historico na volta: bloquei
 PASSOU V1.50 saque com o robo desligado e memoria compartilhada apagada: o arquivo de estado resolve — dd 0.30->0.30
 PASSOU V1.50 diferenca de saldo que o historico nunca explica: DESTRAVAR aceita como resultado
 PASSOU V1.50 queda do robo em cada gravacao do ajuste de saque, com outro grafico: ajusta uma unica vez — 44 casos, 44 cortes, errados 0
-== v151_compensa
 PASSOU V1.51 perda e deposito iguais, em momentos separados (referencia): o dia mostra o resultado e trava — dia -11.11, travas 7
 PASSOU V1.51 perda e deposito iguais, no mesmo instante: o dia mostra o resultado e trava — dia -11.11, travas 7
 PASSOU V1.51 perda e deposito iguais, no mesmo instante e sem aviso do MT5, em ate 70 s: o dia mostra o resultado e trava — dia -11.11, travas 7
@@ -399,13 +334,11 @@ PASSOU V1.51 lucro e saque iguais, no mesmo instante e sem aviso do MT5, em ate 
 PASSOU V1.51 saldo igual, mas falta a perda no historico: bloqueia, e trava pela perda quando aparece — dia -11.11, antes 0
 PASSOU V1.51 saldo igual, mas falta o deposito no historico: bloqueia, e trava pela perda quando aparece — dia -11.11, antes 0
 PASSOU V1.51 perda e deposito iguais, dois graficos, com queda em cada gravacao: os dois travam e mostram a mesma perda — 44 cortes, errados 0
-== v152_ausentes
 PASSOU V1.52 avisados e ausentes os dois por 15 s, dois graficos: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
 PASSOU V1.52 avisados e ausentes os dois por 15 s, dois graficos, um reiniciado: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
 PASSOU V1.52 avisados e ausentes os dois por 65 s, dois graficos: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
 PASSOU V1.52 avisados e ausentes os dois por 65 s, dois graficos, um reiniciado: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
 PASSOU V1.52 aviso de registro que nunca aparece: bloqueia ate DESTRAVAR com dois cliques — 0
-== v153_ordem
 PASSOU V1.53 perda e deposito ausentes por 15 s com negocio mais novo visivel: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
 PASSOU V1.53 perda e deposito ausentes por 15 s com negocio mais novo visivel; um grafico reiniciado no meio: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
 PASSOU V1.53 perda e deposito ausentes por 15 s com negocio mais novo visivel; gravacao falha por 5 s: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
@@ -416,31 +349,22 @@ PASSOU V1.53 perda e deposito ausentes por 65 s com negocio mais novo visivel; u
 PASSOU V1.53 perda e deposito ausentes por 65 s com negocio mais novo visivel; gravacao falha por 5 s: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
 PASSOU V1.53 perda e deposito ausentes por 65 s com negocio mais novo visivel; sem aviso do MT5: conta a perda e ajusta o deposito uma vez — bloqueou nao, dia -11.29/-11.29, ajustes 1
 PASSOU V1.53 perda e deposito ausentes por 65 s com negocio mais novo visivel; aviso dos ausentes so depois: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
-== v153_veto
 PASSOU V1.53 aviso so no grafico A: o grafico B fica proibido de abrir na hora, antes de conferir — 0->6
 PASSOU V1.53 ajuste pela metade com saldo igual: proibe entrada e termina o ajuste — 0->6->0
 PASSOU V1.53 primeira abertura do robo com registros avisados e ausentes: espera antes de tomar o ponto de partida
 PASSOU V1.53 diferenca aceita com DESTRAVAR e o registro aparece depois: vira saque, uma vez so — dia -66.67 -> 0.00, dd 0.00->0.00
-== v153_recusa
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; robo cai no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; internet cai por 2 minutos no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 83 tentativas, novas 0, fechou em 2 s, cestas 1
-== v153_versao
-PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.63|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
-PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.63|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
-PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.63|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
-== v153_sorteio1
+PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.64|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
+PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.64|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
+PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.64|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
 PASSOU V1.53 sorteio 1 a 10, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 288 atrasados, 205 quedas, 174 ajustes, sementes erradas 0
-== v153_sorteio2
 PASSOU V1.53 sorteio 11 a 20, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 272 atrasados, 229 quedas, 160 ajustes, sementes erradas 0
-== v153_sorteio3
 PASSOU V1.53 sorteio 21 a 30, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 305 atrasados, 231 quedas, 175 ajustes, sementes erradas 0
-== v153_sorteio4
 PASSOU V1.53 sorteio 31 a 40, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 298 atrasados, 216 quedas, 161 ajustes, sementes erradas 0
-== v153_migra
 PASSOU V1.53 vinda da V1.52 com saque no intervalo: ajusta uma vez — ajustes 1, dd 0.30->0.30
 PASSOU V1.53 depois de voltar a V1.52, que ja ajustou o saque: nao ajusta de novo — ajustes 0, dd 0.30->0.30
-== v160_autoriza
 PASSOU V1.60 mesma conta e servidor: continua ligado — ligado 1->1, ordens novas 54
 PASSOU V1.60 outro servidor, mesmo numero de conta: volta para so analise — ligado 1->0, ordens novas 0
 PASSOU V1.60 outra conta: volta para so analise — ligado 1->0, ordens novas 0
@@ -448,63 +372,34 @@ PASSOU V1.60 formato antigo sem conta nem servidor: volta para so analise — li
 PASSOU V1.60 servidor muda com o robo ligado: ordens desligam sozinhas
 PASSOU V1.60 conta real: LIGAR ORDENS recusa
 PASSOU V1.60 emergencia ativa: so liga depois de DESTRAVAR
-== v160_pausar
 PASSOU V1.60 PAUSAR: nada novo entra, stop mantido, e continua pausado depois de reiniciar
 PASSOU V1.60 RETOMAR: um clique e volta a operar
 PASSOU V1.60 SOMENTE ANALISE: tira a autorizacao
-== v160_fib
-PASSOU V1.60 Fibonacci 70: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU V1.60 Fibonacci 71: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU V1.60 Fibonacci 72: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU V1.60 Fibonacci 73: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU V1.60 Fibonacci 74: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU V1.60 Fibonacci 75: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU V1.60 Fibonacci 61,8%: zona no nivel da pernada e stop alem da origem — 882 operacoes 
-== v160_cesta_off
-PASSOU V1.60 GRID OFF: uma posicao por vez, risco ate 1% — 1357 operacoes, risco maximo planejado 1.000%, pior -0.99%
-== v160_cesta_on
-PASSOU V1.60 GRID ON: risco planejado da cesta inteira ate 1%, lotes iguais, stop unico — 1572 cestas, 265 com mais de uma posicao, maximo 3, risco maximo planejado 1.000%, pior cesta -0.99%
-== v160_dinheiro
 PASSOU V1.60 perda maxima em dinheiro: para no dia e libera no outro — 1 0 0
 PASSOU V1.60 perda menor que o limite: nao trava
 PASSOU V1.60 meta em dinheiro: para no dia e libera no outro
 PASSOU V1.60 protecao de lucro em dinheiro: devolveu mais de 40% do pico, para
 PASSOU V1.60 protecao de lucro: devolveu menos de 40%, segue
-== v160_diagnostico
 PASSOU V1.60 diagnostico: um registro por sinal, com destino e motivo; aprovados = operacoes — 38 colunas, 465 aprovados, 465 operacoes, 9055 recusados, repetidos 0, mal 0, sem dado 0 | Breakout 567, Fibonacci 61,8% 952, Liquidity Reversal 182, SMC Pullback 2641, SMC Scalping 5178, 
-== v160_desenho1
 PASSOU V1.60 desenho = motor, SMC essencial BTCUSDm — 27274 zonas, 14135 liquidez, 5982 Fibonacci, 129 sinais conferidos; diferencas 0, maximo de objetos 38 
 PASSOU V1.60 botao de desenho da a volta nos tres modos BTCUSDm
 PASSOU V1.60 modo limpo: nenhum desenho SMC BTCUSDm — 0
 PASSOU V1.60 ao remover o robo o grafico fica limpo BTCUSDm
-== v160_desenho2
 PASSOU V1.60 desenho = motor, SMC essencial XAUUSDm — 27272 zonas, 13988 liquidez, 5999 Fibonacci, 200 sinais conferidos; diferencas 0, maximo de objetos 38 
 PASSOU V1.60 botao de desenho da a volta nos tres modos XAUUSDm
 PASSOU V1.60 modo limpo: nenhum desenho SMC XAUUSDm — 0
 PASSOU V1.60 ao remover o robo o grafico fica limpo XAUUSDm
-== v160_desenho3
 PASSOU V1.60 desenho = motor, SMC completo BTCUSDm — 51845 zonas, 40464 liquidez, 5840 Fibonacci, 241 sinais conferidos; diferencas 0, maximo de objetos 104 
-== v160_desenho4
 PASSOU V1.60 desenho = motor, SMC completo XAUUSDm — 55864 zonas, 38637 liquidez, 5928 Fibonacci, 225 sinais conferidos; diferencas 0, maximo de objetos 104 
-== v160_veto
 PASSOU V1.60 aviso de registro sem a marca comum: o outro grafico ja fica proibido — 0->6
-== v161_grid_off
 PASSOU V1.61 GRID OFF com sinal de grid ja escolhido: a ordem nao sai — 25 sinais, ordens indevidas 0
-== v161_troca
-PASSOU V1.61 servidor muda no meio do candle com a cesta aberta: nenhum nivel novo e stop mantido — 509 cestas, niveis indevidos 0
-PASSOU V1.61 conta muda no meio do candle com a cesta aberta: nenhum nivel novo e stop mantido — 509 cestas, niveis indevidos 0
-== v161_requote
 PASSOU V1.61 preco piora no requote, GRID OFF: nenhuma ordem passa de 1% ate o stop — 37 ordens, acima 0, maior 0.994%, recusadas pelo risco 9797
 PASSOU V1.61 preco piora no requote, GRID ON: nenhuma ordem passa de 1% ate o stop — 253 ordens, acima 0, maior 0.988%, recusadas pelo risco 8816
-== v161_fib
-PASSOU V1.61 Fibonacci: nenhuma entrada depois de o preco furar a origem da pernada — 882 operacoes, furadas 0
-== v162_servidor
 PASSOU V1.62 mesmo numero de conta em dois servidores: travas e quedas separadas, ida e volta — A travas 7 queda 18.00; B travas 0 queda 0.00->1.00; volta A 7 18.00; volta B 1.00
 PASSOU V1.62 estado de versao anterior, mesmo servidor: travas e queda continuam, estado antigo preservado — 7->7, queda 18.12->18.12
 PASSOU V1.62 estado de versao anterior de outro servidor: nada importado, abre pausado e o antigo fica guardado — travas 0, queda 0.00, pausado 1
 PASSOU V1.62 troca de versao com posicao aberta: a cesta e reconhecida e o stop fica — posicoes 1, nao reconhecida 0
 PASSOU V1.62 grafico com versao antiga ainda aberto na mesma conta: a nova nao inicia
-== v162_aceites
 PASSOU V1.62 duas diferencas aceitas, voltam na ordem: libera e ajusta o saque uma vez — vetou sim, livre sim, fluxo -100.00
 PASSOU V1.62 duas diferencas aceitas, voltam trocados: libera e ajusta o saque uma vez — vetou sim, livre sim, fluxo -100.00
 PASSOU V1.62 duas diferencas aceitas, so o saque volta: libera e ajusta o saque uma vez — vetou sim, livre sim, fluxo -100.00
@@ -523,63 +418,49 @@ PASSOU V1.62 duas diferencas aceitas, so o saque volta, 33 h depois, com reinici
 PASSOU V1.62 duas diferencas aceitas, so a perda volta, 33 h depois, com reinicio: libera e ajusta o saque uma vez — vetou sim, livre sim, fluxo 0.00
 PASSOU V1.62 perda e deposito iguais aceitos juntos: um volta sozinho e veta, o outro volta e libera — fluxo 150.00
 PASSOU V1.62 seis diferencas aceitas, mais do que o robo guarda separadas: nunca fica preso e o total ajustado e exato — fluxo -345.00, novos DESTRAVAR 2
-== v162_reenvio
-PASSOU V1.62 servidor muda entre a recusa e a segunda tentativa, primeira entrada: a segunda tentativa nao sai — 929 recusas com troca, ordens indevidas 0
-PASSOU V1.62 servidor muda entre a recusa e a segunda tentativa, nivel do grid: a segunda tentativa nao sai — 1364 recusas com troca, ordens indevidas 0
-== v162_risco_total
-PASSOU V1.62 cesta inteira com comissao, spread mudando e preco piorando em cada envio, banca 50000: soma ate o stop nunca passa de 1% — 371 aberturas, 147 niveis extras, acima 0, maior 0.966%
-PASSOU V1.62 cesta inteira com comissao, spread mudando e preco piorando em cada envio, banca 2000: soma ate o stop nunca passa de 1% — 1696 aberturas, 415 niveis extras, acima 0, maior 0.994%
-== v162_painel
 PASSOU V1.62 desligar o grid nao mexe na autorizacao; ligar de novo pede LIGAR ORDENS outra vez — 1->1->0
 PASSOU V1.62 banca pequena: o painel avisa que so coube uma posicao na cesta — posicoes 1, Ligado, só coube 1 posição
 PASSOU V1.62 Fibonacci no grafico com o motor desligado: diz que e so desenho — 160 com aviso, 0 sem
 PASSOU V1.62 Fibonacci no grafico com o motor ligado: sem aviso — 0 com aviso, 160 sem
-== v162_risco_manual
 PASSOU V1.62 reinicio com os mesmos parametros: autorizacao continua — antes 1, depois 1
 PASSOU V1.62 reinicio com InpRiskPercent mudado a mao: ordens voltam desligadas — antes 1, depois 0
 PASSOU V1.62 reinicio com InpBasketRiskPercent mudado a mao: ordens voltam desligadas — antes 1, depois 0
 PASSOU V1.62 reinicio com InpMaxDailyLossPercent mudado a mao: ordens voltam desligadas — antes 1, depois 0
 PASSOU V1.62 reinicio com InpMaxDrawdownPercent mudado a mao: ordens voltam desligadas — antes 1, depois 0
-== v163_dois
 PASSOU V1.63 BTC e ouro na mesma conta iniciam juntos, BTC primeiro — 0 e 0
 PASSOU V1.63 BTC e ouro na mesma conta iniciam juntos, ouro primeiro — 0 e 0
-== v163_carteira
 PASSOU V1.63 BTC e ouro juntos, com grid, comissao, recusa e execucao parcial: cada cesta ate 1% e a soma ate 2% — 169 aberturas, 15 com os dois ativos, 168 parciais; maior cesta 0.714%, maior soma 1.106%, acima 0
-== v163_colisao
 PASSOU V1.63 servidores com a mesma marca, troca no reenvio: a segunda tentativa nao sai — 7312 trocas, ordens indevidas 0
 PASSOU V1.63 servidores com a mesma marca: o segundo e recusado e o estado do primeiro fica inteiro — segundo servidor 1, volta 0
-== v163_provas
 PASSOU V1.63 troca de versao depois de 12 dias parado: estado reconhecido — queda 18.12, pausado 0
 PASSOU V1.63 variaveis com prova e arquivo sem prova: abre pausado — pausado 1
-== v163_iguais
 PASSOU V1.63 aceites de -100, -50 e -50, voltam nas seis ordens: ajusta 200 uma vez so — -200.00 -200.00 -200.00 -200.00 -200.00 -200.00 
 PASSOU V1.63 lista cheia: junta as mais antigas, a mais nova volta sozinha e libera
-== c001_travas
+PASSOU V1.64 servidor muda no meio do fechamento: nada e enviado ao outro, e na volta o stop esta la — 133 trocas, envios indevidos 0
+PASSOU V1.64 servidor muda entre abrir e anexar o stop: nada e enviado ao outro, e na volta o stop esta la — 366 trocas, envios indevidos 0
+PASSOU V1.64 servidor muda com posicoes de mesmo numero no outro servidor: nada e enviado ao outro, e na volta o stop esta la — 2834 trocas, envios indevidos 0
+PASSOU V1.64 conta muda com a cesta aberta e depois volta: a cesta e reconhecida — 6 de 6
+PASSOU V1.64 estado antigo, mesmo numero de negocio, saldo diferente: nao usa, nao apaga e abre pausado — pausado 1, arquivo antigo existe
+PASSOU V1.64 estado antigo, mesma posicao, ativo e magic, cesta diferente: nao usa, nao apaga e abre pausado — pausado 1, arquivo antigo existe
+PASSOU V1.64 estado antigo, negocio e posicao coincidem ao mesmo tempo: nao usa, nao apaga e abre pausado — pausado 1, arquivo antigo existe
+PASSOU V1.64 estado antigo, a propria conta, com a cesta aberta: reconhece — pausado 0, arquivo antigo existe
+PASSOU V1.64 as duas gravacoes de aviso falham: antes de abrir, o outro grafico confere o historico sozinho — 26 aberturas, com referencia velha 0
+PASSOU V1.64 risco em cada abertura, sobre o menor entre saldo e patrimonio: cesta ate 1%, soma com o reservado ate 2% — 341 aberturas, 311 com patrimonio abaixo do saldo; maior cesta 0.981%, aberto 1.387%, com reserva 1.729%, acima 0
 PASSOU travas: emergencia e depois perda diaria, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: emergencia e depois perda diaria, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: perda diaria e depois emergencia, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: perda diaria e depois emergencia, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
-== c001_entrada
 PASSOU emergencia de outro grafico enquanto este espera a vez de enviar: nao entra — 1 caso, entradas 0
-== c001_expansao
-PASSOU piramide: outro grafico ocupa todo o risco antes da trava; a expansao nao sai — enviadas sem disputa 95, com o risco ja ocupado 0
-PASSOU grid: outro grafico ocupa todo o risco antes da trava; a expansao nao sai — enviadas sem disputa 275, com o risco ja ocupado 0
-== c001_instancia
 PASSOU dois graficos iguais iniciados juntos: so um assume — grafico 1 recusado, grafico 2 ativo
 PASSOU magic 260100 e 260105 no mesmo ativo: faixas se cruzam, o segundo e recusado — recusado
-== c001_custo
 PASSOU risco publicado depois da entrada inclui custos — planejado 373.90, publicado 373.87
-== c001_alvo
 PASSOU alvo financeiro TP_MONEY nao implementado: recusado ao iniciar, em vez de usar outro alvo calado
-== c001_falha
 PASSOU travas com falha: leitura da trava falha — codigo 1 = diaria, 8 = emergencia; gravada durante a falha 8, entradas durante 0, depois 8/11, entradas em 12 dias 0, trava final 8
 PASSOU travas com falha: troca condicional falha — codigo 1 = diaria, 8 = emergencia; gravada durante a falha 8, entradas durante 0, depois 8/11, entradas em 12 dias 0, trava final 8
 PASSOU travas com falha: trava ainda nao existe e o mutex esta ocupado — codigo 1 = diaria, 8 = emergencia; gravada durante a falha 8, entradas durante 0, depois 11/11, entradas em 12 dias 0, trava final 8
-== c001_cego
 PASSOU leitura da trava indisponivel por 15 dias: nenhuma entrada; depois volta sozinho — variavel existe sim, entradas durante 0, depois 6
-== c001_reset
 PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua — reset devolveu 0, depois da volta 8/8, entradas em 12 dias 0
 PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
 PASSOU leitura e existencia falham juntas depois de ja ter lido: a emergencia do outro grafico nao e trocada — gravada 8 e 8, depois 8/11, entradas em 12 dias 0
 PASSOU trava apagada a mao no MT5: para de entrar; reiniciar o robo volta ao normal — entradas antes de reiniciar 0, depois 10
-TOTAL: 455 passaram, 0 falharam
+TOTAL: 465 passaram, 0 falharam

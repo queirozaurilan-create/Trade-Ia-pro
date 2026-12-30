@@ -4,13 +4,13 @@
 
 | # | Achado | Correção | V1.63 no mesmo teste | V1.64 |
 |---|---|---|---|---|
-| 1 | Modificar, fechar e apagar sem conferir a conta | `Execution.mqh`: `Here()` antes de cada `OrderSend` e a cada tentativa; `MineSelected()` confere ativo e magic; `FindPosition` confere o ativo nos dois ramos. Fechar devolve "não fechou" em conta trocada; antes dizia "fechado" | 852 envios indevidos no fechamento, 469 ao pôr o stop | 0 e 0 |
+| 1 | Modificar, fechar e apagar sem conferir a conta | `Execution.mqh`: `Here()` antes de cada `OrderSend` e a cada tentativa; `MineSelected()` confere ativo e magic; `FindPosition` confere o ativo nos dois ramos. Fechar devolve "não fechou" em conta trocada; antes dizia "fechado" | 830 envios indevidos no fechamento, 361 ao pôr o stop, 1.416 com posições de mesmo número | 0, 0 e 0 |
 | 1b | Achado meu: ao trocar de conta, o robô lia, processava e gravava estado com o nome do servidor novo | Eventos param com conta trocada; o arquivo grava o servidor capturado no início | cesta reconhecida na volta em 0 de 6 | 6 de 6 |
 | 2 | Migração antiga ambígua | Negócio **e** saldo reconstruído; posição só com o comentário exato da cesta. Sem prova: pausado, nada apagado | 2 de 3 coincidências aceitas | 0 de 3 |
-| 3 | Prova de risco com base errada | Teste novo: cada abertura, menor entre saldo e patrimônio, custos, parciais e reservas | igual à V1.64 | (validação em andamento) |
-| 4 | Falha dupla DIRTY e N_ | Antes de cada ordem que aumenta risco o histórico é relido, sem depender do aviso | aberturas com referência velha | 0 |
+| 3 | Prova de risco com base errada | Teste novo: cada abertura, menor entre saldo e patrimônio, custos, parciais e reservas | igual à V1.64 | 341 aberturas, 311 com patrimônio abaixo do saldo; maior cesta **0,981%** (limite 1%), aberto nos dois ativos 1,387%, com reservas **1,729%** (limite 2%) |
+| 4 | Falha dupla DIRTY e N_ | Antes de cada ordem que aumenta risco o histórico é relido, sem depender do aviso | 19 de 26 aberturas com referência velha | 0 de 26 |
 
-**Validação:** (validação em andamento). Presets antigos: (validação em andamento). MetaEditor real: execução 52761606366, 0 erros, 0 avisos.
+**Validação:** simulador 465 de 465. Presets antigos: (validação em andamento). MetaEditor real: execução 52761606366, 0 erros, 0 avisos.
 
 **Resíduo declarado:**
 - estado antigo, anterior à V1.62, de servidor diferente em que coincidam número do negócio, valores posteriores e saldo final: não há dado que distinga;
