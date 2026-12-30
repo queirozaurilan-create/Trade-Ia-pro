@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.74 — 30/12/2026
+Teste de fogo com US$ 30, só demo. Detalhes: [docs/V174_RESULTADO.md](docs/V174_RESULTADO.md).
+
+- Presets `BTC_Fogo_30` e `BTC_Fogo_Video_30`: 10% por operação, para em 50% de queda.
+- `InpRiskPercent` aceita até 10 (antes, 5).
+
 ## 1.73 — 30/12/2026
 Segunda revisão de Codex e Meta. Detalhes: [docs/V173_RESULTADO.md](docs/V173_RESULTADO.md).
 

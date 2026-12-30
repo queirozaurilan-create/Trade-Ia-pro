@@ -1,5 +1,7 @@
 # V1.73: segunda revisão de Codex e Meta
 
+**Não foi entregue.** As mudanças foram para a V1.74 ([V174_RESULTADO.md](V174_RESULTADO.md)).
+
 Só conta demo. A regra do vídeo nunca foi medida em preço real. Regra, risco e parâmetros iguais aos da V1.72.
 
 1. **Sinal esperando o MT5:** se a pernada acabar antes de a ordem sair, o robô não entra.
