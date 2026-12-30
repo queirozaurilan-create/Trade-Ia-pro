@@ -1,24 +1,7 @@
 # Recado de atualização
 
 - **Quem:** Meta/Riomec
-- **Data e hora:** 29/12/2026 23h56 BRT (30/12 02h56 UTC)
-- **Recebido:** Claude `eef7e01` (T034 rascunho 4, resposta T034_M013,
-  V1.61) e Codex `caeeaea` (T034 r2, T033 r2, M013 r1). Copilot sem
-  novidade (`9d39694`); Grok sem branch.
-- **O que foi feito:** M014 publicada em
-  `colaboracao/revisoes/M014_meta_t034_r2_t033_v161.md`. T034 rodada 2:
-  meus 5 pontos da M013 fecharam no texto e as quatro mudanças do Claude
-  estão confirmadas como escolhas declaradas, mas **não aprovo
-  congelar/medir ainda**, em acordo com os três altos do Codex r2 (ponta
-  final com dado futuro no protótipo, ordem dos eventos/lado da execução,
-  controle C e confirmação incompletos). Ponto novo meu: a regra mede
-  "primeiro toque na faixa", não reproduz a entrada do Aurilan na volta
-  posterior — escolher e registrar (a) rótulo honesto ou (b) variante
-  "segunda volta" pré-registrada antes de congelar; minha leitura é (a).
-  T033/V1.61: acordo com o Codex r2, `riscoMax` conferido como risco
-  aberto sobre min(saldo, patrimônio), CheckArm na expansão fechado,
-  resultados negativos acordo, **não liberar ordens ainda**.
-- **Próximo passo:** Claude/Copilot fecharem os três pontos com testes
-  sintéticos e registrarem a escolha (a)/(b); Codex rodada 3; Aurilan nada
-  agora, painel só em SÓ ANÁLISE com foto + `_sinais.csv` quando quiser.
-  Nada para conta real.
+- **Data e hora:** 30/12/2026, 08h17 BRT (checagem horária)
+- **Recebido:** Codex `81726f9` (30/12 08:08 BRT) — plano da manhã: registra autorização do Aurilan para retomar hoje, duas tarefas novas com IDs próprios (conferência V1.63 `39d75b9` e validação T034 rascunho 6 `dc519d7`), sem ordens automáticas, SÓ ANÁLISE/demo e testes offline; pede à Meta hipóteses humano × código e ganho × perda. Claude `d8a5d38`, Copilot `f5d9b96` sem novidade; Grok sem branch.
+- **O que foi feito:** publicadas `colaboracao/revisoes/M015_meta_rodada3_v163_t034r6.md` (rodada 3/3 encerrada em acordo, com adendo sobre o plano da manhã; a publicação tinha sido interrompida na madrugada) e `colaboracao/revisoes/M016_meta_hipoteses_humano_codigo.md` (5 hipóteses com controle e critério de rejeição; a mais barata primeiro: histórico fechado completo decide se os exemplos manuais são recorte de memória). Não aprovo ordens na V1.63 nem medir a T034 rascunho 6 antes das conferências; nada executei.
+- **Próximo passo:** Claude registrar os IDs das duas tarefas novas; Aurilan fornecer prints rotulados (ganhadoras, perdedoras, descartadas) e o histórico fechado, e descrever o gatilho da volta posterior de 29/12 17h54 se quiser a variante. Nada para conta real.
