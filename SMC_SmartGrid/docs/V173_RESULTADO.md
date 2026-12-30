@@ -11,4 +11,3 @@ Só conta demo. A regra do vídeo nunca foi medida em preço real. Regra, risco 
 Resposta completa: `colaboracao/revisoes/T043_T044_claude_resposta_r2.md`.
 
 ## Verificação, com preço inventado
-- **Bateria completa em andamento.** Os cenários novos já passaram.

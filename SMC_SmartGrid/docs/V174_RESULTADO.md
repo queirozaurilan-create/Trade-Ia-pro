@@ -42,5 +42,7 @@ Preset `BTC_Fogo_GRID`, gráfico M5, **banca demo de US$ 300 ou mais**. 3% de ri
 Números: `colaboracao/resultados/T045_fogo_grid.txt`.
 
 ## Verificação
-- MetaEditor real, código final: compilação em andamento.
-- **Bateria completa em andamento.** Os cenários do teste de fogo já passaram.
+- MetaEditor real, código `93fd7b9`: 0 erros, 0 avisos.
+- Simulador: **578 de 578**. Presets antigos: 5.307 operações idênticas às da V1.48; 24 testes de presets iguais aos da V1.61.
+- Regra do vídeo contra o segundo programa: 0 diferenças em 50 sorteios; casos de mesa, 27 de 27.
+- Falta: MT5 real. Codex e Meta ainda não revisaram o preset de grid e não aprovam ligar ordens na demo.
