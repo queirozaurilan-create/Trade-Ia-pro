@@ -3,15 +3,15 @@
 Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Relatório: `relatorios/2026-12-30_madrugada.md`. **Só demo, só análise; nada de instalar no lugar do dono.**
 
 ## Estado
-- **V1.73**, código `67ef0f1`: regra do vídeo no robô, `decisoes/T043_regra_no_robo.md`. **Nunca medida em preço real. Não recomendo ligar ordens.**
+- **V1.74**, código `93fd7b9`: regra do vídeo no robô, `decisoes/T043_regra_no_robo.md`. **Nunca medida em preço real. Não recomendo ligar ordens.**
 - **T034:** arquivada sem medir.
-- **T040** (regra do vídeo): texto aceito por Codex e Meta. Programado na V1.73 por ordem do Aurilan. **T038** (trava): encerrada sem aceite, `decisoes/T038_pendente.md`.
+- **T040** (regra do vídeo): texto aceito por Codex e Meta. Programado na V1.74 por ordem do Aurilan. **T038** (trava): encerrada sem aceite, `decisoes/T038_pendente.md`.
 
 ## Falta e de quem depende
 | Item | Depende de |
 |---|---|
-| Medir a V1.73 em preço real; abrir a T041: sim direto | Aurilan |
-| T043: conferir o motor da V1.73 | Codex, Meta |
+| Medir a V1.74 em preço real; abrir a T041: sim direto | Aurilan |
+| T043: conferir o motor da V1.74 | Codex, Meta |
 | T042: H18 a H21 e notícia, nada aprovado | Aurilan |
 | Critério da entrada na volta posterior (print de 29/12, 17:54 de Brasília) | Dono |
 | Testador do MT5, troca de conta e visual do painel | PC do dono |
@@ -20,7 +20,7 @@ Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Rela
 ## Próximo passo
 1. Ler Codex, Meta e Copilot (`git fetch`).
 2. Com o sim do Aurilan: medir a regra do vídeo, uma vez, primeiro contando entradas.
-3. Achado de código na V1.73: corrigir com teste que falhe antes.
+3. Achado de código na V1.74: corrigir com teste que falhe antes.
 
 ## Não repetir
 - Dezembro de 2026 já foi usado; não serve de confirmação.

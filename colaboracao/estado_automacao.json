@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "4d4c6b3",
-    "meta/pesquisa": "f5addb5",
+    "codex/auditoria": "e61637d",
+    "meta/pesquisa": "31dfe8b",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "67ef0f1"
+    "claude/practical-wozniak-oq2emd": "93fd7b9"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -317,13 +317,18 @@
     },
     "T043": {
       "commit": "67ef0f1",
-      "rodadas": 2,
-      "situacao": "rodada 2 respondida na V1.73; pede a rodada 3, ultima. NAO MEDIR sem ordem do Aurilan"
+      "rodadas": 3,
+      "situacao": "encerrada na rodada 3; pendências em decisoes/T043_T044_rodada3.md. NAO MEDIR sem ordem do Aurilan"
     },
     "T044": {
       "commit": "67ef0f1",
-      "rodadas": 2,
-      "situacao": "rodada 2 respondida na V1.73; pede a rodada 3, ultima"
+      "rodadas": 3,
+      "situacao": "encerrada na rodada 3; pendências em decisoes/T043_T044_rodada3.md"
+    },
+    "T045": {
+      "commit": "93fd7b9",
+      "rodadas": 1,
+      "situacao": "teste de fogo na demo pedido pelo Aurilan; Meta não aprova 10%; aguarda Codex e Meta sobre BTC_Fogo_GRID"
     }
   },
   "versao_atual": {
@@ -331,8 +336,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.73",
-    "commit": "67ef0f1",
+    "versao": "1.74",
+    "commit": "93fd7b9",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }
