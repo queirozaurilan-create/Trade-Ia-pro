@@ -1,0 +1,11 @@
+V1.74, BTC_Fogo_30, conta de US$ 30, 28 dias a partir de cada data, precos da Exness ja usados antes (motores antigos). Sem filtro de noticia. Janelas se sobrepoem.
+2026.09.01 saldo=26.05 DDpatrimonio=37.2% travaDD=nunca riscoMax=10.32%  n=44 expR=-0.031
+2026.09.08 saldo=26.61 DDpatrimonio=26.1% travaDD=nunca riscoMax=10.42%  n=53 expR=0.010
+2026.09.15 saldo=25.75 DDpatrimonio=32.6% travaDD=nunca riscoMax=11.22%  n=46 expR=-0.001
+2026.09.22 saldo=27.17 DDpatrimonio=30.2% travaDD=nunca riscoMax=11.32%  n=46 expR=-0.010
+2026.09.29 saldo=24.23 DDpatrimonio=39.2% travaDD=nunca riscoMax=11.18%  n=44 expR=-0.043
+2026.10.06 saldo=22.11 DDpatrimonio=37.4% travaDD=nunca riscoMax=11.18%  n=50 expR=-0.033
+2026.10.13 saldo=18.57 DDpatrimonio=44.1% travaDD=nunca riscoMax=10.74%  n=50 expR=-0.080
+2026.10.20 saldo=35.29 DDpatrimonio=48.3% travaDD=nunca riscoMax=10.64%  n=49 expR=0.075
+2026.10.27 saldo=23.89 DDpatrimonio=41.5% travaDD=nunca riscoMax=11.05%  n=49 expR=0.004
+2026.11.03 saldo=16.25 DDpatrimonio=50.1% travaDD=2026.11.25 riscoMax=11.20%  n=31 expR=-0.210

@@ -358,7 +358,7 @@ bool ValidateInputs(string &err)
    else if(InpMaxGridPositions<1 || InpMaxGridPositions>SSG_MAX_LEVELS) err="MaxGridPositions deve estar entre 1 e 6";
    else if(InpMaxPyramidPositions<1 || InpMaxPyramidPositions>SSG_MAX_LEVELS) err="MaxPyramidPositions deve estar entre 1 e 6";
    else if(InpGridDistanceMultiplier<1.0)                  err="GridDistanceMultiplier deve ser >= 1";
-   else if(InpRiskPercent<=0.0 || InpRiskPercent>5.0)      err="RiskPercent deve estar entre 0 e 5";
+   else if(InpRiskPercent<=0.0 || InpRiskPercent>10.0)     err="RiskPercent deve estar entre 0 e 10";
    else if(InpBasketRiskPercent<=0.0 || InpBasketRiskPercent>10.0) err="BasketRiskPercent deve estar entre 0 e 10";
    else if(InpMaxOpenRiskPercent<=0.0 || InpMaxOpenRiskPercent>20.0) err="MaxOpenRiskPercent deve estar entre 0 e 20";
    else if(InpMaxDailyLossPercent<=0.0 || InpMaxWeeklyLossPercent<=0.0 || InpMaxDrawdownPercent<=0.0) err="Limites de perda devem ser positivos";

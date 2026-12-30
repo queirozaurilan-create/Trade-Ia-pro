@@ -13,6 +13,8 @@ string PresetTable()
    t+="BTC_DayTrade_GRID_OFF|0|5;";
    t+="BTC_DayTrade_GRID_ON|0|5;";
    t+="BTC_DayTrade_M5|8|5;";
+   t+="BTC_Fogo_30|0|5;";
+   t+="BTC_Fogo_Video_30|10|1;";
    t+="BTC_Impulso_H1_R025|6|16385;";
    t+="BTC_Impulso_H1|6|16385;";
    t+="BTC_Impulso_H4|6|16388;";
