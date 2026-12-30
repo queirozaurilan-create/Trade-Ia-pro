@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "a37de1d",
-    "meta/pesquisa": "9656420",
+    "codex/auditoria": "90687e6",
+    "meta/pesquisa": "fbab67e",
     "copilot/engenharia": "9d39694",
-    "claude/practical-wozniak-oq2emd": "56947c8"
+    "claude/practical-wozniak-oq2emd": "34f2c32"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -232,18 +232,28 @@
     },
     "T030": {
       "commit": "rascunho 1",
-      "rodadas": 0,
-      "situacao": "protocolo BTC e ouro; NAO MEDIR antes do acordo do Codex e da Meta"
+      "rodadas": 1,
+      "situacao": "nao aprovada pelo Codex; protocolo sera reescrito. NAO MEDIR"
     },
     "T031": {
       "commit": "rascunho 1",
-      "rodadas": 0,
-      "situacao": "protocolo do grid; depende da T030"
+      "rodadas": 1,
+      "situacao": "protocolo sera reescrito com a formula do risco da cesta. NAO MEDIR"
     },
     "T032": {
       "commit": "56947c8",
+      "rodadas": 1,
+      "situacao": "falha do veto corrigida na V1.60; KOLD com dois aceites pendente"
+    },
+    "M011": {
+      "commit": "fbab67e",
+      "rodadas": 1,
+      "situacao": "autorizacao com conta e servidor feita na V1.60; nome do arquivo de estado pendente"
+    },
+    "T033": {
+      "commit": "34f2c32",
       "rodadas": 0,
-      "situacao": "V1.53; aguarda Codex, Meta e Copilot"
+      "situacao": "V1.60 operacional para demo; aguarda Codex, Meta e Copilot"
     }
   },
   "versao_atual": {
@@ -251,8 +261,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.53",
-    "commit": "56947c8",
-    "situacao": "não instalada; aguarda revisão, Testador e conferência visual"
+    "versao": "1.60",
+    "commit": "34f2c32",
+    "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }

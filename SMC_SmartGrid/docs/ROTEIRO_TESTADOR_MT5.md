@@ -2,7 +2,7 @@
 
 Só o seu computador pode fazer esta parte. Não envia ordem de verdade: o Testador é uma simulação dentro do MT5.
 
-1. MT5 aberto na conta **demo**, com o pacote V1.53 copiado. Aperte **Ctrl+R**.
+1. MT5 aberto na conta **demo**, com o pacote V1.60 copiado. Aperte **Ctrl+R**.
 2. Preencha:
 
 | Campo | Valor |
@@ -15,8 +15,8 @@ Só o seu computador pode fazer esta parte. Não envia ordem de verdade: o Testa
 | Depósito | 300 USD, alavancagem igual à da sua conta |
 | Otimização | Desabilitada |
 
-3. Aba Parâmetros: botão direito, **Carregar**, `DayTrade_em_teste/BTC_Scalping_M5.set`. Clique em Iniciar.
-4. Repita com XAUUSDm e `XAU_Scalping_M5.set`. **Zero ou quase zero operações no ouro é o esperado** com US$ 300.
+3. Aba Parâmetros: botão direito, **Carregar**, `DayTrade_Demo/BTC_DayTrade_GRID_OFF.set`. Clique em Iniciar. Depois repita com `BTC_DayTrade_GRID_ON.set`.
+4. Repita com XAUUSDm e `XAU_DayTrade_GRID_OFF.set`. **Zero ou quase zero operações no ouro é o esperado** com US$ 300.
 5. Repita o do BTC com **Visualizar** marcado, só alguns dias, e tire uma foto do painel.
 
 **Mande:** a foto da aba Backtest de cada teste (qualidade do histórico, operações, fator de lucro, queda), a do painel e a aba Diário se aparecer erro em vermelho.

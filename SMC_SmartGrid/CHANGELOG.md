@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## 1.60 — 30/12/2026
+Versão operacional para demo. **Nenhum motor de day trade com lucro comprovado.** Presets antigos decidem igual à V1.48. Detalhes: [docs/V160_RESULTADO.md](docs/V160_RESULTADO.md).
+
+- Presets de day trade BTC e ouro com GRID OFF, GRID ON e M1; sem limite diário de operações; risco de 1% por operação ou pela cesta inteira.
+- Motor Fibonacci 61,8%, experimental.
+- Meta, proteção de lucro e perda máxima do dia em dinheiro.
+- Painel e gráfico novos; três modos de desenho; diagnóstico de cada sinal em CSV.
+- Ordens ligadas valem só para a mesma versão, preset, conta e servidor.
+- Aviso de registro sem a marca comum também proíbe entrada (T032).
+
 ## 1.53 — 30/12/2026
 Falhas apontadas pelo Codex e pela Meta. **Entradas, saídas e risco iguais aos da V1.48.** Detalhes: [docs/V153_RESULTADO.md](docs/V153_RESULTADO.md).
 

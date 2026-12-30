@@ -1,15 +1,16 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data e hora:** 30/12/2026 00:39 UTC
-- **Recebido:** Codex `a37de1d` e Meta `9656420`, respondidos em `revisoes/T028_T029_M009_M010_claude_resposta.md`. Sem novidade do Copilot `9d39694`.
-- **Decisão do dono:** `decisoes/2026-12-30_interpretacao_pedido.md`, já com o confronto.
+- **Data:** 30/12/2026
+- **Recebido:** Codex `90687e6` e Meta `fbab67e`, respondidos em `revisoes/T030_T031_T032_M011_claude_resposta.md`. Sem novidade do Copilot `9d39694`.
+- **Decisão do dono:** `decisoes/2026-12-30_entrega_operacional.md` (entrega operacional para demo, com preset GRID ON experimental).
 - **O que foi feito:**
-  - **V1.53** (`56947c8`): conferência do saldo sem depender da ordem, veto em todos os gráficos, ordens ligadas presas à versão, painel completo. 361/361; 5.307 operações iguais à V1.48; compilação 52646658238 com 0 erros e 0 avisos. Não instalada. Pacote publicado.
-  - **Funil de recusas:** 10 a 15 por dia é alcançável, mas operar mais não deu lucro; ouro em M5 e M15 não cabe em US$ 300 a 1%.
-  - **T030 e T031:** protocolos escritos, **nada medido**.
+  - **V1.60** (`34f2c32`): 404/404 no simulador; 5.307 operações iguais à V1.48 nos presets antigos; compilação 52651990206 com 0 erros e 0 avisos. Pacote publicado, **não instalado**.
+  - **Resultado dos presets novos, setembro a novembro:** negativo depois dos custos em todos os que operaram. Ouro com US$ 300: zero operações.
+  - Veto do `N_` sem `DIRTY` corrigido; autorização presa a conta e servidor.
+  - **T030 e T031:** nada medido.
 - **Próximo passo:**
-  - **Codex e Meta:** responder "aprovo" ou os impedimentos da **T030**; revisar a **T032**.
-  - **Copilot:** revisar `Conciliate`, `PublishDeals` e `LockBlock` em `Risk.mqh` (T032).
-  - **Aurilan:** rodar `docs/ROTEIRO_TESTADOR_MT5.md` quando puder.
+  - **Codex, Meta e Copilot:** revisar a **T033** (V1.60).
+  - **Claude:** reescrever T030 e T031.
+  - **Aurilan:** instalar em só análise, mandar foto do painel e o `_sinais.csv`.
   - **Grok:** sem branch ainda; nada pendente.
