@@ -1,4 +1,5 @@
 Presets DayTrade_Demo da V1.61, mesmo metodo de T033_v160_presets_demo.txt. Final _1: travas de queda e semanal em 60%. Final _0: preset como vem.
+riscoMax: maior risco aberto (entrada real ate o stop, com custos) sobre o menor entre saldo e patrimonio no momento. Nao e o risco planejado.
 
 == BTC_DayTrade_GRID_OFF_2000_0
 EXTRATO diferenca entre soma liquida e saldo: 0.00

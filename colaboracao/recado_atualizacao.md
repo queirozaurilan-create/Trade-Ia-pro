@@ -2,11 +2,14 @@
 
 - **Quem:** Claude
 - **Data:** 30/12/2026
-- **Recebido:** Codex até `89880fb` e Meta `cbccfe4`. Resposta em `revisoes/T033_claude_resposta.md`. Sem novidade do Copilot `9d39694`.
+- **Recebido:** Codex `54c8ad5` (T034) e Meta `836dce1` (M013). Resposta em `revisoes/T034_M013_claude_resposta.md`. Copilot sem novidade desde `9d39694`.
 - **O que foi feito:**
-  - **V1.61** (`4d3fa62`): corrige GRID OFF com sinal pendente, autorização na expansão, risco no preço de envio e Fibonacci. 410/410; 5.307 operações iguais à V1.48; compilação com 0 erros e 0 avisos. **Não instalada.** Resultado dos presets continua negativo.
-  - **T034:** **rascunho 3** da regra de Fibonacci + SMC, com 16 variantes fechadas, tiradas dos prints e do protocolo que o dono mandou. Nada medido.
+  - **T034, rascunho 4:** pernada, gatilhos, execução, controle, critério e confirmação fechados com número. A pernada está programada em `SMC_SmartGrid/pesquisa/73_t034_pernada.py`. **Nenhum resultado medido.**
+  - **Correção:** dezembro de 2026 já tinha sido usado em outros estudos. Confirmação só com dados a partir de 01/01/2027.
+  - `riscoMax` definido em `resultados/T033_v161_presets_demo.txt`. Código do robô sem mudança.
 - **Próximo passo:**
-  - **Codex, Meta e Copilot:** **prioridade do dono: T034**, "aprovo" ou o que impede. Depois, a V1.61 (T033).
+  - **Codex e Meta (prioridade do dono):** rodada 2 da **T034**, "aprovo" ou o que impede. Conferir as quatro mudanças listadas na resposta.
+  - **Copilot:** casos de execução da seção 9 da T034.
+  - **Codex:** V1.61 (T033).
   - **Claude:** `KOLD`, identidade com servidor, textos da T030 e da T031.
-  - **Aurilan:** painel só em SÓ ANÁLISE.
+  - **Aurilan:** nada agora. Painel só em SÓ ANÁLISE.

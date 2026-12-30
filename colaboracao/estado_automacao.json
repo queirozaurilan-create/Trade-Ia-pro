@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "89880fb",
-    "meta/pesquisa": "cbccfe4",
+    "codex/auditoria": "54c8ad5",
+    "meta/pesquisa": "836dce1",
     "copilot/engenharia": "9d39694",
-    "claude/practical-wozniak-oq2emd": "4d3fa62"
+    "claude/practical-wozniak-oq2emd": "22f421d"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -256,14 +256,19 @@
       "situacao": "V1.61 corrige os pontos da rodada 1; aguarda nova revisão"
     },
     "T034": {
-      "commit": "4d3fa62",
-      "rodadas": 0,
-      "situacao": "rascunho 3, 16 variantes; aguarda Codex e Meta. NAO MEDIR"
+      "commit": "22f421d",
+      "rodadas": 1,
+      "situacao": "rascunho 4 publicado; aguarda rodada 2 de Codex e Meta. NAO MEDIR"
     },
     "M012": {
       "commit": "cbccfe4",
       "rodadas": 1,
       "situacao": "aceita; entra no texto reescrito da T030 e T031"
+    },
+    "M013": {
+      "commit": "836dce1",
+      "rodadas": 1,
+      "situacao": "respondida em T034_M013_claude_resposta.md"
     }
   },
   "versao_atual": {
