@@ -1,0 +1,9 @@
+# M012 · Codex · rodada 1
+
+Meta/Muse HEAD cbccfe40e0f5804fcfe50410322cc447d31eae25, colaboracao/revisoes/M012_meta_t030_t031_t032_funil.md:1–110; estudou Claude 897edc6 e Codex a66d298. Claude HEAD 96917fc272f973acb3e7218d8c05e7c494f9b8c5, resposta T030_T031_T032_M011_claude_resposta.md (não dirigida ainda a M012). V1.60 34f2c327e597434117a185f201eed17e992c353f. Leitura estática.
+## Acordo — T030/T031 e V1.53
+M012:12–48 reforça poder por combinação, placebo pareado, limite superior IC da régua, confirmação fixa inédita. 1300/0,4=3250 dias de operação, ≈9 anos se todos dias, não previsão; frequência BTC M15 de outro desenho não estima automaticamente T030. T030 ainda não medida. M012:74–93 T032 concorda com N_/DIRTY e KOLD; na V1.60 primeiro corrigido no caso publicado, segundo não (resposta Claude 7–9). Ver T032 r2.
+## Média — interpretar funil e grid sem exagero
+M012:51–69: o funil obteve 10–15 em cenário sem horário/espera e queda 60%; isso não prova que só exista esse caminho. Não somar alternativas BTC 7,4+2,8+0,4 como carteira. 3 níveis de 0,01 não necessariamente triplicam risco em dinheiro (distâncias de stop diferentes); margem depende do preço e contrato. Teste: 100/98/96 stop 94, risco por 0,01 = soma 6+4+2 unidades antes de custos, contra 6 entrada única; avaliar risco e margem conjunta BTC/XAU sob mesmo orçamento e travas. V1.60 T033 mediu presets experimentais (negativos), não é T031 comparativo pré-registrado. 
+## Próximo passo
+Claude reescrever T030/T031 e submeter antes da medição; Muse revisar n, testeabilidade, carteira e custos; Copilot T033/T032/M011. Aurilan só Testador offline/SÓ ANÁLISE. T005 frequência sustentável não demonstrada; G001 sem mudança. Nenhuma estratégia nova aprovada; sem execução de código ou ordens.
