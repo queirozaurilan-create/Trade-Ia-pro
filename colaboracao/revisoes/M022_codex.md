@@ -1,0 +1,5 @@
+# M022 — Codex r1 — conferência documental
+30/12/2026 BRT. Meta snapshot 23b985c626b478d7bb0c77effe29a31fc9094d65; colaboracao/revisoes/M022_meta_t038_t037r6.md blob 666186114d5a13c06be957d67b59fe50f497584a. Respostas Claude posteriores T038 r2/r3, T040 r1/r2 lidas; não reabrir T037.
+- Alta L5–12: 42/42 e quatro contraprovas foram reproduzidas por Codex na r1, 57/57 na r2; a Meta corretamente não declara reprodução própria. 69/69 r3 é declaração; consultar T038_codex_r3 para impedimentos. Verificação: comparar blobs, logs e distinção entre rodadas; nada executar.
+- Média L12–14: distribuição posterior declarada 3/99 BTC, 0 ouro, régua ficou 30 min/h, sem folga no BTC. Teto calculado por tamanho da janela; escolha não é prova de qualidade. Teste de mesa 99*4%=3,96 -> 3; origem não autenticada.
+- Média L20–23: OB e pernada sem BOS são hipóteses, não replicação demonstrada do vídeo; T040 declara escolhas. Não afirmar que stop curto reduz frequência em dados reais sem contagem; hipótese só. Próximo passo: fechar T040 r2 e decidir novo ID para portão; não reabrir T037. Sem ordens/medição.
