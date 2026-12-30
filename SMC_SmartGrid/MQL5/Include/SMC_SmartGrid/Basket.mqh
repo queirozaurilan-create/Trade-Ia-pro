@@ -914,6 +914,7 @@ public:
    bool              armed;             // o usuario clicou em LIGAR ORDENS com este preset
    bool              m_spaceOk,m_fromOld,m_foreign;
    bool              m_ask,m_oldFile,m_oldVars,m_oldAll;   // estado de versao antiga esperando a resposta do usuario
+   string            m_mark,m_markVars;                    // o que o usuario viu quando a pergunta apareceu
    int               m_answer;                             // 1 = e a minha conta, -1 = comecar do zero
    datetime          m_spaceSince;
    bool              hold;              // PAUSAR: ordens continuam autorizadas, mas nada novo entra ate RETOMAR
@@ -922,7 +923,7 @@ public:
    string            lastEntry;                      // motivo da ultima entrada, para o painel
 
                      CBasketManager():m_realized(0),m_openVol(-1.0),m_histDirty(true),m_blindSince(0),m_goneSince(0),m_nextTry(0),m_nextClose(0),m_nextEntry(0),m_dayKey(0),m_dayCount(0),m_sesKey(0),m_sesCount(0),
-                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),m_armKey(""),paused(false),armed(false),m_spaceOk(false),m_fromOld(false),m_foreign(false),m_ask(false),m_oldFile(false),m_oldVars(false),m_oldAll(false),m_answer(0),m_spaceSince(0),hold(false),visual(-1),lastExpansion(BLOCK_NONE),lastEntry("")
+                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),m_armKey(""),paused(false),armed(false),m_spaceOk(false),m_fromOld(false),m_foreign(false),m_ask(false),m_oldFile(false),m_oldVars(false),m_oldAll(false),m_mark(""),m_markVars(""),m_answer(0),m_spaceSince(0),hold(false),visual(-1),lastExpansion(BLOCK_NONE),lastEntry("")
      { m.Reset(); sn.count=0; sn.volume=0.0; sn.avg=0.0; sn.floating=0.0; sn.dirSum=0; sn.noStop=0; sn.worstSL=0.0; }
 
    //--- autorizacao de ordens: vale so para esta versao, preset, conta e servidor
@@ -967,6 +968,15 @@ public:
         }
       bool file=(have==0 && old.Load()!=0),vars=g_risk.HasOld();
       if(!file && !vars) { m_spaceOk=true; m_ask=false; return true; }
+      //--- a resposta vale para o que existia quando a pergunta apareceu. Mudou depois: prova e pergunta de novo.
+      //--- Variaveis vazias aqui querem dizer que outro grafico desta conta ja respondeu por elas
+      string nm[];
+      string nowVars=g_risk.OldVars(nm);
+      if(m_ask && m_answer>0 && (old.All()!=m_mark || (nowVars!="" && nowVars!=m_markVars)))
+        {
+         m_ask=false; m_answer=0; m_spaceSince=0;
+         g_log.Alarm("ESTADO_ANTIGO","os dados da versão anterior mudaram depois da pergunta; a resposta não foi usada");
+        }
       bool take=(m_answer>0);
       if(m_answer<0) { m_oldFile=false; m_oldVars=false; }
       else if(!m_ask)
@@ -982,8 +992,8 @@ public:
            }
          if(m_oldFile || m_oldVars)
            {
-            m_ask=true;
-            g_log.Alarm("ESTADO_ANTIGO","o estado da versão anterior parece ser desta conta. Responda no painel: É MINHA CONTA ou COMEÇAR DO ZERO. Até lá o robô não abre, não fecha e não move nada; stop e alvo já enviados continuam na corretora");
+            m_ask=true; m_mark=old.All(); m_markVars=nowVars;
+            g_log.Alarm("ESTADO_ANTIGO","o estado da versão anterior parece ser desta conta. Responda no painel: É MINHA CONTA ou COMEÇAR DO ZERO. Até lá o robô não abre, não fecha e não move nada; stop e alvo já enviados continuam na corretora. FECHAR POSIÇÕES e EMERGÊNCIA funcionam");
            }
         }
       //--- a semelhanca nunca e prova definitiva: antes da resposta, nem trava nem dado antigo pode orientar uma posicao
@@ -999,6 +1009,17 @@ public:
      }
    bool              Asking() const { return m_ask; }
    void              Answer(const bool mine) { if(m_ask) m_answer=(mine ? 1 : -1); }
+   //--- posicao deste grafico sem stop na corretora: enquanto espera a resposta, ninguem cuida dela
+   static bool       NoStopHere()
+     {
+      for(int i=PositionsTotal()-1;i>=0;i--)
+        {
+         if(PositionGetTicket(i)==0 || PositionGetString(POSITION_SYMBOL)!=g_sym.Name()) continue;
+         long mg=PositionGetInteger(POSITION_MAGIC);
+         if(mg>=InpMagicNumber && mg<InpMagicNumber+SSG_MAGIC_SPAN && PositionGetDouble(POSITION_SL)<=0.0) return true;
+        }
+      return false;
+     }
    static bool       OwnsPosition(const CStateStore &st)
      {
       if(st.GetI("active",0)!=1) return false;
@@ -1018,7 +1039,10 @@ public:
      {
       CStateStore st;
       st.Init(StateFile());
-      if(st.Load()==1 && st.GetI("active",0)==1 && st.GetI("intent",0)==1) g_risk.MarkSend();
+      if(st.Load()!=1) return;
+      string srv=st.Get("srv","");                     // arquivo de outro servidor com a mesma marca: a duvida e de la, nao daqui
+      if(srv!="" && srv!=AccountInfoString(ACCOUNT_SERVER)) return;
+      if(st.GetI("active",0)==1 && st.GetI("intent",0)==1) g_risk.MarkSend();
      }
    void              Recover()
      {

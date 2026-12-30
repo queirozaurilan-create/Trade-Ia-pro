@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.66"
+#property version   "1.67"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -390,7 +390,12 @@ bool WrongAccount()
    g_log.EventOnce("conta",300,LOG_BASIC,"CONTA_MUDOU","conta ou servidor mudou; o robô parou de operar neste gráfico até ser recarregado");
    return true;
   }
-string AskText() { return "O estado da versão anterior parece ser desta conta. Clique em É MINHA CONTA para usar, ou COMEÇAR DO ZERO. Até lá não faço nada."; }
+string AskText()
+  {
+   if(!CBasketManager::NoStopHere()) return "Dados antigos: são desta conta? Responda nos botões. Até lá não cuido de posição. FECHAR e EMERGÊNCIA funcionam.";
+   g_log.EventOnce("semstop",300,LOG_BASIC,"POSICAO_SEM_STOP","há posição sem stop na corretora e o robô não cuida dela até a resposta sobre os dados antigos");
+   return "POSIÇÃO SEM STOP e eu não cuido dela. Responda se os dados antigos são desta conta, ou use FECHAR POSIÇÕES.";
+  }
 //--- le o estado salvo. Com estado de versao antiga, espera a resposta do usuario
 bool RecoverNow()
   {
@@ -455,13 +460,14 @@ void RunCommand(const int cmd)
    if(cmd==CMD_NONE) return;
    string msg="";
    //--- estado de versao antiga: a resposta vem antes de qualquer outra coisa. Fechar tudo e emergencia nunca esperam
+   if(g_basket.Asking() && WrongAccount()) { g_dash.Update(); return; }
    if(g_basket.Asking() && cmd!=CMD_VISUAL && cmd!=CMD_REFRESH)
      {
       bool urgent=(cmd==CMD_CLOSE_ALL || cmd==CMD_EMERGENCY);
       if(cmd!=CMD_HOLD && cmd!=CMD_PAUSE && !urgent) { g_view.decision=AskText(); g_dash.Update(); return; }
       g_basket.Answer(cmd==CMD_HOLD);
       g_log.Event(LOG_BASIC,"COMANDO",cmd==CMD_HOLD ? "É MINHA CONTA" : "COMEÇAR DO ZERO");
-      if(!RecoverNow()) { g_view.decision="Não consegui ler o estado agora; tento de novo no próximo preço."; g_dash.Update(); return; }
+      if(!RecoverNow()) { g_view.decision=(g_basket.Asking() ? "Os dados antigos mudaram depois da pergunta. Confira a conta e responda de novo." : "Não consegui ler o estado agora; tento de novo no próximo preço."); g_dash.Update(); return; }
       if(!urgent)
         {
          g_view.decision=(cmd==CMD_HOLD ? "Estado anterior carregado." : "Começando do zero. O estado antigo ficou guardado.");

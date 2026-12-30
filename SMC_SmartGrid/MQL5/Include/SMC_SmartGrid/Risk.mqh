@@ -449,6 +449,27 @@ public:
       for(int i=0;i<6;i++) if(StringFind("0123456789ABCDEF",StringSubstr(rest,i,1))<0) return false;
       return true;
      }
+   //--- variaveis do estado antigo que seriam copiadas, com os valores. Vazio se outro grafico desta conta ja respondeu
+   string            OldVars(string &name[]) const
+     {
+      string s="",old=OldSpace();
+      int k=0;
+      ArrayResize(name,0);
+      if(GlobalVariableCheck(m_pre+"MIG")) return "";
+      for(int i=GlobalVariablesTotal()-1;i>=0;i--)
+        {
+         string n=GlobalVariableName(i);
+         if(StringFind(n,old)!=0) continue;
+         string r=StringSubstr(n,StringLen(old));
+         if(HasServer(r) || StringFind(r,"INST_")==0 || StringFind(r,"MUTEX")==0) continue;
+         ArrayResize(name,k+1);
+         name[k]=r;
+         k++;
+         double v=0.0;
+         s+=r+"="+(GlobalVariableGet(n,v) ? DoubleToString(v,8) : "?")+"\n";
+        }
+      return s;
+     }
    //--- copia o estado antigo para o espaco com servidor, uma vez so por conta. O antigo fica como estava
    bool              TakeOld(const bool mine)
      {
@@ -458,18 +479,8 @@ public:
         {
          string old=OldSpace();
          string name[];
-         int k=0;
-         if(mine)
-            for(int i=GlobalVariablesTotal()-1;i>=0;i--)
-              {
-               string n=GlobalVariableName(i);
-               if(StringFind(n,old)!=0) continue;
-               string r=StringSubstr(n,StringLen(old));
-               if(HasServer(r) || StringFind(r,"INST_")==0 || StringFind(r,"MUTEX")==0) continue;
-               ArrayResize(name,k+1);
-               name[k]=r;
-               k++;
-              }
+         if(mine) OldVars(name);
+         int k=ArraySize(name);
          for(int i=0;i<k && ok;i++) { double v=0.0; ok=(GlobalVariableGet(old+name[i],v) && SV(name[i],v)); }
          ok=(ok && SV("MIG",1.0));
          if(ok) { GlobalVariablesFlush(); ReadShared(); }
@@ -644,7 +655,7 @@ public:
         {
          SDeal d;
          if(!ReadDeal(i,d)) return "";
-         s+="|"+IntegerToString((long)d.ticket)+","+DoubleToString(d.profit,2)+","+DoubleToString(d.costs,2);
+         s+="|"+IntegerToString((long)d.ticket)+","+DoubleToString(d.profit,2)+","+DoubleToString(d.costs,2)+","+IntegerToString(d.type)+","+IntegerToString(d.entry)+","+IntegerToString((long)d.time)+","+DoubleToString(d.volume,8);
         }
       return s;
      }

@@ -25,26 +25,40 @@ PASSOU    e nenhuma reserva foi gasta |
 PASSOU periodo que entra na reserva | periodo diferente do escrito na regra
 PASSOU    e nenhuma reserva foi gasta | 
 PASSOU regra mexida depois do aceite | colaboracao/tarefas/regra.md nao e igual ao do commit aprovado
-PASSOU dados desde 01/01 com a regra e o manifesto dizendo 08/01 | BTC: o manifesto nao corresponde aos arquivos oficiais e ao periodo
+PASSOU dados desde 01/01 com a regra e o manifesto dizendo 08/01 | os precos sao diferentes dos aprovados no manifesto
 PASSOU    e nenhuma reserva foi gasta | 
-PASSOU serie trocada por "9,inf,inf" com o SHA novo no manifesto | BTC: o manifesto nao corresponde aos arquivos oficiais e ao periodo
+PASSOU SHA trocado no manifesto | os precos sao diferentes dos aprovados no manifesto
 PASSOU    e nenhuma reserva foi gasta | 
-PASSOU serie trocada com o manifesto certo | precos de BTC diferentes dos aprovados
+PASSOU arquivo com preco infinito: a recusa nao mostra nada do preco | os precos sao diferentes dos aprovados no manifesto
 PASSOU    e nenhuma reserva foi gasta | 
 PASSOU manifesto que esconde a regra da lista: a lista obrigatoria e a do programa | colaboracao/tarefas/regra.md nao e igual ao do commit aprovado
-PASSOU confirmacao sem exploracao | a fase exploracao ainda nao tem resultado publicado
+PASSOU confirmacao sem exploracao | o resultado da fase exploracao nao esta publicado
 PASSOU repetir a fase com outro nome | a fase exploracao2 nao existe na T900
 PASSOU tarefa fora da lista | T901 nao esta na lista de tarefas que podem medir
 PASSOU uma cotacao por hora nao conta como hora com cotacao | BTC: INCONCLUSIVO por falta de dados: 12 semanas com menos de 150 horas de cotacao; o maximo e 1
-PASSOU seis processos ao mesmo tempo na mesma pasta: um chega ao motor | ['recusado: a reserva ja existe: outro processo chegou antes', 'motor', 'recusado: a reserva ja existe: outro processo chegou antes', 'recusado: a reserva ja existe: outr
+PASSOU seis processos ao mesmo tempo na mesma pasta: um chega ao motor | ['motor', 'recusado: a reserva ja existe: esta fase so tem uma tentativa', 'recusado: a reserva ja existe: esta fase so tem uma tentativa', 'recusado: a reserva ja existe
 PASSOU copia nova depois do resultado | a reserva ja existe: esta fase so tem uma tentativa
 PASSOU cinco copias separadas ao mesmo tempo, tres vezes: uma chega ao motor em cada | [1, 1, 1]
-PASSOU queda no meio da medicao | ['motor']
+PASSOU queda do programa logo depois da reserva | []
 PASSOU depois da queda, na mesma pasta: recusa | a reserva ja existe: esta fase so tem uma tentativa
 PASSOU depois da queda, em copia nova: recusa | a reserva ja existe: esta fase so tem uma tentativa
 PASSOU reserva apagada do ramo: o historico ainda mostra | a reserva ja existe: esta fase so tem uma tentativa
-PASSOU GitHub recusa a reserva: nada e medido | a reserva nao foi publicada, e nada foi medido. A reserva local fica; apagar so depois de conferir o GitHub. git push: b7f02687d06585a52f789185b26c38b566b345d5 -> claude/
-PASSOU precos mudam durante a medicao | precos de BTC diferentes dos aprovados
+PASSOU GitHub recusa a reserva: nada e medido | a reserva nao foi publicada, e nada foi medido. A reserva local fica; apagar so depois de conferir o GitHub. git push: 33875dc7f4efc60df6b4879dbdf8e5dbc00cc3a7 -> claude/
+PASSOU a medicao morre no meio | a medicao parou, e a tentativa esta gasta: 
+PASSOU depois dela, em copia nova: recusa | a reserva ja existe: esta fase so tem uma tentativa
+PASSOU outro reserva, e um fetch de fundo atualiza a minha copia, enquanto monto os precos | a reserva ja existe: esta fase so tem uma tentativa
+PASSOU o mesmo, entre ler a ponta e enviar | a reserva nao foi publicada, e nada foi medido. A reserva local fica; apagar so depois de conferir o GitHub. git push:  behind its remote
+hint: counterpart. If you want t
+PASSOU fase anterior: resultado da contagem sem reserva | a reserva da fase contagem nao esta publicado
+PASSOU fase anterior: sem manifesto | o manifesto nao esta publicado
+PASSOU fase anterior: sem aceites | Codex nao tem colaboracao/revisoes/T900_contagem_aceite_codex.md
+PASSOU fase anterior: resultado enviado antes da reserva | o resultado da fase contagem nao veio depois da reserva
+PASSOU fase anterior: resultado de outra reserva | o resultado da fase contagem nao e desta reserva
+PASSOU fase anterior: resultado so com commit e "segue", como no exemplo do Codex | o resultado da fase contagem nao e desta reserva
+PASSOU fase anterior: manifesto novo que nao cita o resultado anterior | o manifesto nao cita este resultado da fase contagem
+PASSOU fase anterior completa: abre | 
+PASSOU precos e programa trocados na pasta durante a medicao e devolvidos depois: a medicao nem ve | {'XAU': [128160, 3000.0], 'BTC': [128160, 90000.0]}
+PASSOU quem mede nao consegue escrever nos precos | [True, True, True, True, True, True]
 PASSOU publicar resultado sem ter a reserva | sem a reserva desta tentativa
 PASSOU confirmacao: 30 semanas a partir da segunda depois do ultimo registro, pela hora do GitHub | 
 PASSOU janela que comeca antes do segundo registro | a janela da confirmacao tem de ser de 2027-03-15T00:00:00.000 a 2027-10-11T00:00:00.000
@@ -54,5 +68,4 @@ PASSOU resultado da exploracao trocado | o resultado da fase exploracao foi muda
 PASSOU exploracao que nao passou nao abre a confirmacao | a fase exploracao nao autoriza a seguinte
 PASSOU confirmacao de 10 semanas | a confirmacao tem de ter de 26 a 52 semanas
 PASSOU confirmacao de 60 semanas | a confirmacao tem de ter de 26 a 52 semanas
-PASSOU a medicao roda da copia do commit aprovado | 
-TOTAL: 57 0
+TOTAL: 69 0

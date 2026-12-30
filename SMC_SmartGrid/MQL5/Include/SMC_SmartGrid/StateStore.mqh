@@ -66,6 +66,7 @@ public:
    double            GetD(const string k,const double def) const { string s=Get(k,""); return s=="" ? def : StringToDouble(s); }
    long              GetL(const string k,const long def) const   { string s=Get(k,""); return s=="" ? def : StringToInteger(s); }
    int               GetI(const string k,const int def) const    { return (int)GetL(k,def); }
+   string            All() const { string s=""; for(int i=0;i<m_n;i++) s+=m_k[i]+"="+m_v[i]+"\n"; return s; }
 
    bool              Save()
      {
