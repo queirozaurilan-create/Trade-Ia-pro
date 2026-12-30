@@ -12,5 +12,14 @@ A regra, os números e os parâmetros não mudaram.
 ## Teste como o usuário faz
 Abrir em SÓ ANÁLISE, clicar duas vezes em LIGAR ORDENS e deixar operar. BTC e ouro, com US$ 300 e US$ 2.000: nenhuma ordem antes do clique, todas com stop, maior risco 0,98%. O preço é inventado: a quantidade de entradas não serve de previsão.
 
+## Tudo junto, em dois gráficos
+Regra do vídeo no M1 e motores antigos no M5, na mesma conta: cada gráfico cuida só do seu e o maior risco aberto somado foi 1,86% (limite de 2%).
+
+**Atenção:** os motores antigos perdem e travam a conta inteira. No BTC com US$ 300, a trava de queda de 10% ficou ativa em cerca de metade do tempo, e a regra do vídeo caiu de 20 entradas para 8.
+
 ## Verificação
-- **Bateria completa em andamento.** Os cenários novos já passaram.
+- Simulador: **540 de 540**. Presets antigos: **5.307 operações idênticas** às da V1.48; 24 testes de presets iguais aos da V1.61.
+- Regra do vídeo contra o segundo programa: **0 diferenças** em 50 sorteios; casos de mesa, 27 de 27.
+- MetaEditor real, código `2b56660`: **0 erros, 0 avisos**.
+- Pacote `pacotes/SMC_SmartGrid_V1.71_DEMO.zip`, EX5 SHA-256 `02f229466c44…`.
+- Falta: parecer de Codex e Meta, MT5 real e medir em preço real.
