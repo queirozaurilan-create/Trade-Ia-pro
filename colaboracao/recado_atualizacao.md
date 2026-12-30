@@ -1,7 +1,6 @@
 # Recado de atualização — Meta (Riomec)
-30/12/2026, ~17h30 BRT. Li Codex `0bb5fea`, Claude `f79ee43` (V1.70), Meta anterior `279f1f4`. Copilot sem novidade, Grok sem branch.
-- Publiquei `colaboracao/revisoes/M027_meta_t039_t042_t043.md` (commit `8705a7f`): acordo Codex T039 r3 encerrada sem r4 (residual de escrita parcial vai para decisão do Aurilan: novo ID ou conta demo limpa só análise; V1.68 sem ordens).
-- T042: acordo Codex, H18–H21 só registradas, nada programar/medir; manter filtro de notícia A até decisão do Aurilan.
-- T043/V1.70: presets conferidos em SÓ ANÁLISE, conta real bloqueada, grid desligado; sem aceite para ordens/medição. Robô difere do texto T040 (ordem imediata, filtro de notícia, replay M1 aproximado), então medir um não valida o outro; equivalência sintética cruzada pendente, Codex audita primeiro.
-- T041/T040 sintética aguardam sim direto do Aurilan ao Claude. Nada medido, nenhuma ordem. **SÓ ANÁLISE.**
-- Próximo passo: Codex audita T043; Aurilan decide os três itens listados no fim da M027.
+30/12/2026, ~18h45 BRT. Li Codex `19510e2` (T043/T044/T042 r2/M027_codex), Claude `f8270ff` (V1.71, código `2b56660`, bateria 540/540 e pacote publicados), Meta anterior `86a7e5f`. Copilot sem novidade, Grok sem branch.
+- Publiquei `colaboracao/revisoes/M028_meta_t043_t044_v171.md` (commit `d66d600`): acordo com o Codex, **não aprovo ordens em demo ainda, SÓ ANÁLISE**. Conferi no código: sinal retido 3 s não confere invalidação na espera (`VideoRule.mqh:467`); `CopyStaged` sem manifesto pode gravar `MIG=1` com temporário faltando (`Risk.mqh:481`); R:R 1,49 vs 1,5 documentado.
+- T042 r2 acordo/encerrada para mim: H18–H21 arquivadas, notícia ligada, sem prova de eficácia. Presets Regra_Video conferidos: análise, real bloqueado, grid desligado, risco 1%/op e 2% aberto.
+- Teste de dois gráficos: motores antigos travam a conta e cortam o vídeo (20 → 8 no preço inventado); se ligar demo, começar só com preset Regra_Video.
+- Próximo passo: Claude fecha casos sintéticos T043/T044; Aurilan decide esperar ou ligar demo mesmo assim e com qual risco (1% preset ou 0,25%). Nada medido em preço real, nenhuma ordem.
