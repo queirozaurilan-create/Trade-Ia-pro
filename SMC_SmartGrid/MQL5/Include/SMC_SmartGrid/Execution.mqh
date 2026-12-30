@@ -46,8 +46,9 @@ public:
      }
 
    //--- abertura a mercado com SL obrigatorio -------------------------
+   //--- room = perda maxima ate o stop, com custo. Conferida no preco de cada tentativa, nao no preco do plano
    int               Open(const int dir,const double lots,const double sl,const double tp,const long magic,const string comment,
-                          ulong &position,double &price,double &volume)
+                          ulong &position,double &price,double &volume,const double room,const double costPerLot)
      {
       position=0; price=0.0; volume=0.0;
       lastText="";
@@ -60,6 +61,8 @@ public:
          double p=g_sym.EntryPrice(dir),ex=g_sym.ExitPrice(dir);
          if(firstPrice==0.0) firstPrice=p;
          if((p-firstPrice)*dir>(double)Deviation()*g_sym.Point()) { lastText="preço fugiu durante requote"; return EXEC_FAIL; }
+         double need=costPerLot*lots-g_sym.Money(dir,lots,p,sl0);
+         if(room>0.0 && need>room*1.0001)                 { lastText=StringFormat("risco no preço atual %.2f passa do permitido %.2f",need,room); return EXEC_FAIL; }
          double minD=g_sym.StopsDistance();
          if(sl0<=0.0 || (ex-sl0)*dir<=minD)               { lastText="SL dentro da distância mínima"; lastRetcode=TRADE_RETCODE_INVALID_STOPS; return EXEC_FAIL; }
          if(tp0>0.0 && (tp0-ex)*dir<=minD)                { lastText="TP dentro da distância mínima"; lastRetcode=TRADE_RETCODE_INVALID_STOPS; return EXEC_FAIL; }

@@ -5,7 +5,7 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.60"
+#define SSG_VERSION      "1.61"
 #define SSG_CONFIRM_SECONDS 120    // espera minima, com conexao e historico no ar, antes de dar uma ordem como perdida
 #define SSG_BLIND_SECONDS 15          // historico ilegivel com parte da posicao ja encerrada: fecha o resto
 #define SSG_INCOMPLETE_SECONDS 60     // operacao saiu sem resultado no historico: a partir daqui o painel avisa e aceita DESTRAVAR
@@ -560,11 +560,12 @@ struct SPlan
    double            risk;        // perda maxima planejada (moeda da conta)
    double            margin;
    double            costPerLot;
+   double            room;        // perda maxima da primeira ordem, no preco em que ela sair
    double            minEquity;   // patrimonio minimo estimado para o lote minimo
 
    void              Reset()
      {
-      levels=0; spacing=0.0; atr=0.0; sl=0.0; tp=0.0; risk=0.0; margin=0.0; costPerLot=0.0; minEquity=0.0;
+      levels=0; spacing=0.0; atr=0.0; sl=0.0; tp=0.0; risk=0.0; margin=0.0; costPerLot=0.0; room=0.0; minEquity=0.0;
       for(int i=0;i<SSG_MAX_LEVELS;i++) { price[i]=0.0; lots[i]=0.0; }
      }
   };

@@ -435,8 +435,10 @@ private:
      }
 
    //--- envio de um nivel ------------------------------------------------
-   int               SendLevel(const int level,const double lots,const double sl,const double tp)
+   int               SendLevel(const int level,const double lots,const double sl,const double tp,const double room)
      {
+      if(!CheckArm()) return BLOCK_PAUSED;                  // conta ou servidor mudou depois da autorizacao
+      double cost=g_risk.CostPerLot(g_iEntry.atr);
       m.intent=true; m.intentLevel=level; m.intentTime=TimeCurrent(); m.intentLots=lots; m.intentComment=Comment(level);
       //--- marca e intencao gravadas antes do envio: sem registro, nao envia
       if(!g_risk.MarkSend() || !Save())
@@ -450,12 +452,14 @@ private:
         }
       ulong pos=0;
       double pr=0.0,vol=0.0;
-      int r=g_exec.Open(m.dir,lots,sl,tp,InpMagicNumber+m.strategy,m.intentComment,pos,pr,vol);
+      int r=g_exec.Open(m.dir,lots,sl,tp,InpMagicNumber+m.strategy,m.intentComment,pos,pr,vol,room,cost);
       if(r==EXEC_OK)
         {
          if(vol<lots-1e-9) g_log.Event(LOG_BASIC,"EXECUCAO_PARCIAL",StringFormat("solicitado %.3f, executado %.3f",lots,vol));
          if(level<SSG_MAX_LEVELS) m.lots[level]=vol;
          Filled(pos,pr);
+         double real=cost*vol-g_sym.Money(m.dir,vol,pr,sl);
+         if(room>0.0 && real>room*1.0001) g_log.Event(LOG_BASIC,"RISCO_NA_EXECUCAO",StringFormat("%s abriu em preço pior que o pedido: risco até o stop %.2f, planejado até %.2f",m.intentComment,real,room));
          return BLOCK_NONE;
         }
       if(r==EXEC_UNCERTAIN)
@@ -687,6 +691,7 @@ private:
      {
       int c=g_exec.Environment(why);
       if(c!=BLOCK_NONE) return c;
+      CheckArm();
       if(paused) return BLOCK_PAUSED;
       if(hold)   return BLOCK_HOLD;
       if(!InpEnableTrading) return BLOCK_DISABLED;
@@ -726,9 +731,9 @@ private:
       g_log.Decision(s,g_regime.Current(),g_sym.SpreadPoints(),g_iEntry.atr,g_iConf.adx,lots,m.risk,code,what+(why!="" ? ": "+why : ""));
      }
    //--- o novo nivel precisa caber no risco planejado da cesta e na conta
-   int               ExpansionLot(const double wanted,const double riskCap,double &lots,string &why) const
+   int               ExpansionLot(const double wanted,const double riskCap,double &lots,double &room,string &why) const
      {
-      lots=0.0;
+      lots=0.0; room=0.0;
       double entry=g_sym.EntryPrice(m.dir);
       double cost=g_risk.CostPerLot(g_iEntry.atr);
       double loss=-g_sym.Money(m.dir,1.0,entry,m.sl)+cost;
@@ -739,7 +744,7 @@ private:
             open+=cost*PositionGetDouble(POSITION_VOLUME)-g_sym.Money(m.dir,PositionGetDouble(POSITION_VOLUME),PositionGetDouble(POSITION_PRICE_OPEN),PositionGetDouble(POSITION_SL));
       open=MathMax(open,0.0)+MathMax(-m_realized,0.0);
       double account=g_prof.riskOpen/100.0*g_risk.SizingBase()-g_risk.OpenRisk(false)-open;
-      double room=MathMin(riskCap-open,account);
+      room=MathMin(riskCap-open,account);
       if(room<=0.0) { why="risco da cesta esgotado"; return BLOCK_OPEN_RISK; }
       double l=MathMin(wanted,room/loss);
       double eq=AccountInfoDouble(ACCOUNT_EQUITY);
@@ -773,7 +778,7 @@ private:
       double comp[];
       ArrayResize(comp,0);
       string why="",what="GRID nível "+IntegerToString(lv+1);
-      double score=0.0,lots=0.0;
+      double score=0.0,lots=0.0,room=0.0;
       int c=ExpansionGate(why);
       if(c==BLOCK_GRID_OFF) { lastExpansion=c; return; }          // desligado no botao: sem registro a cada minuto
       double gap=(entry-m.sl)*m.dir;
@@ -788,8 +793,8 @@ private:
         {
          if(!g_risk.Lock()) return;                  // risco e margem conferidos com a trava na mao
          c=g_risk.FreshLockBlock(why);
-         if(c==BLOCK_NONE) c=ExpansionLot(m.lots[lv],m.risk,lots,why);
-         if(c==BLOCK_NONE) { c=SendLevel(lv,lots,m.sl,m.tp); PublishNow(); }
+         if(c==BLOCK_NONE) c=ExpansionLot(m.lots[lv],m.risk,lots,room,why);
+         if(c==BLOCK_NONE) { c=SendLevel(lv,lots,m.sl,m.tp,room); PublishNow(); }
          g_risk.Unlock();
         }
       LogExpansion(c,what,why,score,lots,comp);
@@ -811,7 +816,7 @@ private:
       double comp[];
       ArrayResize(comp,0);
       string why="",what="PIRAMIDE posição "+IntegerToString(m.used+1);
-      double score=0.0,lots=0.0;
+      double score=0.0,lots=0.0,room=0.0;
       int c=ExpansionGate(why);
       if(c==BLOCK_NONE && InpPyramidNeedProtected && !m.be) { c=BLOCK_GRID_WAIT_CONFIRM; why="stop inicial ainda não protegido"; }
       if(c==BLOCK_NONE)
@@ -827,7 +832,7 @@ private:
         {
          double want=m.lots[0]*MathPow(InpPyramidLotFactor,m.used);
          double cap=MathMin(g_prof.riskBasket/100.0*g_risk.SizingBase(),MathMax(m.risk,g_prof.riskTrade/100.0*g_risk.SizingBase()));
-         c=ExpansionLot(want,cap,lots,why);
+         c=ExpansionLot(want,cap,lots,room,why);
         }
       if(c==BLOCK_NONE)
         {
@@ -839,7 +844,7 @@ private:
             double far=g_sym.NormPrice(entry+InpRiskRewardRatio*(entry-m.sl));
             if((far-m.tp)*m.dir>0.0) m.tp=far;
            }
-         c=SendLevel(m.used,lots,m.sl,m.tp);
+         c=SendLevel(m.used,lots,m.sl,m.tp,room);
          if(c==BLOCK_NONE) { m.be=false; m_saveNeeded=true; }     // o break-even passa a valer para o novo preco medio
          PublishNow();
         }
@@ -1111,7 +1116,7 @@ public:
       m.tp=tp;
       m_realized=0.0; m_openVol=-1.0; m_blindSince=0;
       g_risk.Publish(p.risk);
-      int c=SendLevel(0,p.lots[0],p.sl,tp);
+      int c=SendLevel(0,p.lots[0],p.sl,tp,p.room);
       if(c==BLOCK_NONE || c==BLOCK_ORDER_UNCERTAIN || m.idCount>0)
         {
          m_dayCount++; m_sesCount++;

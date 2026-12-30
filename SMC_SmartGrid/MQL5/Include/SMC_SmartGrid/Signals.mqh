@@ -473,13 +473,14 @@ private:
       if(atr<=0.0 || !g_sEntry.Bar(0,c) || !g_sEntry.Leg(dir,a,b,ta,tb)) return false;
       if((b-a)*dir<InpFibMinLegATR*atr) return false;
       double lv=b-InpFibLevel*(b-a),tol=InpFibToleranceATR*atr;
-      //--- o recuo tem de vir depois do fim da pernada e tocar o nivel em um dos 3 ultimos candles fechados
+      //--- o recuo tem de vir depois do fim da pernada, tocar a faixa do nivel em um dos 3 ultimos candles fechados e nunca furar a origem
       bool touched=false;
-      for(int i=0;i<3;i++)
+      for(int i=0;true;i++)
         {
          MqlRates r;
          if(!g_sEntry.Bar(i,r) || r.time<=tb) break;
-         if(((dir>0 ? r.low : r.high)-lv)*dir<=tol) touched=true;
+         if(((dir>0 ? r.low : r.high)-a)*dir<0.0) return false;
+         if(i<3 && r.low<=lv+tol && r.high>=lv-tol) touched=true;
         }
       if(!touched || (c.close-lv)*dir<=0.0 || FCandle(dir)<0.5) return false;
       s.sl=a;                                                        // origem da pernada: abaixo dela o recuo deixou de existir

@@ -976,6 +976,7 @@ public:
          for(int i=n;i<SSG_MAX_LEVELS;i++) { p.lots[i]=0.0; p.price[i]=0.0; }
          if(n<p.levels) why=StringFormat("níveis reduzidos de %d para %d",p.levels,n);
          p.levels=n; p.risk=risk; p.margin=margin;
+         p.room=MathMin(perLevel,budget-(risk-p.lots[0]*loss[0]));
          return BLOCK_NONE;
         }
       return code;

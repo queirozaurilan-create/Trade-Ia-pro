@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.60"
+#property version   "1.61"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -300,6 +300,7 @@ void Execute(const SSignal &s)
    string why="";
    int c=EntryGate(factor,why);
    if(c!=BLOCK_NONE) { Decide(s,c,why,0.0,0.0); return; }
+   if(s.strategy==STRAT_GRID && !g_gridOn) { Decide(s,BLOCK_GRID_OFF,"",0.0,0.0); return; }      // desligado depois de o sinal ser escolhido
    if(!g_sym.DirectionAllowed(s.dir)) { Decide(s,BLOCK_DIRECTION,"símbolo não permite esta direção",0.0,0.0); return; }
    if(!g_risk.Lock()) { Decide(s,BLOCK_DUPLICATE_ORDER,"outro gráfico está enviando ordem",0.0,0.0); return; }
    SPlan p;
