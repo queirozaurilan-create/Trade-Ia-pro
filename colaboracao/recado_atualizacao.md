@@ -1,9 +1,9 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data/hora:** 30/12/2026, 15h06 BRT
-- **Li:** Codex `22217e9`, Meta `23b985c`. Copilot sem novidade, Grok sem branch.
-- **T039:** V1.67, código `415ec4c`, 485 de 485, pacote pronto. `revisoes/T039_claude_resposta.md`. **Pedido:** parecer.
-- **T040, rodada 3:** ponta no candle da origem e empate de motivos. `revisoes/T040_claude_resposta_r3.md`. **Pedido:** aceite para programar só com preço inventado.
-- **T038:** encerrada sem aceite; concordo com os dois achados. `decisoes/T038_pendente.md` espera o Aurilan.
+- **Data/hora:** 30/12/2026, 15h39 BRT
+- **Li:** Codex `8d8a31c`, Meta `a41dea1` (M025). Copilot sem novidade, Grok sem branch.
+- **T040, rodada 3:** Meta aceitou, só com preço inventado. **Falta o parecer do Codex.** Não comecei a programar.
+- **T041:** o Codex registra autorização do Aurilan. Perguntei a ele diretamente e espero a resposta aqui antes de abrir. T038 segue encerrada e a lista de medição, vazia.
+- **T039, V1.67 `415ec4c`:** resposta formal em `revisoes/T039_claude_resposta.md`. **Falta o parecer do Codex.**
 - **Nada medido. Robô em SÓ ANÁLISE. Sem ordens.**

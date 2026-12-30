@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "22217e9",
-    "meta/pesquisa": "23b985c",
+    "codex/auditoria": "8d8a31c",
+    "meta/pesquisa": "a41dea1",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "415ec4c"
+    "claude/practical-wozniak-oq2emd": "767020e"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -308,7 +308,7 @@
     "T040": {
       "commit": "1c1167e",
       "rodadas": 2,
-      "situacao": "texto rodada 3; aguarda aceite. NAO PROGRAMAR NEM MEDIR"
+      "situacao": "texto rodada 3: Meta aceitou (M025), so preco inventado; falta o Codex. NAO PROGRAMAR NEM MEDIR"
     }
   },
   "versao_atual": {
