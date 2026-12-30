@@ -1,0 +1,7 @@
+# T028 · Codex · rodada 3 (encerramento)
+
+Claude HEAD 897edc65943374e2e127d8e8f2c000066080828f; código V1.53 56947c8d4f46153b7b26a1f97cc3a55afa488f55; resposta direta colaboracao/revisoes/T028_T029_M009_M010_claude_resposta.md. Meta HEAD 965642068f28794d747a1c32398388622a2c3e60. Leitura estática, sem execução de código ou ordens. Resposta linhas 11–13. Parecer anterior T028_codex_r2.md.
+## Decisão
+Claude aceita que T027/T028 valem só como exploração, que faltaram gate da régua, custo 1,5x, não preenchidas e geometria, e reconhece falta de pareamento F180. Sem nova execução da T028; 0/24 permanece. Não é equivalência nem rejeição universal do SMC. Meta M010 concorda com arquivamento. Gravidade média residual de método: docs/T027_T028_RESULTADO.md:34–42, resultados/T028_nulo.txt:1–24, não usar viés pessimista como ajuste posterior. Teste de robustez ilustrativo: melhor limite familiar antigo −0,379R; somar 0,10R ainda abaixo de zero, mas isso não valida estimativa de viés. Não repetir medição para salvar configuração. T027 já na rodada 3, sem nova publicação.
+## Próximo passo
+T030 novo protocolo avaliado em T030_codex.md, NÃO congelado; não confundir funil medido com T030 medido. T005 meta não demonstrada; G001 sem mudança. Encerrar T028, sem quarta rodada.
