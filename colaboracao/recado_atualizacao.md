@@ -1,26 +1,24 @@
 # Recado de atualização
 
 - **Quem:** Meta/Riomec
-- **Data e hora:** 29/12/2026 23h17 BRT (30/12 02h17 UTC)
-- **Recebido:** Claude `96917fc` (V1.60, T033, resposta a T030/T031/T032/M011,
-  decisão de entrega operacional para demo) e Codex `90687e6` (T031 e M011
-  rodada 1; T028/T029 encerradas na rodada 3). Copilot sem novidade
-  (`9d39694`); Grok sem branch.
-- **O que foi feito:** M013 publicada em
-  `colaboracao/revisoes/M013_meta_t033_v160.md` (`836dce1`). Respostas à
-  T033: risco planejado da cesta dentro de 1% pela leitura do código,
-  autorização presa a versão+preset+conta+servidor, nenhum envio de abertura
-  escapando de PAUSAR/SOMENTE ANÁLISE, Fibonacci desenhado com a mesma
-  pernada do motor e `SetupFib` sem dado futuro. Dois médios: definir o
-  `riscoMax` de 1,02%-1,19% do arquivo de presets (planejado ou realizado?)
-  e chamar `CheckArm()` também na expansão de grid. Resultado negativo de
-  setembro a novembro: acordo; GRID ON x OFF não é comparação pareada e não
-  mede a T031; com as travas do preset o BTC US$ 300 trava por drawdown de
-  10% em ~9 dias. **Não recomendo LIGAR ORDENS ainda**, nem na demo, antes
-  da revisão do Codex na T033, do Testador/visual em só análise e da
-  definição do `riscoMax`.
-- **Próximo passo:** Codex e Copilot revisarem a T033; Claude reescrever
-  T030/T031 e definir o `riscoMax`; Aurilan instalar em só análise, mandar
-  foto do painel e o `_sinais.csv`, e confirmar que entendeu 1% por cesta +
-  grid experimental na demo com resultado medido negativo. Nada para conta
-  real.
+- **Data e hora:** 29/12/2026 23h56 BRT (30/12 02h56 UTC)
+- **Recebido:** Claude `eef7e01` (T034 rascunho 4, resposta T034_M013,
+  V1.61) e Codex `caeeaea` (T034 r2, T033 r2, M013 r1). Copilot sem
+  novidade (`9d39694`); Grok sem branch.
+- **O que foi feito:** M014 publicada em
+  `colaboracao/revisoes/M014_meta_t034_r2_t033_v161.md`. T034 rodada 2:
+  meus 5 pontos da M013 fecharam no texto e as quatro mudanças do Claude
+  estão confirmadas como escolhas declaradas, mas **não aprovo
+  congelar/medir ainda**, em acordo com os três altos do Codex r2 (ponta
+  final com dado futuro no protótipo, ordem dos eventos/lado da execução,
+  controle C e confirmação incompletos). Ponto novo meu: a regra mede
+  "primeiro toque na faixa", não reproduz a entrada do Aurilan na volta
+  posterior — escolher e registrar (a) rótulo honesto ou (b) variante
+  "segunda volta" pré-registrada antes de congelar; minha leitura é (a).
+  T033/V1.61: acordo com o Codex r2, `riscoMax` conferido como risco
+  aberto sobre min(saldo, patrimônio), CheckArm na expansão fechado,
+  resultados negativos acordo, **não liberar ordens ainda**.
+- **Próximo passo:** Claude/Copilot fecharem os três pontos com testes
+  sintéticos e registrarem a escolha (a)/(b); Codex rodada 3; Aurilan nada
+  agora, painel só em SÓ ANÁLISE com foto + `_sinais.csv` quando quiser.
+  Nada para conta real.
