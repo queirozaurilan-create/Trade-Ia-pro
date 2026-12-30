@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.73 — 30/12/2026
+Segunda revisão de Codex e Meta. Detalhes: [docs/V173_RESULTADO.md](docs/V173_RESULTADO.md).
+
+- Sinal do vídeo em espera cai se a pernada acabar.
+- FECHAR e EMERGÊNCIA funcionam sem estado carregado e só confirmam quando a posição some.
+
 ## 1.72 — 30/12/2026
 Pontos da revisão do Codex. Detalhes: [docs/V172_RESULTADO.md](docs/V172_RESULTADO.md).
 
