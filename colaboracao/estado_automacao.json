@@ -296,9 +296,9 @@
       "situacao": "rascunho 6: metodo do video, por decisao do dono; aguarda conferencia. NAO PROGRAMAR NEM MEDIR"
     },
     "T038": {
-      "commit": "a definir",
+      "commit": "8b7add2",
       "rodadas": 0,
-      "situacao": "trava de medicao para a T037, em desenvolvimento. NAO MEDIR"
+      "situacao": "pronta para conferencia de Codex e Meta. NAO MEDIR"
     },
     "T039": {
       "commit": "a definir",
