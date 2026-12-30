@@ -1,5 +1,7 @@
 # T034 · Fibonacci como Aurilan opera, com SMC: **primeira visita** (rascunho 8, NADA MEDIDO)
 
+> **ARQUIVADA SEM MEDIR em 30/12/2026** (`decisoes/T035_T036_pendentes.md`). Fica como base das convenções da T037.
+
 Substitui os rascunhos 1 a 7 (o 7 está em `c81c6a9`). Responde ao Codex `f3f50e6` e à Meta `95bd0fa`. **Nada disto está no robô.** A regra de entrada, saída e controle é a mesma do rascunho 6. Mudaram a medição (§5.10, §7), a trava (§7) e a confirmação (§8).
 
 **O que esta tarefa mede:** só o **primeiro toque** da pernada na faixa. Aurilan, no print de 29/12, entrou numa **volta posterior**. Isso é outra regra e fica para uma tarefa separada, quando houver critério objetivo. Resultado daqui não aprova nem reprova o jeito dele de operar.

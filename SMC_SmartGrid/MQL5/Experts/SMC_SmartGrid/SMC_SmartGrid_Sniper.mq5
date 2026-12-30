@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.65"
+#property version   "1.66"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -390,6 +390,16 @@ bool WrongAccount()
    g_log.EventOnce("conta",300,LOG_BASIC,"CONTA_MUDOU","conta ou servidor mudou; o robô parou de operar neste gráfico até ser recarregado");
    return true;
   }
+string AskText() { return "O estado da versão anterior parece ser desta conta. Clique em É MINHA CONTA para usar, ou COMEÇAR DO ZERO. Até lá não faço nada."; }
+//--- le o estado salvo. Com estado de versao antiga, espera a resposta do usuario
+bool RecoverNow()
+  {
+   if(!g_basket.SpaceReady()) { g_view.decision=(g_basket.Asking() ? AskText() : "Conferindo se o estado da versão anterior é desta conta."); return false; }
+   g_basket.Recover();
+   g_news.Refresh(true);
+   g_recovered=true;
+   return true;
+  }
 void OnTick()
   {
    if(WrongAccount()) return;
@@ -397,10 +407,7 @@ void OnTick()
    if(!g_recovered)
      {
       if(TerminalInfoInteger(TERMINAL_CONNECTED)==0) return;    // posicoes ainda nao sincronizadas
-      if(!g_basket.SpaceReady()) { g_view.decision="Conferindo se o estado da versão anterior é desta conta."; return; }
-      g_basket.Recover();
-      g_news.Refresh(true);
-      g_recovered=true;
+      if(!RecoverNow()) return;
      }
    g_risk.Update();
    bool ne=false,nc=false,nr=false;
@@ -447,6 +454,21 @@ void RunCommand(const int cmd)
   {
    if(cmd==CMD_NONE) return;
    string msg="";
+   //--- estado de versao antiga: a resposta vem antes de qualquer outra coisa. Fechar tudo e emergencia nunca esperam
+   if(g_basket.Asking() && cmd!=CMD_VISUAL && cmd!=CMD_REFRESH)
+     {
+      bool urgent=(cmd==CMD_CLOSE_ALL || cmd==CMD_EMERGENCY);
+      if(cmd!=CMD_HOLD && cmd!=CMD_PAUSE && !urgent) { g_view.decision=AskText(); g_dash.Update(); return; }
+      g_basket.Answer(cmd==CMD_HOLD);
+      g_log.Event(LOG_BASIC,"COMANDO",cmd==CMD_HOLD ? "É MINHA CONTA" : "COMEÇAR DO ZERO");
+      if(!RecoverNow()) { g_view.decision="Não consegui ler o estado agora; tento de novo no próximo preço."; g_dash.Update(); return; }
+      if(!urgent)
+        {
+         g_view.decision=(cmd==CMD_HOLD ? "Estado anterior carregado." : "Começando do zero. O estado antigo ficou guardado.");
+         g_basket.RequestSave(); g_dash.Update();
+         return;
+        }
+     }
    switch(cmd)
      {
       case CMD_START:
@@ -522,6 +544,7 @@ void OnTimer()
       if(g_view.gate==BLOCK_NO_PRESET || g_view.gate==BLOCK_ORDER_UNCERTAIN) g_view.decision=BlockToText(g_view.gate)+": "+w+".";
       if(g_view.gate==BLOCK_NOT_CONNECTED || g_view.gate==BLOCK_TRADE_NOT_ALLOWED || g_view.gate==BLOCK_REAL_ACCOUNT) g_view.decision=BlockToText(g_view.gate)+".";
      }
+   if(g_basket.Asking()) g_view.decision=AskText();
    g_dash.Update();
    g_vis.OnTimer();
   }

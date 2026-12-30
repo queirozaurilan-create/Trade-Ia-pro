@@ -913,6 +913,8 @@ public:
    bool              paused;
    bool              armed;             // o usuario clicou em LIGAR ORDENS com este preset
    bool              m_spaceOk,m_fromOld,m_foreign;
+   bool              m_ask,m_oldFile,m_oldVars,m_oldAll;   // estado de versao antiga esperando a resposta do usuario
+   int               m_answer;                             // 1 = e a minha conta, -1 = comecar do zero
    datetime          m_spaceSince;
    bool              hold;              // PAUSAR: ordens continuam autorizadas, mas nada novo entra ate RETOMAR
    int               visual;            // desenho escolhido no painel; -1 = o do preset
@@ -920,7 +922,7 @@ public:
    string            lastEntry;                      // motivo da ultima entrada, para o painel
 
                      CBasketManager():m_realized(0),m_openVol(-1.0),m_histDirty(true),m_blindSince(0),m_goneSince(0),m_nextTry(0),m_nextClose(0),m_nextEntry(0),m_dayKey(0),m_dayCount(0),m_sesKey(0),m_sesCount(0),
-                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),m_armKey(""),paused(false),armed(false),m_spaceOk(false),m_fromOld(false),m_foreign(false),m_spaceSince(0),hold(false),visual(-1),lastExpansion(BLOCK_NONE),lastEntry("")
+                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),m_armKey(""),paused(false),armed(false),m_spaceOk(false),m_fromOld(false),m_foreign(false),m_ask(false),m_oldFile(false),m_oldVars(false),m_oldAll(false),m_answer(0),m_spaceSince(0),hold(false),visual(-1),lastExpansion(BLOCK_NONE),lastEntry("")
      { m.Reset(); sn.count=0; sn.volume=0.0; sn.avg=0.0; sn.floating=0.0; sn.dirSum=0; sn.noStop=0; sn.worstSL=0.0; }
 
    //--- autorizacao de ordens: vale so para esta versao, preset, conta e servidor
@@ -964,24 +966,39 @@ public:
          return false;
         }
       bool file=(have==0 && old.Load()!=0),vars=g_risk.HasOld();
-      if(!file && !vars) { m_spaceOk=true; return true; }
-      //--- cada fonte precisa da propria prova: o arquivo pode ser de uma conta e as variaveis de outra
-      bool fileMine=(file && (OwnsPosition(old) || g_risk.DealHere(old.GetD("risk.cashid",0.0),old.GetD("risk.casht",0.0),old.GetD("risk.cashbal",-1.0))));
-      bool varsMine=(vars && g_risk.OldIsHere());
-      bool mine=(fileMine==file && varsMine==vars);
-      if(!mine)                                       // o historico pode ainda estar chegando do servidor
+      if(!file && !vars) { m_spaceOk=true; m_ask=false; return true; }
+      bool take=(m_answer>0);
+      if(m_answer<0) { m_oldFile=false; m_oldVars=false; }
+      else if(!m_ask)
         {
-         if(m_spaceSince==0) m_spaceSince=TimeLocal();
-         if(TimeLocal()-m_spaceSince<30) return false;
+         //--- cada fonte precisa da propria prova: o arquivo pode ser de uma conta e as variaveis de outra
+         m_oldFile=(file && (OwnsPosition(old) || g_risk.DealHere(old.GetD("risk.cashid",0.0),old.GetD("risk.casht",0.0),old.GetD("risk.cashbal",-1.0))));
+         m_oldVars=(vars && g_risk.OldIsHere());
+         m_oldAll=(m_oldFile==file && m_oldVars==vars);
+         if(!m_oldAll)                                 // o historico pode ainda estar chegando do servidor
+           {
+            if(m_spaceSince==0) m_spaceSince=TimeLocal();
+            if(TimeLocal()-m_spaceSince<30) return false;
+           }
+         if(m_oldFile || m_oldVars)
+           {
+            m_ask=true;
+            g_log.Alarm("ESTADO_ANTIGO","o estado da versão anterior parece ser desta conta. Responda no painel: É MINHA CONTA ou COMEÇAR DO ZERO. Até lá o robô não abre, não fecha e não move nada; stop e alvo já enviados continuam na corretora");
+           }
         }
-      if(!g_risk.TakeOld(varsMine)) return false;
-      m_fromOld=fileMine;
-      m_foreign=true;                                 // sem a marca do servidor, prova nenhuma e definitiva: so o usuario libera entradas
-      m_spaceOk=true;
-      if(mine) g_log.Event(LOG_BASIC,"RECOVERY","estado da versão anterior parece ser desta conta: serve para cuidar da posição aberta; novas entradas esperam você conferir e retomar no painel");
-      else     g_log.Alarm("ESTADO_DE_OUTRA_CONTA","o estado da versão anterior não pôde ser ligado a este servidor; não foi usado nem apagado. Confira e retome no painel");
+      //--- a semelhanca nunca e prova definitiva: antes da resposta, nem trava nem dado antigo pode orientar uma posicao
+      if(m_ask && m_answer==0) return false;
+      if(!g_risk.TakeOld(take && m_oldVars)) return false;
+      m_fromOld=(take && m_oldFile);
+      m_foreign=!(take && m_oldAll);
+      m_spaceOk=true; m_ask=false;
+      if(take) g_log.Event(LOG_BASIC,"RECOVERY","estado da versão anterior usado: o usuário confirmou que é desta conta");
+      else if(m_answer<0) g_log.Event(LOG_BASIC,"RECOVERY","estado da versão anterior não usado, por escolha do usuário; o antigo continua guardado");
+      else g_log.Alarm("ESTADO_DE_OUTRA_CONTA","o estado da versão anterior não pôde ser ligado a este servidor; não foi usado nem apagado. Confira e retome no painel");
       return true;
      }
+   bool              Asking() const { return m_ask; }
+   void              Answer(const bool mine) { if(m_ask) m_answer=(mine ? 1 : -1); }
    static bool       OwnsPosition(const CStateStore &st)
      {
       if(st.GetI("active",0)!=1) return false;

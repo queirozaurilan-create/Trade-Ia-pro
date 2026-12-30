@@ -563,8 +563,12 @@ public:
       bool pg=GridInPreset();
       Caption(iBtn[CMD_GRID],!pg ? "GRID: SEM NO PRESET" : (g_gridOn ? "● GRID ON" : "GRID OFF"),pg && g_gridOn ? C'120,92,30' : gray);
       if(g_basket.paused) Confirmable(CMD_START,"LIGAR ORDENS",on); else Caption(iBtn[CMD_START],"● ORDENS LIGADAS",on);
-      Caption(iBtn[CMD_HOLD],g_basket.hold ? "● RETOMAR" : "PAUSAR",g_basket.hold ? C'140,96,30' : gray);
-      Caption(iBtn[CMD_PAUSE],g_basket.paused ? "● SOMENTE ANÁLISE" : "SOMENTE ANÁLISE",g_basket.paused ? cBlueBtn() : gray);
+      if(g_basket.Asking()) { Caption(iBtn[CMD_HOLD],"É MINHA CONTA",C'140,96,30'); Caption(iBtn[CMD_PAUSE],"COMEÇAR DO ZERO",C'140,96,30'); }
+      else
+        {
+         Caption(iBtn[CMD_HOLD],g_basket.hold ? "● RETOMAR" : "PAUSAR",g_basket.hold ? C'140,96,30' : gray);
+         Caption(iBtn[CMD_PAUSE],g_basket.paused ? "● SOMENTE ANÁLISE" : "SOMENTE ANÁLISE",g_basket.paused ? cBlueBtn() : gray);
+        }
       int vm=(g_basket.visual>=0 ? g_basket.visual : (int)InpVisualMode);
       Caption(iBtn[CMD_VISUAL],vm==VISUAL_CLEAN ? "GRÁF. LIMPO" : (vm==VISUAL_SMC ? "GRÁF. SMC" : (vm==VISUAL_FULL ? "GRÁF. TUDO" : "GRÁF. PRÓPRIO")),gray);
       Confirmable(CMD_CLOSE_ALL,"FECHAR POSIÇÕES",gray);     Confirmable(CMD_EMERGENCY,"EMERGÊNCIA",C'128,46,50');

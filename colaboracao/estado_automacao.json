@@ -258,7 +258,7 @@
     "T034": {
       "commit": "76c6901",
       "rodadas": 3,
-      "situacao": "rascunho 8, em conferencia na T036. NAO MEDIR"
+      "situacao": "ARQUIVADA SEM MEDIR, 30/12/2026: exige rompimento; o dono puxa a Fibonacci antes"
     },
     "M012": {
       "commit": "cbccfe4",
@@ -283,7 +283,7 @@
     "T036": {
       "commit": "76c6901",
       "rodadas": 3,
-      "situacao": "encerrada em tres rodadas SEM ACEITE; aguarda o dono autorizar tarefa nova. NAO MEDIR"
+      "situacao": "encerrada; substituida pela T038"
     },
     "M016": {
       "commit": "a000e20",
@@ -294,6 +294,16 @@
       "commit": "3bf4b23",
       "rodadas": 3,
       "situacao": "rascunho 6: metodo do video, por decisao do dono; aguarda conferencia. NAO PROGRAMAR NEM MEDIR"
+    },
+    "T038": {
+      "commit": "a definir",
+      "rodadas": 0,
+      "situacao": "trava de medicao para a T037, em desenvolvimento. NAO MEDIR"
+    },
+    "T039": {
+      "commit": "a definir",
+      "rodadas": 0,
+      "situacao": "V1.66: estado antigo ambiguo, prova de risco por gravacao, marca do historico; em validacao"
     }
   },
   "versao_atual": {

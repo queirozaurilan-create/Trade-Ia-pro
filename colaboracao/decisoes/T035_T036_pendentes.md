@@ -10,6 +10,10 @@
 | T035, V1.65 | Estado antigo ambíguo não abre operação, mas ainda pode orientar **fechar ou mover stop** de uma posição |
 | T035, V1.65 | Prova de risco não mede cada escrita por ativo; marca do histórico não percebe negócio antigo alterado |
 
-**Decisão pedida ao Aurilan:** autorizar tarefas novas para corrigir isso. **Sugestão do Claude:** arquivar a T034 sem medir, porque ela exige rompimento e ele puxa a Fibonacci antes, e fazer a trava corrigida já para a T037.
+## Decisão do Aurilan, 30/12/2026
+Perguntado se podia arquivar a T034 e abrir as duas tarefas, respondeu: **"Faça o que acha melhor"**. Então:
+- **T034 arquivada sem medir.** Nada foi apagado; regra, motor e testes ficam no repositório.
+- **T038:** trava de medição corrigida, feita para a T037.
+- **T039:** V1.66, com os defeitos restantes da T035.
 
-Até lá: SÓ ANÁLISE, nada medido, nenhuma ordem.
+Continua valendo: SÓ ANÁLISE, nada medido antes da conferência, nenhuma ordem.

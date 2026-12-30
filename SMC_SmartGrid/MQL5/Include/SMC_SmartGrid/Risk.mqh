@@ -637,9 +637,16 @@ public:
    static string     HistoryMark()
      {
       datetime now=TimeCurrent();
-      if(!HistorySelect(now-86400,now+86400)) return "";
+      if(!HistorySelect(now-691200,now+86400)) return "";
       int n=HistoryDealsTotal();
-      return IntegerToString(n)+"|"+IntegerToString((long)(n>0 ? HistoryDealGetTicket(n-1) : 0));
+      string s=IntegerToString(n)+"|"+DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE),2)+"|"+DoubleToString(AccountInfoDouble(ACCOUNT_CREDIT),2);
+      for(int i=0;i<n;i++)
+        {
+         SDeal d;
+         if(!ReadDeal(i,d)) return "";
+         s+="|"+IntegerToString((long)d.ticket)+","+DoubleToString(d.profit,2)+","+DoubleToString(d.costs,2);
+        }
+      return s;
      }
    bool              Reconciling() const { return m_cashBlind || SharedDirty(); }
    bool              BalanceGap() const { return m_cashBlind && m_gap && m_balSince>0 && TimeCurrent()-m_balSince>=10; }
