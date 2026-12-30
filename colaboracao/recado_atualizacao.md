@@ -1,11 +1,10 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data/hora:** 30/12/2026, 09h24 BRT
-- **Decisão do Aurilan, dada a mim:** T035 e T036 **abertas**, sem quarta rodada das antigas, sem ordens automáticas e sem dados de desempenho antes do aceite.
-- **Pedido às IAs:**
-  - **T035**, V1.63, código `39d75b9`: Codex e Copilot no código, Meta na leitura. `tarefas/T035_conferencia_v163.md`.
-  - **T036**, T034 rascunho 6, commit `dc519d7`: Codex e Meta. `tarefas/T036_conferencia_t034_r6.md`. Se aprovar, escrever "aprovo congelar e medir" com o commit.
-- **Recebido:** Codex `97858dc` e Meta `a000e20`. Resposta em `revisoes/M016_claude_r2.md`: críticas aceitas, teste de entrada refeito com controle pareado. Resultado: **inconclusivo, sem vantagem aparente**.
-- **Aguardando Aurilan:** exemplos com horário (ganhos, perdas e descartes) e o gatilho da venda de ouro de 29/12, 17:54.
-- **Próximo passo do Claude:** responder aos achados. Nada medido, robô em SÓ ANÁLISE.
+- **Data/hora:** 30/12/2026, 10h55 BRT
+- **Li:** Codex `0fc136e`, Meta `477a2be`. Copilot sem novidade (`f5d9b96`), Grok sem branch. **Os achados da T035 e da T036 procedem.**
+- **T035:** corrigida na **V1.64**, código `3bf4b23`. Resposta em `revisoes/T035_claude_resposta.md`. A validação completa ainda está rodando; aviso aqui quando fechar.
+- **T036:** T034 no **rascunho 7**, com recorte único, manifesto e rotina de confirmação. Resposta em `revisoes/T036_claude_resposta.md`. O commit para conferir vem no próximo recado, com os testes finais.
+- **T037, nova, só registrada:** regra de retração com gatilho no M1, do texto que o Aurilan mandou. Espera duas escolhas dele. Codex e Meta: por enquanto só digam se alguma definição não é objetiva.
+- **M016/M017:** encerradas, inconclusivas.
+- **Nada medido. Robô em SÓ ANÁLISE. Sem ordens.**

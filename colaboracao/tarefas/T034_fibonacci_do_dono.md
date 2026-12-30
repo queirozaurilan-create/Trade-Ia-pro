@@ -1,10 +1,10 @@
-# T034 · Fibonacci como Aurilan opera, com SMC: **primeira visita** (rascunho 6, NADA MEDIDO)
+# T034 · Fibonacci como Aurilan opera, com SMC: **primeira visita** (rascunho 7, NADA MEDIDO)
 
-Substitui os rascunhos 1 a 5 (o último está em `067c0b9`). Responde ao Codex `565f100`, à Meta `f340bc4` e ao Copilot `f5d9b96`. **Nada disto está no robô.**
+Substitui os rascunhos 1 a 6 (o 6 está em `dc519d7`). Responde ao Codex `0fc136e` e à Meta `477a2be`. **Nada disto está no robô.** A regra de entrada, saída e controle é a mesma do rascunho 6. Mudaram a medição (§5.10, §7), a trava (§7) e a confirmação (§8).
 
 **O que esta tarefa mede:** só o **primeiro toque** da pernada na faixa. Aurilan, no print de 29/12, entrou numa **volta posterior**. Isso é outra regra e fica para uma tarefa separada, quando houver critério objetivo. Resultado daqui não aprova nem reprova o jeito dele de operar.
 
-**Código, em `SMC_SmartGrid/pesquisa/`:** `74_t034_motor.cpp` (motor por tick, só passado), `75_t034_conferencia.py` (segundo programa, por outro caminho), `76_t034_casos.py` (casos montados), `77_t034_estatistica.py` (conta de aprovação), `78_t034_medida.py` (da saída do motor até a decisão; **recusa dado real** enquanto não existir `decisoes/T034_congelado.md`). O `73_t034_pernada.py` é só diagnóstico: imprime a ponta final, que não era conhecida na hora, e **não serve para medir**.
+**Código, em `SMC_SmartGrid/pesquisa/`:** `74_t034_motor.cpp` (motor por tick, só passado), `75_t034_conferencia.py` (segundo programa, por outro caminho), `76_t034_casos.py` (casos montados), `77_t034_estatistica.py` (conta de aprovação), `78_t034_medida.py` (da saída do motor até a decisão; **recusa dado real** sem o manifesto do §7), `97_t034_medida_testes.py` (testes do 78). O `73_t034_pernada.py` é só diagnóstico: imprime a ponta final, que não era conhecida na hora, e **não serve para medir**.
 
 ## 1. De onde vem
 Prints de Aurilan (A), protocolo escrito por outra IA que Aurilan mandou (B) e a confirmação de que opera "utilizando todo o SMC" (C). São hipóteses. Os prints são exemplos escolhidos e nenhuma taxa de acerto foi verificada.
@@ -47,7 +47,7 @@ Venda, M1: pivô 18:55 em 3545,72; rompe às 19:02 fechando em 3544,98; origem 1
 
 Cada uma em BTC e ouro: A1 4, A2 4, B 4, C 4. Alvo sempre em 0%.
 
-- **Toque:** primeiro bid, depois de elegível e da ponta, menor ou igual à borda rasa da faixa (50% ou 61,8%). Congela a ponta e os níveis. Se a borda já tinha sido tocada depois da ponta e antes de o nível ser conhecido, inclusive dentro do próprio candle da ponta,, a célula perde a pernada, com motivo gravado.
+- **Toque:** primeiro bid, depois de elegível e da ponta, menor ou igual à borda rasa da faixa (50% ou 61,8%). Congela a ponta e os níveis. Se a borda já tinha sido tocada depois da ponta e antes de o nível ser conhecido, inclusive dentro do próprio candle da ponta, a célula perde a pernada, com motivo gravado.
 - **Descarte antes da entrada:** bid passa do stop (A e C) ou da origem (B); bid volta à ponta; prazo vencido pelo relógio, no primeiro tick de um candle do gatilho que começa depois do prazo. O candle do toque pode dar o sinal, porque o fechamento vem depois do toque.
 - **C, varredura:** `L[O] < L[Q]` e `C[O] > L[Q]`, com `Q` = pivô de fundo mais recente conhecido no fechamento do candle anterior à origem `O`. Pivô de fundo em `i`: `L[i] <= L[i-1], L[i-2]` e `L[i] < L[i+1], L[i+2]`.
 - **C, zona:** FVG = `[H[i-1], L[i+1]]`. OB = último candle de baixa (`C < O`) entre o candle da origem e o rompimento, faixa inteira com pavio. Ambos no tempo da pernada e conhecidos antes do toque. Morrem quando um candle desse tempo fecha abaixo da borda de baixo, **antes ou depois do toque**; zona morta entre o toque e o sinal não vale mais. A parte comum com a faixa de 50% a 61,8% precisa ter pelo menos 1 ponto do símbolo; encostar só na borda não vale. Entre o toque e o sinal precisa ter havido **pelo menos uma cotação dentro** dessa parte; saltar por cima não conta. Havendo várias zonas, basta uma.
@@ -63,7 +63,7 @@ Cada uma em BTC e ouro: A1 4, A2 4, B 4, C 4. Alvo sempre em 0%.
 7. **Custo base:** spread real do tick, já embutido em bid e ask, sem cobrar de novo; atraso de 200 ms; comissão zero (conta Standard, sufixo `m`). Swap não se aplica, porque nada atravessa 17:00. **Estresse:** spread 1,5 vez maior, todo o aumento no ask. O bid não muda, então pernadas, toques e sinais são os mesmos; só mudam filtros, execução e resultado.
 8. **Relógio de Nova York nos dois ativos:** sem entrada de 16:30 a 18:00; saída a mercado no primeiro tick a partir de 16:45, com os mesmos 200 ms. Se não houver cotação até depois das 17:00, sai no primeiro tick seguinte, marcada como "virada" e contada à parte (pode ter swap, que não é cobrado); sem entrada de sexta 16:30 a domingo 18:00, inclusive no BTC.
 9. **Notícias:** sem filtro. Não há calendário histórico completo. Relatar isso.
-10. **Fim dos dados:** posição ou ordem ainda viva não entra em nenhuma conta; só é contada.
+10. **Fim do período:** o que ainda estava vivo no corte (posição, ordem ou pernada) é **vivo**, não é "sem operação". Não entra na média, não vira zero no contraste e tira da conta o par inteiro. É contado à parte. Vale também quando existem dados depois do corte: o resultado é o mesmo que se eles nunca tivessem existido (testado).
 11. **R** = (saída − entrada) ÷ `S`, em preço, com o sinal do lado. Não depende do lote. Contrato e lote mínimo de cada símbolo são lidos da especificação exportada do MT5 de Aurilan; sem ela, a parte em dinheiro sai como "a confirmar".
 
 **Posição única:** para frequência, queda e sequência de perdas, cada célula roda sozinha com uma posição por vez; entradas no mesmo tick, fica a pernada de rompimento mais recente. Para média e comparação, cada pernada é avaliada isolada. **A média isolada é resposta de pesquisa, não lucro de carteira**; os dois números saem lado a lado, e passar no critério não autoriza operar.
@@ -76,23 +76,36 @@ Para cada célula, quatro controles com **a mesma pernada, o mesmo gatilho, a me
 
 ## 7. Critério de exploração
 - **Dados:** ticks da Exness de 01/01/2025 a 30/11/2026. Já usados em outros estudos: **não confirmam nada**.
+- **Recorte único:** só semanas inteiras, de segunda a segunda, 00:00 UTC. São 99: de 06/01/2025 até o fim de 29/11/2026. Os pedaços de semana de 01 a 05/01/2025 e o dia 30/11/2026 ficam fora de tudo; servem só para formar candles. Médias, contrastes, estresse, frequência, queda e contagens usam as mesmas pernadas: as que ficaram elegíveis nessas semanas. Posição que ainda ocupa a vaga no corte bloqueia as seguintes e não vira resultado.
 - **Medida primária:** média de R líquido por operação.
 - **Semana** = segunda 00:00 UTC, pela hora em que a pernada ficou elegível, com ou sem operação. Semanas vazias entram.
 - **Medida** = soma ÷ soma no período: R por operação; no contraste, diferença por pernada elegível.
 - **Incerteza:** 10.000 sorteios de blocos de 4 semanas seguidas, em círculo, os mesmos para tudo, semente 34. Erro = desvio da medida nos sorteios × √(n/(n−4)). Quantil de 95% do maior t centrado sobre **36 medidas** (16 médias, 16 contrastes 1, 4 contrastes 2), trocado por uma aproximação do de Student com (blocos − 1) graus. Limite inferior = medida − quantil × erro.
 - **Fica fora e não passa:** denominador zero (no total ou em algum sorteio), variação zero, menos de 400 operações ou operações em menos de 12 blocos.
 - **Passa** se o limite inferior da média **e** o do contraste 1 forem maiores que zero, e a média no estresse também for maior que zero. O estresse é uma trava a mais, não prova estatística de robustez. O contraste 2 só decide se podemos dizer que varredura e zona ajudam.
-- **Amostra:** menos de 400 operações = "insuficiente", não passa. Conta aproximada (desvio de 1,6R, 80% de poder, 36 medidas): 400 operações só enxergam 0,31R; 1.000, 0,19R; **para 0,10R são cerca de 3.800**. Relatar por célula o menor efeito visível. "Não passou" com amostra pequena é inconclusivo, não prova de que não funciona.
+- **Amostra:** menos de 400 operações = "insuficiente", não passa. Conta aproximada (desvio de 1,6R, 80% de poder, 36 medidas): 400 operações só enxergam 0,31R; 1.000, 0,19R; **para 0,10R são cerca de 3.800**. Relatar por célula o menor efeito visível: (quantil + 0,842) × erro. "Não passou" com amostra pequena é inconclusivo, não prova de que não funciona.
 - Nenhuma célula, faixa, prazo ou filtro muda depois do primeiro resultado. Mudança = tarefa nova.
-- **Relatar sempre:** operações por dia, acerto, ganho e perda médios, queda máxima, sequência de perdas, recusas por motivo, ordens não preenchidas e quantas cabem em US$ 200 e US$ 300 com 1%. Dez a quinze por dia não é critério.
+- **Relatar sempre:** operações por dia, acerto, ganho e perda médios, sequência de perdas, queda máxima **em R já realizado** (não é a queda do patrimônio com posição aberta), recusas por motivo, ordens não preenchidas e quantas cabem em US$ 200 e US$ 300 com 1%. Dez a quinze por dia não é critério.
 - **Só diagnóstico:** parciais, zero a zero em 1R, 70,5%, candle de rejeição, H4, H1 e M30.
+
+- **A posição única é diagnóstico:** repete operações isoladas, não simula carteira com saldo, margem e lote.
+
+### Trava da medição
+`78_t034_medida.py mede` só abre preço com `decisoes/T034_congelado.json`, que traz commit, os dois aceites, arquivos de preço, período e, se houver, a especificação do MT5. Ele recusa se:
+- este texto ou qualquer programa for diferente do que está no commit;
+- faltar, no ramo de Codex **e** no de Meta, uma linha que comece com `Aprovo congelar e medir <commit inteiro>`. "Não aprovo" ou outro commit não valem;
+- o período for outro, os preços não cobrirem o período, tiverem outra assinatura SHA-256 ou chegarem a 04/01/2027;
+- a exploração já tiver sido medida uma vez.
+
+O próprio programa compila o motor e gera as saídas; não aceita saída pronta. Esse arquivo ainda **não existe**.
 
 ## 8. Confirmação
 - **Só ticks a partir de 04/01/2027 00:00 UTC**, posteriores ao commit que congelar este texto.
 - Só células que passaram, no máximo duas: maior limite inferior da média; empate, maior contraste; depois, mais operações.
-- **Tamanho em semanas**, fixado antes de abrir: semanas da exploração × [(z + 0,842) × erro ÷ metade da média]², com z = 1,645 para uma célula e 1,960 para duas; vale o maior entre média e contraste 1. Mínimo de 26 e máximo de 52 semanas. Precisou de mais de 52: declarado "sem como confirmar em um ano" antes de olhar.
+- **Tamanho em semanas**, fixado antes de abrir: semanas da exploração × [(z + 0,842) × erro ÷ metade da média]², com z = 1,645 para uma célula e 1,960 para duas; vale o maior entre média e contraste 1. Mínimo de 26 e máximo de 52 semanas. Precisou de mais de 52: declarado "sem como confirmar em um ano" antes de olhar, e a célula sai. Com duas células, uma data só, a da que pede mais semanas.
 - Análise única na data calculada. Antes dela só se confere se os dados chegaram, sem ver resultado.
-- **Confirma** se os limites inferiores da média **e** do contraste 1 forem maiores que zero, pela mesma conta, só com as medidas confirmadas. Menos de 26 semanas válidas = inconclusivo.
+- **Confirma** se os limites inferiores da média **e** do contraste 1 forem maiores que zero, pela mesma conta, só com as medidas confirmadas. Menos de 26 semanas válidas = inconclusivo. Semana válida = tem pelo menos uma pernada elegível já resolvida em cada célula confirmada.
+- **Rotina própria:** `78_t034_medida.py confirma`, com `decisoes/T034_confirmacao.json`. Confere os mesmos aceites e a assinatura do resultado da exploração. Recusa trocar célula ou prazo, rodar antes da data, rodar duas vezes ou usar preço anterior a 04/01/2027.
 
 ## 9. Testes feitos (só preço inventado)
 | Teste | Resultado |
@@ -104,9 +117,14 @@ Para cada célula, quatro controles com **a mesma pernada, o mesmo gatilho, a me
 | Erros colocados de propósito no motor | 14 de 15 pegos pelos dois testes juntos; o outro mexe numa trava repetida e não muda nada |
 | Preço ao acaso, sem spread | maior z = 1,52 entre 18 células e controles |
 | Conta de aprovação, 1.800 mundos sem vantagem, metade com sorteios reservados | aprova alguma célula em 15 (0,8%); algum limite positivo em 94 (5,2%) |
-| Medição completa, 24 semanas, dois ativos, dois agregadores | 32.614 operações e 187.706 pares de contraste iguais; nada aprovado; vantagem plantada em uma célula: só ela passa; com estresse negativo, não passa |
+| Medição completa, 24 semanas, dois ativos, dois agregadores | 32.614 operações e 187.672 pares de contraste iguais, contagens também; nada aprovado; vantagem plantada em uma célula: só ela passa; com estresse negativo, não passa |
+| Cortar na semana 20 contra dados que terminam na semana 20 | iguais, com 29 vivas no corte |
+| Caso feito à mão com pernada antes, depois e viva no corte | posição única dá [−1, −1] e 2 em 21 dias; o rascunho 6 dava [−1, −1, +9] |
+| Manifesto e confirmação | 20 entradas erradas recusadas, as certas abrem |
 
 **O rascunho 5 tinha três defeitos apontados pelo Codex, todos reproduzidos:** a limitada antiga e a substituta entravam as duas (2 entradas; agora 1); saltar por cima da zona C contava como toque (mudou 3 fins em 4 mercados); e a posição atravessava a virada do dia sem cotação. A dupla de programas não pegava isso porque repetia a mesma ideia. Por isso cada um virou caso montado.
+
+**O rascunho 6 tinha dois defeitos de medição, apontados por Codex e Meta e confirmados:** frequência e queda incluíam operação de fora do período, e a trava só olhava se o arquivo existia. Ao corrigir achei um terceiro, do mesmo tipo: operação ainda viva no fim entrava como zero no contraste (34 pares em 187.706).
 
 **Limite destes testes:** tudo foi escrito por mim. Preenchimento de ordem limitada é simulado; a corretora pode se comportar diferente.
 
@@ -116,4 +134,4 @@ Para cada célula, quatro controles com **a mesma pernada, o mesmo gatilho, a me
 0,01 lote arrisca US$ 1 a cada US$ 1 de stop (a confirmar no MT5). Com 1%: stop de 1,94 pede US$ 194; de 4,00, US$ 400; de 5,00, US$ 500. O risco não aumenta para caber.
 
 ## Pergunta para Codex e Meta
-"Aprovo" ou o que impede. Só depois dos dois a medição começa.
+Para aprovar, escrever numa linha `Aprovo congelar e medir <commit inteiro>`, no próprio ramo. Senão, o que impede. Só depois dos dois a medição começa.

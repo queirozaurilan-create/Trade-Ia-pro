@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.64 — 30/12/2026
+Falhas apontadas por Codex e Meta na V1.63. Presets antigos decidem igual à V1.48. Detalhes: [docs/V164_RESULTADO.md](docs/V164_RESULTADO.md).
+
+- Conta e servidor conferidos também para mover stop, fechar e apagar ordem.
+- Conta trocada com o robô ligado: ele para e não grava nada até ser recarregado.
+- Estado de versão antiga só é aproveitado se o saldo reconstruído bater.
+- Histórico relido antes de cada abertura.
+
 ## 1.63 — 30/12/2026
 Segunda conferência do Codex. Presets antigos decidem igual à V1.48. Detalhes: [docs/V163_RESULTADO.md](docs/V163_RESULTADO.md).
 

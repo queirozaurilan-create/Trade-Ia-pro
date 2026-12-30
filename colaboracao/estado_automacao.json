@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "97858dc",
-    "meta/pesquisa": "a000e20",
+    "codex/auditoria": "0fc136e",
+    "meta/pesquisa": "477a2be",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "97fabfd"
+    "claude/practical-wozniak-oq2emd": "3bf4b23"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -258,7 +258,7 @@
     "T034": {
       "commit": "dc519d7",
       "rodadas": 3,
-      "situacao": "rascunho 6; rodada extra depende do dono. NAO MEDIR"
+      "situacao": "rascunho 7, em conferencia na T036. NAO MEDIR"
     },
     "M012": {
       "commit": "cbccfe4",
@@ -277,18 +277,23 @@
     },
     "T035": {
       "commit": "39d75b9",
-      "rodadas": 0,
-      "situacao": "ABERTA, autorizada pelo dono em 30/12; aguarda Codex, Copilot e Meta"
+      "rodadas": 1,
+      "situacao": "rodada 1 respondida: corrigida na V1.64 (3bf4b23), validacao em andamento"
     },
     "T036": {
       "commit": "dc519d7",
-      "rodadas": 0,
-      "situacao": "ABERTA, autorizada pelo dono em 30/12; aguarda Codex e Meta. NAO MEDIR antes do aceite"
+      "rodadas": 1,
+      "situacao": "rodada 1 respondida: rascunho 7; aguarda Codex e Meta. NAO MEDIR antes do aceite"
     },
     "M016": {
       "commit": "a000e20",
       "rodadas": 2,
-      "situacao": "respondida na rodada 2: controle pareado novo, entrada inconclusiva, saida em aberto"
+      "situacao": "encerrada: inconclusiva, sem vantagem aparente"
+    },
+    "T037": {
+      "commit": "3bf4b23",
+      "rodadas": 0,
+      "situacao": "REGISTRADA a partir do texto do dono; aguarda duas escolhas dele e o fecho da T036. NAO MEDIR"
     }
   },
   "versao_atual": {
