@@ -3,7 +3,7 @@
 Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Relatório: `relatorios/2026-12-30_madrugada.md`. **Só demo, só análise; nada de instalar no lugar do dono.**
 
 ## Estado
-- **V1.72**, código `f05b583`: regra do vídeo no robô, `decisoes/T043_regra_no_robo.md`. **Nunca medida em preço real. Não recomendo ligar ordens.**
+- **V1.72**, código `edc08c3`: regra do vídeo no robô, `decisoes/T043_regra_no_robo.md`. **Nunca medida em preço real. Não recomendo ligar ordens.**
 - **T034:** arquivada sem medir.
 - **T040** (regra do vídeo): texto aceito por Codex e Meta. Programado na V1.72 por ordem do Aurilan. **T038** (trava): encerrada sem aceite, `decisoes/T038_pendente.md`.
 

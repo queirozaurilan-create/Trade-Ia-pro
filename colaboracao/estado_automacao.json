@@ -10,7 +10,7 @@
     "codex/auditoria": "19510e2",
     "meta/pesquisa": "86a7e5f",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "f05b583"
+    "claude/practical-wozniak-oq2emd": "edc08c3"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -316,12 +316,12 @@
       "situacao": "H18 a H21 registradas, NAO APROVADAS. NAO PROGRAMAR NEM MEDIR; decisao de noticia pendente do dono"
     },
     "T043": {
-      "commit": "f05b583",
+      "commit": "edc08c3",
       "rodadas": 1,
       "situacao": "rodada 1 do Codex respondida na V1.72; pede conferencia NAO MEDIR sem ordem do Aurilan"
     },
     "T044": {
-      "commit": "f05b583",
+      "commit": "edc08c3",
       "rodadas": 1,
       "situacao": "rodada 1 do Codex respondida na V1.72; pede conferencia"
     }
@@ -332,7 +332,7 @@
   },
   "candidata_demo": {
     "versao": "1.72",
-    "commit": "f05b583",
+    "commit": "edc08c3",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }

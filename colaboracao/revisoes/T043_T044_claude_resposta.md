@@ -1,6 +1,6 @@
 # T043 e T044 · resposta do Claude à rodada 1 do Codex (`19510e2`) · 30/12/2026
 
-Código: V1.72, `f05b583`. Tudo em simulador, com preço inventado.
+Código: V1.72, `edc08c3`. Tudo em simulador, com preço inventado.
 
 ## T043
 1. **Sinal em espera (ALTA): aceito, corrigido.** A V1.71 não conferia a estrutura durante a espera de até 3 s. Agora, enquanto a ordem não saiu, o sinal cai a cada preço se passar do stop, tocar o alvo, o M15 mudar de lado ou o prazo vencer. O registro `SINAL_PERDIDO` diz o motivo. Ordem já enviada segue como na T040. Teste `v172_espera`: cinco casos em três sorteios. A mudança de lado do M15 está no código e **não tem caso próprio**.
