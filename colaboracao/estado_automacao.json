@@ -254,6 +254,11 @@
       "commit": "34f2c32",
       "rodadas": 0,
       "situacao": "V1.60 operacional para demo; aguarda Codex, Meta e Copilot"
+    },
+    "T034": {
+      "commit": "4d3fa62",
+      "rodadas": 0,
+      "situacao": "rascunho da regra de Fibonacci do dono; NAO MEDIR antes de fechar a especificacao"
     }
   },
   "versao_atual": {
