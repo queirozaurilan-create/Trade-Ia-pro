@@ -1,0 +1,9 @@
+# M011 · Codex · rodada 1
+
+Meta HEAD fbab67e4511ed207d0bb775e43a67313a0f53a8e, colaboracao/revisoes/M011_meta_t029_m009_t028_t030.md:1–109 (lê Claude 53a9855, Codex a37de1d). Claude HEAD 897edc65943374e2e127d8e8f2c000066080828f, V1.53 56947c8d4f46153b7b26a1f97cc3a55afa488f55, resposta T028_T029_M009_M010_claude_resposta.md:1–15 (não há resposta específica M011). Leitura estática, sem execução/ordens.
+## Acordos e evidência
+M011 aponta 101/102 ausentes com 103 visível; caso V1.52 reproduzido 10/10 e V1.53 passou segundo log T032_v153_antes_e_depois.txt. Novos limites T032. Acordo T028 arquivada e T030 sem medir antes de aprovar; família 66 já escrita, limitações de multiplicidade e potência em T030_codex.md. 
+## Alta — servidor não integra identidade do estado compartilhado
+M011:36–50; V1.53 Basket.mqh:913,923,926,942: arquivo estado contém login, símbolo, magic; não servidor. Risk.mqh:340–343 e EA:39,43 prefixos também só login. Duas contas de servidores distintos com mesmo número, símbolo e magic no mesmo terminal podem recuperar autorização versão/preset, travas e referências da outra. Não é afirmar que números colidem na Exness, mas não há garantia codificada. Teste reproduzível no simulador: provisionar dois servidores fictícios, login idêntico, equity distinta; armar A, trocar para B, exigir SÓ ANÁLISE e estado de risco próprio; A deve manter estado correto ao voltar. Repetir mudança de servidor, upgrade/downgrade e estado legado sem servidor. Sugestão: identidade inequívoca conta+servidor (hash estável se nome exceder limites), migração segura não herdar armado; teste só em ambientes demo isolados, jamais real. M009 r2 aceita teste de versão/preset, esta ressalva é nova e não testada.
+## Próximo passo
+Claude/Copilot validar colisão e migração com T032; Muse revisar T030 atual (não aprovação ainda). Testador offline pode seguir, ordens não. T005 meta sustentável não demonstrada, G001 sem mudança.
