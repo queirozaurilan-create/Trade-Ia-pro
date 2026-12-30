@@ -418,23 +418,28 @@ public:
    bool              SameAccount() const { return m_space!="" && m_login==AccountInfoInteger(ACCOUNT_LOGIN) && m_server==AccountInfoString(ACCOUNT_SERVER); }
    //--- estado de versao ate a V1.61, sem servidor no nome -------------
    bool              HasOld() const { return !GlobalVariableCheck(m_pre+"MIG") && (GlobalVariableCheck(OldSpace()+"PEAK") || GlobalVariableCheck(OldSpace()+"INITIAL")); }
-   //--- o negocio de numero id, ate a hora tm, existe no historico desta conta?
-   static bool       DealHere(const double id,const double tm)
+   string            Server() const { return m_server; }
+   //--- o estado antigo e desta conta? O negocio de numero id tem de existir ate a hora tm E o saldo guardado,
+   //--- somado a tudo o que veio depois dele, tem de dar o saldo de agora. Numero igual em outro servidor nao basta
+   static bool       DealHere(const double id,const double tm,const double bal)
      {
-      if(id<=0.0 || tm<=0.0 || !HistorySelect((datetime)(long)(tm-7776000.0),(datetime)(long)(tm+86400.0))) return false;
+      if(id<=0.0 || tm<=0.0 || bal<0.0 || !HistorySelect((datetime)(long)(tm-7776000.0),TimeCurrent()+86400)) return false;
       int n=HistoryDealsTotal();
+      bool has=false;
+      double later=0.0;
       for(int i=0;i<n;i++)
         {
          SDeal d;
          if(!ReadDeal(i,d)) return false;
-         if((double)d.ticket==id && (double)(long)d.time<=tm+1.0) return true;
+         if((double)d.ticket==id && (double)(long)d.time<=tm+1.0) has=true;
+         if((double)d.ticket>id) later+=d.profit+d.costs;
         }
-      return false;
+      return (has && MathAbs(bal+later-AccountInfoDouble(ACCOUNT_BALANCE)-AccountInfoDouble(ACCOUNT_CREDIT))<0.02);
      }
    bool              OldIsHere() const
      {
-      double id=0.0,tm=0.0;
-      return GlobalVariableGet(OldSpace()+"CASHID",id) && GlobalVariableGet(OldSpace()+"CASHT",tm) && DealHere(id,tm);
+      double id=0.0,tm=0.0,bal=-1.0;
+      return GlobalVariableGet(OldSpace()+"CASHID",id) && GlobalVariableGet(OldSpace()+"CASHT",tm) && GlobalVariableGet(OldSpace()+"CASHBAL",bal) && DealHere(id,tm,bal);
      }
    //--- nome que ja tem servidor: seis letras ou numeros hexadecimais e um traco
    static bool       HasServer(const string rest)
@@ -624,6 +629,9 @@ public:
       m_told[n]=id;
       PublishDeals();
      }
+   //--- antes de cada ordem que aumenta risco: le o historico de novo, sem depender do aviso de outro grafico.
+   //--- Se nao conferir, FreshLockBlock recusa. Chamar antes de Lock()
+   void              FreshCash() { m_dealNew=true; SyncBalance(TimeCurrent()); }
    bool              Reconciling() const { return m_cashBlind || SharedDirty(); }
    bool              BalanceGap() const { return m_cashBlind && m_gap && m_balSince>0 && TimeCurrent()-m_balSince>=10; }
    void              AcceptBalance() { m_accept=true; g_log.Event(LOG_BASIC,"SALDO_ACEITO","diferença de saldo sem registro aceita manualmente como resultado da conta"); }

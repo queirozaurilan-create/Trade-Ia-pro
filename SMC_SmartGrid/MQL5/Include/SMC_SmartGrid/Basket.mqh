@@ -226,7 +226,7 @@ private:
       m_store.PutL("nextEntry",(long)m_nextEntry);
       m_store.PutL("dayKey",(long)m_dayKey); m_store.PutL("dayCount",m_dayCount);
       m_store.PutL("sesKey",m_sesKey);       m_store.PutL("sesCount",m_sesCount);
-      m_store.Put("srv",AccountInfoString(ACCOUNT_SERVER)); m_store.PutL("paused",paused ? 1 : 0); m_store.Put("armed",armed ? m_armKey : ""); m_store.PutL("hold",hold ? 1 : 0);
+      m_store.Put("srv",g_risk.Server()); m_store.PutL("paused",paused ? 1 : 0); m_store.Put("armed",armed ? m_armKey : ""); m_store.PutL("hold",hold ? 1 : 0);
       m_store.PutL("gridOn",g_gridOn ? 1 : 0); m_store.PutL("visual",visual);
       g_risk.SaveTo(m_store);
       g_stats.SaveTo(m_store);
@@ -791,6 +791,7 @@ private:
       if(c==BLOCK_NONE && InpGridRequireConfirm && !CSignalEngine::RefineConfirms(m.dir)) { c=BLOCK_GRID_WAIT_CONFIRM; why="aguardando candle de rejeição"; }
       if(c==BLOCK_NONE)
         {
+         g_risk.FreshCash();
          if(!g_risk.Lock()) return;                  // risco e margem conferidos com a trava na mao
          c=g_risk.FreshLockBlock(why);
          if(c==BLOCK_NONE) c=ExpansionLot(m.lots[lv],m.risk,lots,room,why);
@@ -825,6 +826,7 @@ private:
          if(score<g_prof.minPyramidScore) { c=BLOCK_LOW_SCORE; why=StringFormat("%.0f < %.0f",score,g_prof.minPyramidScore); }
         }
       if(c==BLOCK_NONE && (g_sym.ExitPrice(m.dir)-m.sl)*m.dir<0.5*g_iEntry.atr+g_sym.StopsDistance()) { c=BLOCK_INVALID_STOP; why="stop atual muito próximo"; }
+      if(c==BLOCK_NONE) g_risk.FreshCash();
       if(c==BLOCK_NONE && !g_risk.Lock()) return;     // risco e margem conferidos com a trava na mao
       bool locked=(c==BLOCK_NONE);
       if(c==BLOCK_NONE) c=g_risk.FreshLockBlock(why);
@@ -964,7 +966,7 @@ public:
       bool file=(have==0 && old.Load()!=0),vars=g_risk.HasOld();
       if(!file && !vars) { m_spaceOk=true; return true; }
       //--- cada fonte precisa da propria prova: o arquivo pode ser de uma conta e as variaveis de outra
-      bool fileMine=(file && (OwnsPosition(old) || g_risk.DealHere(old.GetD("risk.cashid",0.0),old.GetD("risk.casht",0.0))));
+      bool fileMine=(file && (OwnsPosition(old) || g_risk.DealHere(old.GetD("risk.cashid",0.0),old.GetD("risk.casht",0.0),old.GetD("risk.cashbal",-1.0))));
       bool varsMine=(vars && g_risk.OldIsHere());
       bool mine=(fileMine==file && varsMine==vars);
       if(!mine)                                       // o historico pode ainda estar chegando do servidor
@@ -984,12 +986,13 @@ public:
      {
       if(st.GetI("active",0)!=1) return false;
       int n=MathMin(st.GetI("idCount",0),SSG_MAX_IDS);
+      string mark=SSG_TAG+"|"+IntegerToString(st.GetL("id",0))+"|";      // comentario que o robo poe em toda posicao da cesta
       for(int i=0;i<n;i++)
         {
          ulong id=(ulong)st.GetL("id"+IntegerToString(i),0);
          if(id==0 || !PositionSelectByTicket(id) || PositionGetString(POSITION_SYMBOL)!=g_sym.Name()) continue;
          long mg=PositionGetInteger(POSITION_MAGIC);
-         if(mg>=InpMagicNumber && mg<InpMagicNumber+SSG_MAGIC_SPAN) return true;
+         if(mg>=InpMagicNumber && mg<InpMagicNumber+SSG_MAGIC_SPAN && StringFind(PositionGetString(POSITION_COMMENT),mark)==0) return true;
         }
       return false;
      }

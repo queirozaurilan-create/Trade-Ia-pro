@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.63"
+#property version   "1.64"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -310,6 +310,7 @@ void Execute(const SSignal &s)
    if(c!=BLOCK_NONE) { Decide(s,c,why,0.0,0.0); return; }
    if(s.strategy==STRAT_GRID && !g_gridOn) { Decide(s,BLOCK_GRID_OFF,"",0.0,0.0); return; }      // desligado depois de o sinal ser escolhido
    if(!g_sym.DirectionAllowed(s.dir)) { Decide(s,BLOCK_DIRECTION,"símbolo não permite esta direção",0.0,0.0); return; }
+   g_risk.FreshCash();
    if(!g_risk.Lock()) { Decide(s,BLOCK_DUPLICATE_ORDER,"outro gráfico está enviando ordem",0.0,0.0); return; }
    SPlan p;
    p.Reset();
@@ -380,8 +381,18 @@ void ProcessPending(const bool newRefine)
   }
 
 //+------------------------------------------------------------------+
+//--- a conta mudou com o robo ligado: ate o MT5 recarregar, nada e lido, gravado nem enviado
+bool WrongAccount()
+  {
+   if(!g_started || g_risk.SameAccount()) return false;
+   g_basket.CheckArm();
+   g_view.decision="A conta ou o servidor mudou. Recarregue o robô no gráfico.";
+   g_log.EventOnce("conta",300,LOG_BASIC,"CONTA_MUDOU","conta ou servidor mudou; o robô parou de operar neste gráfico até ser recarregado");
+   return true;
+  }
 void OnTick()
   {
+   if(WrongAccount()) return;
    if(!g_sym.Tick()) return;
    if(!g_recovered)
      {
@@ -482,6 +493,7 @@ void RunCommand(const int cmd)
 
 void OnTimer()
   {
+   if(WrongAccount()) { g_dash.Update(); return; }
    datetime now=TimeLocal();
    if(g_dash.Enabled() && MQLInfoInteger(MQL_TESTER)!=0) RunCommand(g_dash.Poll());
    if(now-g_lastMinute>=5)
@@ -516,11 +528,12 @@ void OnTimer()
 
 void OnChartEvent(const int id,const long &lparam,const double &dparam,const string &sparam)
   {
-   if(id==CHARTEVENT_OBJECT_CLICK) RunCommand(g_dash.Click(sparam));
+   if(id==CHARTEVENT_OBJECT_CLICK && !WrongAccount()) RunCommand(g_dash.Click(sparam));
   }
 
 void OnTradeTransaction(const MqlTradeTransaction &trans,const MqlTradeRequest &request,const MqlTradeResult &result)
   {
+   if(WrongAccount()) return;
    if(trans.type==TRADE_TRANSACTION_DEAL_ADD || trans.type==TRADE_TRANSACTION_HISTORY_ADD) { g_basket.MarkHistory(); g_risk.MarkDeal(trans.type==TRADE_TRANSACTION_DEAL_ADD ? trans.deal : 0); }
   }
 

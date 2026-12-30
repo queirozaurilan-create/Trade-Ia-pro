@@ -98,13 +98,13 @@ public:
             m_filling=fill;
             price=(rs.price>0.0 ? rs.price : p);
             volume=(rs.volume>0.0 ? rs.volume : lots);
-            position=FindPosition(rs.order,magic,comment);
+            position=(g_risk.SameAccount() ? FindPosition(rs.order,magic,comment) : 0);
             if(position==0) return EXEC_UNCERTAIN;      // aceita, mas ainda nao visivel
             if(PositionSelectByTicket(position))
               {
                price=PositionGetDouble(POSITION_PRICE_OPEN);
                volume=PositionGetDouble(POSITION_VOLUME);
-               if(PositionGetDouble(POSITION_SL)<=0.0) return EnsureStop(position,sl0,tp0) ? EXEC_OK : EXEC_FAIL;
+               if(PositionGetDouble(POSITION_SL)<=0.0 && !EnsureStop(position,sl0,tp0)) return g_risk.SameAccount() ? EXEC_FAIL : EXEC_UNCERTAIN;
               }
             return EXEC_OK;
            }
@@ -120,6 +120,7 @@ public:
      {
       for(int i=0;i<3;i++)
         {
+         if(!g_risk.SameAccount()) return false;
          if(Modify(ticket,sl,tp)) return true;
          Sleep(150);
         }
@@ -131,7 +132,7 @@ public:
      }
    static ulong      FindPosition(const ulong order,const long magic,const string comment)
      {
-      if(order>0 && PositionSelectByTicket(order) && PositionGetInteger(POSITION_MAGIC)==magic) return order;
+      if(order>0 && PositionSelectByTicket(order) && PositionGetString(POSITION_SYMBOL)==g_sym.Name() && PositionGetInteger(POSITION_MAGIC)==magic) return order;
       for(int i=PositionsTotal()-1;i>=0;i--)
         {
          ulong t=PositionGetTicket(i);
@@ -142,10 +143,24 @@ public:
       return 0;
      }
 
+   //--- a posicao selecionada e deste robo? Numero igual em outra conta, ativo ou magic nao serve
+   static bool       MineSelected()
+     {
+      long mg=PositionGetInteger(POSITION_MAGIC);
+      return (PositionGetString(POSITION_SYMBOL)==g_sym.Name() && mg>=InpMagicNumber && mg<InpMagicNumber+SSG_MAGIC_SPAN);
+     }
+   //--- conta e servidor conferidos em toda ordem que mexe em posicao, e de novo a cada tentativa
+   bool              Here()
+     {
+      if(g_risk.SameAccount()) return true;
+      lastText="conta ou servidor mudou; nada foi enviado";
+      return false;
+     }
+
    //--- SL/TP: nunca altera se estiver na zona de freeze --------------
    bool              Modify(const ulong ticket,const double sl,const double tp)
      {
-      if(!PositionSelectByTicket(ticket)) return false;
+      if(!Here() || !PositionSelectByTicket(ticket) || !MineSelected()) return false;
       int dir=(PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY ? 1 : -1);
       double csl=PositionGetDouble(POSITION_SL),ctp=PositionGetDouble(POSITION_TP);
       double nsl=(sl>0.0 ? g_sym.NormPrice(sl) : 0.0),ntp=(tp>0.0 ? g_sym.NormPrice(tp) : 0.0);
@@ -164,6 +179,7 @@ public:
       rq.symbol=g_sym.Name();
       rq.sl=nsl; rq.tp=ntp;
       rq.magic=(ulong)PositionGetInteger(POSITION_MAGIC);
+      if(!Here()) return false;
       bool sent=OrderSend(rq,rs);
       lastRetcode=rs.retcode; lastText=rs.comment;
       return (sent && (IsDone(rs.retcode) || rs.retcode==TRADE_RETCODE_NO_CHANGES));
@@ -173,7 +189,9 @@ public:
       int fill=m_filling;
       for(int attempt=0;attempt<=InpMaxRetries;attempt++)
         {
+         if(!Here()) return false;                                 // em outra conta, posicao ausente nao quer dizer encerrada
          if(!PositionSelectByTicket(ticket)) return true;          // ja encerrada
+         if(!MineSelected()) return false;
          if(!g_sym.Tick()) return false;
          int dir=(PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY ? 1 : -1);
          double have=PositionGetDouble(POSITION_VOLUME);
@@ -190,6 +208,7 @@ public:
          rq.magic=(ulong)PositionGetInteger(POSITION_MAGIC);
          rq.comment=PositionGetString(POSITION_COMMENT);
          rq.type_filling=g_sym.Filling(fill);
+         if(!Here()) return false;
          bool sent=OrderSend(rq,rs);
          lastRetcode=rs.retcode; lastText=rs.comment;
          if(sent && IsDone(rs.retcode)) { m_filling=fill; return true; }
@@ -205,6 +224,7 @@ public:
       int left=0;
       for(int i=OrdersTotal()-1;i>=0;i--)
         {
+         if(!g_risk.SameAccount()) return left+1;
          ulong t=OrderGetTicket(i);
          if(t==0) { left++; continue; }              // ordem ilegivel conta como em transito
          if(OrderGetString(ORDER_SYMBOL)!=g_sym.Name()) continue;
@@ -217,7 +237,7 @@ public:
          ZeroMemory(rq); ZeroMemory(rs);
          rq.action=TRADE_ACTION_REMOVE;
          rq.order=t;
-         if(!OrderSend(rq,rs)) left++;
+         if(!g_risk.SameAccount() || !OrderSend(rq,rs)) left++;
         }
       return left;
      }

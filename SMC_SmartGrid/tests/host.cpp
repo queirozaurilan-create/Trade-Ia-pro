@@ -100,14 +100,16 @@ bool OrderCheck(const MqlTradeRequest&r,MqlTradeCheckResult&c){ c={}; c.retcode=
 static bool res(MqlTradeResult&o,uint rc){ o.retcode=rc; H.rets[rc]++; return rc==TRADE_RETCODE_DONE||rc==TRADE_RETCODE_DONE_PARTIAL; }
 bool OrderSend(const MqlTradeRequest&r,MqlTradeResult&o){ o={}; H.sends++;
   if(H.F.disconnected) return res(o,TRADE_RETCODE_CONNECTION); Sym&s=H.sym(r.symbol.s.empty()?g_curSymbol.s:r.symbol.s);
+  if((r.position!=0||r.action==TRADE_ACTION_REMOVE)&&H.server==H.F.trocaPara) H.F.mexeFora++;
   if(r.action==TRADE_ACTION_SLTP){ for(auto&p:H.pos) if(p.ticket==r.position){ double ex=p.dir>0?s.bid:s.ask; if(r.sl>0&&(ex-r.sl)*p.dir<=s.stops*s.point) return res(o,TRADE_RETCODE_INVALID_STOPS); if(r.tp>0&&(r.tp-ex)*p.dir<=s.stops*s.point) return res(o,TRADE_RETCODE_INVALID_STOPS); if(H.F.failModify>0){ H.F.failModify--; return res(o,TRADE_RETCODE_REJECT);} p.sl=r.sl; p.tp=r.tp; H.mods++; return res(o,TRADE_RETCODE_DONE); } return res(o,TRADE_RETCODE_REJECT); }
   if(r.action==TRADE_ACTION_REMOVE) return res(o,TRADE_RETCODE_REJECT);
+  if(r.position!=0&&H.F.trocaFechar>0){ H.F.trocaFechar--; H.F.trocas++; H.server=H.F.trocaPara; return res(o,TRADE_RETCODE_REQUOTE); }
   if(r.position!=0){ if(H.F.failClose>0){ H.F.failClose--; return res(o,TRADE_RETCODE_REJECT);} for(size_t i=0;i<H.pos.size();i++) if(H.pos[i].ticket==r.position){ double left=H.pos[i].vol-r.volume; if(left>1e-9&&(left<s.vmin-1e-9||r.volume<s.vmin-1e-9)){ H.badVolume++; return res(o,TRADE_RETCODE_INVALID_VOLUME);} H.closePos(i,r.volume,H.pos[i].dir>0?s.bid:s.ask,"ea"); o.volume=r.volume; return res(o,TRADE_RETCODE_DONE);} return res(o,TRADE_RETCODE_REJECT); }
-  uint v=validate(r); if(v) return res(o,v); H.opens++;
+  uint v=validate(r); if(v) return res(o,v); H.opens++; H.baseAntes=std::min(H.balance,H.equity());
   if(H.F.requote>0){ H.F.requote--; if(H.F.requoteMove>0){ double k=(r.type==ORDER_TYPE_BUY?1:-1)*H.F.requoteMove*s.bid; s.bid+=k; s.ask+=k; } if(H.F.trocaRequote) H.server=H.F.trocaPara; return res(o,TRADE_RETCODE_REQUOTE);} if(H.F.trocaRequote&&H.server==H.F.trocaPara) H.F.abertasFora++; if(H.F.timeoutLost>0){ H.F.timeoutLost--; return res(o,TRADE_RETCODE_TIMEOUT);}
   double vol=r.volume; bool part=false; if(H.F.partial>0&&vol>2*s.vmin){ H.F.partial--; vol=std::max(s.vmin,std::floor(vol/2/s.vstep)*s.vstep); part=true; }
   Pos p; p.ticket=++H.seq; p.sym=s.name; p.dir=r.type==ORDER_TYPE_BUY?1:-1; p.vol=rnd(vol,8); p.open=rnd((p.dir>0?s.ask:s.bid)+p.dir*H.F.slippage*s.point,s.digits); p.sl=H.F.dropSL>0?0:r.sl; if(H.F.dropSL>0)H.F.dropSL--; p.tp=r.tp; p.magic=(long)r.magic; p.comment=r.comment.s.substr(0,31); p.t=H.now; H.pos.push_back(p);
-  Deal d; d.ticket=++H.seq; d.pos=p.ticket; d.sym=p.sym; d.t=H.now; d.type=p.dir>0?DEAL_TYPE_BUY:DEAL_TYPE_SELL; d.entry=DEAL_ENTRY_IN; d.vol=p.vol; d.price=p.open; d.comm=rnd(-s.commission*p.vol*H.money,2); d.magic=p.magic; d.comment=p.comment; d.spr=s.ask-s.bid; d.slip=H.F.slippage*s.point; H.balance+=d.comm; H.deals.push_back(d); H.dealFlag=true; H.filled++;
+  Deal d; d.ticket=++H.seq; d.pos=p.ticket; d.sym=p.sym; d.t=H.now; d.type=p.dir>0?DEAL_TYPE_BUY:DEAL_TYPE_SELL; d.entry=DEAL_ENTRY_IN; d.vol=p.vol; d.price=p.open; d.comm=rnd(-s.commission*p.vol*H.money,2); d.magic=p.magic; d.comment=p.comment; d.spr=s.ask-s.bid; d.slip=H.F.slippage*s.point; H.balance+=d.comm; H.deals.push_back(d); H.dealFlag=true; H.filled++; if(H.onOpen) H.onOpen(); if(H.F.trocaAbrir>0){ H.F.trocaAbrir--; H.F.trocas++; H.server=H.F.trocaPara; }
   if(H.F.timeoutDone>0){ H.F.timeoutDone--; return res(o,TRADE_RETCODE_TIMEOUT);} 
   o.order=p.ticket; o.deal=d.ticket; o.volume=p.vol; o.price=p.open; return res(o,part?TRADE_RETCODE_DONE_PARTIAL:TRADE_RETCODE_DONE); }
 static Pos cur; 
