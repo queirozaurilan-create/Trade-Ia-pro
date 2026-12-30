@@ -1,0 +1,43 @@
+PASSOU monta os precos dos arquivos oficiais e corta no fim | 2136
+PASSOU arquivo do ouro entregue como BTC | BTC: os arquivos nao sao os meses oficiais de 2025-01 a 2025-03, em ordem
+PASSOU arquivo com nome de BTC e conteudo de ouro | BTC 2025-01: o arquivo diz que o simbolo nao e BTCUSDm
+PASSOU falta um mes | BTC: os arquivos nao sao os meses oficiais de 2025-01 a 2025-03, em ordem
+PASSOU preco infinito | BTC: preco impossivel
+PASSOU ask menor que bid | BTC: preco impossivel
+PASSOU fora da ordem do relogio | BTC: cotacao fora da ordem do relogio
+PASSOU uma semana sem cotacao: aceita e anota sozinho qual foi | 
+PASSOU duas semanas sem cotacao em doze: inconclusivo, sem escolha de quem mede | BTC: INCONCLUSIVO por falta de dados: 2 semanas com menos de 150 horas de cotacao; o maximo e 1
+PASSOU o mesmo arquivo nos dois ativos | XAU: simbolo ou origem trocados
+PASSOU o mesmo arquivo com o rotulo trocado | o mesmo arquivo aparece duas vezes
+PASSOU precos trocados entre os ativos | os precos de BTC e ouro parecem trocados
+PASSOU falta o aceite da Meta | Meta nao tem colaboracao/revisoes/T900_exploracao_aceite_meta.md
+PASSOU    e nenhuma reserva foi gasta | 
+PASSOU aceite dentro de bloco de codigo | colaboracao/revisoes/T900_exploracao_aceite_meta.md de Meta nao e exatamente a linha esperada
+PASSOU    e nenhuma reserva foi gasta | 
+PASSOU aceite com "Nao autorizo" embaixo | colaboracao/revisoes/T900_exploracao_aceite_codex.md de Codex nao e exatamente a linha esperada
+PASSOU    e nenhuma reserva foi gasta | 
+PASSOU aceite de outro manifesto | colaboracao/revisoes/T900_exploracao_aceite_codex.md de Codex nao e exatamente a linha esperada
+PASSOU    e nenhuma reserva foi gasta | 
+PASSOU aceite revogado depois | colaboracao/revisoes/T900_exploracao_aceite_meta.md de Meta nao e exatamente a linha esperada
+PASSOU    e nenhuma reserva foi gasta | 
+PASSOU manifesto trocado depois do aceite | o manifesto foi mudado depois de publicado
+PASSOU    e nenhuma reserva foi gasta | 
+PASSOU periodo que entra na reserva | a exploracao nao pode chegar a 04/01/2027
+PASSOU    e nenhuma reserva foi gasta | 
+PASSOU regra mexida depois do aceite | colaboracao/tarefas/regra.md nao e igual ao do commit aprovado
+PASSOU seis processos ao mesmo tempo na mesma pasta: um chega ao motor | ['recusado: a reserva ja existe: outro processo chegou antes', 'recusado: a reserva ja existe: esta fase so tem uma tentativa', 'recusado: a reserva ja existe: outro proc
+PASSOU copia nova depois do resultado | a reserva ja existe: esta fase so tem uma tentativa
+PASSOU cinco copias separadas ao mesmo tempo, tres vezes: uma chega ao motor em cada | [1, 1, 1]
+PASSOU queda no meio da medicao | ['motor']
+PASSOU depois da queda, na mesma pasta: recusa | a reserva ja existe: esta fase so tem uma tentativa
+PASSOU depois da queda, em copia nova: recusa | a reserva ja existe: esta fase so tem uma tentativa
+PASSOU reserva apagada do ramo: o historico ainda mostra | a reserva ja existe: esta fase so tem uma tentativa
+PASSOU GitHub recusa a reserva: nada e medido | a reserva nao foi publicada, e nada foi medido. A reserva local fica; apagar so depois de conferir o GitHub. git push: ca6deb9e436b79e05599c1c29f6e40e686f51b09 -> claude/
+PASSOU precos mudam durante a medicao | precos de BTC diferentes dos aprovados
+PASSOU publicar resultado sem ter a reserva | sem a reserva desta tentativa
+PASSOU confirmacao: 30 semanas a partir da segunda depois do ultimo registro, pela hora do GitHub | 
+PASSOU janela que comeca antes do segundo registro | a janela da confirmacao tem de ser de 2027-03-15T00:00:00.000 a 2027-10-11T00:00:00.000
+PASSOU sem a hora do GitHub, a data do commit nao serve | o GitHub nao informa quando o registro foi enviado
+PASSOU regra trocada depois da exploracao | regra diferente da que foi explorada
+PASSOU resultado da exploracao trocado | resultado da exploracao ausente ou mudado
+TOTAL: 42 0
