@@ -309,6 +309,11 @@
       "commit": "1c1167e",
       "rodadas": 2,
       "situacao": "texto rodada 3: Meta aceitou (M025), so preco inventado; falta o Codex. NAO PROGRAMAR NEM MEDIR"
+    },
+    "T042": {
+      "commit": "só texto",
+      "rodadas": 0,
+      "situacao": "H18 a H21 registradas, NAO APROVADAS. NAO PROGRAMAR NEM MEDIR; decisao de noticia pendente do dono"
     }
   },
   "versao_atual": {
