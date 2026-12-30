@@ -10,4 +10,9 @@ Só conta demo. A regra do vídeo nunca foi medida em preço real. Regra, risco 
 São situações raras. Resposta completa: `colaboracao/revisoes/T043_T044_claude_resposta.md`.
 
 ## Verificação, com preço inventado
-- **Bateria completa em andamento.** Os cenários novos já passaram.
+- Simulador: **551 de 551**. Presets antigos: **5.307 operações idênticas** às da V1.48; 24 testes de presets iguais aos da V1.61.
+- Regra do vídeo contra o segundo programa: **0 diferenças** em 50 sorteios; casos de mesa, 27 de 27.
+- MetaEditor real, código `edc08c3`: **0 erros, 0 avisos**.
+- Pacote `pacotes/SMC_SmartGrid_V1.72_DEMO.zip`, EX5 SHA-256 `fe7c6ce71dac…`.
+- A primeira bateria deu 4 falhas na importação de dados antigos (contadores novos que sobravam); corrigidas antes desta.
+- Falta: novo parecer de Codex e Meta, MT5 real e medir em preço real.
