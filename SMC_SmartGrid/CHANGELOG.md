@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.72 — 30/12/2026
+Pontos da revisão do Codex. Detalhes: [docs/V172_RESULTADO.md](docs/V172_RESULTADO.md).
+
+- Sinal do vídeo em espera cai se a estrutura deixar de valer.
+- EMERGÊNCIA e FECHAR POSIÇÕES funcionam mesmo sem estado gravado.
+- Importação antiga confere todos os valores antes de terminar.
+
 ## 1.71 — 30/12/2026
 Revisão para o teste na demo. Detalhes: [docs/V171_RESULTADO.md](docs/V171_RESULTADO.md).
 

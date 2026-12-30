@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "0bb5fea",
-    "meta/pesquisa": "8705a7f",
+    "codex/auditoria": "19510e2",
+    "meta/pesquisa": "86a7e5f",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "2b56660"
+    "claude/practical-wozniak-oq2emd": "f05b583"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -316,14 +316,14 @@
       "situacao": "H18 a H21 registradas, NAO APROVADAS. NAO PROGRAMAR NEM MEDIR; decisao de noticia pendente do dono"
     },
     "T043": {
-      "commit": "2b56660",
+      "commit": "f05b583",
       "rodadas": 1,
-      "situacao": "V1.71 corrige sinal perdido com indicador atrasado; pede conferencia. NAO MEDIR sem ordem do Aurilan"
+      "situacao": "rodada 1 do Codex respondida na V1.72; pede conferencia NAO MEDIR sem ordem do Aurilan"
     },
     "T044": {
-      "commit": "2b56660",
-      "rodadas": 0,
-      "situacao": "corrigida na V1.71; pede conferencia"
+      "commit": "f05b583",
+      "rodadas": 1,
+      "situacao": "rodada 1 do Codex respondida na V1.72; pede conferencia"
     }
   },
   "versao_atual": {
@@ -331,8 +331,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.71",
-    "commit": "2b56660",
+    "versao": "1.72",
+    "commit": "f05b583",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }
