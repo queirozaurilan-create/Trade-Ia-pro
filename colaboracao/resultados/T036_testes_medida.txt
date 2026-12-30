@@ -1,0 +1,50 @@
+PASSOU media: semana vazia entra; antes, depois e viva no corte ficam fora | [ 1.  0. -1.] [2. 0. 1.]
+PASSOU contraste 1: sem operacao conta zero, par com algo vivo sai | [ 0.75  0.   -1.  ] [2. 0. 1.]
+PASSOU contraste 2: C menos A2, mesmo criterio | [-0.5  0.   1. ] [2. 0. 2.]
+PASSOU estresse com o mesmo recorte | [1.5 1. ]
+PASSOU uma posicao por vez usa o mesmo recorte (o rascunho 6 dava -1, -1, +9) | [-1.0, -1.0] 0.0952 por dia, queda 2.0
+PASSOU contagem fecha: elegiveis = operacoes + vivas + sem operacao | {'elegiveis': 6, 'op': 3, 'enviada LIMITE': 1, 'enviada SINAL': 1, 'viva: posicao aberta': 1, 'pares fora por algo vivo': 3, 'viva: ordem pendente': 1, 'sem: voltou a ponta': 1}
+PASSOU recusa fora do periodo nao conta | 
+PASSOU caso feito a mao: os dois agregadores iguais, contagens tambem | 
+PASSOU 16 medias, 16 contrastes 1 e 4 contrastes 2 | 
+PASSOU posicao aberta no fim ocupa a vaga e nao vira resultado | 
+PASSOU relatorio: ganho e perda medios, queda realizada e o que cabe em 200 e 300 | {'operacoes': 3, 'por_dia': 1.0, 'acerto': 0.3333333333333333, 'ganho_medio_R': 2.0, 'perda_media_R': -0.75, 'soma_R': 0.5, 'queda_R_realizado': 1.5, 'fator': 1.3333333333333333, 'perdas_seguidas': 2, 'cabe_com_US$200': 0.3333333333333333, 'cabe_com_US$300': 0.6666666666666666}
+PASSOU sem especificacao do MT5 o dinheiro sai como a confirmar | 
+PASSOU 24 semanas, dois ativos: os dois agregadores iguais | 32614 operacoes, 187672 pares
+PASSOU cortar na semana 20 da o mesmo que nunca ter tido dados depois dela | 29 vivas no corte
+PASSOU preco ao acaso com custo: nada passa, decisao igual | maior limite inferior -0.218R
+PASSOU estresse: mesmas pernadas nas mesmas horas | 
+PASSOU uma posicao por vez: sem sobreposicao | 
+PASSOU relatorio completo e contagem fechada | {'operacoes': 7375, 'menor_efeito_visivel_R': 0.1279, 'limitadas_sem_preencher': 73854}
+PASSOU vantagem plantada em uma celula: so ela passa | {0: 1}
+PASSOU a mesma celula com estresse negativo: nao passa | 
+PASSOU confirmacao: vantagem que continua confirma | {'BTC M1 A1': {'media': 0.39977832094757576, 'limite': 0.3988546592155105, 'contraste': 0.29988116429955564, 'limite_contraste': 0.2993349573460763, 'operacoes': 8197, 'semanas_validas': 26, 'veredito': 'confirma'}}
+PASSOU confirmacao com duas celulas e 52 semanas: uma sim, uma nao | 
+PASSOU menos de 26 semanas validas: inconclusivo | 
+PASSOU confirmacao recusa: prazo menor que 26 semanas | 
+PASSOU confirmacao recusa: semanas a mais que o fixado | 
+PASSOU confirmacao recusa: tres celulas | 
+PASSOU manifesto certo abre: 99 semanas inteiras, de 06/01/2025 ate antes de 30/11/2026 | 
+PASSOU sem manifesto | sem manifesto valido em m.json
+PASSOU manifesto vazio | sem manifesto valido em m.json
+PASSOU commit errado | colaboracao/tarefas/T034_fibonacci_do_dono.md nao existe no commit 0000000
+PASSOU falta o aceite da Meta | aceite de Meta nao esta no ramo dele
+PASSOU parecer do ramo de outra IA | aceite de Meta nao esta no ramo dele
+PASSOU aceite escrito fora do ramo da Meta | aceite de Meta nao esta no ramo dele
+PASSOU "nao aprovo congelar e medir" nao vale como aprovo | Meta nao escreveu "Aprovo congelar e medir 467bdcb..." nesse arquivo
+PASSOU aprovo de outro commit | Meta nao escreveu "Aprovo congelar e medir 467bdcb..." nesse arquivo
+PASSOU motor mexido depois do aprovo | SMC_SmartGrid/pesquisa/74_t034_motor.cpp nao e igual ao do commit aprovado
+PASSOU periodo trocado | periodo diferente do escrito na regra
+PASSOU dado do periodo reservado | dados de BTC entram no periodo reservado
+PASSOU dados que nao cobrem o periodo | dados de BTC nao cobrem o periodo
+PASSOU arquivo de precos trocado | dados de BTC diferentes dos declarados
+PASSOU segunda medicao | a exploracao ja foi medida uma vez
+PASSOU confirmacao certa abre: 30 semanas a partir de 04/01/2027 | 
+PASSOU confirmacao antes da data | a data da analise unica ainda nao chegou
+PASSOU trocar a celula depois da exploracao | celulas ou prazo diferentes dos fixados na exploracao
+PASSOU trocar o prazo | celulas ou prazo diferentes dos fixados na exploracao
+PASSOU dado anterior a reserva na confirmacao | dados de BTC comecam antes da reserva
+PASSOU resultado da exploracao mexido | resultado da exploracao ausente ou alterado
+PASSOU nada aprovado: nao ha o que confirmar | nenhuma celula da exploracao pode ser confirmada
+PASSOU no repositorio de verdade, hoje, a medicao recusa | RECUSADO: sem manifesto valido em T034_congelado.json. Nada foi medido.
+TOTAL: 49 0

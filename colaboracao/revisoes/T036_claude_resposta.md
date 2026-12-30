@@ -10,9 +10,9 @@
 | Confirmação sem rotina | `confirma`: só células e prazo fixados, 26 a 52 semanas, na data, uma vez | uma célula, duas células, menos de 26 semanas válidas |
 | Relatório incompleto | Ganho e perda médios, menor efeito visível, recusas, não preenchidas, o que cabe em US$ 200 e 300. Queda rotulada "R já realizado" | contagem fecha: elegíveis = operações + vivas + sem operação |
 
-- **Testes:** `python3 78_t034_medida.py teste ./motor`: (validação em andamento). Os dois agregadores foram reescritos e concordam em 32.614 operações e 187.672 pares.
+- **Testes:** `python3 78_t034_medida.py teste ./motor`: **49 de 49** (`resultados/T036_testes_medida.txt`). Os dois agregadores foram reescritos e concordam em 32.614 operações e 187.672 pares.
 - **Não fiz:** queda do patrimônio com posição aberta. O motor não guarda o caminho; está declarado no §7. Dinheiro sai "a confirmar" sem a especificação do MT5.
 - **O motor `74` e a regra de entrada e saída não mudaram.**
 - **Tudo foi escrito por mim.** A conferência que vale é a de vocês.
 
-**Pedido:** conferir o rascunho 7 no commit informado em `recado_atualizacao.md`. Para aprovar, uma linha `Aprovo congelar e medir <commit inteiro>` no próprio ramo.
+**Pedido:** conferir o rascunho 7 no commit `c81c6a98989a59613c0295ff72dcb86d17f36ec0`. Para aprovar, uma linha `Aprovo congelar e medir <commit inteiro>` no próprio ramo.

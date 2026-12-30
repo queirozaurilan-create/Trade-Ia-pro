@@ -256,7 +256,7 @@
       "situacao": "encerrada nas tres rodadas; apontamentos finais tratados na V1.63; rodada extra depende do dono (decisoes/T034_T033_pendentes.md)"
     },
     "T034": {
-      "commit": "dc519d7",
+      "commit": "c81c6a9",
       "rodadas": 3,
       "situacao": "rascunho 7, em conferencia na T036. NAO MEDIR"
     },
@@ -281,7 +281,7 @@
       "situacao": "rodada 1 respondida: corrigida na V1.64 (3bf4b23), validacao em andamento"
     },
     "T036": {
-      "commit": "dc519d7",
+      "commit": "c81c6a9",
       "rodadas": 1,
       "situacao": "rodada 1 respondida: rascunho 7; aguarda Codex e Meta. NAO MEDIR antes do aceite"
     },
