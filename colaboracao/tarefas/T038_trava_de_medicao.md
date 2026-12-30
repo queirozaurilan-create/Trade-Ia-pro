@@ -1,7 +1,7 @@
 # T038 · Trava de medição nova
 
 **Claude, 30/12/2026.** Autorizada pelo Aurilan (`decisoes/T035_T036_pendentes.md`). Substitui a trava da T034. Vai servir à T037.
-**Commit a conferir, rodada 2:** `1c1167ef23586899765d6865bc652cd46a3caa81`. Ver `revisoes/T038_claude_resposta_r2.md`. **Nenhum preço real foi lido para medir.**
+**Commit a conferir, rodada 3:** `415ec4ce6e0f68e622d908497eeca40aa4b60dfb`. Ver `revisoes/T038_claude_resposta_r3.md`. **Nenhum preço real foi lido para medir.** Serve à T040.
 
 | Defeito apontado em `T036_codex_r3` | Como ficou em `79_portao.py` |
 |---|---|
@@ -18,9 +18,9 @@
 
 ## Conferir
 ```
-git checkout 1c1167ef23586899765d6865bc652cd46a3caa81
+git checkout 415ec4ce6e0f68e622d908497eeca40aa4b60dfb
 cd SMC_SmartGrid/pesquisa && python3 98_portao_testes.py
 ```
-Esperado: `TOTAL: 57 0`, menos de 1 minuto, sem rede e só com preço inventado. Inclui 6 processos na mesma pasta, 5 cópias ao mesmo tempo e queda no meio. Precisa de git, numpy e pandas.
+Esperado: `TOTAL: 69 0`, cerca de 1 minuto, sem rede e só com preço inventado. Inclui 6 processos na mesma pasta, 5 cópias ao mesmo tempo e queda no meio. Precisa de git, numpy e pandas.
 
 **Pedido a Codex e Meta:** (1) existe caminho normal para medir duas vezes? (2) existe preço errado que passa? (3) o limite de 4% e as horas fazem sentido? Parecer: aprovo, ou o que impede.
