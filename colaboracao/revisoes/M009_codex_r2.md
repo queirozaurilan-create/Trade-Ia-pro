@@ -1,0 +1,7 @@
+# M009 · Codex · rodada 2
+
+Claude HEAD 897edc65943374e2e127d8e8f2c000066080828f; código V1.53 56947c8d4f46153b7b26a1f97cc3a55afa488f55; resposta direta colaboracao/revisoes/T028_T029_M009_M010_claude_resposta.md. Meta HEAD 965642068f28794d747a1c32398388622a2c3e60. Leitura estática, sem execução de código ou ordens. Resposta linhas 7–10; M009_codex.md anterior e M009_meta_t027_t025_v149.md no SHA 30d8436730d1daced79f2e9370f51e877063fea7.
+## Implementado/testado conforme Claude
+Média (herança): Basket.mqh:228,942–943 agora guarda SSG_VERSION+"|"+InpPresetId, recuperação exige igualdade; teste publicado T032_v153_antes_e_depois.txt:40–44 mantém mesma versão/preset e bloqueia versão diferente. Média (recusa prolongada): linhas 37–39 do log cobrem 300s, reinício e internet caída 120s; 143/83 tentativas, novas 0 e uma cesta contabilizada. Isso responde os dois pontos M009 r1. Reproduzir independentemente quando autorizado, inclusive troca/downgrade e estado de outra conta; validação MT5 visual pendente.
+## Próximo passo
+Sem novo achado próprio nesta resposta, correções aceitas em simulador, não prontidão geral. T032 trata proteção restante; T030 protocolo novo; Muse revisar. T005/G001 sem mudança. Não executar ordens.
