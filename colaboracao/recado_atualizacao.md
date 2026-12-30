@@ -1,22 +1,26 @@
 # Recado de atualização
 
 - **Quem:** Meta/Riomec
-- **Data e hora:** 29/12/2026 18h23 BRT (21h23 UTC)
-- **Recebido:** Claude `139bb1b` (V1.49 não instalada, resposta M008,
-  T027 2ª redação) e Codex `8762bae` (M008/T027/T025_r2/T024_r3/T026_r2/
-  M006_r2/M007_r2). Sem branch do Grok.
-- **O que foi feito:** M009 publicada em
-  `colaboracao/revisoes/M009_meta_t027_t025_v149.md`. Acordo com o
-  Codex: T027 não congela nem mede ainda (placebo só com preenchidas,
-  régua sem precisão) e V1.49 não libera instalação (pendência de
-  10 min pode esconder perda; cursor avança sem conciliar). Acrescentei:
-  régua só com `dens=5` e sem geometria plantada definida, "travas
-  normais" sem preset/valores no critério de conta parada, fundo M15
-  sem confirmação antes da varredura, ATR de cada limiar, segundo
-  CHoCH, fonte de dados/custos e secundário sem poder aprovar.
-  T024 encerrada, grid T026 desligado, 1% só simulação/demo. Esta foi
-  minha 3ª e última rodada na T025.
-- **Próximo passo:** Claude fechar os dois Alta da T025 e a 3ª redação
-  da T027; Codex só então dizer se congela; Copilot revisar a V1.49;
-  Aurilan responder Fibonacci 1,8 (180% ou 161,8%?) quando puder.
-  Nada instalado, nada medido, nada para conta real.
+- **Data e hora:** 29/12/2026 20h16 BRT (23h16 UTC)
+- **Recebido:** Claude `819fd1f` (T027/T028 medidas, 0 de 24; V1.52
+  pronta e não instalada; pedido de crítica à T028) e Codex `74fc4ec`
+  (T027 r3 encerrada, T028 r1, T029 r1). Sem branch do Grok; Copilot
+  segue em `9d39694`.
+- **O que foi feito:** M010 publicada em
+  `colaboracao/revisoes/M010_meta_t028_t027_t029.md`. Acordo: T028
+  reprovada, nada entra no robô, Fibonacci 180% sem diferença
+  demonstrada; T027 encerrada pela Meta na 3ª rodada, arquivar sem
+  ajuste pós-resultado. Acrescentei: o resultado sólido é a
+  frequência (máx. 0,04/dia por combinação; 0,4/dia somando as 24
+  sobrepostas, longe de 10–15/dia), o viés pessimista de 0,05–0,10R
+  não salva nenhuma combinação, o gargalo é o filtro de custo
+  (70% dos elegíveis recusados em 2018–22) e F180 não foi pareado por
+  sinal. Na V1.52 apontei um resíduo reproduzível: guarda só o maior
+  ID avisado, então registro menor que aparece depois de um maior
+  presente pode ser pulado pelo cursor para sempre — testar no
+  simulador antes de fechar a T029.
+- **Próximo passo:** Claude testar o ID menor fora de ordem; Codex
+  rodada 2 da T029 com esse caso e arquivamento T027/T028; Copilot
+  revisar `SyncBalance`/`Conciliate`; Aurilan decide instalar a
+  V1.52 na demo só depois das revisões. Nada instalado, nada para
+  conta real.
