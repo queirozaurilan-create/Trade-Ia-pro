@@ -5,7 +5,7 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.62"
+#define SSG_VERSION      "1.63"
 #define SSG_CONFIRM_SECONDS 120    // espera minima, com conexao e historico no ar, antes de dar uma ordem como perdida
 #define SSG_BLIND_SECONDS 15          // historico ilegivel com parte da posicao ja encerrada: fecha o resto
 #define SSG_INCOMPLETE_SECONDS 60     // operacao saiu sem resultado no historico: a partir daqui o painel avisa e aceita DESTRAVAR
@@ -624,6 +624,16 @@ string TextTag(const string s)
   }
 string OldSpace()     { return SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_"; }      // ate a V1.61, sem servidor
 string AccountSpace() { return OldSpace()+TextTag(AccountInfoString(ACCOUNT_SERVER))+"_"; }
+
+//--- segunda marca do servidor, 48 bits por outra conta: se o prefixo de seis letras coincidir entre dois servidores, denuncia
+double ServerMark()
+  {
+   string s=AccountInfoString(ACCOUNT_SERVER);
+   uint a=5381,b=0;
+   int n=StringLen(s);
+   for(int i=0;i<n;i++) { uint c=(uint)StringGetCharacter(s,i); a=a*33+c; b=(b*131+c)&0xFFFF; }
+   return (double)a*65536.0+(double)b+1.0;
+  }
 
 double ClampD(const double v,const double lo,const double hi)
   {

@@ -104,7 +104,7 @@ for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
         nota = NOTA.get(n, 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.')
         o = {'InpVisualMode': 3, **base, **common, **(x if a == 'XAU' else b), 'InpPresetId': f'{a}_{n}'}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; TRADE IA PRO V1.62 - {a}_{n}', f'; {nota}',
+        out = [f'; TRADE IA PRO V1.63 - {a}_{n}', f'; {nota}',
                f'; Use somente em {a}USD. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')

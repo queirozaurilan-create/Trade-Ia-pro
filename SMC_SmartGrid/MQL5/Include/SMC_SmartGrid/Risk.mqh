@@ -80,6 +80,8 @@ private:
    double            m_x[];                          // diferencas aceitas pelo usuario cujo registro ainda nao apareceu, uma a uma
    bool              m_accept;                       // o usuario aceitou a diferenca
    string            m_space;                        // conta e servidor em que o robo iniciou
+   string            m_server;
+   long              m_login;
 
    double            GV(const string n,const double def) const
      { double v=0.0; if(GlobalVariableGet(m_pre+n,v)) return v; return def; }
@@ -122,7 +124,9 @@ private:
          if(ok && n<bn && MathAbs(s+d)<0.02) { best=k; bn=n; }
         }
       if(best==0) return false;
-      for(int i=0;i<SSG_EXC;i++) if((best&(1<<i))!=0) x[i]=0.0;
+      int w=0;                                       // tira as que voltaram e mantem a ordem de chegada
+      for(int i=0;i<SSG_EXC;i++) if((best&(1<<i))==0) { double v=x[i]; x[i]=0.0; x[w]=v; if(v!=0.0) w++; }
+      for(int i=w;i<SSG_EXC;i++) x[i]=0.0;
       return true;
      }
    static void       AddExc(double &x[],const double d)
@@ -393,13 +397,15 @@ private:
 
 public:
                      CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_uncVar(""),m_askRest(""),m_askTime(0),m_start(0),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_pendAdd(0),m_lockSeen(false),m_lockUnread(false),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
-                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_dealNew(false),m_dealAt(0),m_lastLook(0),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_win(0),m_kbal(0),m_kold(0),m_csum(0),m_accept(false),m_space("") { ArrayResize(m_x,SSG_EXC); for(int i=0;i<SSG_EXC;i++) m_x[i]=0.0; }
+                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_dealNew(false),m_dealAt(0),m_lastLook(0),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_win(0),m_kbal(0),m_kold(0),m_csum(0),m_accept(false),m_space(""),m_server(""),m_login(0) { ArrayResize(m_x,SSG_EXC); for(int i=0;i<SSG_EXC;i++) m_x[i]=0.0; }
 
    bool              Init(const double token)
      {
       m_token=token;
       m_start=LockClock();
       m_space=AccountSpace();
+      m_server=AccountInfoString(ACCOUNT_SERVER);
+      m_login=AccountInfoInteger(ACCOUNT_LOGIN);
       m_pre=m_space;
       m_riskVar=m_pre+"RISK_"+IntegerToString(InpMagicNumber)+"_"+g_sym.Name();
       m_riskTick=m_pre+"RT_"+IntegerToString(InpMagicNumber)+"_"+g_sym.Name();
@@ -409,13 +415,13 @@ public:
       if(m_initial<=0.0) { m_initial=AccountInfoDouble(ACCOUNT_BALANCE); SV("INITIAL",m_initial); }
       return (m_gridAtrHandle!=INVALID_HANDLE);
      }
-   bool              SameAccount() const { return m_space!="" && m_space==AccountSpace(); }
+   bool              SameAccount() const { return m_space!="" && m_login==AccountInfoInteger(ACCOUNT_LOGIN) && m_server==AccountInfoString(ACCOUNT_SERVER); }
    //--- estado de versao ate a V1.61, sem servidor no nome -------------
    bool              HasOld() const { return !GlobalVariableCheck(m_pre+"MIG") && (GlobalVariableCheck(OldSpace()+"PEAK") || GlobalVariableCheck(OldSpace()+"INITIAL")); }
    //--- o negocio de numero id, ate a hora tm, existe no historico desta conta?
    static bool       DealHere(const double id,const double tm)
      {
-      if(id<=0.0 || tm<=0.0 || !HistorySelect((datetime)(long)(tm-604800.0),(datetime)(long)(tm+86400.0))) return false;
+      if(id<=0.0 || tm<=0.0 || !HistorySelect((datetime)(long)(tm-7776000.0),(datetime)(long)(tm+86400.0))) return false;
       int n=HistoryDealsTotal();
       for(int i=0;i<n;i++)
         {

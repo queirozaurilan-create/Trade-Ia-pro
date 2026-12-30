@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.62"
+#property version   "1.63"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -59,6 +59,10 @@ bool AcquireInstance()
       if(GlobalVariableGet(n+"_T",t) && (double)(long)TimeLocal()-t<20.0)
         { Print("SSG: magic ",InpMagicNumber," cruza a faixa do magic ",other," já ativo em ",_Symbol); return false; }
      }
+   double mark=0.0;
+   if(GlobalVariableGet(AccountSpace()+"SRV",mark) && mark!=ServerMark())
+     { Alert("SSG: já existe neste MT5 o estado de outro servidor com a mesma marca. Use outra instalação do MT5 para esta conta"); return false; }
+   if(mark==0.0) GlobalVariableSet(AccountSpace()+"SRV",ServerMark());
    if(!GlobalVariableCheck(g_instVar))      GlobalVariableTemp(g_instVar);
    if(!GlobalVariableCheck(g_instVar+"_T")) GlobalVariableTemp(g_instVar+"_T");
    double owner=0.0,beat=0.0;

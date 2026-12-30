@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.62 - XAU_Rapido_M1
+; TRADE IA PRO V1.63 - XAU_Rapido_M1
 ; EXPERIMENTAL, somente DEMO. Nenhum motor deste preset tem lucro comprovado (docs/V160_RESULTADO.md).
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=XAU_Rapido_M1

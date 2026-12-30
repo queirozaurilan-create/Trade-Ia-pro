@@ -226,7 +226,7 @@ private:
       m_store.PutL("nextEntry",(long)m_nextEntry);
       m_store.PutL("dayKey",(long)m_dayKey); m_store.PutL("dayCount",m_dayCount);
       m_store.PutL("sesKey",m_sesKey);       m_store.PutL("sesCount",m_sesCount);
-      m_store.PutL("paused",paused ? 1 : 0); m_store.Put("armed",armed ? m_armKey : ""); m_store.PutL("hold",hold ? 1 : 0);
+      m_store.Put("srv",AccountInfoString(ACCOUNT_SERVER)); m_store.PutL("paused",paused ? 1 : 0); m_store.Put("armed",armed ? m_armKey : ""); m_store.PutL("hold",hold ? 1 : 0);
       m_store.PutL("gridOn",g_gridOn ? 1 : 0); m_store.PutL("visual",visual);
       g_risk.SaveTo(m_store);
       g_stats.SaveTo(m_store);
@@ -955,17 +955,25 @@ public:
       CStateStore now,old;
       now.Init(StateFile());
       old.Init(FileOf(OldSpace()));
-      bool file=(now.Load()==0 && old.Load()!=0),vars=g_risk.HasOld();
+      int have=now.Load();
+      if(have!=0 && now.Get("srv","")!="" && now.Get("srv","")!=AccountInfoString(ACCOUNT_SERVER))
+        {
+         if(m_spaceSince==0) { m_spaceSince=TimeLocal(); g_log.Alarm("ESTADO_DE_OUTRA_CONTA","o arquivo de estado é de outro servidor com a mesma marca; o robô não opera aqui"); }
+         return false;
+        }
+      bool file=(have==0 && old.Load()!=0),vars=g_risk.HasOld();
       if(!file && !vars) { m_spaceOk=true; return true; }
-      bool mine=(file && (OwnsPosition(old) || g_risk.DealHere(old.GetD("risk.cashid",0.0),old.GetD("risk.casht",0.0))));
-      if(!mine && vars) mine=g_risk.OldIsHere();
+      //--- cada fonte precisa da propria prova: o arquivo pode ser de uma conta e as variaveis de outra
+      bool fileMine=(file && (OwnsPosition(old) || g_risk.DealHere(old.GetD("risk.cashid",0.0),old.GetD("risk.casht",0.0))));
+      bool varsMine=(vars && g_risk.OldIsHere());
+      bool mine=(fileMine==file && varsMine==vars);
       if(!mine)                                       // o historico pode ainda estar chegando do servidor
         {
          if(m_spaceSince==0) m_spaceSince=TimeLocal();
          if(TimeLocal()-m_spaceSince<30) return false;
         }
-      if(!g_risk.TakeOld(mine)) return false;
-      m_fromOld=(mine && file);
+      if(!g_risk.TakeOld(varsMine)) return false;
+      m_fromOld=fileMine;
       m_foreign=!mine;
       m_spaceOk=true;
       if(mine) g_log.Event(LOG_BASIC,"RECOVERY","estado da versão anterior reconhecido como desta conta e servidor");
