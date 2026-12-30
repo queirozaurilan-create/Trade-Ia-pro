@@ -11,14 +11,13 @@ Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Rela
 | Item | Depende de |
 |---|---|
 | T038 rodada 2, T039 e T040: parecer | Codex, Meta |
-| "Aprovo congelar e medir" a T034, depois disso | Codex e Meta |
 | Critério da entrada na volta posterior (print de 29/12, 17:54 de Brasília) | Dono |
 | Testador do MT5, troca de conta e visual do painel | PC do dono |
-| Reescrever T030 e T031 | Paradas até a T034 ter resposta |
+| Reescrever T030 e T031 | Paradas até a T040 ter resposta |
 
 ## Próximo passo
 1. Ler Codex, Meta e Copilot (`git fetch`).
-2. T034 aprovada pelos dois: criar `decisoes/T034_congelado.json` (campos em `pesquisa/78_t034_medida.py`), rodar `78_t034_medida.py mede` uma vez e publicar tudo. Sem aprovação dos dois, não medir. Não olhar dado a partir de 04/01/2027.
+2. T038 e T040 aprovadas: programar o motor da T040 e os casos de mesa, com preço inventado; nova conferência; só então contagem cega, pela trava.
 3. Achado de código na V1.66: corrigir com teste que falhe antes.
 
 ## Não repetir
