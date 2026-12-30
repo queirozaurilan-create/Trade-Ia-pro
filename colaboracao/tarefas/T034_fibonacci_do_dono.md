@@ -66,16 +66,22 @@ As duas entram, separadas. Não misturar depois de ver resultado.
 9. **Saída por tempo:** fim do dia de negociação do ativo. Sem posição no fim de semana.
 10. **Execução em ticks:** compra no ask, sai no bid. Entrada no primeiro tick **depois** do sinal. Stop e alvo pela ordem real dos ticks.
 
-## Variantes principais: 12
+## Variantes principais: 16
 | Regra | Pernada | Entrada | Stop | Alvo | Ativos |
 |---|---|---|---|---|---|
 | A1 | M1, M2 | ordem limitada em 61,8% | 76,4% mais 1 spread | 0% | BTC, ouro |
 | A2 | M1, M2 | toque em 50% a 61,8% e fechamento de M1 além da máxima (compra) do candle anterior | 76,4% mais 1 spread | 0% | BTC, ouro |
 | B | M15 | toque em 61,8% a 78,6% e quebra do último pivô de M5, ou de M1 | extremo do recuo mais 1 spread | 0% | BTC, ouro |
 
-A1 e A2: 2 regras x 2 tempos x 2 ativos = 8. B: 2 gatilhos x 2 ativos = 4.
+| C | M1, M2 | igual à A2, e a faixa de 50% a 61,8% precisa cruzar um FVG ou OB vivo da mesma pernada, depois de uma varredura de liquidez na origem | 76,4% mais 1 spread | 0% | BTC, ouro |
 
-**Só diagnóstico, não escolhe regra:** parciais 50/25/25; stop no zero a zero em +1R; OB ou candle de rejeição presentes; 70,5%; H4, H1 e M30 a favor.
+A1 e A2: 2 regras x 2 tempos x 2 ativos = 8. B: 2 gatilhos x 2 ativos = 4. C: 2 tempos x 2 ativos = 4.
+
+**C entrou em 30/12/2026, antes de qualquer medição**, porque Aurilan confirmou que opera a retração "utilizando todo o SMC". Definições: FVG = vão entre a máxima do 1º e a mínima do 3º candle (compra), vivo até um fechamento atravessá-lo; OB = último candle contrário antes do deslocamento que rompeu a estrutura, corpo e pavio, vivo até um fechamento atravessá-lo; varredura = o pavio da origem (100%) passou do pivô anterior do mesmo lado e o candle fechou de volta. A2 é o controle direto de C: mostra se o SMC acrescenta algo à retração.
+
+Aurilan opera em várias contas e não consegue juntar o histórico. A regra segue só com prints e texto; nenhuma taxa de acerto dele foi verificada.
+
+**Só diagnóstico, não escolhe regra:** parciais 50/25/25; stop no zero a zero em +1R; candle de rejeição presente; 70,5%; H4, H1 e M30 a favor.
 
 ## O que o lote mínimo permite no ouro
 0,01 lote arrisca US$ 1 a cada US$ 1 de stop. Com 1% de risco, antes dos custos:
@@ -89,7 +95,7 @@ Relatar sempre quantas operações cabem em US$ 200 e US$ 300. Não aumentar o r
 
 ## Critério
 - **Exploração:** ticks até 30/11/2026. Períodos já usados em outras pesquisas; não confirmam nada.
-- **Passa para confirmação:** média líquida acima de zero depois da correção pelas 12 tentativas (bootstrap por semana), também com custo 1,5 vez maior, e acima do controle: mesma direção, hora, stop e alvo, sem a retração.
+- **Passa para confirmação:** média líquida acima de zero depois da correção pelas 16 tentativas (bootstrap por semana), também com custo 1,5 vez maior, e acima do controle: mesma direção, hora, stop e alvo, sem a retração.
 - **Confirmação:** só dados novos. Dezembro de 2026, exceto os trechos já olhados de 29/12, mais o que vier. Tamanho e data final fixados **antes**, conforme a frequência contada na exploração.
 - Relatar operações por dia, acerto, ganho e perda médios, queda máxima e sequência de perdas. 10 a 15 por dia não é critério.
 
