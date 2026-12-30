@@ -1,10 +1,10 @@
-# T034 · Fibonacci como Aurilan opera, com SMC: **primeira visita** (rascunho 5, NADA MEDIDO)
+# T034 · Fibonacci como Aurilan opera, com SMC: **primeira visita** (rascunho 6, NADA MEDIDO)
 
-Substitui os rascunhos 1 a 4 (o último está em `eef7e01`). Responde ao Codex `962e473`, à Meta `f340bc4` e ao Copilot `f5d9b96`. **Nada disto está no robô.**
+Substitui os rascunhos 1 a 5 (o último está em `067c0b9`). Responde ao Codex `565f100`, à Meta `f340bc4` e ao Copilot `f5d9b96`. **Nada disto está no robô.**
 
 **O que esta tarefa mede:** só o **primeiro toque** da pernada na faixa. Aurilan, no print de 29/12, entrou numa **volta posterior**. Isso é outra regra e fica para uma tarefa separada, quando houver critério objetivo. Resultado daqui não aprova nem reprova o jeito dele de operar.
 
-**Código, em `SMC_SmartGrid/pesquisa/`:** `74_t034_motor.cpp` (motor por tick, só passado), `75_t034_conferencia.py` (segundo programa, por outro caminho), `76_t034_casos.py` (casos montados), `77_t034_estatistica.py` (conta de aprovação). O `73_t034_pernada.py` é só diagnóstico: imprime a ponta final, que não era conhecida na hora, e **não serve para medir**.
+**Código, em `SMC_SmartGrid/pesquisa/`:** `74_t034_motor.cpp` (motor por tick, só passado), `75_t034_conferencia.py` (segundo programa, por outro caminho), `76_t034_casos.py` (casos montados), `77_t034_estatistica.py` (conta de aprovação), `78_t034_medida.py` (da saída do motor até a decisão; **recusa dado real** enquanto não existir `decisoes/T034_congelado.md`). O `73_t034_pernada.py` é só diagnóstico: imprime a ponta final, que não era conhecida na hora, e **não serve para medir**.
 
 ## 1. De onde vem
 Prints de Aurilan (A), protocolo escrito por outra IA que Aurilan mandou (B) e a confirmação de que opera "utilizando todo o SMC" (C). São hipóteses. Os prints são exemplos escolhidos e nenhuma taxa de acerto foi verificada.
@@ -48,24 +48,25 @@ Venda, M1: pivô 18:55 em 3545,72; rompe às 19:02 fechando em 3544,98; origem 1
 Cada uma em BTC e ouro: A1 4, A2 4, B 4, C 4. Alvo sempre em 0%.
 
 - **Toque:** primeiro bid, depois de elegível e da ponta, menor ou igual à borda rasa da faixa (50% ou 61,8%). Congela a ponta e os níveis. Se a borda já tinha sido tocada depois da ponta e antes de o nível ser conhecido, inclusive dentro do próprio candle da ponta,, a célula perde a pernada, com motivo gravado.
-- **Descarte antes da entrada:** bid passa do stop (A e C) ou da origem (B); bid volta à ponta; prazo vencido. O candle do toque pode dar o sinal, porque o fechamento vem depois do toque.
+- **Descarte antes da entrada:** bid passa do stop (A e C) ou da origem (B); bid volta à ponta; prazo vencido pelo relógio, no primeiro tick de um candle do gatilho que começa depois do prazo. O candle do toque pode dar o sinal, porque o fechamento vem depois do toque.
 - **C, varredura:** `L[O] < L[Q]` e `C[O] > L[Q]`, com `Q` = pivô de fundo mais recente conhecido no fechamento do candle anterior à origem `O`. Pivô de fundo em `i`: `L[i] <= L[i-1], L[i-2]` e `L[i] < L[i+1], L[i+2]`.
-- **C, zona:** FVG = `[H[i-1], L[i+1]]`. OB = último candle de baixa (`C < O`) entre o candle da origem e o rompimento, faixa inteira com pavio. Ambos no tempo da pernada e conhecidos antes do toque. Morrem quando um candle desse tempo fecha abaixo da borda de baixo, **antes ou depois do toque**; zona morta entre o toque e o sinal não vale mais. A parte comum com a faixa de 50% a 61,8% precisa ter pelo menos 1 ponto do símbolo; encostar só na borda não vale. Entre o toque e o sinal o bid precisa ter entrado nessa parte. Havendo várias zonas, basta uma.
+- **C, zona:** FVG = `[H[i-1], L[i+1]]`. OB = último candle de baixa (`C < O`) entre o candle da origem e o rompimento, faixa inteira com pavio. Ambos no tempo da pernada e conhecidos antes do toque. Morrem quando um candle desse tempo fecha abaixo da borda de baixo, **antes ou depois do toque**; zona morta entre o toque e o sinal não vale mais. A parte comum com a faixa de 50% a 61,8% precisa ter pelo menos 1 ponto do símbolo; encostar só na borda não vale. Entre o toque e o sinal precisa ter havido **pelo menos uma cotação dentro** dessa parte; saltar por cima não conta. Havendo várias zonas, basta uma.
 - Uma entrada por pernada e por célula. O FVG já é exigido em todas; **C − A2 mede só varredura mais zona na faixa**, não o SMC inteiro.
 
 ## 5. Execução e custo
-1. **Mercado:** primeira cotação pelo menos 200 ms depois do sinal. Compra no ask. Se nessa cotação o preço já passou do stop ou do alvo, não entra, com motivo gravado.
+1. **Mercado:** primeira cotação pelo menos 200 ms depois do sinal. Compra no ask. Se nessa cotação o preço já passou do stop ou do alvo, não entra, com motivo gravado. Sem cotação por mais de 1 minuto depois do envio, também não entra. O horário de 16:30 vale para o **envio**.
 2. **Limitada (A1):** pedida no fechamento que torna elegível, em 61,8% + `s`; na venda, em 61,8%. Passa a valer 200 ms depois. Se nesse momento o ask já está no limite ou além dele, é recusada: não inventamos preenchimento. Depois, preenche quando ask <= limite, **sempre no limite**, sem melhora de preço.
-3. **Cancelamento da limitada:** pedido quando o bid passa da ponta, quando a pernada morre e às 16:30. **Só vale 200 ms depois do pedido.** Até lá a ordem está viva na corretora: se o preço chegar, preenche e conta. Um salto que atravessa limite e stop com a ordem viva é operação perdida, com a perda inteira do salto. Ponta nova = ordem nova, com filtros refeitos.
+3. **Cancelamento da limitada:** pedido quando o bid passa da ponta, quando a pernada morre e às 16:30 em ponto, pelo relógio, mesmo sem tick. **Só vale 200 ms depois do pedido.** Até lá a ordem está viva na corretora: se o preço chegar, preenche e conta. Um salto que atravessa limite e stop com a ordem viva é operação perdida, com a perda inteira do salto. Ponta nova = ordem nova, com filtros refeitos. **A nova só é enviada depois que a antiga foi cancelada, e não é enviada se a antiga entrou:** nunca há duas entradas da mesma pernada na mesma célula.
 4. **Stop:** nível − `s` na compra e nível + 2`s` na venda. Dispara com bid <= stop na compra e **ask >= stop na venda**. Sai na primeira cotação 200 ms depois, pior ou melhor, o que vier. **Alvo:** 0% na compra (bid) e 0% + `s` na venda (ask), no preço do alvo, sem melhora, só a partir do tick seguinte ao da entrada. Os `s` ficam congelados no envio. Stop e alvo não se movem.
 5. **Ordem no mesmo tick:** fechamento de candles e sinais; cancelamentos que já valem; preenchimentos; stop; alvo; horário; e por último toque, origem e descarte.
 6. **Filtros fixos**, conferidos em cada envio e reenvio: `S` = distância do preço de entrada ao stop; `s <= 0,15 S` e `(alvo − entrada) >= 1,5 S`; `S > 0`. Depois de preenchida, a operação nunca é apagada. Recusas por filtro são contadas.
 7. **Custo base:** spread real do tick, já embutido em bid e ask, sem cobrar de novo; atraso de 200 ms; comissão zero (conta Standard, sufixo `m`). Swap não se aplica, porque nada atravessa 17:00. **Estresse:** spread 1,5 vez maior, todo o aumento no ask. O bid não muda, então pernadas, toques e sinais são os mesmos; só mudam filtros, execução e resultado.
-8. **Relógio de Nova York nos dois ativos:** sem entrada de 16:30 a 18:00; saída a mercado no primeiro tick a partir de 16:45, com os mesmos 200 ms; sem entrada de sexta 16:30 a domingo 18:00, inclusive no BTC.
+8. **Relógio de Nova York nos dois ativos:** sem entrada de 16:30 a 18:00; saída a mercado no primeiro tick a partir de 16:45, com os mesmos 200 ms. Se não houver cotação até depois das 17:00, sai no primeiro tick seguinte, marcada como "virada" e contada à parte (pode ter swap, que não é cobrado); sem entrada de sexta 16:30 a domingo 18:00, inclusive no BTC.
 9. **Notícias:** sem filtro. Não há calendário histórico completo. Relatar isso.
-10. **R** = (saída − entrada) ÷ `S`, em preço, com o sinal do lado. Não depende do lote. Contrato e lote mínimo de cada símbolo são lidos da especificação exportada do MT5 de Aurilan; sem ela, a parte em dinheiro sai como "a confirmar".
+10. **Fim dos dados:** posição ou ordem ainda viva não entra em nenhuma conta; só é contada.
+11. **R** = (saída − entrada) ÷ `S`, em preço, com o sinal do lado. Não depende do lote. Contrato e lote mínimo de cada símbolo são lidos da especificação exportada do MT5 de Aurilan; sem ela, a parte em dinheiro sai como "a confirmar".
 
-**Posição única:** para frequência, queda e sequência de perdas, cada célula roda sozinha com uma posição por vez; sinais no mesmo tick, fica a pernada de rompimento mais recente. Para média e comparação, cada pernada é avaliada isolada. **A média isolada é resposta de pesquisa, não lucro de carteira**; os dois números saem lado a lado, e passar no critério não autoriza operar.
+**Posição única:** para frequência, queda e sequência de perdas, cada célula roda sozinha com uma posição por vez; entradas no mesmo tick, fica a pernada de rompimento mais recente. Para média e comparação, cada pernada é avaliada isolada. **A média isolada é resposta de pesquisa, não lucro de carteira**; os dois números saem lado a lado, e passar no critério não autoriza operar.
 
 ## 6. Controle
 Para cada célula, quatro controles com **a mesma pernada, o mesmo gatilho, a mesma execução e os mesmos filtros**, deslocando faixa e stop em −25, −15, +10 e +20 pontos percentuais. Exemplo, A2: 25% a 36,8% com stop em 51,4%. Em B o stop continua sendo o extremo do recuo. Em A1 o controle também é ordem limitada. Em C as zonas são procuradas de novo, na faixa deslocada. Todos os níveis deslocados ficam entre 0% e 100%, então nada é truncado.
@@ -78,7 +79,7 @@ Para cada célula, quatro controles com **a mesma pernada, o mesmo gatilho, a me
 - **Medida primária:** média de R líquido por operação.
 - **Semana** = segunda 00:00 UTC, pela hora em que a pernada ficou elegível, com ou sem operação. Semanas vazias entram.
 - **Medida** = soma ÷ soma no período: R por operação; no contraste, diferença por pernada elegível.
-- **Incerteza:** 10.000 sorteios de blocos de 4 semanas seguidas, em círculo, os mesmos para tudo, semente 34. Erro = desvio da medida nos sorteios × √(n/(n−4)). Quantil de 95% do maior t centrado sobre **36 medidas** (16 médias, 16 contrastes 1, 4 contrastes 2), trocado pelo de Student com (blocos − 1) graus. Limite inferior = medida − quantil × erro.
+- **Incerteza:** 10.000 sorteios de blocos de 4 semanas seguidas, em círculo, os mesmos para tudo, semente 34. Erro = desvio da medida nos sorteios × √(n/(n−4)). Quantil de 95% do maior t centrado sobre **36 medidas** (16 médias, 16 contrastes 1, 4 contrastes 2), trocado por uma aproximação do de Student com (blocos − 1) graus. Limite inferior = medida − quantil × erro.
 - **Fica fora e não passa:** denominador zero (no total ou em algum sorteio), variação zero, menos de 400 operações ou operações em menos de 12 blocos.
 - **Passa** se o limite inferior da média **e** o do contraste 1 forem maiores que zero, e a média no estresse também for maior que zero. O estresse é uma trava a mais, não prova estatística de robustez. O contraste 2 só decide se podemos dizer que varredura e zona ajudam.
 - **Amostra:** menos de 400 operações = "insuficiente", não passa. Conta aproximada (desvio de 1,6R, 80% de poder, 36 medidas): 400 operações só enxergam 0,31R; 1.000, 0,19R; **para 0,10R são cerca de 3.800**. Relatar por célula o menor efeito visível. "Não passou" com amostra pequena é inconclusivo, não prova de que não funciona.
@@ -96,21 +97,20 @@ Para cada célula, quatro controles com **a mesma pernada, o mesmo gatilho, a me
 ## 9. Testes feitos (só preço inventado)
 | Teste | Resultado |
 |---|---|
-| Dois programas, 31 mercados sorteados, 3 épocas do ano, com e sem estresse | 33.471 operações e 122.088 fins sem operação, **nenhuma diferença** em hora, preço, motivo ou R |
+| Dois programas, 32 mercados, 12 deles com saltos e buracos de cotação | 31.872 operações e 128.243 fins sem operação, **nenhuma diferença** em hora, preço, motivo ou R |
+| 20 casos montados, compra e venda | 40 de 40 |
 | Cortar os dados em 48 pontos | nada do que já tinha saído mudou |
 | Preço invertido | 4.086 operações iguais na compra e na venda |
-| 12 casos montados, compra e venda | 24 de 24 |
-| 11 erros colocados de propósito no motor | 10 pegos; o 11º mexe numa trava repetida e não muda nada |
-| Preço ao acaso, sem spread | maior z = 1,47 entre 18 células e controles: sem lucro inventado pelo motor |
-| Conta de aprovação, 900 mundos sem vantagem | aprova alguma célula em 10 (1,1%); algum limite positivo em 40 (4,4%) |
+| Erros colocados de propósito no motor | 14 de 15 pegos pelos dois testes juntos; o outro mexe numa trava repetida e não muda nada |
+| Preço ao acaso, sem spread | maior z = 1,52 entre 18 células e controles |
+| Conta de aprovação, 1.800 mundos sem vantagem, metade com sorteios reservados | aprova alguma célula em 15 (0,8%); algum limite positivo em 94 (5,2%) |
+| Medição completa, 24 semanas, dois ativos, dois agregadores | 32.614 operações e 187.706 pares de contraste iguais; nada aprovado; vantagem plantada em uma célula: só ela passa; com estresse negativo, não passa |
 
-Casos montados: toque em 105, queda a 102 e volta a 104,5 (**nada entra depois**, caso do M014); a mesma pernada com A1 (entra e perde); caminho normal até o alvo; salto que atravessa limite e stop com ordem viva; preço no limite 150 ms (preenche) e 250 ms (não) após pedir o cancelamento; ponta e queda no mesmo candle; custo; stop com recuperação; gatilho fora do prazo; sem tick às 16:45; gatilho depois de 16:30.
+**O rascunho 5 tinha três defeitos apontados pelo Codex, todos reproduzidos:** a limitada antiga e a substituta entravam as duas (2 entradas; agora 1); saltar por cima da zona C contava como toque (mudou 3 fins em 4 mercados); e a posição atravessava a virada do dia sem cotação. A dupla de programas não pegava isso porque repetia a mesma ideia. Por isso cada um virou caso montado.
 
-A primeira versão da conta dava 28 alarmes falsos em 300. Foi corrigida (quantil de Student) antes de qualquer dado real, e o limite do teste não mudou.
+**Limite destes testes:** tudo foi escrito por mim. Preenchimento de ordem limitada é simulado; a corretora pode se comportar diferente.
 
-**Limite destes testes:** os dois programas foram escritos por mim. Eles pegam erro de código, não erro de ideia. Preenchimento de ordem limitada é simulado; o servidor da corretora pode se comportar diferente.
-
-**Rodar:** `g++ -std=c++17 -O2 -include array 74_t034_motor.cpp -o motor`; `python3 75_t034_conferencia.py motor 1-31`; `python3 76_t034_casos.py motor`; `python3 77_t034_estatistica.py 1`; `python3 77_t034_estatistica.py motor 40`.
+**Rodar:** `g++ -std=c++17 -O2 -include array 74_t034_motor.cpp -o motor`; `python3 75_t034_conferencia.py ./motor 1-20` e `101-112`; `python3 76_t034_casos.py ./motor`; `python3 77_t034_estatistica.py 1`; `python3 77_t034_estatistica.py ./motor 40`; `python3 78_t034_medida.py teste ./motor`.
 
 ## 10. Lote mínimo no ouro
 0,01 lote arrisca US$ 1 a cada US$ 1 de stop (a confirmar no MT5). Com 1%: stop de 1,94 pede US$ 194; de 4,00, US$ 400; de 5,00, US$ 500. O risco não aumenta para caber.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T034, rascunho 5: casos montados, prefixo e espelho. So precos inventados. Uso: 76_t034_casos.py motor"""
+"""T034, rascunho 6: casos montados, prefixo e espelho. So precos inventados. Uso: 76_t034_casos.py motor"""
 import sys, importlib, numpy as np
 C = importlib.import_module('75_t034_conferencia'); M = sys.argv[1]; T0 = 1772712000000; OK = [0, 0]
 
@@ -26,7 +26,7 @@ def ev(L, cel, tipo=None, pre='C1-'): return [l.split(';') for l in L if l.split
 def ambos(nome, X, f):
     """roda compra e a venda espelhada; o segundo programa tem de concordar nos dois"""
     for lado, Y, pre in (('compra', X, 'C1-'), ('venda', espelha(*X), 'V1-')):
-        L = C.roda(M, *Y); R, F = C.separa(L); R2, F2 = C.confere(*Y); d = C.iguais(R, R2, 0)[0] + C.iguais(F, F2, 0)[0]; q, det = f(L, pre); ok(q and not d, f'{nome}, {lado}', det + (f' | programas diferem em {len(d)}' if d else ''))
+        L = C.roda(M, *Y); R, F, K = C.separa(L); R2, F2, K2 = C.confere(*Y); d = C.iguais(R, R2, 0)[0] + C.iguais(F, F2, 0)[0] + sorted(K ^ K2); q, det = f(L, pre); ok(q and not d, f'{nome}, {lado}', det + (f' | programas diferem em {len(d)}' if d else ''))
 
 
 fim = lambda L, cel, pre: [(v[5]) for v in ev(L, cel, 'FIM', pre)]
@@ -67,16 +67,40 @@ X = ticks(BASE + [(2100, 104.4), (2200, 104.4), (2280, 105.0), (2300, 105.2), (2
 ambos('sem tick as 16:45: sai no primeiro depois, com atraso', X, lambda L, p: (len(ev(L, 'A2', 'T', p)) == 1 and ev(L, 'A2', 'T', p)[0][8] == 'tempo', str([v[7:10] for v in ev(L, 'A2', 'T', p)])))
 X = ticks(BASE + [(2100, 104.4), (2200, 104.4), (2280, 105.0), (2310, 105.2)]); X = (X[0] + int(D - T0), X[1], X[2])
 ambos('gatilho depois das 16:30: recusado pelo horario', X, lambda L, p: (fim(L, 'A2', p) == ['horario'] and not ev(L, 'A2', 'T', p), str(fim(L, 'A2', p))))
+# 9b. ponta nova logo antes do fechamento: a limitada antiga preenche antes de o cancelamento valer. A substituta nao pode entrar tambem
+TOPO = BASE[:-1] + [(1900, 110.0)]
+F0 = 1979                                       # o candle fecha em 1980 s
+X = salto(TOPO + [(1950, 109.0), (F0, 109.9)], [(900, 110.3), (1000, 110.2), (1050, 103.8), (1150, 104.6), (1400, 104.6), (1700, 103.9), (2000, 104.8), (90000, 104.8), (91000, 104.8)])
+ambos('limitada antiga entra durante a troca: a substituta nao entra', X, lambda L, p: (len(ev(L, 'A1', 'ENTRADA', p)) == 1, 'entradas ' + str(len(ev(L, 'A1', 'ENTRADA', p)))))
+X = salto(TOPO + [(1950, 109.0), (F0, 109.9)], [(900, 110.3), (1000, 110.2), (1250, 104.8), (1290, 104.8), (1320, 103.9), (2000, 104.8), (90000, 104.8), (91000, 104.8)])
+ambos('a substituta so vale 200 ms depois do cancelamento da antiga', X, lambda L, p: (not ev(L, 'A1', 'ENTRADA', p) and fim(L, 'A1', p) == ['preco ja passou do limite'], str(fim(L, 'A1', p)) + ' entradas ' + str(len(ev(L, 'A1', 'ENTRADA', p)))))
+# 9c. zona C: com varredura e um FVG entre 104,00 e 104,40. Saltar por cima dele sem cotacao dentro nao conta
+def varre(pts, extra=None):                     # fundo confirmado em 100,20 varrido pela origem em 100,00
+    return salto(pts, extra) if extra else ticks(pts)
+Z = [(60 * k + (30 if k % 2 else 0), 100.8 if k % 2 else 100.4) for k in range(18)] + [(1090, 100.15), (1140, 100.7), (1230, 100.4), (1290, 100.9), (1350, 100.5), (1410, 101.0), (1470, 100.5), (1575, 100.0), (1610, 100.45), (1621, 100.5), (1679, 103.9), (1681, 104.0), (1699, 104.35), (1739, 104.4), (1741, 104.6), (1930, 110.0)]
+for nome, desce, entra in (('com cotacao dentro da zona', [(2100, 104.9), (2160, 103.6)], True), ('salto por cima da zona', None, False)):
+    X = ticks(Z + desce + [(2230, 104.95), (2300, 105.1), (2320, 105.1)]) if desce else salto(Z + [(2100, 104.9)], [(1000, 103.6), (59000, 103.6), (60000, 104.95), (119000, 105.1), (121000, 105.1), (140000, 105.1)])
+    def olha(L, p, entra=entra): s = ev(L, 'C', 'SINAL', p); f = fim(L, 'C', p); return ((len(s) > 0) == entra and 'sem varredura' not in f), f'sinais {len(s)}, {f}'
+    ambos('C, ' + nome, X, olha)
+# 9d. sem cotacao das 16:44 as 18:01: a posicao sai no primeiro tick depois; limitada e ordem a mercado nao entram com horas de atraso
+X = ticks(BASE + [(2100, 104.4), (2200, 104.4), (2280, 105.0), (2310, 105.2)]); X = (X[0] + int(D - T0 - 23 * 60000), X[1], X[2]); v = X[0][-1] + 100 * 60000; Y = (np.r_[X[0], v, v + 250, v + 9000], np.r_[X[1], 105.3, 105.4, 105.4], np.r_[X[2], 105.35, 105.45, 105.45])
+ambos('sem tick na virada: sai no primeiro tick do dia seguinte e fica marcado', Y, lambda L, p: (len(ev(L, 'A2', 'T', p)) == 1 and ev(L, 'A2', 'T', p)[0][8] == 'virada', str([v[7:9] for v in ev(L, 'A2', 'T', p)])))
+X = ticks(BASE + [(2000, 106.0)]); X = (X[0] + int(D - T0 - 10 * 60000), X[1], X[2]); v = X[0][-1] + 120 * 60000; Y = (np.r_[X[0], v, v + 250, v + 9000], np.r_[X[1], 103.5, 103.5, 103.5], np.r_[X[2], 103.55, 103.55, 103.55])
+ambos('limitada viva e mercado so volta depois das 18:00: o relogio ja cancelou', Y, lambda L, p: (not ev(L, 'A1', 'ENTRADA', p) and len(ev(L, 'A1', 'LIMITE', p)) > 0, 'limitadas ' + str(len(ev(L, 'A1', 'LIMITE', p)))))
+X = ticks(BASE + [(2100, 104.4), (2200, 104.4), (2219, 104.6), (2220, 104.6)]); Y = (np.r_[X[0], X[0][-1] + 90000, X[0][-1] + 91000], np.r_[X[1], 105.1, 105.1], np.r_[X[2], 105.15, 105.15])
+ambos('ordem a mercado e 90 s sem cotacao: nao entra', Y, lambda L, p: (not ev(L, 'A2', 'ENTRADA', p) and 'sem cotacao em 1 minuto' in fim(L, 'A2', p), str(fim(L, 'A2', p))))
+X = ticks(BASE + [(2100, 104.4), (2200, 104.4), (2280, 105.0), (2310, 105.2)])
+ambos('dados acabam com posicao aberta: fica contada a parte, sem resultado', X, lambda L, p: (not ev(L, 'A2', 'T', p) and any(l.startswith('X;') and ';A2;aberta' in l and ';' + p in l for l in L), str([l.split(';')[2:] for l in L if l[0] == 'X' and ';A2;' in l])))
 # 10. prefixo: cortar os dados em qualquer ponto nao muda nada do que ja saiu
 ruim = n = 0
 for sem in range(1, 5):
     Y = C.sorteio(sem, 12000); L = C.roda(M, *Y)
-    for k in np.random.default_rng(sem).integers(500, 12000, 12): Q = C.roda(M, *[v[:k] for v in Y]); n += 1; ruim += Q != L[:len(Q)] or (len(L) > len(Q) and int(L[len(Q)].split(';')[1]) <= Y[0][k - 1])
+    for k in np.random.default_rng(sem).integers(500, 12000, 12): Q = C.roda(M, *[v[:k] for v in Y]); n += 1; ruim += [q for q in Q if q[0] != 'X'] != L[:len([q for q in Q if q[0] != 'X'])] or False
 ok(ruim == 0, 'prefixo: 48 cortes sorteados, eventos anteriores identicos', f'{n} cortes, diferentes {ruim}')
 # 11. espelho com spread fixo: venda no preco espelhado = compra
 dif = tot = 0
 for sem in range(1, 9):
-    T, b, a = C.sorteio(sem, 20000); a = np.round(b + .08, 2); R, F = C.separa(C.roda(M, T, b, a)); R2, F2 = C.separa(C.roda(M, *espelha(T, b, a, 7000.0))); tr = {'C': 'V', 'V': 'C'}
+    T, b, a = C.sorteio(sem, 20000); a = np.round(b + .08, 2); R, F, _ = C.separa(C.roda(M, T, b, a)); R2, F2, _ = C.separa(C.roda(M, *espelha(T, b, a, 7000.0))); tr = {'C': 'V', 'V': 'C'}
     k1 = sorted((r[1], r[2], r[7], round(r[8], 4)) for r in R); k2 = sorted((tr[r[1][0]] + r[1][1:], r[2], r[7], round(r[8], 4)) for r in R2); dif += len(set(k1) ^ set(k2)); tot += len(k1)
 ok(dif == 0 and tot > 200, 'espelho: compra e venda iguais com preco invertido', f'{tot} operacoes, diferentes {dif}')
 print('TOTAL:', OK[0], 'passaram,', OK[1], 'falharam'); sys.exit(OK[1] > 0)
