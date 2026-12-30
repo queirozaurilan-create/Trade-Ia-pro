@@ -24,27 +24,44 @@ PASSOU menos de 26 semanas validas: inconclusivo |
 PASSOU confirmacao recusa: prazo menor que 26 semanas | 
 PASSOU confirmacao recusa: semanas a mais que o fixado | 
 PASSOU confirmacao recusa: tres celulas | 
+TOTAL: 26 0
 PASSOU manifesto certo abre: 99 semanas inteiras, de 06/01/2025 ate antes de 30/11/2026 | 
-PASSOU sem manifesto | sem manifesto valido em m.json
-PASSOU manifesto vazio | sem manifesto valido em m.json
+PASSOU sem manifesto | sem manifesto valido em T034_congelado.json
+PASSOU manifesto vazio | sem manifesto valido em T034_congelado.json
 PASSOU commit errado | colaboracao/tarefas/T034_fibonacci_do_dono.md nao existe no commit 0000000
+PASSOU manifesto que so existe na minha maquina | T034_congelado.json nao esta publicado igual no GitHub
 PASSOU falta o aceite da Meta | aceite de Meta nao esta no ramo dele
 PASSOU parecer do ramo de outra IA | aceite de Meta nao esta no ramo dele
-PASSOU aceite escrito fora do ramo da Meta | aceite de Meta nao esta no ramo dele
-PASSOU "nao aprovo congelar e medir" nao vale como aprovo | Meta nao escreveu "Aprovo congelar e medir 467bdcb..." nesse arquivo
-PASSOU aprovo de outro commit | Meta nao escreveu "Aprovo congelar e medir 467bdcb..." nesse arquivo
+PASSOU "nao aprovo" junto da linha | Meta nao escreveu a linha exata "Aprovo congelar e medir c6ebad1ab10854d8..."
+PASSOU linha citada com > | Meta nao escreveu a linha exata "Aprovo congelar e medir c6ebad1ab10854d8..."
+PASSOU linha entre aspas | Meta nao escreveu a linha exata "Aprovo congelar e medir c6ebad1ab10854d8..."
+PASSOU linha com ressalva depois | Meta nao escreveu a linha exata "Aprovo congelar e medir c6ebad1ab10854d8..."
+PASSOU aprovo de outro commit | Meta nao escreveu a linha exata "Aprovo congelar e medir c6ebad1ab10854d8..."
+PASSOU aceite revogado | Meta nao escreveu a linha exata "Aprovo congelar e medir c6ebad1ab10854d8..."
+PASSOU linha certa em arquivo que nao e o do aceite | Meta nao tem colaboracao/revisoes/T036_aceite_meta.md
+PASSOU aceite trocado depois do commit citado | Meta mudou colaboracao/revisoes/T036_aceite_meta.md depois do commit citado
 PASSOU motor mexido depois do aprovo | SMC_SmartGrid/pesquisa/74_t034_motor.cpp nao e igual ao do commit aprovado
 PASSOU periodo trocado | periodo diferente do escrito na regra
-PASSOU dado do periodo reservado | dados de BTC entram no periodo reservado
-PASSOU dados que nao cobrem o periodo | dados de BTC nao cobrem o periodo
+PASSOU tick do periodo reservado | dados de BTC: tem cotacao fora do periodo
+PASSOU tick depois da ultima semana | dados de BTC: tem cotacao fora do periodo
+PASSOU primeira e ultima linhas certas, meio fora de ordem | dados de BTC: fora da ordem do relogio
+PASSOU buraco de tres semanas escondido | dados de BTC: semanas com menos de 150 horas de cotacao diferentes das declaradas [21, 22, 23]
+PASSOU o mesmo buraco, declarado antes, abre | 
+PASSOU ask menor que bid | dados de BTC: tem preco impossivel
 PASSOU arquivo de precos trocado | dados de BTC diferentes dos declarados
+PASSOU prepara corta antes do motor: nada anterior ao inicio nem do fim em diante | 
 PASSOU segunda medicao | a exploracao ja foi medida uma vez
+PASSOU resultado ja publicado e apagado da pasta | a exploracao ja foi medida uma vez
 PASSOU confirmacao certa abre: 30 semanas a partir de 04/01/2027 | 
 PASSOU confirmacao antes da data | a data da analise unica ainda nao chegou
-PASSOU trocar a celula depois da exploracao | celulas ou prazo diferentes dos fixados na exploracao
-PASSOU trocar o prazo | celulas ou prazo diferentes dos fixados na exploracao
-PASSOU dado anterior a reserva na confirmacao | dados de BTC comecam antes da reserva
-PASSOU resultado da exploracao mexido | resultado da exploracao ausente ou alterado
-PASSOU nada aprovado: nao ha o que confirmar | nenhuma celula da exploracao pode ser confirmada
+PASSOU exploracao trocada so na pasta | T034_exploracao.json nao esta publicado igual no GitHub
+PASSOU exploracao trocada e publicada de novo | o resultado da exploracao foi mudado depois de publicado
+PASSOU exploracao, celula e prazo trocados juntos, com historico refeito: os registros das outras duas nao batem | Codex nao escreveu a linha exata "Registro a exploracao da T034 ee38652db9..."
+PASSOU falta o registro da Meta | aceite de Meta nao esta no ramo dele
+PASSOU registro feito em marco: a conta so comeca na segunda seguinte | dados de BTC: tem cotacao fora do periodo
+PASSOU com precos a partir dessa segunda, abre | 
+PASSOU tick depois da data da analise unica | dados de BTC: tem cotacao fora do periodo
+PASSOU tick anterior a reserva na confirmacao | dados de BTC: tem cotacao fora do periodo
+PASSOU segunda confirmacao | a confirmacao ja foi medida uma vez
 PASSOU no repositorio de verdade, hoje, a medicao recusa | RECUSADO: sem manifesto valido em T034_congelado.json. Nada foi medido.
-TOTAL: 49 0
+TOTAL: 39 0

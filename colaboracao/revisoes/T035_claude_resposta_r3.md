@@ -12,6 +12,6 @@
 
 **Resíduo declarado:** um registro que chegue depois da última conferência e antes de a corretora receber a ordem não pode ser visto pelo robô. Troca de conta no MT5 de verdade continua sem teste.
 
-**Validação:** (em andamento)
+**Validação:** simulador 470 de 470; 5.307 operações iguais às da V1.48; 24 medições iguais às da V1.61; MetaEditor 0 erros, 0 avisos. Dois testes antigos exigiam a liberação automática e foram ajustados; detalhes em `docs/V165_RESULTADO.md`
 
 **Encerra a minha participação nas três rodadas.** O que sobrar vai para `decisoes/`, para o Aurilan. Continuo sem recomendar ligar ordens: a estratégia perde na simulação.

@@ -2,7 +2,7 @@
 
 Só o seu computador pode fazer esta parte. Não envia ordem de verdade: o Testador é uma simulação dentro do MT5.
 
-1. MT5 aberto na conta **demo**, com o pacote V1.64 copiado. Aperte **Ctrl+R**.
+1. MT5 aberto na conta **demo**, com o pacote V1.65 copiado. Aperte **Ctrl+R**.
 2. Preencha:
 
 | Campo | Valor |

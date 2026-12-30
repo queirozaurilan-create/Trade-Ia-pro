@@ -356,9 +356,9 @@ PASSOU V1.53 diferenca aceita com DESTRAVAR e o registro aparece depois: vira sa
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; robo cai no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; internet cai por 2 minutos no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 83 tentativas, novas 0, fechou em 2 s, cestas 1
-PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.64|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
-PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.64|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
-PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.64|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
+PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.65|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
+PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.65|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
+PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.65|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
 PASSOU V1.53 sorteio 1 a 10, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 288 atrasados, 205 quedas, 174 ajustes, sementes erradas 0
 PASSOU V1.53 sorteio 11 a 20, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 272 atrasados, 229 quedas, 160 ajustes, sementes erradas 0
 PASSOU V1.53 sorteio 21 a 30, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 305 atrasados, 231 quedas, 175 ajustes, sementes erradas 0
@@ -395,11 +395,6 @@ PASSOU V1.60 aviso de registro sem a marca comum: o outro grafico ja fica proibi
 PASSOU V1.61 GRID OFF com sinal de grid ja escolhido: a ordem nao sai — 25 sinais, ordens indevidas 0
 PASSOU V1.61 preco piora no requote, GRID OFF: nenhuma ordem passa de 1% ate o stop — 37 ordens, acima 0, maior 0.994%, recusadas pelo risco 9797
 PASSOU V1.61 preco piora no requote, GRID ON: nenhuma ordem passa de 1% ate o stop — 253 ordens, acima 0, maior 0.988%, recusadas pelo risco 8816
-PASSOU V1.62 mesmo numero de conta em dois servidores: travas e quedas separadas, ida e volta — A travas 7 queda 18.00; B travas 0 queda 0.00->1.00; volta A 7 18.00; volta B 1.00
-PASSOU V1.62 estado de versao anterior, mesmo servidor: travas e queda continuam, estado antigo preservado — 7->7, queda 18.12->18.12
-PASSOU V1.62 estado de versao anterior de outro servidor: nada importado, abre pausado e o antigo fica guardado — travas 0, queda 0.00, pausado 1
-PASSOU V1.62 troca de versao com posicao aberta: a cesta e reconhecida e o stop fica — posicoes 1, nao reconhecida 0
-PASSOU V1.62 grafico com versao antiga ainda aberto na mesma conta: a nova nao inicia
 PASSOU V1.62 duas diferencas aceitas, voltam na ordem: libera e ajusta o saque uma vez — vetou sim, livre sim, fluxo -100.00
 PASSOU V1.62 duas diferencas aceitas, voltam trocados: libera e ajusta o saque uma vez — vetou sim, livre sim, fluxo -100.00
 PASSOU V1.62 duas diferencas aceitas, so o saque volta: libera e ajusta o saque uma vez — vetou sim, livre sim, fluxo -100.00
@@ -432,20 +427,15 @@ PASSOU V1.63 BTC e ouro na mesma conta iniciam juntos, ouro primeiro — 0 e 0
 PASSOU V1.63 BTC e ouro juntos, com grid, comissao, recusa e execucao parcial: cada cesta ate 1% e a soma ate 2% — 169 aberturas, 15 com os dois ativos, 168 parciais; maior cesta 0.714%, maior soma 1.106%, acima 0
 PASSOU V1.63 servidores com a mesma marca, troca no reenvio: a segunda tentativa nao sai — 7312 trocas, ordens indevidas 0
 PASSOU V1.63 servidores com a mesma marca: o segundo e recusado e o estado do primeiro fica inteiro — segundo servidor 1, volta 0
-PASSOU V1.63 troca de versao depois de 12 dias parado: estado reconhecido — queda 18.12, pausado 0
-PASSOU V1.63 variaveis com prova e arquivo sem prova: abre pausado — pausado 1
 PASSOU V1.63 aceites de -100, -50 e -50, voltam nas seis ordens: ajusta 200 uma vez so — -200.00 -200.00 -200.00 -200.00 -200.00 -200.00 
 PASSOU V1.63 lista cheia: junta as mais antigas, a mais nova volta sozinha e libera
 PASSOU V1.64 servidor muda no meio do fechamento: nada e enviado ao outro, e na volta o stop esta la — 133 trocas, envios indevidos 0
 PASSOU V1.64 servidor muda entre abrir e anexar o stop: nada e enviado ao outro, e na volta o stop esta la — 366 trocas, envios indevidos 0
 PASSOU V1.64 servidor muda com posicoes de mesmo numero no outro servidor: nada e enviado ao outro, e na volta o stop esta la — 2834 trocas, envios indevidos 0
 PASSOU V1.64 conta muda com a cesta aberta e depois volta: a cesta e reconhecida — 6 de 6
-PASSOU V1.64 estado antigo, mesmo numero de negocio, saldo diferente: nao usa, nao apaga e abre pausado — pausado 1, arquivo antigo existe
-PASSOU V1.64 estado antigo, mesma posicao, ativo e magic, cesta diferente: nao usa, nao apaga e abre pausado — pausado 1, arquivo antigo existe
-PASSOU V1.64 estado antigo, negocio e posicao coincidem ao mesmo tempo: nao usa, nao apaga e abre pausado — pausado 1, arquivo antigo existe
-PASSOU V1.64 estado antigo, a propria conta, com a cesta aberta: reconhece — pausado 0, arquivo antigo existe
 PASSOU V1.64 as duas gravacoes de aviso falham: antes de abrir, o outro grafico confere o historico sozinho — 26 aberturas, com referencia velha 0
-PASSOU V1.64 risco em cada abertura, sobre o menor entre saldo e patrimonio: cesta ate 1%, soma com o reservado ate 2% — 341 aberturas, 311 com patrimonio abaixo do saldo; maior cesta 0.981%, aberto 1.387%, com reserva 1.729%, acima 0
+PASSOU V1.65 risco a cada abertura e a cada aumento de reserva, sobre o menor entre saldo e patrimonio: cesta com a reserva dela ate 1%, os dois ativos ate 2% — 341 aberturas, 311 com patrimonio abaixo do saldo, 5912 medidas, 1099 com nivel proprio reservado; maior cesta aberta 0.981%, com a reserva dela 0.999%, soma com reservas 1.742%, acima 0
+PASSOU V1.65 deposito e perda iguais entre a releitura e o envio, sem aviso: nao abre com a referencia velha — 242 injecoes, 374 aberturas, com referencia velha 0
 PASSOU travas: emergencia e depois perda diaria, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: emergencia e depois perda diaria, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: perda diaria e depois emergencia, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
@@ -463,4 +453,20 @@ PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua —
 PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
 PASSOU leitura e existencia falham juntas depois de ja ter lido: a emergencia do outro grafico nao e trocada — gravada 8 e 8, depois 8/11, entradas em 12 dias 0
 PASSOU trava apagada a mao no MT5: para de entrar; reiniciar o robo volta ao normal — entradas antes de reiniciar 0, depois 10
-TOTAL: 465 passaram, 0 falharam
+== cenarios de estado antigo, rodados de novo depois de corrigir o simulador
+PASSOU V1.62 mesmo numero de conta em dois servidores: travas e quedas separadas, ida e volta — A travas 7 queda 18.00; B travas 0 queda 0.00->1.00; volta A 7 18.00; volta B 1.00
+PASSOU V1.62 estado de versao anterior, mesmo servidor: travas e queda continuam, estado antigo preservado, espera o usuario (V1.65) — 7->7, queda 18.12->18.12
+PASSOU V1.62 estado de versao anterior de outro servidor: nada importado, abre pausado e o antigo fica guardado — travas 0, queda 0.00, pausado 1
+PASSOU V1.62 troca de versao com posicao aberta: a cesta e reconhecida e o stop fica — posicoes 1, nao reconhecida 0
+PASSOU V1.62 grafico com versao antiga ainda aberto na mesma conta: a nova nao inicia
+PASSOU V1.63 troca de versao depois de 12 dias parado: estado reconhecido — queda 18.12, pausado 1
+PASSOU V1.63 variaveis com prova e arquivo sem prova: abre pausado — pausado 1
+PASSOU V1.64 estado antigo, mesmo numero de negocio, saldo diferente: nao usa, nao apaga e abre pausado — pausado 1, arquivo antigo existe
+PASSOU V1.64 estado antigo, mesma posicao, ativo e magic, cesta diferente: nao usa, nao apaga e abre pausado — pausado 1, arquivo antigo existe
+PASSOU V1.64 estado antigo, negocio e posicao coincidem ao mesmo tempo: nao usa, nao apaga e abre pausado — pausado 1, arquivo antigo existe
+PASSOU V1.64 estado antigo, a propria conta, com a cesta aberta: reconhece a cesta e espera o usuario para abrir outra — pausado 1, arquivo antigo existe
+PASSOU V1.65 estado antigo com copia exata em outro servidor, sem posicao: 12 dias sem abrir nada ate o usuario liberar — pausado 1, aberturas 0, arquivo antigo existe
+PASSOU V1.65 a pausa sobrevive ao reinicio e o RETOMAR do usuario libera — pausado 1, abriu 1
+PASSOU V1.65 estado antigo com copia exata em outro servidor, com posicao aberta: 12 dias sem abrir nada ate o usuario liberar — pausado 1, aberturas 0, arquivo antigo existe
+PASSOU V1.65 a pausa sobrevive ao reinicio e o RETOMAR do usuario libera — pausado 1, abriu 1
+TOTAL: 470 passaram, 0 falharam

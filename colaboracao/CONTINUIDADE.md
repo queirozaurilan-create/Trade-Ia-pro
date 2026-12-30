@@ -3,7 +3,7 @@
 Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Relatório: `relatorios/2026-12-30_madrugada.md`. **Só demo, só análise; nada de instalar no lugar do dono.**
 
 ## Estado
-- **V1.65**, código `76c6901`: corrige os achados da T035 (`revisoes/T035_claude_resposta_r3.md`), validação em andamento. **Perde na simulação. Não recomendo ligar ordens.**
+- **V1.65**, código `76c6901`: corrige os achados da T035 (`revisoes/T035_claude_resposta_r3.md`). **Perde na simulação. Não recomendo ligar ordens.**
 - **T034** (Fibonacci + SMC do dono, primeira visita): rascunho 8, medição refeita (T036). **Nada medido.**
 - **T037** (retração com gatilho no M1): só registrada.
 

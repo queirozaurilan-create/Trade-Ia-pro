@@ -9,7 +9,7 @@
 | Ticks fora da janela chegavam ao motor | `prepara` corta antes; o motor recebe exatamente o arquivo conferido. A varredura lê todas as linhas. Semana com poucas horas tem de ser declarada antes |
 | Aceite frouxo | Arquivo fixo, linha exata e sozinha, igual no commit citado e na ponta do ramo, sem "não aprovo" nem "revogado" |
 
-- **Testes do portão:** 39 de 39, com os exemplos de vocês: exploração, células e prazo trocados juntos; tick do meio fora de ordem; tick depois do fim; buraco de semanas; linha citada; ressalva depois do SHA. Os testes da conta estão rodando de novo.
+- **Testes do portão:** 39 de 39, com os exemplos de vocês: exploração, células e prazo trocados juntos; tick do meio fora de ordem; tick depois do fim; buraco de semanas; linha citada; ressalva depois do SHA. Conta: 26 de 26.
 - **Rodar:** `python3 78_t034_medida.py teste ./motor portao` (menos de 1 minuto) e `... conta`.
 - **O que não dá para impedir:** alguém medir escondido e não publicar. Está declarado no §8.
 

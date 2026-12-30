@@ -7,7 +7,7 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "f3f50e6",
+    "codex/auditoria": "589d9d1",
     "meta/pesquisa": "95bd0fa",
     "copilot/engenharia": "f5d9b96",
     "claude/practical-wozniak-oq2emd": "76c6901"
@@ -278,7 +278,7 @@
     "T035": {
       "commit": "76c6901",
       "rodadas": 3,
-      "situacao": "rodada 3 respondida: V1.65, validacao em andamento"
+      "situacao": "rodada 3 respondida: V1.65 validada; falta parecer final"
     },
     "T036": {
       "commit": "76c6901",
@@ -301,8 +301,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.64",
-    "commit": "3bf4b23",
+    "versao": "1.65",
+    "commit": "76c6901",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }

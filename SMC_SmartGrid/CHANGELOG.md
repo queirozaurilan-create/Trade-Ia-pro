@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.65 — 30/12/2026
+Últimos pontos de Codex e Meta. Presets antigos decidem igual à V1.48. Detalhes: [docs/V165_RESULTADO.md](docs/V165_RESULTADO.md).
+
+- Estado de versão sem a marca do servidor nunca libera entrada sozinho.
+- Histórico conferido de novo na vez de enviar a ordem.
+
 ## 1.64 — 30/12/2026
 Falhas apontadas por Codex e Meta na V1.63. Presets antigos decidem igual à V1.48. Detalhes: [docs/V164_RESULTADO.md](docs/V164_RESULTADO.md).
 
