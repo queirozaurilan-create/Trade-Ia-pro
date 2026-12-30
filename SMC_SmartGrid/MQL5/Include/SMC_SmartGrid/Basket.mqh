@@ -437,7 +437,7 @@ private:
    //--- envio de um nivel ------------------------------------------------
    int               SendLevel(const int level,const double lots,const double sl,const double tp,const double room)
      {
-      if(!CheckArm()) return BLOCK_PAUSED;                  // conta ou servidor mudou depois da autorizacao
+      if(!CheckArm() || !Authorized()) return BLOCK_PAUSED; // conta ou servidor mudou depois da autorizacao
       double cost=g_risk.CostPerLot(g_iEntry.atr);
       m.intent=true; m.intentLevel=level; m.intentTime=TimeCurrent(); m.intentLots=lots; m.intentComment=Comment(level);
       //--- marca e intencao gravadas antes do envio: sem registro, nao envia
@@ -910,17 +910,28 @@ public:
    void              ReleasePending() { Snapshot(); if(PendingResult() && sn.count==0) Finalize(true); }
    bool              paused;
    bool              armed;             // o usuario clicou em LIGAR ORDENS com este preset
+   bool              m_spaceOk,m_fromOld,m_foreign;
+   datetime          m_spaceSince;
    bool              hold;              // PAUSAR: ordens continuam autorizadas, mas nada novo entra ate RETOMAR
    int               visual;            // desenho escolhido no painel; -1 = o do preset
    int               lastExpansion;
    string            lastEntry;                      // motivo da ultima entrada, para o painel
 
                      CBasketManager():m_realized(0),m_openVol(-1.0),m_histDirty(true),m_blindSince(0),m_goneSince(0),m_nextTry(0),m_nextClose(0),m_nextEntry(0),m_dayKey(0),m_dayCount(0),m_sesKey(0),m_sesCount(0),
-                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),m_armKey(""),paused(false),armed(false),hold(false),visual(-1),lastExpansion(BLOCK_NONE),lastEntry("")
+                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),m_armKey(""),paused(false),armed(false),m_spaceOk(false),m_fromOld(false),m_foreign(false),m_spaceSince(0),hold(false),visual(-1),lastExpansion(BLOCK_NONE),lastEntry("")
      { m.Reset(); sn.count=0; sn.volume=0.0; sn.avg=0.0; sn.floating=0.0; sn.dirSum=0; sn.noStop=0; sn.worstSL=0.0; }
 
    //--- autorizacao de ordens: vale so para esta versao, preset, conta e servidor
-   static string     ArmKey() { return SSG_VERSION+"|"+InpPresetId+"|"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"|"+AccountInfoString(ACCOUNT_SERVER); }
+   //--- e para estes numeros de risco: mudar o risco nos parametros pede LIGAR ORDENS de novo
+   static string     RiskKey()
+     {
+      string s=IntegerToString((int)InpTradingProfile)+"|"+IntegerToString((int)InpLotMode)+"|"+IntegerToString((int)InpGridMode)+"|"+IntegerToString(g_prof.maxLevels);
+      s+="|"+DoubleToString(g_prof.riskTrade,4)+"|"+DoubleToString(g_prof.riskBasket,4)+"|"+DoubleToString(g_prof.riskOpen,4)+"|"+DoubleToString(g_prof.dayLoss,4);
+      s+="|"+DoubleToString(g_prof.weekLoss,4)+"|"+DoubleToString(g_prof.maxDD,4)+"|"+DoubleToString(InpFixedLot,4)+"|"+(InpAllowRealAccount ? "R" : "D");
+      return TextTag(s);
+     }
+   static string     ArmKey() { return SSG_VERSION+"|"+InpPresetId+"|"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"|"+AccountInfoString(ACCOUNT_SERVER)+"|"+RiskKey(); }
+   bool              Authorized() const { return armed || !InpStartInAnalysis || MQLInfoInteger(MQL_TESTER)!=0; }
    void              Arm()     { armed=true; paused=false; hold=false; m_armKey=ArmKey(); }
    void              Disarm()  { armed=false; paused=true; hold=false; m_armKey=""; }
    //--- a conta mudou com o robo ligado: volta para somente analise
@@ -934,7 +945,46 @@ public:
      }
 
    //--- Recovery Engine --------------------------------------------------
-   string            StateFile() const { return "SSG\\estado_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_"+g_sym.Name()+"_"+IntegerToString(InpMagicNumber)+".txt"; }
+   string            StateFile() const { return FileOf(AccountSpace()); }
+   string            FileOf(const string space) const { return "SSG\\estado_"+StringSubstr(space,StringLen(SSG_TAG)+1)+g_sym.Name()+"_"+IntegerToString(InpMagicNumber)+".txt"; }
+   //--- estado de versao ate a V1.61, sem o servidor no nome. So e aproveitado com prova de que e desta conta:
+   //--- uma posicao aberta que ele guarda ou o ultimo negocio conferido precisa existir aqui. O antigo nunca e apagado.
+   bool              SpaceReady()
+     {
+      if(m_spaceOk) return true;
+      CStateStore now,old;
+      now.Init(StateFile());
+      old.Init(FileOf(OldSpace()));
+      bool file=(now.Load()==0 && old.Load()!=0),vars=g_risk.HasOld();
+      if(!file && !vars) { m_spaceOk=true; return true; }
+      bool mine=(file && (OwnsPosition(old) || g_risk.DealHere(old.GetD("risk.cashid",0.0),old.GetD("risk.casht",0.0))));
+      if(!mine && vars) mine=g_risk.OldIsHere();
+      if(!mine)                                       // o historico pode ainda estar chegando do servidor
+        {
+         if(m_spaceSince==0) m_spaceSince=TimeLocal();
+         if(TimeLocal()-m_spaceSince<30) return false;
+        }
+      if(!g_risk.TakeOld(mine)) return false;
+      m_fromOld=(mine && file);
+      m_foreign=!mine;
+      m_spaceOk=true;
+      if(mine) g_log.Event(LOG_BASIC,"RECOVERY","estado da versão anterior reconhecido como desta conta e servidor");
+      else     g_log.Alarm("ESTADO_DE_OUTRA_CONTA","o estado da versão anterior não pôde ser ligado a este servidor; não foi usado nem apagado. Confira e retome no painel");
+      return true;
+     }
+   static bool       OwnsPosition(const CStateStore &st)
+     {
+      if(st.GetI("active",0)!=1) return false;
+      int n=MathMin(st.GetI("idCount",0),SSG_MAX_IDS);
+      for(int i=0;i<n;i++)
+        {
+         ulong id=(ulong)st.GetL("id"+IntegerToString(i),0);
+         if(id==0 || !PositionSelectByTicket(id) || PositionGetString(POSITION_SYMBOL)!=g_sym.Name()) continue;
+         long mg=PositionGetInteger(POSITION_MAGIC);
+         if(mg>=InpMagicNumber && mg<InpMagicNumber+SSG_MAGIC_SPAN) return true;
+        }
+      return false;
+     }
    //--- ao abrir o grafico, antes de conectar: se o arquivo guarda ordem em duvida, os outros graficos ja ficam sabendo
    void              MarkFromFile() const
      {
@@ -947,7 +997,9 @@ public:
       m_store.Init(StateFile());
       m.Reset();
       m_waitFrom=TimeCurrent();
+      if(m_fromOld) m_store.Rename(FileOf(OldSpace()));
       int st=m_store.Load();
+      m_store.Rename(StateFile());
       if(st==1)
         {
          LoadBasket();
@@ -969,6 +1021,7 @@ public:
          paused=!armed;
          if(!armed) { m_armKey=""; hold=false; }
         }
+      if(m_foreign && !paused) hold=true;              // estado antigo sem dono conhecido: espera o usuario conferir
       Snapshot();
       if(st==-1) g_log.Alarm("BLOCK_RECOVERY","arquivo de estado corrompido");
       if(sn.count==0)

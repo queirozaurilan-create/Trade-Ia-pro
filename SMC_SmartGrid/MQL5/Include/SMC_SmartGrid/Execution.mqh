@@ -57,6 +57,8 @@ public:
       int fill=m_filling;
       for(int attempt=0;attempt<=InpMaxRetries;attempt++)
         {
+         //--- conta e servidor conferidos em toda tentativa: podem mudar durante a espera do requote
+         if(!g_risk.SameAccount()) { lastText="conta ou servidor mudou durante o envio"; return EXEC_FAIL; }
          if(!g_sym.Tick()) { lastText="sem cotação"; return EXEC_FAIL; }
          double p=g_sym.EntryPrice(dir),ex=g_sym.ExitPrice(dir);
          if(firstPrice==0.0) firstPrice=p;
@@ -87,6 +89,7 @@ public:
             return EXEC_FAIL;
            }
          if(!g_risk.RenewLock()) { lastText="outro gráfico assumiu a trava de envio"; return EXEC_FAIL; }
+         if(!g_risk.SameAccount()) { lastText="conta ou servidor mudou durante o envio"; return EXEC_FAIL; }
          ResetLastError();
          bool sent=OrderSend(rq,rs);
          lastRetcode=rs.retcode; lastText=rs.comment;

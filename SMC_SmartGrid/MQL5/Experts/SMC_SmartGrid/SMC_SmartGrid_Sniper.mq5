@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.61"
+#property version   "1.62"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -39,14 +39,18 @@ bool      g_early[3]={false,false,false};   // candles analisados pelo relogio, 
 //+------------------------------------------------------------------+
 bool AcquireInstance()
   {
-   g_instVar=SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_INST_"+IntegerToString(InpMagicNumber)+"_"+_Symbol;
+   g_instVar=AccountSpace()+"INST_"+IntegerToString(InpMagicNumber)+"_"+_Symbol;
    MathSrand((uint)(GetMicrosecondCount()%2147483647));
    g_token=(double)((ulong)ChartID()%1000003)*32768.0+MathRand()+1.0;
    //--- faixas de magic (base a base+9) que se cruzam no mesmo ativo misturariam posicoes
-   string pre=SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_INST_";
+   string pre=AccountSpace()+"INST_",old=OldSpace()+"INST_";
+   if(StringLen(g_instVar)>SSG_MAX_GV-2) { Print("SSG: nome do ativo longo demais para as variáveis do terminal"); return false; }
    for(int i=GlobalVariablesTotal()-1;i>=0;i--)
      {
       string n=GlobalVariableName(i),rest=StringSubstr(n,StringLen(pre));
+      double beat0=0.0;
+      if(StringFind(n,old)==0 && StringSubstr(n,StringLen(n)-2)=="_T" && GlobalVariableGet(n,beat0) && (double)(long)TimeLocal()-beat0<20.0)
+        { Alert("SSG: há um gráfico com versão antiga do robô nesta conta. Atualize todos os gráficos para a mesma versão"); return false; }
       int p=StringFind(rest,"_");
       double t=0.0;
       if(StringFind(n,pre)!=0 || p<=0 || StringSubstr(rest,p+1)!=_Symbol) continue;
@@ -378,6 +382,7 @@ void OnTick()
    if(!g_recovered)
      {
       if(TerminalInfoInteger(TERMINAL_CONNECTED)==0) return;    // posicoes ainda nao sincronizadas
+      if(!g_basket.SpaceReady()) { g_view.decision="Conferindo se o estado da versão anterior é desta conta."; return; }
       g_basket.Recover();
       g_news.Refresh(true);
       g_recovered=true;
@@ -406,6 +411,7 @@ void OnTick()
 bool ReadyToArm(string &why)
   {
    why="";
+   if(!g_risk.SameAccount()) { why="a conta ou o servidor mudou; recarregue o robô no gráfico"; return false; }
    if(!g_recovered) { why="o MT5 ainda não conectou"; return false; }
    if(!PresetOk(why)) return false;
    int c=g_exec.Environment(why);
@@ -444,6 +450,12 @@ void RunCommand(const int cmd)
          g_gridOn=!g_gridOn;
          g_view.decision=(g_gridOn ? "Grid ligado: vale para as próximas entradas." : "Grid desligado: nenhum nível novo. O que está aberto continua protegido.");
          g_log.Event(LOG_BASIC,"COMANDO",g_gridOn ? "GRID ON" : "GRID OFF");
+         if(g_gridOn && g_basket.armed && InpStartInAnalysis)       // mais posicoes por operacao: pede autorizacao de novo
+           {
+            DropPending(BLOCK_PAUSED); g_basket.Disarm();
+            g_view.decision="Grid ligado e ordens desligadas. Para operar com grid, clique em LIGAR ORDENS de novo.";
+            g_log.Event(LOG_BASIC,"ORDENS_DESLIGADAS","o grid foi ligado depois da autorização");
+           }
          break;
       case CMD_VISUAL:
          g_basket.visual=(g_vis.ModeNow()+1)%3;

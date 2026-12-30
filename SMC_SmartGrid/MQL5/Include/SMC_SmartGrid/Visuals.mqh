@@ -310,7 +310,7 @@ private:
             double lv=b-InpFibLevel*(b-a);
             string id=IntegerToString((long)ta)+"_"+IntegerToString((long)tb);
             Line(keep,nk,VX+"F_"+id,tb,lv,right,lv,C'167,139,250',STYLE_DASH);
-            Note(keep,nk,VX+"FT_"+id,right,lv,"Fib "+CSignalEngine::FibName(),C'167,139,250',ANCHOR_RIGHT_LOWER);
+            Note(keep,nk,VX+"FT_"+id,right,lv,"Fib "+CSignalEngine::FibName()+(InpEnableFib ? "" : " (só desenho)"),C'167,139,250',ANCHOR_RIGHT_LOWER);
             if(full) Line(keep,nk,VX+"FL_"+id,ta,a,tb,b,C'167,139,250',STYLE_DOT);
            }
         }

@@ -5,12 +5,14 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.61"
+#define SSG_VERSION      "1.62"
 #define SSG_CONFIRM_SECONDS 120    // espera minima, com conexao e historico no ar, antes de dar uma ordem como perdida
 #define SSG_BLIND_SECONDS 15          // historico ilegivel com parte da posicao ja encerrada: fecha o resto
 #define SSG_INCOMPLETE_SECONDS 60     // operacao saiu sem resultado no historico: a partir daqui o painel avisa e aceita DESTRAVAR
 #define SSG_NAME         "TRADE IA PRO"
 #define SSG_TAG          "SSG"
+#define SSG_EXC          4            // diferencas de saldo aceitas e guardadas separadas
+#define SSG_MAX_GV       63           // limite do MT5 para nome de variavel global
 #define SSG_MAX_LEVELS   6      // limite absoluto de posicoes por cesta
 #define SSG_MAX_IDS      16     // historico de position ids por cesta
 #define SSG_COMPONENTS   9      // componentes do score
@@ -611,6 +613,17 @@ struct SBasketResult
    datetime          closeTime;
    string            reason;
   };
+
+//--- espaco desta conta no terminal: numero da conta + servidor. O mesmo numero pode existir em dois servidores
+string TextTag(const string s)
+  {
+   uint h=2166136261;
+   int n=StringLen(s);
+   for(int i=0;i<n;i++) h=(h^(uint)StringGetCharacter(s,i))*16777619;
+   return StringFormat("%06X",(h>>24)^(h&0xFFFFFF));
+  }
+string OldSpace()     { return SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_"; }      // ate a V1.61, sem servidor
+string AccountSpace() { return OldSpace()+TextTag(AccountInfoString(ACCOUNT_SERVER))+"_"; }
 
 double ClampD(const double v,const double lo,const double hi)
   {

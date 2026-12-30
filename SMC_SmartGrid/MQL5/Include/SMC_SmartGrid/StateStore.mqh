@@ -48,6 +48,7 @@ private:
 public:
                      CStateStore():m_file(""),m_n(0) {}
    void              Init(const string file) { m_file=file; m_n=0; }
+   void              Rename(const string file) { m_file=file; }      // o que foi lido continua valendo; a proxima gravacao vai para o novo nome
    void              Clear() { m_n=0; }
    void              Put(const string k,const string v)
      {

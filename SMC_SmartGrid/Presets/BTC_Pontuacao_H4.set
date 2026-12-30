@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.61 - BTC_Pontuacao_H4
+; TRADE IA PRO V1.62 - BTC_Pontuacao_H4
 ; EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=BTC_Pontuacao_H4

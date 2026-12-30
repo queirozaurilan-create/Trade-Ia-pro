@@ -77,7 +77,9 @@ private:
    bool              m_gap;                          // historico legivel, mas falta registro que explique o saldo
    double            m_cashId,m_cashT,m_cashBal;     // ponto conferido que acompanha as referencias, para o arquivo de estado
    double            m_win,m_kbal,m_kold,m_csum;
+   double            m_x[];                          // diferencas aceitas pelo usuario cujo registro ainda nao apareceu, uma a uma
    bool              m_accept;                       // o usuario aceitou a diferenca
+   string            m_space;                        // conta e servidor em que o robo iniciou
 
    double            GV(const string n,const double def) const
      { double v=0.0; if(GlobalVariableGet(m_pre+n,v)) return v; return def; }
@@ -96,6 +98,44 @@ private:
       m_initial=GV("INITIAL",0.0); m_maxDD=GV("MAXDD",0.0);
       m_cashId=GV("CASHID",0.0); m_cashT=GV("CASHT",0.0); m_cashBal=GV("CASHBAL",-1.0);
       m_win=GV("WIN",0.0); m_kbal=GV("KBAL",0.0); m_kold=GV("KOLD",0.0); m_csum=GV("CSUM",0.0);
+      ReadExc(m_x,m_kbal,m_kold);
+     }
+   static string     XN(const int i) { return "X"+IntegerToString(i); }
+   void              ReadExc(double &x[],const double kbal,const double kold) const
+     {
+      bool has=GlobalVariableCheck(m_pre+XN(0));
+      for(int i=0;i<SSG_EXC;i++) x[i]=(has ? GV(XN(i),0.0) : 0.0);
+      if(!has && MathAbs(kbal-kold)>=0.02) x[0]=kbal-kold;            // estado ate a V1.61: guardava uma so
+     }
+   static double     SumExc(const double &x[]) { double s=0.0; for(int i=0;i<SSG_EXC;i++) s+=x[i]; return s; }
+   //--- a diferenca some quando o registro aparece: acha quais aceitas somam exatamente o que mudou (a menor combinacao)
+   static bool       Settle(double &x[],const double d)
+     {
+      int best=0,bn=SSG_EXC+1;
+      for(int k=1;k<(1<<SSG_EXC);k++)
+        {
+         double s=0.0;
+         int n=0;
+         bool ok=true;
+         for(int i=0;i<SSG_EXC;i++)
+            if((k&(1<<i))!=0) { if(x[i]==0.0) ok=false; s+=x[i]; n++; }
+         if(ok && n<bn && MathAbs(s+d)<0.02) { best=k; bn=n; }
+        }
+      if(best==0) return false;
+      for(int i=0;i<SSG_EXC;i++) if((best&(1<<i))!=0) x[i]=0.0;
+      return true;
+     }
+   static void       AddExc(double &x[],const double d)
+     {
+      int f=-1;
+      for(int i=0;i<SSG_EXC && f<0;i++) if(x[i]==0.0) f=i;
+      if(f<0)                                         // cheio: junta as duas mais antigas. Se voltarem separadas, veta e pede DESTRAVAR
+        {
+         x[0]+=x[1];
+         for(int i=1;i<SSG_EXC-1;i++) x[i]=x[i+1];
+         f=SSG_EXC-1;
+        }
+      x[f]=d;
      }
    //--- falha de leitura nunca vira "sem trava": guarda o ultimo valor conhecido e bloqueia entradas
    void              ReadLock()
@@ -233,11 +273,17 @@ private:
       double ref=GV("CASHBAL",-1.0);                  // -1: estado de versao anterior a V1.50, sem saldo guardado
       datetime win=(datetime)(long)GV("WIN",0.0);
       double kbal=GV("KBAL",0.0),kold=GV("KOLD",0.0),csum=GV("CSUM",0.0);
+      double x[];
+      ArrayResize(x,SSG_EXC);
+      ReadExc(x,kbal,kold);
       //--- estado de versao anterior, ou mexido por ela depois desta: monta a janela a partir do ponto conferido
       bool old=(!first && (win==0 || GV("WID",-1.0)!=(double)cashId || MathAbs(GV("WBAL",-1.0)-ref)>=0.005));
       if(first)    win=now-86400;
       else if(old) win=(datetime)(long)GV("CASHT",0.0)-120;
-      datetime next=(now-win>172800 ? now-86400 : win);
+      //--- com diferenca aceita sem registro a janela espera ate 30 dias, para o registro atrasado ainda ser visto
+      bool wait=false;
+      if(!first && !old) for(int i=0;i<SSG_EXC;i++) if(x[i]!=0.0) wait=true;
+      datetime next=(now-win>(wait ? 2592000 : 172800) ? now-86400 : win);
       ulong told[];
       int seen[];
       int nt=ToldDeals(told);
@@ -266,18 +312,24 @@ private:
       int miss=0;
       for(int k=0;k<nt;k++) if(seen[k]==0) miss++;
       if(miss>0 && !m_accept) { m_gap=true; return false; }
-      if(first)    { kbal=bal-all; kold=kbal; csum=cash; }
-      else if(old) { kbal=(ref>=0.0 ? ref-allOld : bal-all); kold=kbal; csum=cashOld; }
-      if(MathAbs(bal-all-kbal)>=0.02)
+      if(first)    { kbal=bal-all; csum=cash; }
+      else if(old) { kbal=(ref>=0.0 ? ref-allOld : bal-all); csum=cashOld; }
+      if(first || old) for(int i=0;i<SSG_EXC;i++) x[i]=0.0;
+      double diff=bal-all-kbal;
+      if(MathAbs(diff)>=0.02)
         {
-         if(MathAbs(bal-all-kold)<0.02) kbal=kold;     // apareceu o registro de uma diferenca aceita antes
-         else if(m_accept) kbal=bal-all;
-         else { m_gap=true; return false; }
+         if(!Settle(x,diff))                           // apareceu o registro de diferencas aceitas antes?
+           {
+            if(!m_accept) { m_gap=true; return false; }
+            AddExc(x,diff);
+           }
+         kbal=bal-all;
         }
+      kold=kbal-SumExc(x);
       double flow=cash-csum;
       if(MathAbs(flow)<0.005) flow=0.0;
       if(first || old || next!=win || flow!=0.0 || last!=cashId || MathAbs(bal-ref)>=0.005 || kbal!=GV("KBAL",0.0))
-         if(!CommitFlow(flow,last,first ? now : newest,bal,next,kbal+all-all1,kold+all-all1,cash1)) return false;
+         if(!CommitFlow(flow,last,first ? now : newest,bal,next,kbal+all-all1,kold+all-all1,cash1,x)) return false;
       //--- apaga os avisos ja conferidos. O que chegou durante a conferencia fica para a proxima
       for(int k=0;k<nt;k++) GlobalVariableDel(m_pre+"N_"+IntegerToString((long)told[k]));
       if(!Flag("DIRTY")) return true;
@@ -286,7 +338,7 @@ private:
      }
    //--- grava tudo num rascunho, marca como valido e so entao aplica. Se o robo cair no meio,
    //--- quem vier depois repete a aplicacao, que da sempre o mesmo resultado
-   bool              CommitFlow(const double cash,const ulong id,const datetime tm,const double bal,const datetime win,const double kbal,const double kold,const double csum)
+   bool              CommitFlow(const double cash,const ulong id,const datetime tm,const double bal,const datetime win,const double kbal,const double kold,const double csum,const double &x[])
      {
       double k=1.0,eq=AccountInfoDouble(ACCOUNT_EQUITY),before=eq-cash;
       bool zero=(cash!=0.0 && (before<=0.0 || eq<=0.0));
@@ -301,6 +353,7 @@ private:
       ok=SV("J_CASHBAL",bal) && ok;
       ok=SV("J_WIN",(double)(long)win) && ok; ok=SV("J_KBAL",kbal) && ok; ok=SV("J_KOLD",kold) && ok;
       ok=SV("J_CSUM",csum) && ok; ok=SV("J_WID",(double)id) && ok; ok=SV("J_WBAL",bal) && ok;
+      for(int i=0;i<SSG_EXC;i++) ok=SV("J_"+XN(i),x[i]) && ok;
       ok=SV("J_FLOW",cash) && ok;
       if(!ok || !SV("J_ON",1.0)) return false;
       if(cash!=0.0) GlobalVariablesFlush();
@@ -324,6 +377,8 @@ private:
       if(GlobalVariableCheck(m_pre+"J_WIN"))          // rascunho de versao anterior nao tem a janela
         {
          ok=CopyFlow("WIN") && ok; ok=CopyFlow("KBAL") && ok; ok=CopyFlow("KOLD") && ok;
+         if(GlobalVariableCheck(m_pre+"J_"+XN(0)))    // antes do WBAL: sem ele a janela e remontada
+            for(int i=0;i<SSG_EXC;i++) ok=CopyFlow(XN(i)) && ok;
          ok=CopyFlow("CSUM") && ok; ok=CopyFlow("WID") && ok; ok=CopyFlow("WBAL") && ok;
         }
       if(!ok || !SV("J_ON",0.0)) return false;
@@ -338,13 +393,14 @@ private:
 
 public:
                      CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_uncVar(""),m_askRest(""),m_askTime(0),m_start(0),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_pendAdd(0),m_lockSeen(false),m_lockUnread(false),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
-                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_dealNew(false),m_dealAt(0),m_lastLook(0),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_win(0),m_kbal(0),m_kold(0),m_csum(0),m_accept(false) {}
+                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_dealNew(false),m_dealAt(0),m_lastLook(0),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_win(0),m_kbal(0),m_kold(0),m_csum(0),m_accept(false),m_space("") { ArrayResize(m_x,SSG_EXC); for(int i=0;i<SSG_EXC;i++) m_x[i]=0.0; }
 
    bool              Init(const double token)
      {
       m_token=token;
       m_start=LockClock();
-      m_pre=SSG_TAG+"_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_";
+      m_space=AccountSpace();
+      m_pre=m_space;
       m_riskVar=m_pre+"RISK_"+IntegerToString(InpMagicNumber)+"_"+g_sym.Name();
       m_riskTick=m_pre+"RT_"+IntegerToString(InpMagicNumber)+"_"+g_sym.Name();
       m_uncVar=m_pre+"UNC_"+IntegerToString(InpMagicNumber)+"_"+g_sym.Name();
@@ -352,6 +408,62 @@ public:
       ReadShared();
       if(m_initial<=0.0) { m_initial=AccountInfoDouble(ACCOUNT_BALANCE); SV("INITIAL",m_initial); }
       return (m_gridAtrHandle!=INVALID_HANDLE);
+     }
+   bool              SameAccount() const { return m_space!="" && m_space==AccountSpace(); }
+   //--- estado de versao ate a V1.61, sem servidor no nome -------------
+   bool              HasOld() const { return !GlobalVariableCheck(m_pre+"MIG") && (GlobalVariableCheck(OldSpace()+"PEAK") || GlobalVariableCheck(OldSpace()+"INITIAL")); }
+   //--- o negocio de numero id, ate a hora tm, existe no historico desta conta?
+   static bool       DealHere(const double id,const double tm)
+     {
+      if(id<=0.0 || tm<=0.0 || !HistorySelect((datetime)(long)(tm-604800.0),(datetime)(long)(tm+86400.0))) return false;
+      int n=HistoryDealsTotal();
+      for(int i=0;i<n;i++)
+        {
+         SDeal d;
+         if(!ReadDeal(i,d)) return false;
+         if((double)d.ticket==id && (double)(long)d.time<=tm+1.0) return true;
+        }
+      return false;
+     }
+   bool              OldIsHere() const
+     {
+      double id=0.0,tm=0.0;
+      return GlobalVariableGet(OldSpace()+"CASHID",id) && GlobalVariableGet(OldSpace()+"CASHT",tm) && DealHere(id,tm);
+     }
+   //--- nome que ja tem servidor: seis letras ou numeros hexadecimais e um traco
+   static bool       HasServer(const string rest)
+     {
+      if(StringLen(rest)<7 || StringSubstr(rest,6,1)!="_") return false;
+      for(int i=0;i<6;i++) if(StringFind("0123456789ABCDEF",StringSubstr(rest,i,1))<0) return false;
+      return true;
+     }
+   //--- copia o estado antigo para o espaco com servidor, uma vez so por conta. O antigo fica como estava
+   bool              TakeOld(const bool mine)
+     {
+      if(!Lock()) return false;
+      bool ok=true;
+      if(!GlobalVariableCheck(m_pre+"MIG"))
+        {
+         string old=OldSpace();
+         string name[];
+         int k=0;
+         if(mine)
+            for(int i=GlobalVariablesTotal()-1;i>=0;i--)
+              {
+               string n=GlobalVariableName(i);
+               if(StringFind(n,old)!=0) continue;
+               string r=StringSubstr(n,StringLen(old));
+               if(HasServer(r) || StringFind(r,"INST_")==0 || StringFind(r,"MUTEX")==0) continue;
+               ArrayResize(name,k+1);
+               name[k]=r;
+               k++;
+              }
+         for(int i=0;i<k && ok;i++) { double v=0.0; ok=(GlobalVariableGet(old+name[i],v) && SV(name[i],v)); }
+         ok=(ok && SV("MIG",1.0));
+         if(ok) { GlobalVariablesFlush(); ReadShared(); }
+        }
+      Unlock();
+      return ok;
      }
    void              Deinit() { if(m_gridAtrHandle!=INVALID_HANDLE) IndicatorRelease(m_gridAtrHandle); m_gridAtrHandle=INVALID_HANDLE; }
 
@@ -411,6 +523,7 @@ public:
       if(st.GetD("risk.win",0.0)>0.0)
         {
          SV("WIN",st.GetD("risk.win",0.0)); SV("KBAL",st.GetD("risk.kbal",0.0)); SV("KOLD",st.GetD("risk.kold",0.0)); SV("CSUM",st.GetD("risk.csum",0.0));
+         if(st.Get("risk.x0","")!="") for(int i=0;i<SSG_EXC;i++) SV(XN(i),st.GetD("risk.x"+IntegerToString(i),0.0));
          SV("WID",st.GetD("risk.cashid",0.0)); SV("WBAL",st.GetD("risk.cashbal",-1.0));
         }
       SV("DAYEQ",st.GetD("risk.dayeq",0.0));   SV("WEEKEQ",st.GetD("risk.weekeq",0.0));
@@ -429,6 +542,7 @@ public:
       st.PutL("risk.lossseq",m_lossSeq); st.PutL("risk.pause",(long)m_pauseUntil);
       st.PutD("risk.cashid",m_cashId); st.PutD("risk.casht",m_cashT); st.PutD("risk.cashbal",m_cashBal);
       st.PutD("risk.win",m_win); st.PutD("risk.kbal",m_kbal); st.PutD("risk.kold",m_kold); st.PutD("risk.csum",m_csum);
+      for(int i=0;i<SSG_EXC;i++) st.PutD("risk.x"+IntegerToString(i),m_x[i]);
       st.PutD("risk.initial",m_initial); st.PutD("risk.maxdd",m_maxDD);
      }
    bool              TakeChanged() { bool c=m_changed; m_changed=false; return c; }
