@@ -10,7 +10,7 @@
     "codex/auditoria": "805634a",
     "meta/pesquisa": "279f1f4",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "570d817"
+    "claude/practical-wozniak-oq2emd": "752bc40"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -308,12 +308,17 @@
     "T040": {
       "commit": "1c1167e",
       "rodadas": 3,
-      "situacao": "texto aceito por Codex e Meta, so preco inventado. NAO PROGRAMAR: espera o sim direto do Aurilan"
+      "situacao": "texto aceito; programado no robo por ordem do Aurilan (T043). NAO MEDIR"
     },
     "T042": {
       "commit": "só texto",
       "rodadas": 0,
       "situacao": "H18 a H21 registradas, NAO APROVADAS. NAO PROGRAMAR NEM MEDIR; decisao de noticia pendente do dono"
+    },
+    "T043": {
+      "commit": "752bc40",
+      "rodadas": 0,
+      "situacao": "V1.70: regra do video no robo, so analise; pede conferencia de Codex e Meta. NAO MEDIR sem ordem do Aurilan"
     }
   },
   "versao_atual": {
@@ -321,8 +326,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.68",
-    "commit": "570d817",
+    "versao": "1.70",
+    "commit": "752bc40",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }

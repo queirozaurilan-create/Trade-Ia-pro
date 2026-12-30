@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.70 — 30/12/2026
+Regra do vídeo dentro do robô, experimental e nunca medida. Presets antigos decidem igual à V1.48. Detalhes: [docs/V170_RESULTADO.md](docs/V170_RESULTADO.md).
+
+- Motor J: M15 dá o lado, recuo de 50% no M5, CHoCH com força no M1.
+- Presets BTC_Regra_Video e XAU_Regra_Video.
+- Etapa da regra no painel e níveis de Fibonacci no gráfico.
+
 ## 1.68 — 30/12/2026
 Os dados antigos usados são exatamente os que o usuário confirmou. Presets antigos decidem igual à V1.48. Detalhes: [docs/V168_RESULTADO.md](docs/V168_RESULTADO.md).
 
