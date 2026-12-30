@@ -449,7 +449,57 @@ public:
       for(int i=0;i<6;i++) if(StringFind("0123456789ABCDEF",StringSubstr(rest,i,1))<0) return false;
       return true;
      }
-   bool              Migrated() const { return GlobalVariableCheck(m_pre+"MIG"); }
+   //--- MIG: ausente = ninguem respondeu; 2 = aceito, copia pela metade; 1 = pronto
+   bool              Migrated() const { return GlobalVariableCheck(m_pre+"MIG") && !Halfway(); }
+   bool              Halfway() const { double v=0.0; return GlobalVariableCheck(m_pre+"MIG") && !(GlobalVariableGet(m_pre+"MIG",v) && v==1.0); }
+   //--- valores a espera de copia, em nomes temporarios
+   int               Staged(string &name[]) const
+     {
+      string pre=m_pre+"TMP_";
+      int k=0;
+      ArrayResize(name,0);
+      for(int i=GlobalVariablesTotal()-1;i>=0;i--)
+        {
+         string n=GlobalVariableName(i);
+         if(StringFind(n,pre)!=0) continue;
+         ArrayResize(name,k+1);
+         name[k]=StringSubstr(n,StringLen(pre));
+         k++;
+        }
+      return k;
+     }
+   bool              DropStaged()
+     {
+      string nm[];
+      int k=Staged(nm);
+      bool ok=true;
+      for(int i=0;i<k;i++) if(!GlobalVariableDel(m_pre+"TMP_"+nm[i])) ok=false;
+      return ok;
+     }
+   //--- copia o que foi aceito para o lugar definitivo. Pode ser repetida: da sempre no mesmo resultado
+   bool              CopyStaged()
+     {
+      string nm[];
+      int k=Staged(nm);
+      for(int i=0;i<k;i++)
+        {
+         double v=0.0;
+         if(!GlobalVariableGet(m_pre+"TMP_"+nm[i],v) || !SV(nm[i],v)) return false;
+        }
+      if(!SV("MIG",1.0)) return false;
+      DropStaged();
+      GlobalVariablesFlush();
+      ReadShared();
+      return true;
+     }
+   //--- termina uma importacao aceita que parou no meio (falha de gravacao ou MT5 fechado)
+   bool              FinishOld()
+     {
+      if(!Lock()) return false;
+      bool ok=(Halfway() ? CopyStaged() : true);
+      Unlock();
+      return ok;
+     }
    //--- fotografia das variaveis do estado antigo: nomes e valores. Falso se alguma nao pode ser lida agora
    bool              OldVars(string &name[],double &val[],string &all) const
      {
@@ -480,13 +530,19 @@ public:
    bool              TakeOld(const string &name[],const double &val[],const bool mine)
      {
       if(!Lock()) return false;
-      bool ok=true;
-      if(!Migrated())
+      bool ok=!Halfway();                              // aceita pela metade: so FinishOld() resolve
+      if(ok && !Migrated())
         {
          int k=(mine ? ArraySize(name) : 0);
-         for(int i=0;i<k && ok;i++) ok=SV(name[i],val[i]);
-         ok=(ok && SV("MIG",1.0));
-         if(ok) { GlobalVariablesFlush(); ReadShared(); }
+         ok=DropStaged();                              // resto de tentativa que falhou antes de valer
+         for(int i=0;i<k && ok;i++) ok=SV("TMP_"+name[i],val[i]);
+         //--- ate aqui nada mudou no lugar definitivo; uma unica gravacao decide
+         if(ok && k>0) { GlobalVariablesFlush(); ok=(SV("MIG",2.0) && CopyStaged()); }
+         else if(ok)
+           {
+            ok=SV("MIG",1.0);
+            if(ok) { GlobalVariablesFlush(); ReadShared(); }
+           }
         }
       Unlock();
       return ok;
@@ -1185,6 +1241,7 @@ public:
       if(s.strategy==STRAT_VIDEO)
         {
          p.tp=g_sym.NormPrice(s.tpHint);
+         if((entry-(s.legB-VR_LEVEL*(s.legB-s.legA)))*s.dir>VR_EPS) { why="preço já passou de 50%"; return BLOCK_VIDEO_RULE; }
          if((p.tp-entry)*s.dir<(VR_MIN_RR-0.01)*dist) { why=StringFormat("alvo oferece %.2fR",(p.tp-entry)*s.dir/dist); return BLOCK_LOW_RR; }
         }
       else if(score) p.tp=ScoreTarget(s,entry,atr);

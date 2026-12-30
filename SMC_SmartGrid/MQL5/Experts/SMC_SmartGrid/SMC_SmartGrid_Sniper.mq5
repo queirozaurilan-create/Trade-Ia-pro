@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.70"
+#property version   "1.71"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -129,7 +129,7 @@ int OnInit()
    if(CSignalEngine::Enabled(STRAT_DAY) && (InpEntryTimeframe!=PERIOD_M5 || g_sym.Asset()!=ASSET_BTC))
       g_log.Event(LOG_BASIC,"AVISO","o Day trade M15/M5 é experimental e só teve resultado no BTC, com entrada em M5 (docs/V140_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_VIDEO))
-      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V170_RESULTADO.md)");
+      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V171_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_FORCE && InpEntryTimeframe!=PERIOD_H4)
       g_log.Event(LOG_BASIC,"AVISO","a Pontuação por nota perdeu dinheiro de M1 a H1 nos testes; use H4 (docs/PONTUACAO_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_PULLBACK && InpEntryTimeframe!=PERIOD_M15)
@@ -344,6 +344,7 @@ void EvaluateEntry()
    SSignal s;
    s.Reset();
    g_signals.Evaluate(s);
+   g_video.Taken();
    LogCandidates();
    if(s.valid && !g_basket.Active()) g_vis.Chosen(s);     // com operacao aberta, a zona mostrada e a dela
    if(gate==BLOCK_PAUSED || gate==BLOCK_HOLD)      // so analise: diz o que o robo esta vendo
@@ -413,6 +414,7 @@ bool RecoverNow()
 void FollowVideo()
   {
    g_video.Tick(g_sym.msc,g_sym.bid,g_sym.ask);
+   if(g_video.Lost()) g_log.Event(LOG_BASIC,"SINAL_PERDIDO","regra do vídeo: o MT5 demorou mais de 3 segundos para liberar os indicadores; sem entrada");
    int d=g_video.Side15();
    if(!g_video.Ready() || d==0) return;
    string n=(d>0 ? "compra: " : "venda: ")+g_video.Note(d);

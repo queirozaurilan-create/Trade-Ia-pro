@@ -971,6 +971,11 @@ public:
          if(m_spaceSince==0) { m_spaceSince=TimeLocal(); g_log.Alarm("ESTADO_DE_OUTRA_CONTA","o arquivo de estado é de outro servidor com a mesma marca; o robô não opera aqui"); }
          return false;
         }
+      if(g_risk.Halfway() && !g_risk.FinishOld())
+        {
+         g_log.EventOnce("importacao",300,LOG_BASIC,"ESTADO_ANTIGO","a importação dos dados antigos parou no meio; o robô continua tentando e não opera até terminar");
+         return false;
+        }
       int oldState=(have==0 ? old.Load() : 0);
       bool file=(oldState!=0),vars=g_risk.HasOld();
       if(!file && !vars)
@@ -1027,7 +1032,7 @@ public:
      }
    bool              Asking() const { return m_ask; }
    bool              Answered() const { return m_answer!=0; }
-   void              Answer(const bool mine) { if(m_ask) m_answer=(mine ? 1 : -1); }
+   void              Answer(const bool mine) { if(m_ask && !g_risk.Halfway()) m_answer=(mine ? 1 : -1); }
    //--- posicao deste grafico sem stop na corretora: enquanto espera a resposta, ninguem cuida dela
    static bool       NoStopHere()
      {

@@ -24,6 +24,7 @@
 #define VR_MAX_COST   0.15         // spread maximo, em partes do stop
 #define VR_WARM       4320         // candles de M1 relidos ao ligar (3 dias)
 #define VR_KEEP       1200
+#define VR_HOLD_MS    3000         // o MT5 pode atrasar os indicadores na virada do minuto: o sinal espera ate 3 s
 #define VR_NOTHING    (-1.0e300)
 
 //--- candle no preco do lado: na venda o preco entra com o sinal trocado, e a regra e a mesma
@@ -399,6 +400,8 @@ private:
    bool              m_ready;
    long              m_last;
    datetime          m_retry,m_since;
+   long              m_sig;                       // sinal ao vivo ainda nao avaliado: hora em que se formou
+   int               m_sigDir;
 
    void              Both(const long t,const double b,const double a,const bool warm) { m_buy.Tick(t,b,a,warm); m_sell.Tick(t,b,a,warm); }
    //--- refaz a leitura pelos candles de M1. Sinal do passado nunca vira ordem; so marca a pernada como usada
@@ -435,8 +438,8 @@ private:
       return false;
      }
 public:
-                     CVideoRule():m_ready(false),m_last(0),m_retry(0),m_since(0) {}
-   void              Reset() { m_ready=false; m_last=0; m_retry=0; m_since=0; m_buy.Reset(1); m_sell.Reset(-1); }
+                     CVideoRule():m_ready(false),m_last(0),m_retry(0),m_since(0),m_sig(0),m_sigDir(0) {}
+   void              Reset() { m_sig=0; m_sigDir=0; m_ready=false; m_last=0; m_retry=0; m_since=0; m_buy.Reset(1); m_sell.Reset(-1); }
    bool              Ready() const { return m_ready; }
    //--- direto, sem historico: usado nos testes
    void              Start(const long t) { m_ready=true; m_last=t; }
@@ -446,12 +449,24 @@ public:
       if(!m_ready || Missed(t)) { m_ready=Warm(t); if(!m_ready) return; }
       Both(t,bid,ask,false);
       m_last=t;
+      if(m_buy.fresh || m_sell.fresh) { m_sig=t; m_sigDir=(m_buy.fresh && !m_buy.refused ? 1 : (m_sell.fresh ? -1 : 1)); }
      }
-   //--- sinal do tick atual
+   //--- formado neste tick
+   bool              Formed(const int dir) const { return dir>0 ? m_buy.fresh : m_sell.fresh; }
+   //--- o robo ja decidiu sobre o sinal: nao vale de novo
+   void              Taken() { m_sig=0; }
+   //--- sinal que venceu sem ser avaliado; avisa uma vez
+   bool              Lost()
+     {
+      if(m_sig==0 || m_last<=m_sig+VR_HOLD_MS) return false;
+      m_sig=0;
+      return true;
+     }
+   //--- sinal ainda sem decisao. O preco de agora e conferido de novo no plano da ordem
    bool              Signal(const int dir,SSignal &s) const
      {
       const bool buy=(dir>0);
-      if(!(buy ? m_buy.fresh : m_sell.fresh)) return false;
+      if(m_sig==0 || dir!=m_sigDir || m_last>m_sig+VR_HOLD_MS) return false;
       s.sl=(buy ? m_buy.sigSl : m_sell.sigSl);
       s.tpHint=(buy ? m_buy.sigTp : m_sell.sigTp);
       s.legA=(buy ? m_buy.sigA : m_sell.sigA);

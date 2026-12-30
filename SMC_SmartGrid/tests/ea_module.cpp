@@ -49,7 +49,7 @@ const char* ea_zonas(const char* q){ static std::string s; s.clear(); char b[256
 // regra do video, direto nos ticks de um arquivo "ms,bid,ask": so precos inventados. Escreve cada sinal, aceito ou recusado
 int ea_video(const char* in,const char* out){ FILE*f=fopen(in,"r"),*o=fopen(out,"w"); if(!f||!o) return -1; char s[200]; int n=0; g_video.Reset(); bool first=true;
   while(fgets(s,200,f)){ char*p; long t=strtol(s,&p,10); if(*p!=',') continue; double b=strtod(p+1,&p),a=strtod(p+1,&p); if(first){ g_video.Start(t); first=false; } g_video.Tick(t,b,a);
-    for(int d=1;d>=-1;d-=2){ SSignal q; q.Reset(); if(!g_video.Signal(d,q)) continue; n++; fprintf(o,"%s;%ld;%s;%.5f;%.5f;%.5f;%.5f;%s\n",d>0?"C":"V",t,g_video.Refused(d)?"recusado":"ok",q.sl,q.tpHint,q.legA,q.legB,g_video.Note(d).s.c_str()); } }
+    for(int d=1;d>=-1;d-=2){ SSignal q; q.Reset(); if(!g_video.Formed(d)) continue; g_video.Signal(d,q); n++; fprintf(o,"%s;%ld;%s;%.5f;%.5f;%.5f;%.5f;%s\n",d>0?"C":"V",t,g_video.Refused(d)?"recusado":"ok",q.sl,q.tpHint,q.legA,q.legB,g_video.Note(d).s.c_str()); } }
   fclose(f); fclose(o); return n; }
 // sessoes e fuso
 int ea_session(long t){ return g_time.SessionMask(t); }

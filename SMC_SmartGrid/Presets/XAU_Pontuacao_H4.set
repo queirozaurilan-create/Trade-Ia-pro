@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.66 - XAU_Pontuacao_H4
+; TRADE IA PRO V1.71 - XAU_Pontuacao_H4
 ; EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=XAU_Pontuacao_H4

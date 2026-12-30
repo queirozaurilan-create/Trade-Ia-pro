@@ -89,7 +89,7 @@ static void calc(Ind&x){ auto&v=H.sym(x.s).bars[x.tf]; if(v.empty()) return; siz
   else if(x.type==3){ double d=i?c-v[i-1].close:0; double w=1.0/std::min<double>((double)i+1,x.per); x.st[0]+=w*(std::max(d,0.0)-x.st[0]); x.st[1]+=w*(std::max(-d,0.0)-x.st[1]); double s=x.st[0]+x.st[1]; x.b[0].push_back(s>0?100*x.st[0]/s:50); }
   else { double s=0,q=0; int k=0; for(size_t j=i+1;j-->0&&k<x.per;k++) s+=v[j].close; s/=k; k=0; for(size_t j=i+1;j-->0&&k<x.per;k++) q+=(v[j].close-s)*(v[j].close-s); q=sqrt(q/k); x.b[0].push_back(s); x.b[1].push_back(s+2*q); x.b[2].push_back(s-2*q); }
   x.n=i+1; } }
-int CopyBuffer(int h,int buf,int st,int c,MArr<double>&o){ if(H.F.noData) return -1; Ind&x=inds[(size_t)h]; calc(x); auto&b=x.b[buf]; long e=(long)b.size()-(st-1),s=e-c; if(s<0||st<1) return -1; o.v.assign(b.begin()+s,b.begin()+e); return c; }
+int CopyBuffer(int h,int buf,int st,int c,MArr<double>&o){ if(H.F.noData||(H.F.lagBars&&H.now%60<1)) return -1; Ind&x=inds[(size_t)h]; calc(x); auto&b=x.b[buf]; long e=(long)b.size()-(st-1),s=e-c; if(s<0||st<1) return -1; o.v.assign(b.begin()+s,b.begin()+e); return c; }
 // ---------- ordens ----------
 bool OrderCalcProfit(ENUM_ORDER_TYPE t,const MString&n,double v,double o,double c,double&p){ Sym&s=H.sym(n.s); p=(c-o)*(t==ORDER_TYPE_BUY?1:-1)*v*s.contract*H.money; return true; }
 bool OrderCalcMargin(ENUM_ORDER_TYPE,const MString&n,double v,double pr,double&m){ Sym&s=H.sym(n.s); m=v*s.contract*pr*H.money/s.lev; return true; }
