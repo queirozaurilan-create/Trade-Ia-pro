@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""T034, rascunho 7: da saida do motor 74 ate a decisao. Dois agregadores escritos por caminhos diferentes tem de dar os mesmos numeros.
-Uso: 78_t034_medida.py teste motor              so precos inventados
+"""T034, rascunho 8: da saida do motor 74 ate a decisao. Dois agregadores escritos por caminhos diferentes tem de dar os mesmos numeros.
+Uso: 78_t034_medida.py teste motor [conta|portao]   so precos inventados
+     78_t034_medida.py prepara BTC.csv XAU.csv pasta   corta o periodo da exploracao e escreve a parte de dados do manifesto
      78_t034_medida.py mede                     exploracao, com colaboracao/decisoes/T034_congelado.json
      78_t034_medida.py confirma                 confirmacao, com colaboracao/decisoes/T034_confirmacao.json
-`mede` e `confirma` conferem o manifesto antes de abrir qualquer preco, compilam o motor do commit congelado e rodam uma vez so.
+`mede` e `confirma` conferem o manifesto e os pareceres antes de abrir qualquer preco, compilam o motor do commit congelado e rodam uma vez so.
 Recorte unico para tudo: semanas inteiras [s0, s1); vale a pernada que ficou elegivel nelas; o que ainda estava vivo no fim de s1 e 'viva':
 nao e operacao, nao e zero, sai da conta e e contado."""
 import sys, os, re, json, hashlib, importlib, subprocess, tempfile, shutil, collections, datetime, numpy as np
@@ -13,8 +14,9 @@ ATIVOS = ('BTC', 'XAU'); TFS = ((1, ('A1', 'A2', 'C')), (2, ('A1', 'A2', 'C')), 
 CEL = [(a, tf, n) for a in ATIVOS for tf, ns in TFS for n in ns]; DES = ('-25', '-15', '+10', '+20'); C2 = [(a, tf) for a in ATIVOS for tf in (1, 2)]
 NOMES = [f'{a} M{t} {n}' for a, t, n in CEL]; sem_de = lambda ms: (ms - SEG) // SEMANA; ini_de = lambda s: SEG + s * SEMANA
 RESERVA = 1799020800000                                # 04/01/2027 00:00 UTC: a exploracao nao pode ter nada daqui em diante
-REGRA = 'colaboracao/tarefas/T034_fibonacci_do_dono.md'; CODIGO = [f'SMC_SmartGrid/pesquisa/{x}' for x in ('74_t034_motor.cpp', '75_t034_conferencia.py', '76_t034_casos.py', '77_t034_estatistica.py', '78_t034_medida.py')]
-RAMO = {'Codex': 'origin/codex/auditoria', 'Meta': 'origin/meta/pesquisa'}
+REGRA = 'colaboracao/tarefas/T034_fibonacci_do_dono.md'; CODIGO = [f'SMC_SmartGrid/pesquisa/{x}' for x in ('74_t034_motor.cpp', '75_t034_conferencia.py', '76_t034_casos.py', '77_t034_estatistica.py', '78_t034_medida.py', '97_t034_medida_testes.py')]
+RAMO = {'Codex': 'origin/codex/auditoria', 'Meta': 'origin/meta/pesquisa'}; MEU = 'origin/claude/practical-wozniak-oq2emd'; PERIODO = ('2025-01-01', '2026-12-01'); HORAS = {'BTC': 150, 'XAU': 100}
+ACEITE = {'Codex': 'colaboracao/revisoes/T036_aceite_codex.md', 'Meta': 'colaboracao/revisoes/T036_aceite_meta.md'}; REGISTRO = {q: f'colaboracao/revisoes/T034_registro_exploracao_{q.lower()}.md' for q in RAMO}
 Agregado = collections.namedtuple('Agregado', 'num den est conta ops')      # conta[ativo, tf, celula][o que aconteceu]; ops = (entrada, -rompimento, saida ou None, R, S)
 
 
@@ -142,38 +144,77 @@ def sha(p):
 def git(raiz, *a): r = subprocess.run(['git', '-C', raiz, *a], capture_output=True); return r.stdout if r.returncode == 0 else None
 
 
+def parecer(raiz, quem, arq, ref, linha):
+    """o arquivo previsto, no ramo daquela IA, com a linha exata e sozinha. Tem de estar igual no commit citado e na ponta do ramo (nao revogado). Devolve a hora do commit"""
+    if not re.fullmatch('[0-9a-f]{40}', str(ref)) or git(raiz, 'merge-base', '--is-ancestor', ref, RAMO[quem]) is None: raise Recusa(f'aceite de {quem} nao esta no ramo dele')
+    a, b = git(raiz, 'show', f'{ref}:{arq}'), git(raiz, 'show', f'{RAMO[quem]}:{arq}')
+    if a is None or b is None: raise Recusa(f'{quem} nao tem {arq}')
+    if a != b: raise Recusa(f'{quem} mudou {arq} depois do commit citado')
+    L = b.decode('utf-8', 'replace').splitlines()
+    if L.count(linha) != 1 or re.search(r'n[aã]o\s+aprovo|revog', b.decode('utf-8', 'replace'), re.I): raise Recusa(f'{quem} nao escreveu a linha exata "{linha[:40]}..."')
+    return int(git(raiz, 'show', '-s', '--format=%ct', ref)) * 1000
+
+
 def confere_aprovacao(m, raiz):
-    """a regra e o codigo na pasta sao os do commit, e Codex e Meta aprovaram ESTE commit, cada um no proprio ramo"""
+    """a regra e o codigo na pasta sao os do commit, e Codex e Meta aprovaram ESTE commit"""
     c = str(m.get('commit', ''))
     if not re.fullmatch('[0-9a-f]{40}', c): raise Recusa('manifesto sem o commit inteiro da regra')
     for p in [REGRA] + CODIGO:
         g = git(raiz, 'show', f'{c}:{p}')
         if g is None: raise Recusa(f'{p} nao existe no commit {c[:7]}')
         if not os.path.exists(f'{raiz}/{p}') or open(f'{raiz}/{p}', 'rb').read() != g: raise Recusa(f'{p} nao e igual ao do commit aprovado')
-    for q, ramo in RAMO.items():
-        a = (m.get('aceites') or {}).get(q) or {}; ref, arq = str(a.get('commit', '')), str(a.get('arquivo', ''))
-        if not re.fullmatch('[0-9a-f]{40}', ref) or git(raiz, 'merge-base', '--is-ancestor', ref, ramo) is None: raise Recusa(f'aceite de {q} nao esta no ramo dele')
-        t = git(raiz, 'show', f'{ref}:{arq}')
-        if t is None or not re.search(rf'^[\s*#>`"-]*aprovo congelar e medir\W+{c}\b', t.decode('utf-8', 'replace'), re.I | re.M): raise Recusa(f'{q} nao escreveu "Aprovo congelar e medir {c[:7]}..." nesse arquivo')
+    for q in RAMO: parecer(raiz, q, ACEITE[q], (m.get('aceites') or {}).get(q), 'Aprovo congelar e medir ' + c)
 
 
-def limites(p):
-    with open(p, 'rb') as f: a = f.readline(); f.seek(max(0, os.path.getsize(p) - 400)); b = f.read().splitlines()[-1]
-    return int(a.split(b',')[0]), int(b.split(b',')[0])
+def publicado(raiz, arq):
+    """o arquivo da pasta e o que ja esta no meu ramo no GitHub"""
+    r = os.path.relpath(arq, raiz); g = git(raiz, 'show', f'{MEU}:{r}')
+    if g is None or not os.path.exists(arq) or open(arq, 'rb').read() != g: raise Recusa(f'{os.path.basename(arq)} nao esta publicado igual no GitHub')
 
 
-def confere_dados(m, de, ate, minimo=None, proibido=None):
+def inedito(raiz, saida, nome):
+    """nem na pasta, nem em commit nenhum de ramo nenhum, mesmo que apagado depois"""
+    if os.path.exists(saida) or git(raiz, 'log', '--all', '--format=%H', '--', os.path.relpath(saida, raiz)): raise Recusa(f'a {nome} ja foi medida uma vez')
+
+
+def varre(p, de, ate):
+    """le o arquivo inteiro: ordem do relogio, precos possiveis, nada fora de [de, ate). Devolve horas com cotacao por semana"""
+    import pandas as pd
+    ant = -1; horas = set()
+    try:
+        for b in pd.read_csv(p, header=None, names=['t', 'b', 'a'], dtype={'t': 'int64', 'b': float, 'a': float}, chunksize=2000000):
+            x = b.t.to_numpy()
+            if x[0] < ant or (np.diff(x) < 0).any(): raise Recusa('fora da ordem do relogio')
+            if x[0] < de or x[-1] >= ate: raise Recusa('tem cotacao fora do periodo')
+            if not ((b.b > 0) & (b.a >= b.b)).all(): raise Recusa('tem preco impossivel')
+            ant = x[-1]; horas.update(np.unique(x // 3600000).tolist())
+    except (ValueError, OverflowError): raise Recusa('nao e um arquivo de cotacoes')
+    n = collections.Counter(sem_de(h * 3600000) for h in horas); return n
+
+
+def confere_dados(m, de, s0, s1):
+    """o arquivo conferido aqui e exatamente o que o motor recebe. Semana com poucas horas so passa se estiver declarada no manifesto"""
     for a in ATIVOS:
         d = (m.get('dados') or {}).get(a) or {}; p = str(d.get('arquivo', ''))
         if not os.path.exists(p): raise Recusa(f'dados de {a} nao encontrados')
-        x, y = limites(p)
-        if proibido is not None and y >= proibido: raise Recusa(f'dados de {a} entram no periodo reservado')
-        if minimo is not None and x < minimo: raise Recusa(f'dados de {a} comecam antes da reserva')
-        if x > de + 3 * 86400000 or y < ate - 3 * 86400000: raise Recusa(f'dados de {a} nao cobrem o periodo')
         if sha(p) != d.get('sha256'): raise Recusa(f'dados de {a} diferentes dos declarados')
+        try: n = varre(p, de, ini_de(s1))
+        except Recusa as e: raise Recusa(f'dados de {a}: {e}')
+        f = [s - s0 for s in range(s0, s1) if n[s] < HORAS[a]]
+        if f != d.get('semanas_curtas', []): raise Recusa(f'dados de {a}: semanas com menos de {HORAS[a]} horas de cotacao diferentes das declaradas {f}')
 
 
-ms_de = lambda x: int(np.datetime64(x).astype('datetime64[ms]').astype('int64'))
+def prepara(origem, destino, de, ate):
+    """corta [de, ate) antes de qualquer motor. Nao calcula nada de estrategia"""
+    with open(origem, 'rb') as f, open(destino, 'wb') as g:
+        for l in f:
+            t = int(l.split(b',', 1)[0])
+            if t >= ate: break
+            if t >= de: g.write(l)
+    return dict(arquivo=destino, sha256=sha(destino))
+
+
+ms_de = lambda x: int(np.datetime64(x).astype('datetime64[ms]').astype('int64')); semanas_exploracao = lambda: (-(-(ms_de(PERIODO[0]) - SEG) // SEMANA), sem_de(ms_de(PERIODO[1])))
 
 
 def portao(arq, raiz=RAIZ):
@@ -184,23 +225,20 @@ def portao(arq, raiz=RAIZ):
 
 
 def abre_exploracao(arq, saida, raiz=RAIZ):
-    m = portao(arq, raiz)
-    if os.path.exists(saida): raise Recusa('a exploracao ja foi medida uma vez')
-    if (m.get('inicio'), m.get('fim')) != ('2025-01-01', '2026-12-01'): raise Recusa('periodo diferente do escrito na regra')
-    s0, s1 = -(-(ms_de(m['inicio']) - SEG) // SEMANA), sem_de(ms_de(m['fim'])); confere_dados(m, ini_de(s0), ini_de(s1), proibido=RESERVA); return m, s0, s1
+    m = portao(arq, raiz); publicado(raiz, arq); inedito(raiz, saida, 'exploracao')
+    if (m.get('inicio'), m.get('fim')) != PERIODO: raise Recusa('periodo diferente do escrito na regra')
+    s0, s1 = semanas_exploracao(); confere_dados(m, ms_de(PERIODO[0]), s0, s1); return m, s0, s1
 
 
 def abre_confirmacao(arq, explorado, saida, hoje, raiz=RAIZ):
-    m = portao(arq, raiz)
-    if os.path.exists(saida): raise Recusa('a confirmacao ja foi medida uma vez')
-    if not os.path.exists(explorado) or sha(explorado) != m.get('exploracao_sha256'): raise Recusa('resultado da exploracao ausente ou alterado')
-    x = json.load(open(explorado))
+    m = portao(arq, raiz); publicado(raiz, arq); publicado(raiz, explorado); inedito(raiz, saida, 'confirmacao'); h = sha(explorado); x = json.load(open(explorado))
+    if len(git(raiz, 'log', '--format=%H', MEU, '--', os.path.relpath(explorado, raiz)).split()) != 1: raise Recusa('o resultado da exploracao foi mudado depois de publicado')
+    quando = max(parecer(raiz, q, REGISTRO[q], (m.get('registros') or {}).get(q), 'Registro a exploracao da T034 ' + h) for q in RAMO)      # a prova do resultado fica com as outras duas, nao no meu manifesto
     if x['commit'] != m['commit']: raise Recusa('regra diferente da que foi explorada')
     if not x['confirmar']: raise Recusa('nenhuma celula da exploracao pode ser confirmada')
-    if m.get('celulas') != [NOMES[j] for j in x['confirmar']] or m.get('semanas') != x['semanas']: raise Recusa('celulas ou prazo diferentes dos fixados na exploracao')
-    s0 = sem_de(RESERVA); s1 = s0 + x['semanas']
+    s0 = max(sem_de(RESERVA), sem_de(quando) + 1); s1 = s0 + x['semanas']                 # so semanas que comecam depois dos dois registros
     if ms_de(hoje) < ini_de(s1): raise Recusa('a data da analise unica ainda nao chegou')
-    confere_dados(m, ini_de(s0), ini_de(s1), minimo=RESERVA); return m, x['confirmar'], s0, s1
+    confere_dados(m, ini_de(s0), s0, s1); return m, x['confirmar'], s0, s1
 
 
 # ---------------------------------------------------------------- execucao
@@ -215,7 +253,9 @@ def medido(m, s0, s1):
     dr = tempfile.mkdtemp(); subprocess.run(['g++', '-std=c++17', '-O2', '-include', 'array', AQUI + '/74_t034_motor.cpp', '-o', dr + '/motor'], check=True)
     S = roda(dr + '/motor', {a: m['dados'][a]['arquivo'] for a in ATIVOS}, dr); A = agrega(S, s0, s1)
     if not iguais(A, agrega2(S, s0, s1)): raise SystemExit('agregadores diferentes: nada publicado')
-    shutil.rmtree(dr); return A
+    shutil.rmtree(dr)
+    if any(sha(m['dados'][a]['arquivo']) != m['dados'][a]['sha256'] for a in ATIVOS): raise SystemExit('os precos mudaram durante a medicao: nada publicado')
+    return A
 
 
 def relatorio(A, d, semanas, espec=None):
@@ -225,19 +265,24 @@ def relatorio(A, d, semanas, espec=None):
     return dict(celulas=cel, contraste2={f'{a} M{t}': [f(d['medida'][32 + i]), f(d['limite'][32 + i])] for i, (a, t) in enumerate(C2)}, escolhidas=d['escolhidas'], pede_semanas={NOMES[j]: v for j, v in d['pede'].items()}, confirmar=d['confirmar'], semanas=d['semanas'])
 
 
+def atualiza():
+    if subprocess.run(['git', '-C', RAIZ, 'fetch', '-q', 'origin']).returncode: raise Recusa('nao consegui ler os ramos no GitHub')
+
+
 def mede():
-    dec, saida = RAIZ + '/colaboracao/decisoes/T034_congelado.json', RAIZ + '/colaboracao/resultados/T034_exploracao.json'; m, s0, s1 = abre_exploracao(dec, saida); A = medido(m, s0, s1); r = dict(commit=m['commit'], semanas_medidas=s1 - s0, **relatorio(A, decide(*A[:3]), s1 - s0, m.get('espec')))
+    atualiza(); dec, saida = RAIZ + '/colaboracao/decisoes/T034_congelado.json', RAIZ + '/colaboracao/resultados/T034_exploracao.json'; m, s0, s1 = abre_exploracao(dec, saida); A = medido(m, s0, s1); r = dict(commit=m['commit'], semanas_medidas=s1 - s0, precos_sha256={a: m['dados'][a]['sha256'] for a in ATIVOS}, **relatorio(A, decide(*A[:3]), s1 - s0, m.get('espec')))
     json.dump(r, open(saida, 'w'), indent=1, ensure_ascii=False); print(open(saida).read())
 
 
 def confirma():
-    dec = RAIZ + '/colaboracao/decisoes/T034_confirmacao.json'; saida = RAIZ + '/colaboracao/resultados/T034_confirmacao.json'; m, cel, s0, s1 = abre_confirmacao(dec, RAIZ + '/colaboracao/resultados/T034_exploracao.json', saida, datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M')); A = medido(m, s0, s1)
+    atualiza(); dec = RAIZ + '/colaboracao/decisoes/T034_confirmacao.json'; saida = RAIZ + '/colaboracao/resultados/T034_confirmacao.json'; m, cel, s0, s1 = abre_confirmacao(dec, RAIZ + '/colaboracao/resultados/T034_exploracao.json', saida, datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M')); A = medido(m, s0, s1)
     json.dump(confirmacao(A.num, A.den, cel, s1 - s0), open(saida, 'w'), indent=1, ensure_ascii=False); print(open(saida).read())
 
 
 if __name__ == '__main__':
     try:
-        if sys.argv[1:2] == ['teste']: sys.exit(importlib.import_module('97_t034_medida_testes').testes(sys.argv[2]) > 0)
+        if sys.argv[1:2] == ['teste']: sys.exit(importlib.import_module('97_t034_medida_testes').testes(*sys.argv[2:4]) > 0)
+        elif sys.argv[1:2] == ['prepara']: s0, s1 = semanas_exploracao(); print(json.dumps({a: prepara(o, f'{sys.argv[4]}/{a}_t034.csv', ms_de(PERIODO[0]), ini_de(s1)) for a, o in zip(ATIVOS, sys.argv[2:4])}, indent=1))
         elif sys.argv[1:] == ['mede']: mede()
         elif sys.argv[1:] == ['confirma']: confirma()
         else: raise SystemExit(__doc__)

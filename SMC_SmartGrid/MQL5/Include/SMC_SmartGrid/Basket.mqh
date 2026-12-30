@@ -976,9 +976,9 @@ public:
         }
       if(!g_risk.TakeOld(varsMine)) return false;
       m_fromOld=fileMine;
-      m_foreign=!mine;
+      m_foreign=true;                                 // sem a marca do servidor, prova nenhuma e definitiva: so o usuario libera entradas
       m_spaceOk=true;
-      if(mine) g_log.Event(LOG_BASIC,"RECOVERY","estado da versão anterior reconhecido como desta conta e servidor");
+      if(mine) g_log.Event(LOG_BASIC,"RECOVERY","estado da versão anterior parece ser desta conta: serve para cuidar da posição aberta; novas entradas esperam você conferir e retomar no painel");
       else     g_log.Alarm("ESTADO_DE_OUTRA_CONTA","o estado da versão anterior não pôde ser ligado a este servidor; não foi usado nem apagado. Confira e retome no painel");
       return true;
      }
@@ -1032,7 +1032,7 @@ public:
          paused=!armed;
          if(!armed) { m_armKey=""; hold=false; }
         }
-      if(m_foreign && !paused) hold=true;              // estado antigo sem dono conhecido: espera o usuario conferir
+      if(m_foreign && !paused) hold=true;              // estado de versao sem a marca do servidor: espera o usuario conferir
       Snapshot();
       if(st==-1) g_log.Alarm("BLOCK_RECOVERY","arquivo de estado corrompido");
       if(sn.count==0)

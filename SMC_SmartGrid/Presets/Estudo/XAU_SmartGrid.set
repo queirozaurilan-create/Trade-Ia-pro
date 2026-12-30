@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.64 - XAU_SmartGrid
+; TRADE IA PRO V1.65 - XAU_SmartGrid
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=XAU_SmartGrid

@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.64"
+#property version   "1.65"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict

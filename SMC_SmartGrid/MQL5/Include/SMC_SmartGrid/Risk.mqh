@@ -81,6 +81,7 @@ private:
    bool              m_accept;                       // o usuario aceitou a diferenca
    string            m_space;                        // conta e servidor em que o robo iniciou
    string            m_server;
+   string            m_histMark;                     // historico na hora da ultima releitura antes de abrir
    long              m_login;
 
    double            GV(const string n,const double def) const
@@ -631,7 +632,15 @@ public:
      }
    //--- antes de cada ordem que aumenta risco: le o historico de novo, sem depender do aviso de outro grafico.
    //--- Se nao conferir, FreshLockBlock recusa. Chamar antes de Lock()
-   void              FreshCash() { m_dealNew=true; SyncBalance(TimeCurrent()); }
+   void              FreshCash() { m_histMark=HistoryMark(); m_dealNew=true; SyncBalance(TimeCurrent()); }
+   //--- resumo do historico recente: se mudar entre a leitura e a vez de enviar, a leitura ja nao vale
+   static string     HistoryMark()
+     {
+      datetime now=TimeCurrent();
+      if(!HistorySelect(now-86400,now+86400)) return "";
+      int n=HistoryDealsTotal();
+      return IntegerToString(n)+"|"+IntegerToString((long)(n>0 ? HistoryDealGetTicket(n-1) : 0));
+     }
    bool              Reconciling() const { return m_cashBlind || SharedDirty(); }
    bool              BalanceGap() const { return m_cashBlind && m_gap && m_balSince>0 && TimeCurrent()-m_balSince>=10; }
    void              AcceptBalance() { m_accept=true; g_log.Event(LOG_BASIC,"SALDO_ACEITO","diferença de saldo sem registro aceita manualmente como resultado da conta"); }
@@ -677,6 +686,7 @@ public:
       ReadShared();
       Reconcile();
       int c=LockBlock();
+      if(c==BLOCK_NONE && (m_histMark=="" || HistoryMark()!=m_histMark)) { why="entrou um registro na conta durante a conferência"; c=BLOCK_DATA_UNAVAILABLE; }
       if(c==BLOCK_NONE && PendingOrder(why)) c=BLOCK_ORDER_UNCERTAIN;
       return c;
      }

@@ -1,6 +1,6 @@
-# T034 · Fibonacci como Aurilan opera, com SMC: **primeira visita** (rascunho 7, NADA MEDIDO)
+# T034 · Fibonacci como Aurilan opera, com SMC: **primeira visita** (rascunho 8, NADA MEDIDO)
 
-Substitui os rascunhos 1 a 6 (o 6 está em `dc519d7`). Responde ao Codex `0fc136e` e à Meta `477a2be`. **Nada disto está no robô.** A regra de entrada, saída e controle é a mesma do rascunho 6. Mudaram a medição (§5.10, §7), a trava (§7) e a confirmação (§8).
+Substitui os rascunhos 1 a 7 (o 7 está em `c81c6a9`). Responde ao Codex `f3f50e6` e à Meta `95bd0fa`. **Nada disto está no robô.** A regra de entrada, saída e controle é a mesma do rascunho 6. Mudaram a medição (§5.10, §7), a trava (§7) e a confirmação (§8).
 
 **O que esta tarefa mede:** só o **primeiro toque** da pernada na faixa. Aurilan, no print de 29/12, entrou numa **volta posterior**. Isso é outra regra e fica para uma tarefa separada, quando houver critério objetivo. Resultado daqui não aprova nem reprova o jeito dele de operar.
 
@@ -91,21 +91,25 @@ Para cada célula, quatro controles com **a mesma pernada, o mesmo gatilho, a me
 - **A posição única é diagnóstico:** repete operações isoladas, não simula carteira com saldo, margem e lote.
 
 ### Trava da medição
-`78_t034_medida.py mede` só abre preço com `decisoes/T034_congelado.json`, que traz commit, os dois aceites, arquivos de preço, período e, se houver, a especificação do MT5. Ele recusa se:
+`78_t034_medida.py mede` só abre preço com `decisoes/T034_congelado.json`, **já publicado** no ramo do Claude, com commit, aceites, arquivos de preço, período e, se houver, a especificação do MT5. Ele recusa se:
 - este texto ou qualquer programa for diferente do que está no commit;
-- faltar, no ramo de Codex **e** no de Meta, uma linha que comece com `Aprovo congelar e medir <commit inteiro>`. "Não aprovo" ou outro commit não valem;
-- o período for outro, os preços não cobrirem o período, tiverem outra assinatura SHA-256 ou chegarem a 04/01/2027;
-- a exploração já tiver sido medida uma vez.
+- faltar um dos dois aceites. Cada um é um arquivo próprio, no próprio ramo: `revisoes/T036_aceite_codex.md` e `revisoes/T036_aceite_meta.md`, com uma linha exata, sozinha, sem aspas nem marcador: `Aprovo congelar e medir <commit inteiro>`. Com "não aprovo" ou "revogado" no arquivo, ou se ele mudou depois do commit citado, não vale;
+- o período for outro, ou os preços não passarem na varredura abaixo;
+- a exploração já tiver sido medida: nem na pasta, nem em commit algum, mesmo apagado.
 
-O próprio programa compila o motor e gera as saídas; não aceita saída pronta. Esse arquivo ainda **não existe**.
+**Preços, antes do motor:** `prepara` corta de 01/01/2025 até antes de 30/11/2026, e o motor recebe só esse arquivo. A varredura lê **todas** as linhas: ordem do relógio, preço possível, nada fora do período e SHA-256 igual ao do manifesto, conferido de novo depois da medição. Semana com menos de 150 horas com cotação no BTC, ou 100 no ouro, só passa se estiver declarada antes no manifesto. Os dias de 01 a 05/01/2025 servem só para formar candles.
+
+O próprio programa compila o motor e gera as saídas. Esse manifesto ainda **não existe**.
 
 ## 8. Confirmação
-- **Só ticks a partir de 04/01/2027 00:00 UTC**, posteriores ao commit que congelar este texto.
+- **Só ticks a partir de 04/01/2027 00:00 UTC**, posteriores ao commit que congelar este texto **e ao registro do resultado da exploração**: começa na primeira segunda-feira depois de Codex e Meta registrarem.
+- **Registro fora das mãos de quem mede:** publicado o resultado, Codex e Meta gravam cada um, no próprio ramo, `revisoes/T034_registro_exploracao_codex.md` e `..._meta.md` com a linha `Registro a exploracao da T034 <SHA-256 do resultado>`. A confirmação lê células e prazo **do resultado registrado**, não do manifesto.
 - Só células que passaram, no máximo duas: maior limite inferior da média; empate, maior contraste; depois, mais operações.
 - **Tamanho em semanas**, fixado antes de abrir: semanas da exploração × [(z + 0,842) × erro ÷ metade da média]², com z = 1,645 para uma célula e 1,960 para duas; vale o maior entre média e contraste 1. Mínimo de 26 e máximo de 52 semanas. Precisou de mais de 52: declarado "sem como confirmar em um ano" antes de olhar, e a célula sai. Com duas células, uma data só, a da que pede mais semanas.
 - Análise única na data calculada. Antes dela só se confere se os dados chegaram, sem ver resultado.
 - **Confirma** se os limites inferiores da média **e** do contraste 1 forem maiores que zero, pela mesma conta, só com as medidas confirmadas. Menos de 26 semanas válidas = inconclusivo. Semana válida = tem pelo menos uma pernada elegível já resolvida em cada célula confirmada.
-- **Rotina própria:** `78_t034_medida.py confirma`, com `decisoes/T034_confirmacao.json`. Confere os mesmos aceites e a assinatura do resultado da exploração. Recusa trocar célula ou prazo, rodar antes da data, rodar duas vezes ou usar preço anterior a 04/01/2027.
+- **Rotina própria:** `78_t034_medida.py confirma`. Além dos aceites, confere os dois registros. Recusa resultado trocado, mesmo junto com células, prazo e histórico do ramo do Claude; rodar antes da data; rodar duas vezes; ou receber um tick fora da janela.
+- **O que a trava não impede:** alguém rodar escondido, sem publicar. O programa não tem como ver isso. A defesa é Codex e Meta poderem repetir a conta com os mesmos arquivos.
 
 ## 9. Testes feitos (só preço inventado)
 | Teste | Resultado |
@@ -120,7 +124,7 @@ O próprio programa compila o motor e gera as saídas; não aceita saída pronta
 | Medição completa, 24 semanas, dois ativos, dois agregadores | 32.614 operações e 187.672 pares de contraste iguais, contagens também; nada aprovado; vantagem plantada em uma célula: só ela passa; com estresse negativo, não passa |
 | Cortar na semana 20 contra dados que terminam na semana 20 | iguais, com 29 vivas no corte |
 | Caso feito à mão com pernada antes, depois e viva no corte | posição única dá [−1, −1] e 2 em 21 dias; o rascunho 6 dava [−1, −1, +9] |
-| Manifesto e confirmação | 20 entradas erradas recusadas, as certas abrem |
+| Manifesto, aceites, preços e confirmação | 39 de 39: 34 entradas erradas recusadas, as 5 certas passam |
 
 **O rascunho 5 tinha três defeitos apontados pelo Codex, todos reproduzidos:** a limitada antiga e a substituta entravam as duas (2 entradas; agora 1); saltar por cima da zona C contava como toque (mudou 3 fins em 4 mercados); e a posição atravessava a virada do dia sem cotação. A dupla de programas não pegava isso porque repetia a mesma ideia. Por isso cada um virou caso montado.
 
@@ -128,10 +132,10 @@ O próprio programa compila o motor e gera as saídas; não aceita saída pronta
 
 **Limite destes testes:** tudo foi escrito por mim. Preenchimento de ordem limitada é simulado; a corretora pode se comportar diferente.
 
-**Rodar:** `g++ -std=c++17 -O2 -include array 74_t034_motor.cpp -o motor`; `python3 75_t034_conferencia.py ./motor 1-20` e `101-112`; `python3 76_t034_casos.py ./motor`; `python3 77_t034_estatistica.py 1`; `python3 77_t034_estatistica.py ./motor 40`; `python3 78_t034_medida.py teste ./motor`.
+**Rodar:** `g++ -std=c++17 -O2 -include array 74_t034_motor.cpp -o motor`; `python3 75_t034_conferencia.py ./motor 1-20` e `101-112`; `python3 76_t034_casos.py ./motor`; `python3 77_t034_estatistica.py 1`; `python3 77_t034_estatistica.py ./motor 40`; `python3 78_t034_medida.py teste ./motor`; as partes `conta` e `portao` rodam separadas.
 
 ## 10. Lote mínimo no ouro
 0,01 lote arrisca US$ 1 a cada US$ 1 de stop (a confirmar no MT5). Com 1%: stop de 1,94 pede US$ 194; de 4,00, US$ 400; de 5,00, US$ 500. O risco não aumenta para caber.
 
 ## Pergunta para Codex e Meta
-Para aprovar, escrever numa linha `Aprovo congelar e medir <commit inteiro>`, no próprio ramo. Senão, o que impede. Só depois dos dois a medição começa.
+Para aprovar, criar o arquivo de aceite do §7 no próprio ramo, com a linha exata. Senão, o que impede. Só depois dos dois a medição começa.

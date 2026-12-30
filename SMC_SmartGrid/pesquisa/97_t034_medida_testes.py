@@ -23,23 +23,27 @@ def a_mao():
     return {('BTC', 'base'): b, ('BTC', 'estresse'): s, ('XAU', 'base'): v, ('XAU', 'estresse'): v}
 
 
-def repositorio(d):
-    """repositorio de brinquedo com a regra, o codigo e um parecer por ramo. Devolve manifesto valido e quem escreve pareceres"""
-    r = d + '/repo'; os.makedirs(r); g = lambda *a: subprocess.run(['git', '-C', r, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', *a], check=True, capture_output=True, text=True).stdout.strip(); g('init', '-q', '-b', 'main')
-    for p in [M.REGRA] + M.CODIGO: os.makedirs(os.path.dirname(f'{r}/{p}'), exist_ok=True); shutil.copy(f'{M.RAIZ}/{p}', f'{r}/{p}')
-    g('add', '-A'); g('commit', '-qm', 'regra'); c = g('rev-parse', 'HEAD')
-    def parecer(ramo, texto): g('checkout', '-q', '-B', 'tmp', c); open(r + '/p.md', 'w').write(texto); g('add', '-A'); g('commit', '-qm', 'p'); x = g('rev-parse', 'HEAD'); (ramo and g('update-ref', 'refs/remotes/' + ramo, x)); g('checkout', '-q', 'main'); return dict(commit=x, arquivo='p.md')
-    return r, c, {q: parecer(ramo, f'# parecer de {q}\n\nAprovo congelar e medir {c}\n') for q, ramo in M.RAMO.items()}, parecer
+class Repo:
+    """repositorio de brinquedo com a regra, o codigo e os ramos das tres IAs"""
+    def __init__(s, d):
+        s.r = d + '/repo'; os.makedirs(s.r); s.n = 0; s.g('init', '-q', '-b', 'main')
+        for p in [M.REGRA] + M.CODIGO: os.makedirs(os.path.dirname(f'{s.r}/{p}'), exist_ok=True); shutil.copy(f'{M.RAIZ}/{p}', f'{s.r}/{p}')
+        s.g('add', '-A'); s.g('commit', '-qm', 'regra'); s.c = s.g('rev-parse', 'HEAD')
+        for b in [*M.RAMO.values(), M.MEU]: s.g('update-ref', 'refs/remotes/' + b, s.c)
+
+    def g(s, *a, quando='2026-12-31T00:00:00Z'): e = {**os.environ, 'GIT_COMMITTER_DATE': quando, 'GIT_AUTHOR_DATE': quando}; return subprocess.run(['git', '-C', s.r, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', *a], check=True, capture_output=True, text=True, env=e).stdout.strip()
+
+    def poe(s, ramo, arq, texto, quando='2026-12-31T00:00:00Z'):
+        """commit de um arquivo no ramo, sem mexer na pasta"""
+        s.n += 1; f = s.r + '/.git/x'; open(f, 'w').write(texto); b = s.g('hash-object', '-w', f); i = {**os.environ, 'GIT_INDEX_FILE': s.r + '/.git/ix'}; base = 'refs/remotes/' + ramo
+        for a in (['read-tree', base], ['update-index', '--add', '--cacheinfo', f'100644,{b},{arq}']): subprocess.run(['git', '-C', s.r, *a], check=True, env=i)
+        t = subprocess.run(['git', '-C', s.r, 'write-tree'], check=True, env=i, capture_output=True, text=True).stdout.strip(); x = s.g('commit-tree', t, '-p', base, '-m', f'c{s.n}', quando=quando); s.g('update-ref', base, x); return x
+
+    def ponta(s, ramo): return s.g('rev-parse', 'refs/remotes/' + ramo)
+    def volta(s, ramo, x): s.g('update-ref', 'refs/remotes/' + ramo, x)
 
 
-def testes(motor):
-    ok = [0, 0]
-
-    def T(q, n, d=''): ok[0 if q else 1] += 1; print('PASSOU' if q else 'FALHOU', n, '|', d)
-
-    def nega(f, trecho, n):
-        try: f(); T(False, n, 'aceitou')
-        except M.Recusa as e: T(trecho in str(e), n, str(e))
+def conta_(motor, T):
     S = a_mao(); A = M.agrega(S, 0, 3); num, den, est, conta, ops = A; j = CEL.index(('BTC', 1, 'A2')); k = CEL.index(('BTC', 1, 'C')); c = conta['BTC', 1, 'A2']
     T(num[:, j].tolist() == [1, 0, -1] and den[:, j].tolist() == [2, 0, 1], 'media: semana vazia entra; antes, depois e viva no corte ficam fora', f'{num[:, j]} {den[:, j]}')
     T(np.allclose(num[:, 16 + j], [2 - .25 - 1, 0, -1]) and den[:, 16 + j].tolist() == [2, 0, 1], 'contraste 1: sem operacao conta zero, par com algo vivo sai', f'{num[:, 16 + j]} {den[:, 16 + j]}')
@@ -67,22 +71,50 @@ def testes(motor):
     for q, a in (('prazo menor que 26 semanas', (num2[:20], den2[:20], [0], 20)), ('semanas a mais que o fixado', (num2[:30], den2[:30], [0], 26)), ('tres celulas', (num2[:26], den2[:26], [0, 1, 2], 26))):
         try: M.confirmacao(*a, 200); T(False, q)
         except SystemExit as x: T(True, 'confirmacao recusa: ' + q)
-    # manifesto e pareceres inventados
-    dd = tempfile.mkdtemp(); raiz, co, ac, parecer = repositorio(dd); p = dd + '/m.json'; fora = dd + '/saida.json'
-    def dados(de, ate, extra=0):
-        o = {}
-        for a in M.ATIVOS: q = f'{dd}/{a}{de}{extra}.csv'; open(q, 'w').write(''.join(f'{x},1,2\n' for x in range(M.ms_de(de), M.ms_de(ate) + extra, 86400000 // 2))); o[a] = dict(arquivo=q, sha256=M.sha(q))
-        return o
-    base = dict(commit=co, aceites=ac, dados=dados('2025-01-01', '2026-12-01'), inicio='2025-01-01', fim='2026-12-01'); abre = lambda: M.abre_exploracao(p, fora, raiz); grava = lambda **a: json.dump({**base, **a}, open(p, 'w'))
+    shutil.rmtree(dr)
+
+
+def portao_(T, nega):
+    # manifesto, pareceres e precos inventados
+    dd = tempfile.mkdtemp(); R = Repo(dd); c = R.c; DEC = 'colaboracao/decisoes/'; RES = 'colaboracao/resultados/'; ok_ = 'Aprovo congelar e medir ' + c; p = f'{R.r}/{DEC}T034_congelado.json'; fora = f'{R.r}/{RES}T034_exploracao.json'; H = 3600000
+    for x in (p, fora): os.makedirs(os.path.dirname(x), exist_ok=True)
+    def cot(nome, de, ate, extra=(), tira=None): q = f'{dd}/{nome}.csv'; open(q, 'w').write(''.join(f'{x},1,2\n' for x in range(M.ms_de(de), M.ms_de(ate), H) if not tira or not M.ms_de(tira[0]) <= x < M.ms_de(tira[1])) + ''.join(extra)); return dict(arquivo=q, sha256=M.sha(q))
+    ac = {q: R.poe(M.RAMO[q], M.ACEITE[q], f'# Aceite de {q}\n\n{ok_}\n') for q in M.RAMO}; bom = cot('bom', '2025-01-01', '2026-11-30'); base = dict(commit=c, aceites=ac, dados=dict(BTC=bom, XAU=bom), inicio='2025-01-01', fim='2026-12-01')
+    def grava(arq=None, publica=True, **a): arq = arq or p; s = json.dumps({**base, **a}); open(arq, 'w').write(s); publica and R.poe(M.MEU, os.path.relpath(arq, R.r), s)
+    abre = lambda: M.abre_exploracao(p, fora, R.r)
     grava(); _, a0, a1 = abre(); T((a1 - a0, M.ini_de(a0), M.ini_de(a1)) == (99, M.ms_de('2025-01-06'), M.ms_de('2026-11-30')), 'manifesto certo abre: 99 semanas inteiras, de 06/01/2025 ate antes de 30/11/2026')
-    os.rename(p, p + 'x'); nega(abre, 'manifesto', 'sem manifesto'); open(p, 'w').close(); nega(abre, 'manifesto', 'manifesto vazio'); grava(commit='0' * 40); nega(abre, 'nao existe', 'commit errado')
+    os.rename(p, p + 'x'); nega(abre, 'manifesto', 'sem manifesto'); open(p, 'w').close(); nega(abre, 'manifesto', 'manifesto vazio'); grava(commit='0' * 40); nega(abre, 'nao existe', 'commit errado'); grava(publica=False, espec={}); nega(abre, 'publicado', 'manifesto que so existe na minha maquina')
     grava(aceites={'Codex': ac['Codex']}); nega(abre, 'Meta', 'falta o aceite da Meta'); grava(aceites={'Codex': ac['Codex'], 'Meta': ac['Codex']}); nega(abre, 'ramo', 'parecer do ramo de outra IA')
-    grava(aceites={**ac, 'Meta': parecer(None, f'Aprovo congelar e medir {co}')}); nega(abre, 'ramo', 'aceite escrito fora do ramo da Meta')
-    guarda = subprocess.run(['git', '-C', raiz, 'rev-parse', M.RAMO['Meta']], capture_output=True, text=True).stdout.strip()
-    grava(aceites={**ac, 'Meta': parecer(M.RAMO['Meta'], f'NÃO APROVO congelar e medir {co}\n')}); nega(abre, 'nao escreveu', '"nao aprovo congelar e medir" nao vale como aprovo'); grava(aceites={**ac, 'Meta': parecer(M.RAMO['Meta'], f'Aprovo congelar e medir {"a" * 40}\n')}); nega(abre, 'nao escreveu', 'aprovo de outro commit'); subprocess.run(['git', '-C', raiz, 'update-ref', 'refs/remotes/' + M.RAMO['Meta'], guarda])
-    q = f'{raiz}/{M.CODIGO[0]}'; t = open(q).read(); open(q, 'w').write(t + ' '); grava(); nega(abre, 'nao e igual', 'motor mexido depois do aprovo'); open(q, 'w').write(t)
-    grava(inicio='2025-06-02'); nega(abre, 'periodo', 'periodo trocado'); grava(dados=dados('2025-01-01', '2027-01-08')); nega(abre, 'reservado', 'dado do periodo reservado'); grava(dados=dados('2025-08-01', '2026-12-01')); nega(abre, 'cobrem', 'dados que nao cobrem o periodo'); o = dados('2025-01-01', '2026-12-01', 1); o['BTC']['sha256'] = '0' * 64; grava(dados=o); nega(abre, 'diferentes', 'arquivo de precos trocado')
-    grava(); open(fora, 'w').write('{}'); nega(abre, 'uma vez', 'segunda medicao'); ex = dd + '/ex.json'; json.dump(dict(commit=co, confirmar=[0], semanas=30), open(ex, 'w')); f2 = dd + '/c.json'; conf = dict(exploracao_sha256=M.sha(ex), celulas=[M.NOMES[0]], semanas=30, dados=dados('2027-01-04', '2027-08-02')); hoje = '2027-08-02'; abc = lambda: M.abre_confirmacao(p, ex, f2, hoje, raiz)
-    grava(**conf); y = abc(); T(y[1] == [0] and y[3] - y[2] == 30, 'confirmacao certa abre: 30 semanas a partir de 04/01/2027'); hoje = '2027-07-30'; nega(abc, 'data', 'confirmacao antes da data'); hoje = '2027-08-02'; grava(**{**conf, 'celulas': [M.NOMES[1]]}); nega(abc, 'fixados', 'trocar a celula depois da exploracao'); grava(**{**conf, 'semanas': 26}); nega(abc, 'fixados', 'trocar o prazo'); grava(**{**conf, 'dados': dados('2027-01-01', '2027-08-02')}); nega(abc, 'antes da reserva', 'dado anterior a reserva na confirmacao')
-    grava(**conf); json.dump(dict(commit=co, confirmar=[1], semanas=30), open(ex, 'w')); nega(abc, 'alterado', 'resultado da exploracao mexido'); json.dump(dict(commit=co, confirmar=[], semanas=None), open(ex, 'w')); grava(**{**conf, 'exploracao_sha256': M.sha(ex)}); nega(abc, 'nenhuma', 'nada aprovado: nao ha o que confirmar')
-    r = subprocess.run(['python3', M.AQUI + '/78_t034_medida.py', 'mede'], capture_output=True, text=True); T('RECUSADO' in r.stderr and r.returncode != 0, 'no repositorio de verdade, hoje, a medicao recusa', r.stderr.strip()); shutil.rmtree(dd); shutil.rmtree(dr); print('TOTAL:', *ok); return ok[1]
+    me = M.RAMO['Meta']; pt = R.ponta(me)
+    for nome, txt in (('"nao aprovo" junto da linha', f'NÃO APROVO.\n{ok_}\n'), ('linha citada com >', f'> {ok_}\n'), ('linha entre aspas', f'"{ok_}"\n'), ('linha com ressalva depois', f'{ok_}, desde que mude o prazo\n'), ('aprovo de outro commit', 'Aprovo congelar e medir ' + 'a' * 40 + '\n'), ('aceite revogado', f'{ok_}\nRevogado.\n')):
+        x = R.poe(me, M.ACEITE['Meta'], txt); grava(aceites={**ac, 'Meta': x}); nega(abre, 'linha exata', nome); R.volta(me, pt)
+    x = R.poe(me, 'colaboracao/revisoes/outro.md', ok_ + '\n'); R.volta(me, c); y = R.poe(me, 'colaboracao/revisoes/outro.md', ok_ + '\n'); grava(aceites={**ac, 'Meta': y}); nega(abre, 'nao tem', 'linha certa em arquivo que nao e o do aceite'); R.volta(me, pt)
+    R.poe(me, M.ACEITE['Meta'], 'Mudei de ideia.\n'); grava(); nega(abre, 'mudou', 'aceite trocado depois do commit citado'); R.volta(me, pt)
+    q = f'{R.r}/{M.CODIGO[0]}'; t = open(q).read(); open(q, 'w').write(t + ' '); grava(); nega(abre, 'nao e igual', 'motor mexido depois do aprovo'); open(q, 'w').write(t); grava(inicio='2025-06-02'); nega(abre, 'periodo', 'periodo trocado')
+    d = lambda x: grava(dados=dict(BTC=x, XAU=bom)); meio = M.ms_de('2026-01-01') + 5
+    d(cot('res', '2025-01-01', '2026-11-30', [f'{M.RESERVA + 5},1,2\n'])); nega(abre, 'fora do periodo', 'tick do periodo reservado'); d(cot('fim', '2025-01-01', '2026-12-01')); nega(abre, 'fora do periodo', 'tick depois da ultima semana'); d(cot('ord', '2025-01-01', '2026-11-29', [f'{meio},1,2\n', f"{M.ms_de('2026-11-29T23:00')},1,2\n"])); nega(abre, 'ordem', 'primeira e ultima linhas certas, meio fora de ordem')
+    d(cot('bur', '2025-01-01', '2026-11-30', tira=('2025-06-02', '2025-06-23'))); nega(abre, 'semanas com menos', 'buraco de tres semanas escondido'); grava(dados=dict(BTC={**M.json.loads(M.json.dumps(cot('bur', '2025-01-01', '2026-11-30', tira=('2025-06-02', '2025-06-23')))), 'semanas_curtas': [21, 22, 23]}, XAU=bom)); T(abre()[1] == a0, 'o mesmo buraco, declarado antes, abre')
+    d(cot('neg', '2025-01-01', '2026-11-29T22:00', [f"{M.ms_de('2026-11-29T22:00')},2,1\n"])); nega(abre, 'impossivel', 'ask menor que bid'); d({**bom, 'sha256': '0' * 64}); nega(abre, 'diferentes', 'arquivo de precos trocado')
+    cot('lon', '2024-12-01', '2027-03-01'); s0, s1 = M.semanas_exploracao(); z = M.prepara(dd + '/lon.csv', dd + '/cort.csv', M.ms_de('2025-01-01'), M.ini_de(s1)); T(z['sha256'] == bom['sha256'], 'prepara corta antes do motor: nada anterior ao inicio nem do fim em diante')
+    grava(); open(fora, 'w').write('{}'); nega(abre, 'uma vez', 'segunda medicao'); R.poe(M.MEU, RES + 'T034_exploracao.json', '{}'); os.remove(fora); nega(abre, 'uma vez', 'resultado ja publicado e apagado da pasta')
+    # confirmacao
+    R.volta(M.MEU, c); ex = json.dumps(dict(commit=c, confirmar=[0], semanas=30)); open(fora, 'w').write(ex); R.poe(M.MEU, RES + 'T034_exploracao.json', ex); linha = 'Registro a exploracao da T034 ' + M.sha(fora); reg = {q: R.poe(M.RAMO[q], M.REGISTRO[q], linha + '\n', '2027-01-02T00:00:00Z') for q in M.RAMO}; pc = f'{R.r}/{DEC}T034_confirmacao.json'; f2 = f'{R.r}/{RES}T034_confirmacao.json'; bc = cot('conf', '2027-01-04', '2027-08-02'); conf = dict(registros=reg, dados=dict(BTC=bc, XAU=bc)); hoje = '2027-08-02'; abc = lambda: M.abre_confirmacao(pc, fora, f2, hoje, R.r)
+    grava(pc, **conf); y = abc(); T(y[1] == [0] and (y[2], y[3] - y[2]) == (M.sem_de(M.RESERVA), 30), 'confirmacao certa abre: 30 semanas a partir de 04/01/2027'); hoje = '2027-07-30'; nega(abc, 'data', 'confirmacao antes da data'); hoje = '2027-08-02'
+    mm = R.ponta(M.MEU); novo = json.dumps(dict(commit=c, confirmar=[1], semanas=26)); open(fora, 'w').write(novo); nega(abc, 'publicado', 'exploracao trocada so na pasta'); R.poe(M.MEU, RES + 'T034_exploracao.json', novo); nega(abc, 'mudado', 'exploracao trocada e publicada de novo'); R.volta(M.MEU, c); R.poe(M.MEU, RES + 'T034_exploracao.json', novo); grava(pc, **conf); nega(abc, 'linha exata', 'exploracao, celula e prazo trocados juntos, com historico refeito: os registros das outras duas nao batem'); open(fora, 'w').write(ex); R.volta(M.MEU, mm)
+    grava(pc, **{**conf, 'registros': {'Codex': reg['Codex']}}); nega(abc, 'Meta', 'falta o registro da Meta'); pm = R.ponta(me); tarde = R.poe(me, M.REGISTRO['Meta'], '\n' + linha + '\n', '2027-03-10T00:00:00Z'); grava(pc, **{**conf, 'registros': {**reg, 'Meta': tarde}}); hoje = '2027-12-01'; nega(abc, 'fora do periodo', 'registro feito em marco: a conta so comeca na segunda seguinte'); bt = cot('tar', '2027-03-15', '2027-10-11'); grava(pc, **{**conf, 'registros': {**reg, 'Meta': tarde}, 'dados': dict(BTC=bt, XAU=bt)}); T(M.ini_de(abc()[2]) == M.ms_de('2027-03-15'), 'com precos a partir dessa segunda, abre'); R.volta(me, pm); hoje = '2027-08-02'
+    bl = cot('lon2', '2027-01-04', '2027-08-09'); grava(pc, **{**conf, 'dados': dict(BTC=bl, XAU=bl)}); nega(abc, 'fora do periodo', 'tick depois da data da analise unica'); ba = cot('ant', '2027-01-01', '2027-08-02'); grava(pc, **{**conf, 'dados': dict(BTC=ba, XAU=ba)}); nega(abc, 'fora do periodo', 'tick anterior a reserva na confirmacao'); grava(pc, **conf); open(f2, 'w').write('{}'); nega(abc, 'uma vez', 'segunda confirmacao')
+    r = subprocess.run(['python3', M.AQUI + '/78_t034_medida.py', 'mede'], capture_output=True, text=True); T('RECUSADO' in r.stderr and r.returncode != 0, 'no repositorio de verdade, hoje, a medicao recusa', r.stderr.strip()); shutil.rmtree(dd)
+
+
+def testes(motor, parte='tudo'):
+    """parte: conta, portao ou tudo. As duas partes nao dependem uma da outra"""
+    ok = [0, 0]
+
+    def T(q, n, d=''): ok[0 if q else 1] += 1; print('PASSOU' if q else 'FALHOU', n, '|', d)
+
+    def nega(f, trecho, n):
+        try: f(); T(False, n, 'aceitou')
+        except M.Recusa as e: T(trecho in str(e), n, str(e))
+    if parte in ('conta', 'tudo'): conta_(motor, T)
+    if parte in ('portao', 'tudo'): portao_(T, nega)
+    print('TOTAL:', *ok); return ok[1]

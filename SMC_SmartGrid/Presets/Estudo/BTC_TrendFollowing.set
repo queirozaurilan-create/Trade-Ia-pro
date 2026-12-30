@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.64 - BTC_TrendFollowing
+; TRADE IA PRO V1.65 - BTC_TrendFollowing
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=BTC_TrendFollowing
