@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.61 — 30/12/2026
+Falhas apontadas pelo Codex na V1.60. Presets antigos decidem igual à V1.48. Detalhes: [docs/V161_RESULTADO.md](docs/V161_RESULTADO.md).
+
+- GRID OFF cancela também o sinal de grid que esperava o gatilho.
+- Conta e servidor conferidos antes de cada nível novo e de cada envio.
+- Risco conferido no preço de cada tentativa; se passar do permitido, a ordem não sai.
+- Fibonacci não entra depois de o preço furar a origem da pernada.
+
 ## 1.60 — 30/12/2026
 Versão operacional para demo. **Nenhum motor de day trade com lucro comprovado.** Presets antigos decidem igual à V1.48. Detalhes: [docs/V160_RESULTADO.md](docs/V160_RESULTADO.md).
 

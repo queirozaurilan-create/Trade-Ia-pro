@@ -426,9 +426,9 @@ PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; robo cai no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; internet cai por 2 minutos no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 83 tentativas, novas 0, fechou em 2 s, cestas 1
 == v153_versao
-PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.60|BTC_TESTE|123456|Demo-1', ligado 1->1, novas 54
-PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.60|BTC_TESTE|123456|Demo-1', ligado 1->0, novas 0
-PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.60|BTC_TESTE|123456|Demo-1', ligado 1->0, novas 0
+PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.61|BTC_TESTE|123456|Demo-1', ligado 1->1, novas 54
+PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.61|BTC_TESTE|123456|Demo-1', ligado 1->0, novas 0
+PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.61|BTC_TESTE|123456|Demo-1', ligado 1->0, novas 0
 == v153_sorteio1
 PASSOU V1.53 sorteio 1 a 10, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 283 atrasados, 186 quedas, 159 ajustes, sementes erradas 0
 == v153_sorteio2
@@ -459,11 +459,11 @@ PASSOU V1.60 Fibonacci 72: invariantes (SL sempre presente e nunca afastado, uma
 PASSOU V1.60 Fibonacci 73: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU V1.60 Fibonacci 74: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU V1.60 Fibonacci 75: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
-PASSOU V1.60 Fibonacci 61,8%: zona no nivel da pernada e stop alem da origem — 907 operacoes 
+PASSOU V1.60 Fibonacci 61,8%: zona no nivel da pernada e stop alem da origem — 882 operacoes 
 == v160_cesta_off
-PASSOU V1.60 GRID OFF: uma posicao por vez, risco ate 1% — 1360 operacoes, risco maximo planejado 1.000%, pior -0.99%
+PASSOU V1.60 GRID OFF: uma posicao por vez, risco ate 1% — 1357 operacoes, risco maximo planejado 1.000%, pior -0.99%
 == v160_cesta_on
-PASSOU V1.60 GRID ON: risco planejado da cesta inteira ate 1%, lotes iguais, stop unico — 1575 cestas, 263 com mais de uma posicao, maximo 3, risco maximo planejado 1.000%, pior cesta -0.99%
+PASSOU V1.60 GRID ON: risco planejado da cesta inteira ate 1%, lotes iguais, stop unico — 1572 cestas, 265 com mais de uma posicao, maximo 3, risco maximo planejado 1.000%, pior cesta -0.99%
 == v160_dinheiro
 PASSOU V1.60 perda maxima em dinheiro: para no dia e libera no outro — 1 0 0
 PASSOU V1.60 perda menor que o limite: nao trava
@@ -471,7 +471,7 @@ PASSOU V1.60 meta em dinheiro: para no dia e libera no outro
 PASSOU V1.60 protecao de lucro em dinheiro: devolveu mais de 40% do pico, para
 PASSOU V1.60 protecao de lucro: devolveu menos de 40%, segue
 == v160_diagnostico
-PASSOU V1.60 diagnostico: um registro por sinal, com destino e motivo; aprovados = operacoes — 38 colunas, 467 aprovados, 467 operacoes, 9091 recusados, repetidos 0, mal 0, sem dado 0 | Breakout 567, Fibonacci 61,8% 990, Liquidity Reversal 182, SMC Pullback 2641, SMC Scalping 5178, 
+PASSOU V1.60 diagnostico: um registro por sinal, com destino e motivo; aprovados = operacoes — 38 colunas, 465 aprovados, 465 operacoes, 9055 recusados, repetidos 0, mal 0, sem dado 0 | Breakout 567, Fibonacci 61,8% 952, Liquidity Reversal 182, SMC Pullback 2641, SMC Scalping 5178, 
 == v160_desenho1
 PASSOU V1.60 desenho = motor, SMC essencial BTCUSDm — 27274 zonas, 14135 liquidez, 5982 Fibonacci, 129 sinais conferidos; diferencas 0, maximo de objetos 38 
 PASSOU V1.60 botao de desenho da a volta nos tres modos BTCUSDm
@@ -483,11 +483,21 @@ PASSOU V1.60 botao de desenho da a volta nos tres modos XAUUSDm
 PASSOU V1.60 modo limpo: nenhum desenho SMC XAUUSDm — 0
 PASSOU V1.60 ao remover o robo o grafico fica limpo XAUUSDm
 == v160_desenho3
-PASSOU V1.60 desenho = motor, SMC completo BTCUSDm — 51852 zonas, 40464 liquidez, 5840 Fibonacci, 236 sinais conferidos; diferencas 0, maximo de objetos 104 
+PASSOU V1.60 desenho = motor, SMC completo BTCUSDm — 51845 zonas, 40464 liquidez, 5840 Fibonacci, 241 sinais conferidos; diferencas 0, maximo de objetos 104 
 == v160_desenho4
-PASSOU V1.60 desenho = motor, SMC completo XAUUSDm — 55869 zonas, 38637 liquidez, 5928 Fibonacci, 225 sinais conferidos; diferencas 0, maximo de objetos 104 
+PASSOU V1.60 desenho = motor, SMC completo XAUUSDm — 55864 zonas, 38637 liquidez, 5928 Fibonacci, 225 sinais conferidos; diferencas 0, maximo de objetos 104 
 == v160_veto
 PASSOU V1.60 aviso de registro sem a marca comum: o outro grafico ja fica proibido — 0->6
+== v161_grid_off
+PASSOU V1.61 GRID OFF com sinal de grid ja escolhido: a ordem nao sai — 25 sinais, ordens indevidas 0
+== v161_troca
+PASSOU V1.61 servidor muda no meio do candle com a cesta aberta: nenhum nivel novo e stop mantido — 509 cestas, niveis indevidos 0
+PASSOU V1.61 conta muda no meio do candle com a cesta aberta: nenhum nivel novo e stop mantido — 509 cestas, niveis indevidos 0
+== v161_requote
+PASSOU V1.61 preco piora no requote, GRID OFF: nenhuma ordem passa de 1% ate o stop — 37 ordens, acima 0, maior 0.994%, recusadas pelo risco 9797
+PASSOU V1.61 preco piora no requote, GRID ON: nenhuma ordem passa de 1% ate o stop — 253 ordens, acima 0, maior 0.988%, recusadas pelo risco 8816
+== v161_fib
+PASSOU V1.61 Fibonacci: nenhuma entrada depois de o preco furar a origem da pernada — 882 operacoes, furadas 0
 == c001_travas
 PASSOU travas: emergencia e depois perda diaria, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: emergencia e depois perda diaria, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
@@ -516,4 +526,4 @@ PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua —
 PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
 PASSOU leitura e existencia falham juntas depois de ja ter lido: a emergencia do outro grafico nao e trocada — gravada 8 e 8, depois 8/11, entradas em 12 dias 0
 PASSOU trava apagada a mao no MT5: para de entrar; reiniciar o robo volta ao normal — entradas antes de reiniciar 0, depois 10
-TOTAL: 404 passaram, 0 falharam
+TOTAL: 410 passaram, 0 falharam

@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "90687e6",
-    "meta/pesquisa": "fbab67e",
+    "codex/auditoria": "89880fb",
+    "meta/pesquisa": "cbccfe4",
     "copilot/engenharia": "9d39694",
-    "claude/practical-wozniak-oq2emd": "34f2c32"
+    "claude/practical-wozniak-oq2emd": "4d3fa62"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -232,33 +232,38 @@
     },
     "T030": {
       "commit": "rascunho 1",
-      "rodadas": 1,
-      "situacao": "nao aprovada pelo Codex; protocolo sera reescrito. NAO MEDIR"
+      "rodadas": 2,
+      "situacao": "aguarda texto reescrito. NAO MEDIR"
     },
     "T031": {
       "commit": "rascunho 1",
-      "rodadas": 1,
-      "situacao": "protocolo sera reescrito com a formula do risco da cesta. NAO MEDIR"
+      "rodadas": 2,
+      "situacao": "aguarda texto reescrito. NAO MEDIR"
     },
     "T032": {
       "commit": "56947c8",
-      "rodadas": 1,
-      "situacao": "falha do veto corrigida na V1.60; KOLD com dois aceites pendente"
+      "rodadas": 2,
+      "situacao": "veto resolvido; KOLD com dois aceites em aberto"
     },
     "M011": {
       "commit": "fbab67e",
-      "rodadas": 1,
-      "situacao": "autorizacao com conta e servidor feita na V1.60; nome do arquivo de estado pendente"
+      "rodadas": 2,
+      "situacao": "identidade com servidor em arquivos e globais em aberto"
     },
     "T033": {
-      "commit": "34f2c32",
-      "rodadas": 0,
-      "situacao": "V1.60 operacional para demo; aguarda Codex, Meta e Copilot"
+      "commit": "4d3fa62",
+      "rodadas": 1,
+      "situacao": "V1.61 corrige os pontos da rodada 1; aguarda nova revisão"
     },
     "T034": {
       "commit": "4d3fa62",
       "rodadas": 0,
       "situacao": "rascunho da regra de Fibonacci do dono; NAO MEDIR antes de fechar a especificacao"
+    },
+    "M012": {
+      "commit": "cbccfe4",
+      "rodadas": 1,
+      "situacao": "aceita; entra no texto reescrito da T030 e T031"
     }
   },
   "versao_atual": {
@@ -266,8 +271,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.60",
-    "commit": "34f2c32",
+    "versao": "1.61",
+    "commit": "4d3fa62",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }
