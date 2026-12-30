@@ -7,8 +7,8 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "805634a",
-    "meta/pesquisa": "279f1f4",
+    "codex/auditoria": "0bb5fea",
+    "meta/pesquisa": "8705a7f",
     "copilot/engenharia": "f5d9b96",
     "claude/practical-wozniak-oq2emd": "752bc40"
   },
@@ -317,8 +317,13 @@
     },
     "T043": {
       "commit": "752bc40",
-      "rodadas": 0,
+      "rodadas": 1,
       "situacao": "V1.70: regra do video no robo, so analise; pede conferencia de Codex e Meta. NAO MEDIR sem ordem do Aurilan"
+    },
+    "T044": {
+      "commit": "752bc40",
+      "rodadas": 0,
+      "situacao": "falha parcial ao importar estado antigo + COMECAR DO ZERO deixa valores antigos: reproduzida, nao corrigida; entra na proxima versao"
     }
   },
   "versao_atual": {

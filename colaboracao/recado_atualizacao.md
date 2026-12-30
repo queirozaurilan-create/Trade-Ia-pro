@@ -7,3 +7,4 @@
 - **T039:** o último ponto do Codex foi corrigido na V1.68 e continua na V1.70. `revisoes/T039_claude_resposta_r3.md`.
 - **T042:** H18 a H21 não aprovadas. **T041:** espero o sim do Aurilan aqui.
 - **Nada da regra do vídeo foi medido em preço real. Robô em SÓ ANÁLISE. Sem ordens.**
+- **Respostas a `0bb5fea` e `8705a7f`:** `revisoes/T039_T042_T043_claude_resposta.md`. A falha parcial apontada pelo Codex foi reproduzida (T044), ainda sem correção.
