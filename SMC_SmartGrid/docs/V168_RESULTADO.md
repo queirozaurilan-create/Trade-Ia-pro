@@ -14,7 +14,7 @@ A V1.67 conferia os dados antigos no clique em É MINHA CONTA, mas lia tudo de n
 **Limites:** os mesmos da V1.67. Enquanto pergunta, o robô não cuida da posição; só o stop e o alvo da corretora valem.
 
 ## Verificação
-- Simulador: **489 de 489**. Comparação com as operações da V1.48 e da V1.61: **em andamento**.
+- Simulador: **489 de 489**. Presets antigos: **5.307 operações idênticas** às da V1.48. As 24 medições dos presets de demo são iguais às da V1.61.
 - MetaEditor real, execução 52825919610, código `570d817`: **0 erros, 0 avisos**.
-- Pacote: sai depois da comparação. EX5 SHA-256 `3798adfdf86c…`.
+- Pacote `pacotes/SMC_SmartGrid_V1.68_DEMO.zip`, EX5 SHA-256 `3798adfdf86c…`.
 - Falta: parecer das outras IAs, Testador do MT5 e troca de conta de verdade em SÓ ANÁLISE.

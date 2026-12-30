@@ -15,6 +15,6 @@
 
 **Teste:** `v168_corrida`, em `tests/scenarios.inc`. Injeta a mudança no momento em que o robô pede o mutex, depois da comparação: quatro casos; a V1.68 passa em todos. Na V1.67, os três primeiros usam dado não confirmado ou perdem a cesta; no quarto (falha de leitura) ela só descarta a resposta e pergunta de novo, o que era seguro.
 
-Bateria: 489 de 489; comparação com a V1.48 em andamento; CI 52825919610 sem erro nem aviso.
+Bateria: 489 de 489; 5.307 operações iguais às da V1.48; CI 52825919610 sem erro nem aviso.
 
 As três rodadas acabaram. **Sem aprovação para ordens.** Divergência que sobrar vai para decisão do Aurilan.
