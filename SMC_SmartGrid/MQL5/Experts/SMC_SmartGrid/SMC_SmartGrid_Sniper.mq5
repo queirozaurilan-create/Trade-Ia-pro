@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.71"
+#property version   "1.72"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -129,7 +129,7 @@ int OnInit()
    if(CSignalEngine::Enabled(STRAT_DAY) && (InpEntryTimeframe!=PERIOD_M5 || g_sym.Asset()!=ASSET_BTC))
       g_log.Event(LOG_BASIC,"AVISO","o Day trade M15/M5 é experimental e só teve resultado no BTC, com entrada em M5 (docs/V140_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_VIDEO))
-      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V171_RESULTADO.md)");
+      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V172_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_FORCE && InpEntryTimeframe!=PERIOD_H4)
       g_log.Event(LOG_BASIC,"AVISO","a Pontuação por nota perdeu dinheiro de M1 a H1 nos testes; use H4 (docs/PONTUACAO_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_PULLBACK && InpEntryTimeframe!=PERIOD_M15)
@@ -226,6 +226,7 @@ int EntryGate(double &factor,string &why)
    if(g_basket.paused)   return BLOCK_PAUSED;
    if(g_basket.hold)     return BLOCK_HOLD;
    if(g_basket.Degraded()) return BLOCK_RECOVERY;
+   if(g_risk.Halfway()) { why="importação dos dados antigos em andamento"; return BLOCK_RECOVERY; }
    int c=g_exec.Environment(why);
    if(c!=BLOCK_NONE) return c;
    c=g_risk.LockBlock();
@@ -414,7 +415,8 @@ bool RecoverNow()
 void FollowVideo()
   {
    g_video.Tick(g_sym.msc,g_sym.bid,g_sym.ask);
-   if(g_video.Lost()) g_log.Event(LOG_BASIC,"SINAL_PERDIDO","regra do vídeo: o MT5 demorou mais de 3 segundos para liberar os indicadores; sem entrada");
+   string lost="";
+   if(g_video.Lost(lost)) g_log.Event(LOG_BASIC,"SINAL_PERDIDO","regra do vídeo sem entrada: "+lost);
    int d=g_video.Side15();
    if(!g_video.Ready() || d==0) return;
    string n=(d>0 ? "compra: " : "venda: ")+g_video.Note(d);
@@ -485,7 +487,16 @@ void RunCommand(const int cmd)
       if(cmd!=CMD_HOLD && cmd!=CMD_PAUSE && !urgent) { g_view.decision=AskText(); g_dash.Update(); return; }
       g_basket.Answer(cmd==CMD_HOLD);
       g_log.Event(LOG_BASIC,"COMANDO",cmd==CMD_HOLD ? "É MINHA CONTA" : "COMEÇAR DO ZERO");
-      if(!RecoverNow()) { g_view.decision=(g_basket.Asking() && !g_basket.Answered() ? "Os dados antigos mudaram depois da pergunta. Confira a conta e responda de novo." : "Não consegui ler o estado agora; tento de novo no próximo preço."); g_dash.Update(); return; }
+      bool okNow=RecoverNow();
+      if(!okNow && urgent)                            // sem estado: fecha direto o que tem o ativo e o numero magico deste grafico
+        {
+         int left=g_basket.CloseRaw();
+         g_view.decision=(left==0 ? "Posições deste gráfico fechadas. Ainda não consegui gravar o estado; nada novo entra." : "Faltam "+IntegerToString(left)+" posições. Clique de novo ou feche pelo MT5.");
+         if(left>0) g_log.Alarm("FECHAR","não consegui fechar "+IntegerToString(left)+" posições; feche pelo MT5");
+         g_dash.Update();
+         return;
+        }
+      if(!okNow) { g_view.decision=(g_basket.Asking() && !g_basket.Answered() ? "Os dados antigos mudaram depois da pergunta. Confira a conta e responda de novo." : "Não consegui ler o estado agora; tento de novo no próximo preço."); g_dash.Update(); return; }
       if(!urgent)
         {
          g_view.decision=(cmd==CMD_HOLD ? "Estado anterior carregado." : "Começando do zero. O estado antigo ficou guardado.");

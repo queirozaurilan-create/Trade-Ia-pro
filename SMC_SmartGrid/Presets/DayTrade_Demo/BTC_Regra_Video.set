@@ -1,5 +1,5 @@
-; TRADE IA PRO V1.71 - BTC_Regra_Video
-; EXPERIMENTAL, somente DEMO e SO ANALISE. A regra do video nunca foi medida em preco real (docs/V171_RESULTADO.md).
+; TRADE IA PRO V1.72 - BTC_Regra_Video
+; EXPERIMENTAL, somente DEMO. A regra do video nunca foi medida em preco real (docs/V172_RESULTADO.md).
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=BTC_Regra_Video
 InpEnableTrading=true

@@ -1033,6 +1033,21 @@ public:
    bool              Asking() const { return m_ask; }
    bool              Answered() const { return m_answer!=0; }
    void              Answer(const bool mine) { if(m_ask && !g_risk.Halfway()) m_answer=(mine ? 1 : -1); }
+   //--- FECHAR e EMERGENCIA antes de existir estado. Devolve quantas ficaram
+   int               CloseRaw() const
+     {
+      int left=0;
+      for(int i=PositionsTotal()-1;i>=0;i--)
+        {
+         ulong tk=PositionGetTicket(i);
+         if(tk==0) { left++; continue; }
+         if(PositionGetString(POSITION_SYMBOL)!=g_sym.Name()) continue;
+         long mg=PositionGetInteger(POSITION_MAGIC);
+         if(mg<InpMagicNumber || mg>=InpMagicNumber+SSG_MAGIC_SPAN) continue;
+         if(!g_exec.Close(tk,PositionGetDouble(POSITION_VOLUME))) left++;
+        }
+      return left;
+     }
    //--- posicao deste grafico sem stop na corretora: enquanto espera a resposta, ninguem cuida dela
    static bool       NoStopHere()
      {

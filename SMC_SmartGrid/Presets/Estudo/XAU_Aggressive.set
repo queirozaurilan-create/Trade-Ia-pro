@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.71 - XAU_Aggressive
+; TRADE IA PRO V1.72 - XAU_Aggressive
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=XAU_Aggressive

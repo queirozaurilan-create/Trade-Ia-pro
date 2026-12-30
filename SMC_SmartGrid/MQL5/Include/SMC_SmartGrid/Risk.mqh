@@ -468,6 +468,14 @@ public:
         }
       return k;
      }
+   //--- conferencia de nome e valor, em numero inteiro: a ordem de leitura nao muda a soma
+   static double     Mark(const string name,const double v)
+     {
+      string s=name+"="+DoubleToString(v,8);
+      long h=7;
+      for(int i=0;i<StringLen(s);i++) h=(h*31+StringGetCharacter(s,i))%1000000007;
+      return (double)h;
+     }
    bool              DropStaged()
      {
       string nm[];
@@ -480,13 +488,21 @@ public:
    bool              CopyStaged()
      {
       string nm[];
+      double vl[];
       int k=Staged(nm);
+      double want=0.0,sum=0.0,has=0.0;
+      ArrayResize(vl,k);
+      if(!GlobalVariableGet(m_pre+"MIGN",want) || !GlobalVariableGet(m_pre+"MIGS",sum)) return false;
+      //--- so copia se esta tudo la: mesma quantidade e mesma conferencia de quando foi aceito
       for(int i=0;i<k;i++)
         {
-         double v=0.0;
-         if(!GlobalVariableGet(m_pre+"TMP_"+nm[i],v) || !SV(nm[i],v)) return false;
+         if(!GlobalVariableGet(m_pre+"TMP_"+nm[i],vl[i])) return false;
+         has+=Mark(nm[i],vl[i]);
         }
+      if((double)k!=want || has!=sum) return false;
+      for(int i=0;i<k;i++) if(!SV(nm[i],vl[i])) return false;
       if(!SV("MIG",1.0)) return false;
+      GlobalVariablesFlush();                        // a conclusao vai para o disco antes de apagar os temporarios
       DropStaged();
       GlobalVariablesFlush();
       ReadShared();
@@ -535,7 +551,9 @@ public:
         {
          int k=(mine ? ArraySize(name) : 0);
          ok=DropStaged();                              // resto de tentativa que falhou antes de valer
-         for(int i=0;i<k && ok;i++) ok=SV("TMP_"+name[i],val[i]);
+         double sum=0.0;
+         for(int i=0;i<k && ok;i++) { ok=SV("TMP_"+name[i],val[i]); sum+=Mark(name[i],val[i]); }
+         if(ok && k>0) ok=(SV("MIGN",k) && SV("MIGS",sum));
          //--- ate aqui nada mudou no lugar definitivo; uma unica gravacao decide
          if(ok && k>0) { GlobalVariablesFlush(); ok=(SV("MIG",2.0) && CopyStaged()); }
          else if(ok)
@@ -762,6 +780,7 @@ public:
      {
       ReadShared();
       Reconcile();
+      if(Halfway()) { why="importação dos dados antigos em andamento"; return BLOCK_RECOVERY; }
       int c=LockBlock();
       if(c==BLOCK_NONE && (m_histMark=="" || HistoryMark()!=m_histMark)) { why="entrou um registro na conta durante a conferência"; c=BLOCK_DATA_UNAVAILABLE; }
       if(c==BLOCK_NONE && PendingOrder(why)) c=BLOCK_ORDER_UNCERTAIN;
@@ -1242,7 +1261,7 @@ public:
         {
          p.tp=g_sym.NormPrice(s.tpHint);
          if((entry-(s.legB-VR_LEVEL*(s.legB-s.legA)))*s.dir>VR_EPS) { why="preço já passou de 50%"; return BLOCK_VIDEO_RULE; }
-         if((p.tp-entry)*s.dir<(VR_MIN_RR-0.01)*dist) { why=StringFormat("alvo oferece %.2fR",(p.tp-entry)*s.dir/dist); return BLOCK_LOW_RR; }
+         if((p.tp-entry)*s.dir<VR_MIN_RR*dist-VR_EPS) { why=StringFormat("alvo oferece %.2fR",(p.tp-entry)*s.dir/dist); return BLOCK_LOW_RR; }
         }
       else if(score) p.tp=ScoreTarget(s,entry,atr);
       else if(day)   p.tp=g_sym.NormPrice(entry+InpDayTargetR*dist*s.dir);

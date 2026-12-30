@@ -402,6 +402,7 @@ private:
    datetime          m_retry,m_since;
    long              m_sig;                       // sinal ao vivo ainda nao avaliado: hora em que se formou
    int               m_sigDir;
+   string            m_lost;                      // por que o sinal que esperava caiu
 
    void              Both(const long t,const double b,const double a,const bool warm) { m_buy.Tick(t,b,a,warm); m_sell.Tick(t,b,a,warm); }
    //--- refaz a leitura pelos candles de M1. Sinal do passado nunca vira ordem; so marca a pernada como usada
@@ -438,8 +439,8 @@ private:
       return false;
      }
 public:
-                     CVideoRule():m_ready(false),m_last(0),m_retry(0),m_since(0),m_sig(0),m_sigDir(0) {}
-   void              Reset() { m_sig=0; m_sigDir=0; m_ready=false; m_last=0; m_retry=0; m_since=0; m_buy.Reset(1); m_sell.Reset(-1); }
+                     CVideoRule():m_ready(false),m_last(0),m_retry(0),m_since(0),m_sig(0),m_sigDir(0),m_lost("") {}
+   void              Reset() { m_lost=""; m_sig=0; m_sigDir=0; m_ready=false; m_last=0; m_retry=0; m_since=0; m_buy.Reset(1); m_sell.Reset(-1); }
    bool              Ready() const { return m_ready; }
    //--- direto, sem historico: usado nos testes
    void              Start(const long t) { m_ready=true; m_last=t; }
@@ -450,17 +451,27 @@ public:
       Both(t,bid,ask,false);
       m_last=t;
       if(m_buy.fresh || m_sell.fresh) { m_sig=t; m_sigDir=(m_buy.fresh && !m_buy.refused ? 1 : (m_sell.fresh ? -1 : 1)); }
+      else if(m_sig>0)                               // ordem ainda nao enviada: a estrutura tem de continuar valendo a cada preco
+        {
+         const bool buy=(m_sigDir>0);
+         double sl=(buy ? m_buy.sigSl : m_sell.sigSl),tp=(buy ? m_buy.sigTp : m_sell.sigTp),px=(buy ? bid : ask);
+         if(t>m_sig+VR_HOLD_MS)                 m_lost="o MT5 demorou mais de 3 segundos para liberar os indicadores";
+         else if((px-sl)*m_sigDir<=0.0)         m_lost="o preço passou do stop antes da entrada";
+         else if((px-tp)*m_sigDir>=0.0)         m_lost="o preço chegou ao alvo antes da entrada";
+         else if(!(buy ? m_buy.refused : m_sell.refused) && Side15()!=m_sigDir) m_lost="o M15 mudou de lado antes da entrada";
+         if(m_lost!="") m_sig=0;
+        }
      }
    //--- formado neste tick
    bool              Formed(const int dir) const { return dir>0 ? m_buy.fresh : m_sell.fresh; }
    //--- o robo ja decidiu sobre o sinal: nao vale de novo
    void              Taken() { m_sig=0; }
-   //--- sinal que venceu sem ser avaliado; avisa uma vez
-   bool              Lost()
+   //--- sinal que caiu sem ser avaliado; avisa uma vez
+   bool              Lost(string &why)
      {
-      if(m_sig==0 || m_last<=m_sig+VR_HOLD_MS) return false;
-      m_sig=0;
-      return true;
+      why=m_lost;
+      m_lost="";
+      return (why!="");
      }
    //--- sinal ainda sem decisao. O preco de agora e conferido de novo no plano da ordem
    bool              Signal(const int dir,SSignal &s) const
