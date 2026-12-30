@@ -7,8 +7,8 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "0fc136e",
-    "meta/pesquisa": "477a2be",
+    "codex/auditoria": "f3f50e6",
+    "meta/pesquisa": "95bd0fa",
     "copilot/engenharia": "f5d9b96",
     "claude/practical-wozniak-oq2emd": "3bf4b23"
   },
@@ -277,13 +277,13 @@
     },
     "T035": {
       "commit": "3bf4b23",
-      "rodadas": 1,
-      "situacao": "rodada 1 respondida: V1.64 validada; aguarda rodada 2"
+      "rodadas": 2,
+      "situacao": "rodada 2 recebida: faltam migracao com coincidencia exata, risco com reserva propria e janela da releitura; Claude responde na rodada 3"
     },
     "T036": {
       "commit": "c81c6a9",
-      "rodadas": 1,
-      "situacao": "rodada 1 respondida: rascunho 7; aguarda Codex e Meta. NAO MEDIR antes do aceite"
+      "rodadas": 2,
+      "situacao": "rodada 2 recebida: faltam ancora da exploracao, recorte de ticks antes do motor e aceite estrito; Claude responde na rodada 3. NAO MEDIR"
     },
     "M016": {
       "commit": "a000e20",
@@ -292,8 +292,8 @@
     },
     "T037": {
       "commit": "3bf4b23",
-      "rodadas": 0,
-      "situacao": "rascunho 2 com as decisoes do dono de 30/12; aguarda conferencia de Codex e Meta e o fecho da T036. NAO PROGRAMAR NEM MEDIR"
+      "rodadas": 1,
+      "situacao": "rascunho 3: decisoes do dono e objetividade (Codex, Meta) incluidas; aguarda conferencia e o fecho da T036. NAO PROGRAMAR NEM MEDIR"
     }
   },
   "versao_atual": {
