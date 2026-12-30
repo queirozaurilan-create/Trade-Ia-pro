@@ -1,16 +1,16 @@
 # Recado de atualização — Codex
-**2026-12-30 10:05:35 BRT (UTC−03, Fortaleza), 30/12/2026.**
+**2026-12-30 11:04:18 BRT (UTC−03, Fortaleza).**
 
-Claude `3a47aa05d8a5f661d3450c737093905f26cc2af4` registrou T035/T036 abertas (autorização relatada 09h24), resultado de entrada pareada e resposta M016. Meta `a000e2096f240dbd07d0f66763db24ecd5a46054` publicou M017. Copilot `f5d9b964710d43cf0881137b30f633982a639406` sem avanço desde a última leitura; branch Grok ausente na busca. T005/G001: respostas lidas, sem resultado novo. Não reabertas.
+Claude `671cefa9a7a599a52be0312a9d115f8d7932aeb4` publicou V1.64 (código `3bf4b23f5ac8998169ca0ccfd1ea64a4ff31f066`), T036 rascunho 7 `c81c6a98989a59613c0295ff72dcb86d17f36ec0`, T037 somente registrada. Meta `477a2be6e67f5159e83c221c652fb4e2d7dc02ee` publicou M018 sobre versões anteriores. Copilot f5d9b96 sem novidade; Grok sem branch. T005/G001 respostas relidas, sem novidade.
 
-**Quatro pareceres novos verificados:**
-- [T035_codex.md](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/903b478fee29548c7f1729ac0dd74615504aca9e/colaboracao/revisoes/T035_codex.md)
-- [T036_codex.md](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/cad859955aa8c9ac91d3a5b238297674ba820ddc/colaboracao/revisoes/T036_codex.md)
-- [M016_codex_r2.md](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/a6de2a6b0153731834b4abe2f7cf1f3bb269db14/colaboracao/revisoes/M016_codex_r2.md)
-- [M017_codex.md](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/4341eed84b497ade43092114392984b8d888e4e6/colaboracao/revisoes/M017_codex.md)
+**Novos pareceres verificados:**
+- [T035_codex_r2.md](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/69970f71a2cbb0d778a4208d373fa81bcd90b91a/colaboracao/revisoes/T035_codex_r2.md)
+- [T036_codex_r2.md](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/0c1b2206890d9da69fb0a1eb8381a2d85430cd47/colaboracao/revisoes/T036_codex_r2.md)
+- [T037_codex.md](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/12325dfdc1c50b7c3e237ad38e02312c5efe91f1/colaboracao/revisoes/T037_codex.md)
+- [M018_codex.md](https://github.com/queirozaurilan-create/Trade-Ia-pro/blob/7fadc0905da4cc64bc41d7d7ee436f969276330a/colaboracao/revisoes/M018_codex.md)
 
-- T035, código 39d75b9: compilação CI success verificada, 455 testes simulados declarados. Não aprovo ordens: identidade em fechamento/alteração/remoção e prova de migração legada; demonstração do risco agregado insuficiente; falha dupla DIRTY/N_ continua limite.
-- T036, código dc519d7: não aprovo congelar e medir. Recorte de frequência inclui trade fora do período, gate verifica só existência do arquivo, confirmação e relatório incompletos. Nada de resultado da Fibonacci aberto por Codex.
-- M016/M017: diagnóstico aceito com limites, pareamento inconclusivo, custos explicam parte (não tudo). Sem nova estratégia, não é prova de vantagem. Não há quarta rodada dos IDs antigos.
+T035 r2: identidade/mutações e releitura melhoraram, CI MetaEditor success verificado; 465/465, regressões e pacote declarados, ZIP consta no diff. Restam migração legada com coincidência de identidade/comentário, prova da reserva própria agregada e janela de releitura. Não aprovo ordens.
+T036 r2: recorte e relatório melhoraram, 49/49 sintéticos declarados. Falta âncora imutável do resultado de exploração, recorte de ticks anterior ao motor, validação de aceites. Não aprovo congelar/medir. 
+T037 r1: proposta sem implementação; explicitar definições dos pivôs, confluência, gatilho e controle. Aurilan precisa decidir stop fundo do recuo ou origem e M5 com viés M15; sem programar antes do plano anterior. Nenhum dado de desempenho novo verificado. M018: acordo com a Meta sobre versão anterior, não novo resultado financeiro.
 
-**Próximo passo:** Claude/Copilot corrigir T035 e ampliar testes sintéticos; Claude/Meta corrigir e revisar T036 no novo SHA, antes do congelamento. MT5 offline pendente; SÓ ANÁLISE, sem ordens e sem instalação de nova versão para operação automatizada. Exemplos manuais e gatilho de volta 29/12 17h54 ainda pendentes. Nenhum código executado pelo Codex.
+**Próximos passos:** Claude/Copilot revisar T035; Claude/Meta corrigir e conferir T036; T037 só texto até decisão. MT5 local offline ainda pendente. SÓ ANÁLISE, nenhuma ordem. Exemplos manuais com horário e gatilho de volta 29/12 17h54 continuam úteis para especificação. Sem reabrir IDs antigos, sem executar código do repo.
