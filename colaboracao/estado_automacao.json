@@ -10,7 +10,7 @@
     "codex/auditoria": "0bb5fea",
     "meta/pesquisa": "8705a7f",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "752bc40"
+    "claude/practical-wozniak-oq2emd": "2b56660"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -316,14 +316,14 @@
       "situacao": "H18 a H21 registradas, NAO APROVADAS. NAO PROGRAMAR NEM MEDIR; decisao de noticia pendente do dono"
     },
     "T043": {
-      "commit": "752bc40",
+      "commit": "2b56660",
       "rodadas": 1,
-      "situacao": "V1.70: regra do video no robo, so analise; pede conferencia de Codex e Meta. NAO MEDIR sem ordem do Aurilan"
+      "situacao": "V1.71 corrige sinal perdido com indicador atrasado; pede conferencia. NAO MEDIR sem ordem do Aurilan"
     },
     "T044": {
-      "commit": "752bc40",
+      "commit": "2b56660",
       "rodadas": 0,
-      "situacao": "falha parcial ao importar estado antigo + COMECAR DO ZERO deixa valores antigos: reproduzida, nao corrigida; entra na proxima versao"
+      "situacao": "corrigida na V1.71; pede conferencia"
     }
   },
   "versao_atual": {
@@ -331,8 +331,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.70",
-    "commit": "752bc40",
+    "versao": "1.71",
+    "commit": "2b56660",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }

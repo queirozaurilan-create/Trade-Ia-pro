@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.71 — 30/12/2026
+Revisão para o teste na demo. Detalhes: [docs/V171_RESULTADO.md](docs/V171_RESULTADO.md).
+
+- Corrigido: a regra do vídeo perdia a entrada quando o MT5 atrasava os indicadores.
+- Corrigido: a importação de dados antigos podia ficar pela metade (T044).
+
 ## 1.70 — 30/12/2026
 Regra do vídeo dentro do robô, experimental e nunca medida. Presets antigos decidem igual à V1.48. Detalhes: [docs/V170_RESULTADO.md](docs/V170_RESULTADO.md).
 

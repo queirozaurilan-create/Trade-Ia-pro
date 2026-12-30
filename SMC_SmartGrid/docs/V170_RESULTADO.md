@@ -1,5 +1,7 @@
 # V1.70: a regra do vídeo agora está no robô
 
+> **Substituída pela [V1.71](V171_RESULTADO.md).** Esta versão pode perder as entradas da regra do vídeo.
+
 Só para demo, em SÓ ANÁLISE. **Ninguém sabe ainda se esta regra dá lucro: ela nunca foi medida em preço real.** Os motores antigos continuam no robô e continuam perdendo na simulação ([V162_RESULTADO.md](V162_RESULTADO.md)).
 
 ## O que ela faz (compra; a venda é o espelho)
