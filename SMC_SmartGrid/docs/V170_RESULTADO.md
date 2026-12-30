@@ -24,5 +24,9 @@ Presets `BTC_Regra_Video` e `XAU_Regra_Video`, pasta DayTrade_Demo. O painel diz
 - **Fora desta versão:** POC, Wyckoff, ângulo do recuo e saída sem alvo (T042). Faltam regras em número, e a parte parecida já testada não passou.
 
 ## Verificação, só com preços inventados
-- **Bateria completa em andamento.** Já passaram: 27 de 27 casos de mesa e os cenários novos do robô.
+- Motor do robô contra um segundo programa, escrito de outro jeito: **0 diferenças** em 50 sorteios, nas quatro versões da regra (270 sinais aceitos, 1.772 recusados).
+- Casos de mesa, compra e venda: 27 de 27.
+- Simulador: **509 de 509**. Presets antigos: **5.307 operações idênticas** às da V1.48; os 24 testes dos presets de demo, iguais aos da V1.61.
 - MetaEditor real, execução 52831574445, código `752bc40`: **0 erros, 0 avisos**.
+- Pacote `pacotes/SMC_SmartGrid_V1.70_DEMO.zip`, EX5 SHA-256 `6696e1c3ec1f…`.
+- Falta: parecer de Codex e Meta, Testador do MT5 e medir em preço real.
