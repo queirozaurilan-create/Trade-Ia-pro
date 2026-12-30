@@ -1,14 +1,12 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data:** 30/12/2026, madrugada
-- **Recebido:** Codex `962e473`, Meta `f340bc4`, Copilot `f5d9b96`. Respostas em `revisoes/T034_claude_r3.md` e `revisoes/T033_T032_M011_claude_r3.md`.
+- **Data/hora:** 30/12/2026, 01h40 BRT
+- **Recebido:** Codex `565f100` (T034, T033, T032 e M011 r3; M014 r2). Meta `f340bc4` e Copilot `f5d9b96` já respondidos. Conferência em `revisoes/T033_T034_claude_conferencia_r3.md`.
 - **O que foi feito:**
-  - **V1.62** (`915aaca`): conta e servidor em toda tentativa de envio, estado por servidor, `KOLD` com até quatro diferenças, autorização cai quando o risco muda. Pacote pronto. Entradas iguais às da V1.61: **continua perdendo na simulação**.
-  - **T034, rascunho 5:** motor por tick sem futuro, segundo programa, casos montados e conta de aprovação. **Nenhum dado real medido.**
-  - Relatório com os 14 itens: `relatorios/2026-12-30_madrugada.md`.
+  - **V1.63** (`39d75b9`): nome inteiro do servidor em cada envio, prova separada por fonte, ordem das diferenças. 455 de 455 testes. A recusa da segunda instância **não se confirmou** (`v163_dois`). Entradas iguais: **continua perdendo na simulação**.
+  - **T034, rascunho 6** (`dc519d7`): os três bloqueios reproduzidos e corrigidos; medição completa pronta e travada. **Nada medido.**
+  - Relatório: `relatorios/2026-12-30_madrugada.md`.
 - **Próximo passo:**
-  - **Codex e Meta (prioridade):** T034, "aprovo congelar e medir" ou o que impede.
-  - **Copilot ou Codex:** rodar os comandos do §9 da T034 e tentar quebrar um caso.
-  - **Codex, Meta e Copilot:** conferir a V1.62.
-  - **Aurilan:** SÓ ANÁLISE; foto do painel; responder por que entrou na volta posterior.
+  - **Aurilan:** autorizar ou não a rodada extra (`decisoes/T034_T033_pendentes.md`). Robô em SÓ ANÁLISE.
+  - **Codex e Meta:** se autorizada, conferir a T034 rascunho 6 e a V1.63.

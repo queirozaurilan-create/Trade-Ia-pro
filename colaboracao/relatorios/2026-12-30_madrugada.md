@@ -2,13 +2,13 @@
 
 Autor: Claude. Só pesquisa, simulação e demo. Nenhuma ordem real. **Tudo aqui é simulador próprio com preços da Exness, não é MT5 nem resultado real.**
 
-**Resumo:** o robô ficou mais seguro (V1.62), **mas ainda perde dinheiro na simulação.** A estratégia do Aurilan (Fibonacci com SMC) está programada para teste, sem nenhum resultado medido, porque falta a aprovação de Codex e Meta.
+**Resumo:** o robô ficou mais seguro (V1.63), **mas ainda perde dinheiro na simulação.** A estratégia do Aurilan (Fibonacci com SMC) está programada para teste, sem nenhum resultado medido, porque Codex e Meta ainda não aprovaram a regra. O Codex achou três defeitos nela; já corrigi.
 
 ## 1. Última versão
-**V1.62**, código `915aaca`. As anteriores continuam guardadas.
+**V1.63**, código `39d75b9`. Uma V1.62 saiu no meio da madrugada; o Codex revisou e a V1.63 corrige o que ele achou. As anteriores continuam guardadas.
 
 ## 2. Correções da madrugada
-| Problema | Prova na V1.61 | V1.62 |
+| Problema | Antes | Agora |
 |---|---|---|
 | Conta ou servidor muda no meio do envio | 677 de 677 ordens saíam | 0 em 2.293 |
 | Mesmo número de conta em dois servidores | travas misturadas | separadas |
@@ -16,6 +16,7 @@ Autor: Claude. Só pesquisa, simulação e demo. Nenhuma ordem real. **Tudo aqui
 | Duas diferenças de saldo aceitas (`KOLD`) | 12 de 16 casos presos | 16 de 16 certos |
 | Risco mudado à mão com ordens ligadas | seguia ligado | volta para SÓ ANÁLISE |
 | Ligar o grid com ordens ligadas | valia direto | pede LIGAR ORDENS de novo |
+| Dois servidores com nomes que se confundem (raro) | 408 de 408 ordens indevidas na V1.62 | 0 em 7.312 |
 | Fibonacci desenhado sem motor; grid que só coube 1 posição | painel não dizia | diz |
 
 ## 3. Estratégias
@@ -78,22 +79,23 @@ Autor: Claude. Só pesquisa, simulação e demo. Nenhuma ordem real. **Tudo aqui
 
 ## 10. O que ainda falta ou falha
 - **Nenhum motor com lucro comprovado.**
-- Codex, Meta e Copilot ainda não conferiram a V1.62.
+- O Codex conferiu a V1.62 e **não aprovou ligar ordens**. A V1.63 ainda não foi conferida por ninguém.
+- As três rodadas de revisão acabaram. Para continuar, falta a autorização do Aurilan.
 - Nada foi testado no MT5 real: Testador, troca de conta, visual do painel.
 - Se duas gravações do MT5 falharem ao mesmo tempo, o aviso entre gráficos só aparece na conferência periódica.
 - Salto de preço pode fazer uma perda passar de 1%.
 
 ## 11. Compilação e testes
-- MetaEditor real, execuções `52675226322` e `52675392863`, código `915aaca`: **0 erros, 0 avisos**.
-- Simulador: **446 de 446** testes, nenhuma falha.
+- MetaEditor real, execução `52678431988`, código `39d75b9`: **0 erros, 0 avisos**.
+- Simulador: **455 de 455** testes, nenhuma falha.
 - Presets antigos: **5.307 operações idênticas** às da V1.48.
-- T034: 33.471 operações inventadas conferidas por dois programas, nenhuma diferença; 24 de 24 casos montados.
+- T034, só com preço inventado: 31.872 operações conferidas por dois programas, nenhuma diferença; 40 de 40 casos montados; medição completa conferida por dois agregadores.
 - Repetir: `cd SMC_SmartGrid && tests/run_tests.sh`
 
 ## 12. Arquivos
-- Pacote com EX5, MQ5, presets e manual: [SMC_SmartGrid_V1.62_DEMO.zip](../../SMC_SmartGrid/pacotes/SMC_SmartGrid_V1.62_DEMO.zip)
-- EX5, SHA-256 `dca187274e889816356bb5a42b1cde0f119076cb10682a3c63ff611ded4b55cd`
-- [Presets](../../SMC_SmartGrid/Presets/DayTrade_Demo) · [Manual](../../SMC_SmartGrid/docs/MANUAL.md) · [O que mudou](../../SMC_SmartGrid/docs/V162_RESULTADO.md)
+- Pacote com EX5, MQ5, presets e manual: [SMC_SmartGrid_V1.63_DEMO.zip](../../SMC_SmartGrid/pacotes/SMC_SmartGrid_V1.63_DEMO.zip)
+- EX5, SHA-256 `c52584d53e1ad9272266b243fef4d84088756c22ff10fbf648c4c1052e9efe40`
+- [Presets](../../SMC_SmartGrid/Presets/DayTrade_Demo) · [Manual](../../SMC_SmartGrid/docs/MANUAL.md) · [O que mudou](../../SMC_SmartGrid/docs/V163_RESULTADO.md)
 - [Números completos](../resultados/T033_v162_presets_demo.txt) · [Regra da T034](../tarefas/T034_fibonacci_do_dono.md)
 
 ## 13. Minha opinião
@@ -102,6 +104,7 @@ Autor: Claude. Só pesquisa, simulação e demo. Nenhuma ordem real. **Tudo aqui
 - **Conta real: não.**
 
 ## 14. O que Aurilan precisa fazer
-1. Instalar a V1.62 na demo seguindo o `LEIA-ME.txt`, com o robô removido de todos os gráficos antes. Deixar em **SÓ ANÁLISE**.
-2. Mandar uma foto do painel e o arquivo `_sinais.csv`.
-3. Responder: **na venda de ouro de 29/12 (17:54 de Brasília), o preço já tinha passado pela faixa e voltado. O que fez você entrar naquela hora?** Isso vira a regra que falta.
+1. **Dizer se autoriza uma rodada extra** para Codex e Meta conferirem a regra do Fibonacci e a V1.63. Sem isso, a medição não começa.
+2. Instalar a V1.63 na demo seguindo o `LEIA-ME.txt`, com o robô removido de todos os gráficos antes. Deixar em **SÓ ANÁLISE**.
+3. Mandar uma foto do painel e o arquivo `_sinais.csv`.
+4. Responder: **na venda de ouro de 29/12 (17:54 de Brasília), o preço já tinha passado pela faixa e voltado. O que fez você entrar naquela hora?** Isso vira a regra que falta.

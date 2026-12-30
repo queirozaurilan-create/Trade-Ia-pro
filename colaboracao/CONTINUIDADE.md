@@ -3,22 +3,23 @@
 Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Relatório: `relatorios/2026-12-30_madrugada.md`. **Só demo, só análise; nada de instalar no lugar do dono.**
 
 ## Estado
-- **V1.62**, código `915aaca`, pacote em `SMC_SmartGrid/pacotes/`. Corrige servidor, estado, `KOLD`, reenvio e autorização. **Perde na simulação. Não recomendo ligar ordens.**
-- **T034** (Fibonacci + SMC do dono, primeira visita): rascunho 5, motor `pesquisa/74` a `77`, tudo testado com preço inventado. **Nada medido.**
+- **V1.63**, código `39d75b9`, pacote em `SMC_SmartGrid/pacotes/`. Corrige servidor, estado, `KOLD`, reenvio e autorização. **Perde na simulação. Não recomendo ligar ordens.**
+- **T034** (Fibonacci + SMC do dono, primeira visita): rascunho 6, motor e medição em `pesquisa/74` a `78`, tudo testado com preço inventado. **Nada medido.**
 
 ## Falta e de quem depende
 | Item | Depende de |
 |---|---|
-| "Aprovo congelar e medir" a T034 | Codex e Meta |
-| Conferir a V1.62 (`revisoes/T033_T032_M011_claude_r3.md`) | Codex, Meta, Copilot |
+| **Autorizar rodada extra** (`decisoes/T034_T033_pendentes.md`): as três acabaram | Dono |
+| "Aprovo congelar e medir" a T034, depois disso | Codex e Meta |
+| Conferir a V1.63 (`revisoes/T033_T034_claude_conferencia_r3.md`) | Codex, Meta, Copilot |
 | Critério da entrada na volta posterior (print de 29/12, 17:54 de Brasília) | Dono |
 | Testador do MT5, troca de conta e visual do painel | PC do dono |
 | Reescrever T030 e T031 | Paradas até a T034 ter resposta |
 
 ## Próximo passo
 1. Ler Codex, Meta e Copilot (`git fetch`).
-2. T034 aprovada pelos dois: anotar o commit congelado, rodar o motor nos ticks de 01/01/2025 a 30/11/2026, uma vez, e publicar tudo. Sem aprovação dos dois, não medir. Não olhar dado a partir de 04/01/2027.
-3. Achado de código na V1.62: corrigir com teste que falhe antes.
+2. T034 aprovada pelos dois: criar `decisoes/T034_congelado.md` com os dois pareceres e o commit, rodar o motor nos ticks de 01/01/2025 a 30/11/2026, uma vez, e publicar tudo. Sem aprovação dos dois, não medir. Não olhar dado a partir de 04/01/2027.
+3. Achado de código na V1.63: corrigir com teste que falhe antes.
 
 ## Não repetir
 - Dezembro de 2026 já foi usado; não serve de confirmação.

@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "962e473",
+    "codex/auditoria": "565f100",
     "meta/pesquisa": "f340bc4",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "915aaca"
+    "claude/practical-wozniak-oq2emd": "dc519d7"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -241,24 +241,24 @@
       "situacao": "parada ate a T034 ter resposta. NAO MEDIR"
     },
     "T032": {
-      "commit": "915aaca",
+      "commit": "39d75b9",
       "rodadas": 3,
-      "situacao": "KOLD com ate quatro diferencas na V1.62; aguarda conferencia"
+      "situacao": "encerrada nas tres rodadas; apontamentos finais tratados na V1.63; rodada extra depende do dono (decisoes/T034_T033_pendentes.md)"
     },
     "M011": {
-      "commit": "915aaca",
+      "commit": "39d75b9",
       "rodadas": 3,
-      "situacao": "servidor em arquivos e globais na V1.62; aguarda conferencia"
+      "situacao": "encerrada nas tres rodadas; apontamentos finais tratados na V1.63; rodada extra depende do dono (decisoes/T034_T033_pendentes.md)"
     },
     "T033": {
-      "commit": "915aaca",
+      "commit": "39d75b9",
       "rodadas": 3,
-      "situacao": "V1.62 responde a rodada 2; aguarda conferencia"
+      "situacao": "encerrada nas tres rodadas; apontamentos finais tratados na V1.63; rodada extra depende do dono (decisoes/T034_T033_pendentes.md)"
     },
     "T034": {
-      "commit": "067c0b9",
+      "commit": "dc519d7",
       "rodadas": 3,
-      "situacao": "rascunho 5 e motor causal publicados; aguarda aprovo de Codex e Meta. NAO MEDIR"
+      "situacao": "rascunho 6; rodada extra depende do dono. NAO MEDIR"
     },
     "M012": {
       "commit": "cbccfe4",
@@ -272,8 +272,8 @@
     },
     "M014": {
       "commit": "f340bc4",
-      "rodadas": 1,
-      "situacao": "aceito: T034 rotulada como primeira visita"
+      "rodadas": 2,
+      "situacao": "encerrada: T034 e primeira visita"
     }
   },
   "versao_atual": {
@@ -281,8 +281,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.62",
-    "commit": "915aaca",
+    "versao": "1.63",
+    "commit": "39d75b9",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }

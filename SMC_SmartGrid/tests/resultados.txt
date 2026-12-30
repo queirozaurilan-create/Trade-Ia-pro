@@ -426,9 +426,9 @@ PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; robo cai no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; internet cai por 2 minutos no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 83 tentativas, novas 0, fechou em 2 s, cestas 1
 == v153_versao
-PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.62|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
-PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.62|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
-PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.62|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
+PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.63|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
+PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.63|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
+PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.63|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
 == v153_sorteio1
 PASSOU V1.53 sorteio 1 a 10, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 288 atrasados, 205 quedas, 174 ajustes, sementes erradas 0
 == v153_sorteio2
@@ -540,6 +540,20 @@ PASSOU V1.62 reinicio com InpRiskPercent mudado a mao: ordens voltam desligadas 
 PASSOU V1.62 reinicio com InpBasketRiskPercent mudado a mao: ordens voltam desligadas — antes 1, depois 0
 PASSOU V1.62 reinicio com InpMaxDailyLossPercent mudado a mao: ordens voltam desligadas — antes 1, depois 0
 PASSOU V1.62 reinicio com InpMaxDrawdownPercent mudado a mao: ordens voltam desligadas — antes 1, depois 0
+== v163_dois
+PASSOU V1.63 BTC e ouro na mesma conta iniciam juntos, BTC primeiro — 0 e 0
+PASSOU V1.63 BTC e ouro na mesma conta iniciam juntos, ouro primeiro — 0 e 0
+== v163_carteira
+PASSOU V1.63 BTC e ouro juntos, com grid, comissao, recusa e execucao parcial: cada cesta ate 1% e a soma ate 2% — 169 aberturas, 15 com os dois ativos, 168 parciais; maior cesta 0.714%, maior soma 1.106%, acima 0
+== v163_colisao
+PASSOU V1.63 servidores com a mesma marca, troca no reenvio: a segunda tentativa nao sai — 7312 trocas, ordens indevidas 0
+PASSOU V1.63 servidores com a mesma marca: o segundo e recusado e o estado do primeiro fica inteiro — segundo servidor 1, volta 0
+== v163_provas
+PASSOU V1.63 troca de versao depois de 12 dias parado: estado reconhecido — queda 18.12, pausado 0
+PASSOU V1.63 variaveis com prova e arquivo sem prova: abre pausado — pausado 1
+== v163_iguais
+PASSOU V1.63 aceites de -100, -50 e -50, voltam nas seis ordens: ajusta 200 uma vez so — -200.00 -200.00 -200.00 -200.00 -200.00 -200.00 
+PASSOU V1.63 lista cheia: junta as mais antigas, a mais nova volta sozinha e libera
 == c001_travas
 PASSOU travas: emergencia e depois perda diaria, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: emergencia e depois perda diaria, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
@@ -568,4 +582,4 @@ PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua —
 PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
 PASSOU leitura e existencia falham juntas depois de ja ter lido: a emergencia do outro grafico nao e trocada — gravada 8 e 8, depois 8/11, entradas em 12 dias 0
 PASSOU trava apagada a mao no MT5: para de entrar; reiniciar o robo volta ao normal — entradas antes de reiniciar 0, depois 10
-TOTAL: 446 passaram, 0 falharam
+TOTAL: 455 passaram, 0 falharam

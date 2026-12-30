@@ -65,6 +65,7 @@ Fechar, EMERGÊNCIA e DESTRAVAR pedem segundo clique em 5 segundos. O robô só 
 | Confirmando ordem enviada | Espere 2 a 3 minutos com internet. Veja a seção 4 |
 | Conferindo se o estado da versão anterior é desta conta | Só na primeira vez depois de atualizar. Espere até 30 segundos |
 | ESTADO_DE_OUTRA_CONTA (aba Experts) | O robô não conseguiu provar que as travas guardadas são deste servidor. Não usou nem apagou. Confira perdas do dia e da semana antes de ligar ordens |
+| Já existe neste MT5 o estado de outro servidor com a mesma marca | Muito raro. Use outra instalação do MT5 para essa conta |
 | Há um gráfico com versão antiga do robô | Remova o robô de todos os gráficos e carregue a mesma versão em todos |
 | Aguardando histórico de dados | Internet, histórico ou memória compartilhada fora do ar. Entradas suspensas até voltar |
 | Estado recuperado parcialmente | Há posição do robô sem registro. Ele mantém o stop e não abre outra até ela fechar |

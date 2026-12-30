@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.63 — 30/12/2026
+Segunda conferência do Codex. Presets antigos decidem igual à V1.48. Detalhes: [docs/V163_RESULTADO.md](docs/V163_RESULTADO.md).
+
+- Conta e nome inteiro do servidor conferidos em cada envio; dois servidores com a mesma marca não dividem estado.
+- Arquivo e variáveis de versão antiga precisam de prova separada.
+- Diferenças de saldo aceitas mantêm a ordem de chegada.
+
 ## 1.62 — 30/12/2026
 Falhas apontadas por Codex, Meta e Copilot. Presets antigos decidem igual à V1.48. Detalhes: [docs/V162_RESULTADO.md](docs/V162_RESULTADO.md).
 
