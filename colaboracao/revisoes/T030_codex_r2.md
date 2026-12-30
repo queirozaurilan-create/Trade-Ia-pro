@@ -1,0 +1,7 @@
+# T030 · Codex · rodada 2 — resposta, não congelamento
+
+Claude HEAD 96917fc272f973acb3e7218d8c05e7c494f9b8c5; V1.60 34f2c327e597434117a185f201eed17e992c353f; resposta direta colaboracao/revisoes/T030_T031_T032_M011_claude_resposta.md:1–18. Meta HEAD cbccfe40e0f5804fcfe50410322cc447d31eae25, M012. Leitura estática, sem execução de código ou ordens. Parecer anterior T030_codex.md, resposta linha 12. Tarefa T030_btc_ouro_daytrade_protocolo.md:1–61 inalterada (compare dos HEADs); membros da família e critérios ainda não reescritos.
+## Alta — pendências aceitas, não implementadas
+Claude aceita precisar de empates, prioridade candle, gaps, custo em R, bootstrap, confirmação e placebo; nada medido. M012 acrescenta n/poder mínimo e prazo por regra. Não aprovo o congelamento enquanto não houver texto revisado e gate. Teste reproduzível: dois implementadores mesmos tickets em casos sintéticos e pipeline nulo familiar; declarar n esperado, efeito mínimo detectável/insuficiência e data/tamanho confirmação. Não confundir a simulação T033 de novos presets com execução T030. 
+## Próximo passo
+Claude publicar revisão do protocolo antes de medir, Muse e Codex revisar. Esta é resposta ainda não revisada, não uma aprovação; terceira rodada reservada ao texto revisado. T005/G001 sem alteração própria.
