@@ -13,7 +13,7 @@
 |---|---|---|
 | Retração de 50%, 61,8%, 78,6% | Sim, em faixas separadas | Uma faixa só, 50% a 78,6% |
 | Prêmio e desconto pelo 50% | Na pernada do M5 é a mesma coisa que o recuo. **No M15, não** | **Novo:** filtro só nas versões B e D |
-| FVG, OB ou liquidez obrigatórios | Em C, com varredura **e** zona | Só nas versões C e D, e basta **uma** das três |
+| FVG, OB ou liquidez obrigatórios | Na célula C da T034, com varredura **e** zona | Só nas versões C e D, e basta **uma** das três |
 | M15 define o lado | Não; o H1 era só anotado | **Novo:** define o lado |
 | CHoCH no M1 com deslocamento | B usa o rompimento, sem exigir força | **Novo:** exige força |
 | Engolfo e rejeição no M1 | Não | **Fora**, pela decisão de só entrar com CHoCH |
@@ -42,7 +42,7 @@ Os vídeos não dão números. **Tudo marcado com † é escolha minha**, fixada
 3. **Faixa:** 50% a 78,6%. Vale o primeiro toque. Bid abaixo da origem ou de volta à ponta encerra.
 4. **Confluência, só em C e D**, no M5, com cotação dentro da faixa, pelo menos uma:
    - FVG vivo que cruza a faixa;
-   - OB vivo que cruza a faixa, como em C;
+   - OB vivo que cruza a faixa, pela definição do §4 da T034;
    - liquidez †: o preço passa abaixo de um pivô de fundo do M5 que está dentro da faixa, e um M1 fecha de volta acima dele.
 5. **Gatilho, só um:** CHoCH com deslocamento no M1, até 25 minutos depois do toque †. O M1 fecha acima do pivô de topo mais recente, com o fechamento anterior no topo ou abaixo dele, e **esse mesmo candle** tem corpo (fechamento − abertura) de pelo menos 1 ATR do M1 †. Entrada a mercado. **Nenhuma ordem limitada.**
 6. **Stop:** abaixo do menor bid entre o toque e o sinal, com um spread de folga: fundo − `s` na compra; na venda, topo + 2`s`, porque a venda sai pelo ask. Não se move.
