@@ -14,4 +14,26 @@ Só para demo. Substitui a V1.61. **Não melhora o lucro: os motores continuam e
 | Fibonacci desenhado com o motor desligado | parecia ativo | "Fib 61,8% (só desenho)" |
 | Grid ligado, mas só coube 1 posição | dizia só "Ligado" | "Ligado, só coube 1 posição" |
 
-@@RES@@
+## Resultado dos presets, 01/09 a 30/11/2026
+**Operação por operação igual ao da V1.61** nas 24 medições. Com as travas semanal e de queda total afrouxadas:
+
+| Preset | Banca | Operações por dia | Depois dos custos |
+|---|---|---|---|
+| BTC GRID OFF | US$ 300 | 4,9 | **-28,9%** |
+| BTC GRID ON | US$ 300 | 5,4 | **-29,7%** |
+| BTC M1 | US$ 300 | 8,8 | **-50,0%** |
+| Ouro, os três | US$ 300 | 0 | 0% |
+| Ouro GRID OFF | US$ 2.000 | 5,2 | **-15,4%** |
+| Ouro GRID ON | US$ 2.000 | 6,0 | **-24,4%** |
+
+Com todas as travas, o BTC para em cerca de 10 dias com queda de 10%.
+
+## Limites
+- 1% é o risco **planejado**, com todos os níveis, comissão e preço da tentativa somados. No teste mais duro o máximo foi 0,994%. Um salto de preço pode passar disso.
+- Se duas gravações do MT5 falharem ao mesmo tempo, o aviso entre gráficos só aparece na conferência periódica.
+- Falta o Testador do MT5, trocar de conta de verdade em SÓ ANÁLISE, ver o painel no MT5 e a conferência das outras IAs.
+
+## Verificação
+- Simulador: **446 de 446**. Presets antigos: **5.307 operações idênticas** às da V1.48.
+- MetaEditor real, execuções 52675226322 e 52675392863, código `915aaca`: **0 erros, 0 avisos**.
+- Pacote `pacotes/SMC_SmartGrid_V1.62_DEMO.zip`, EX5 SHA-256 `dca187274e88…`.
