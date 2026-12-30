@@ -1,6 +1,6 @@
 # V1.52: duas operações que se anulam e ainda não apareceram
 
-Só para demo. **Não instalada.** Substitui a V1.51. **Entradas e saídas iguais; não aumenta o lucro.** Ainda não é a V2.00.
+**Superada pela [V1.53](V153_RESULTADO.md)**, que corrige mais dois casos. Só para demo. **Não instalada.** Substituiu a V1.51. **Entradas e saídas iguais; não aumenta o lucro.** Ainda não é a V2.00.
 
 O Codex revisou a V1.51 e apontou: o MT5 pode avisar de uma perda e de um depósito iguais antes de os dois aparecerem no histórico. O saldo batia, nada faltava à vista, e o robô liberava entradas. **Reproduzido em 5 de 5 casos e corrigido.**
 

@@ -381,7 +381,7 @@ PASSOU V1.50 deposito que falta no historico por 40 s, com outro lancamento mais
 PASSOU V1.50 saque com o robo desligado que falta no historico na volta: bloqueia, nao trava, e acerta — travas 0, dd 0.30->0.30
 PASSOU V1.50 saque com o robo desligado e memoria compartilhada apagada: o arquivo de estado resolve — dd 0.30->0.30
 PASSOU V1.50 diferenca de saldo que o historico nunca explica: DESTRAVAR aceita como resultado
-PASSOU V1.50 queda do robo em cada gravacao do ajuste de saque, com outro grafico: ajusta uma unica vez — 44 casos, 42 cortes, errados 0
+PASSOU V1.50 queda do robo em cada gravacao do ajuste de saque, com outro grafico: ajusta uma unica vez — 44 casos, 44 cortes, errados 0
 == v151_compensa
 PASSOU V1.51 perda e deposito iguais, em momentos separados (referencia): o dia mostra o resultado e trava — dia -11.11, travas 7
 PASSOU V1.51 perda e deposito iguais, no mesmo instante: o dia mostra o resultado e trava — dia -11.11, travas 7
@@ -398,6 +398,41 @@ PASSOU V1.52 avisados e ausentes os dois por 15 s, dois graficos, um reiniciado:
 PASSOU V1.52 avisados e ausentes os dois por 65 s, dois graficos: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
 PASSOU V1.52 avisados e ausentes os dois por 65 s, dois graficos, um reiniciado: bloqueia e depois trava com a perda certa — bloqueou sim/sim, dia -11.29/-11.29
 PASSOU V1.52 aviso de registro que nunca aparece: bloqueia ate DESTRAVAR com dois cliques — 0
+== v153_ordem
+PASSOU V1.53 perda e deposito ausentes por 15 s com negocio mais novo visivel: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
+PASSOU V1.53 perda e deposito ausentes por 15 s com negocio mais novo visivel; um grafico reiniciado no meio: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
+PASSOU V1.53 perda e deposito ausentes por 15 s com negocio mais novo visivel; gravacao falha por 5 s: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
+PASSOU V1.53 perda e deposito ausentes por 15 s com negocio mais novo visivel; sem aviso do MT5: conta a perda e ajusta o deposito uma vez — bloqueou nao, dia -11.29/-11.29, ajustes 1
+PASSOU V1.53 perda e deposito ausentes por 15 s com negocio mais novo visivel; aviso dos ausentes so depois: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
+PASSOU V1.53 perda e deposito ausentes por 65 s com negocio mais novo visivel: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
+PASSOU V1.53 perda e deposito ausentes por 65 s com negocio mais novo visivel; um grafico reiniciado no meio: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
+PASSOU V1.53 perda e deposito ausentes por 65 s com negocio mais novo visivel; gravacao falha por 5 s: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
+PASSOU V1.53 perda e deposito ausentes por 65 s com negocio mais novo visivel; sem aviso do MT5: conta a perda e ajusta o deposito uma vez — bloqueou nao, dia -11.29/-11.29, ajustes 1
+PASSOU V1.53 perda e deposito ausentes por 65 s com negocio mais novo visivel; aviso dos ausentes so depois: bloqueia, conta a perda e ajusta o deposito uma vez — bloqueou sim, dia -11.29/-11.29, ajustes 1
+== v153_veto
+PASSOU V1.53 aviso so no grafico A: o grafico B fica proibido de abrir na hora, antes de conferir — 0->6
+PASSOU V1.53 ajuste pela metade com saldo igual: proibe entrada e termina o ajuste — 0->6->0
+PASSOU V1.53 primeira abertura do robo com registros avisados e ausentes: espera antes de tomar o ponto de partida
+PASSOU V1.53 diferenca aceita com DESTRAVAR e o registro aparece depois: vira saque, uma vez so — dia -66.67 -> 0.00, dd 0.00->0.00
+== v153_recusa
+PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
+PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; robo cai no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
+PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; internet cai por 2 minutos no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 83 tentativas, novas 0, fechou em 2 s, cestas 1
+== v153_versao
+PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.53|BTC_TESTE', ligado 1->1, novas 54
+PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.53|BTC_TESTE', ligado 1->0, novas 0
+PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.53|BTC_TESTE', ligado 1->0, novas 0
+== v153_sorteio1
+PASSOU V1.53 sorteio 1 a 10, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 283 atrasados, 186 quedas, 159 ajustes, sementes erradas 0
+== v153_sorteio2
+PASSOU V1.53 sorteio 11 a 20, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 275 atrasados, 212 quedas, 159 ajustes, sementes erradas 0
+== v153_sorteio3
+PASSOU V1.53 sorteio 21 a 30, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 325 atrasados, 215 quedas, 165 ajustes, sementes erradas 0
+== v153_sorteio4
+PASSOU V1.53 sorteio 31 a 40, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 294 atrasados, 225 quedas, 167 ajustes, sementes erradas 0
+== v153_migra
+PASSOU V1.53 vinda da V1.52 com saque no intervalo: ajusta uma vez — ajustes 1, dd 0.30->0.30
+PASSOU V1.53 depois de voltar a V1.52, que ja ajustou o saque: nao ajusta de novo — ajustes 0, dd 0.30->0.30
 == c001_travas
 PASSOU travas: emergencia e depois perda diaria, no mesmo segundo — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
 PASSOU travas: emergencia e depois perda diaria, 1 s depois — codigo 1 = diaria, 2 = semanal, 8 = emergencia; esperado 1+8 nos dois e 0 entradas; observado 11/11, entradas em 12 dias 0, trava final 8
@@ -426,4 +461,4 @@ PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua —
 PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
 PASSOU leitura e existencia falham juntas depois de ja ter lido: a emergencia do outro grafico nao e trocada — gravada 8 e 8, depois 8/11, entradas em 12 dias 0
 PASSOU trava apagada a mao no MT5: para de entrar; reiniciar o robo volta ao normal — entradas antes de reiniciar 0, depois 10
-TOTAL: 335 passaram, 0 falharam
+TOTAL: 361 passaram, 0 falharam

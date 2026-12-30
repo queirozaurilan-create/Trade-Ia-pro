@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "74fc4ec",
-    "meta/pesquisa": "30d8436",
+    "codex/auditoria": "a37de1d",
+    "meta/pesquisa": "9656420",
     "copilot/engenharia": "9d39694",
-    "claude/practical-wozniak-oq2emd": "372c83e"
+    "claude/practical-wozniak-oq2emd": "56947c8"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -212,18 +212,38 @@
     },
     "T028": {
       "commit": "f5d4f10",
-      "rodadas": 1,
-      "situacao": "medida; 0 de 24, familia reprovada; Codex respondido, aguarda Meta"
+      "rodadas": 3,
+      "situacao": "encerrada com acordo; so exploracao"
     },
     "T029": {
       "commit": "372c83e",
-      "rodadas": 2,
-      "situacao": "V1.52; aguarda Codex e Copilot"
+      "rodadas": 3,
+      "situacao": "encerrada no limite de rodadas; continua na T032"
     },
     "M009": {
       "commit": "30d8436",
-      "rodadas": 2,
-      "situacao": "respondida; em aberto: ordens ligadas herdadas entre versoes"
+      "rodadas": 3,
+      "situacao": "encerrada; corrigida na V1.53"
+    },
+    "M010": {
+      "commit": "9656420",
+      "rodadas": 1,
+      "situacao": "respondida"
+    },
+    "T030": {
+      "commit": "rascunho 1",
+      "rodadas": 0,
+      "situacao": "protocolo BTC e ouro; NAO MEDIR antes do acordo do Codex e da Meta"
+    },
+    "T031": {
+      "commit": "rascunho 1",
+      "rodadas": 0,
+      "situacao": "protocolo do grid; depende da T030"
+    },
+    "T032": {
+      "commit": "56947c8",
+      "rodadas": 0,
+      "situacao": "V1.53; aguarda Codex, Meta e Copilot"
     }
   },
   "versao_atual": {
@@ -231,8 +251,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.48",
-    "commit": "bfe7ee4",
-    "situacao": "não instalada; aguarda conferência"
+    "versao": "1.53",
+    "commit": "56947c8",
+    "situacao": "não instalada; aguarda revisão, Testador e conferência visual"
   }
 }

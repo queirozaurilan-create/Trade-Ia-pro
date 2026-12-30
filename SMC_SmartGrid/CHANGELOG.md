@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 1.53 — 30/12/2026
+Falhas apontadas pelo Codex e pela Meta. **Entradas, saídas e risco iguais aos da V1.48.** Detalhes: [docs/V153_RESULTADO.md](docs/V153_RESULTADO.md).
+
+- Saldo e histórico conferidos sem depender da ordem em que os registros chegam; nada é contado duas vezes.
+- Aviso em um gráfico proíbe entrada em todos até conferir.
+- Ordens ligadas valem só para a mesma versão e o mesmo preset.
+- Painel: último sinal, grid, saldo, acumulado, semana, posições e estado da conferência na primeira aba.
+
 ## 1.52 — 29/12/2026
 Segunda falha apontada pelo Codex. **Entradas, saídas e risco iguais aos da V1.48.** Detalhes: [docs/V152_RESULTADO.md](docs/V152_RESULTADO.md).
 
