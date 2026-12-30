@@ -8,9 +8,9 @@
   ],
   "ultimos_commits": {
     "codex/auditoria": "589d9d1",
-    "meta/pesquisa": "95bd0fa",
+    "meta/pesquisa": "9e4ba1a",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "76c6901"
+    "claude/practical-wozniak-oq2emd": "9209a80"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -278,12 +278,12 @@
     "T035": {
       "commit": "76c6901",
       "rodadas": 3,
-      "situacao": "rodada 3 respondida: V1.65 validada; falta parecer final"
+      "situacao": "tres rodadas: Meta de acordo com as correcoes, sem ordens; falta parecer do Codex. decisoes/T035_T036_pendentes.md"
     },
     "T036": {
       "commit": "76c6901",
       "rodadas": 3,
-      "situacao": "rodada 3 respondida: rascunho 8; aguarda aceite de Codex e Meta. NAO MEDIR"
+      "situacao": "tres rodadas: Meta de acordo com o desenho, aceite nao assinado; aguarda o dono autorizar a repeticao dos testes. NAO MEDIR"
     },
     "M016": {
       "commit": "a000e20",
@@ -292,8 +292,8 @@
     },
     "T037": {
       "commit": "3bf4b23",
-      "rodadas": 1,
-      "situacao": "rascunho 4: quatro versoes (A simples e principal), contagem cega antes de medir; aguarda conferencia e o fecho da T036. NAO PROGRAMAR NEM MEDIR"
+      "rodadas": 2,
+      "situacao": "rascunho 5: quatro ajustes da M020; aguarda Codex e o fecho da T036. NAO PROGRAMAR NEM MEDIR"
     }
   },
   "versao_atual": {

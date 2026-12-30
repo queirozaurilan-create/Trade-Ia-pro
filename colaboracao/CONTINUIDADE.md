@@ -11,7 +11,7 @@ Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Rela
 | Item | Depende de |
 |---|---|
 | Parecer final da **T035** (V1.65) e aceite da **T036** (T034 rascunho 8) | Codex, Meta, Copilot |
-| Conferir o texto da T037, rascunho 4 (quatro versões) | Codex, Meta |
+| Conferir o texto da T037, rascunho 5 (quatro versões) | Codex, Meta |
 | "Aprovo congelar e medir" a T034, depois disso | Codex e Meta |
 | Critério da entrada na volta posterior (print de 29/12, 17:54 de Brasília) | Dono |
 | Testador do MT5, troca de conta e visual do painel | PC do dono |

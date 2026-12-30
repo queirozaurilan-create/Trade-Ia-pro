@@ -1,4 +1,4 @@
-# T037 · Fibonacci + SMC com gatilho no M1 · rascunho 4 · **REGISTRADA, NADA MEDIDO, NADA NO ROBÔ**
+# T037 · Fibonacci + SMC com gatilho no M1 · rascunho 5 · **REGISTRADA, NADA MEDIDO, NADA NO ROBÔ**
 
 **Origem:** resumo de três vídeos públicos de @genissonsilva_fx (reels Dfcr8FdBVOj, DflWKbOhOqO, DfkQF6yhKSN), enviado por Aurilan em 30/12/2026. **Eu não vi os vídeos**, só o resumo. É a regra como o autor explica, sem resultado verificado. Tarefa separada: **não altera a T034 nem o commit em conferência na T036.** Base das convenções: §2, §3 e §5 da T034, rascunho 7, em `c81c6a9`.
 
@@ -68,8 +68,8 @@ Os vídeos não dão números. **Tudo marcado com † é escolha minha**, fixada
 - **Contraste 2:** B − A, C − A e D − A, na mesma conta por pernada. Diz se a região, a confluência ou as duas juntas ajudam.
 - **Contraste 3:** só da versão A, contra gatilhos sem retração, como no §3.1.
 - São 8 médias e 16 contrastes (8, 6 e 2). A correção usa **60 medidas**: estas 24 mais as 36 da T034, nas mesmas semanas e com os mesmos sorteios. **A T034 não muda:** é decidida antes, com as 36 dela. A escolha e a confirmação da T037 são separadas.
-- **Passa** se o limite inferior da média e o do contraste 1 ficarem acima de zero, e a média no estresse também. Mínimo de 400 operações.
-- **Qual versão segue, por ativo:** se A passar, segue A, a não ser que outra também passe **e** o limite inferior dela contra A seja maior que zero. Se A não passar, segue a de maior limite inferior entre as que passarem. Só uma por ativo vai para a confirmação.
+- **Passa** se o limite inferior da média e o do contraste 1 ficarem acima de zero, e a média no estresse também. Mínimo de 400 operações **por célula**, isto é, por versão em cada ativo.
+- **Qual versão segue, por ativo:** se A passar, segue A, a não ser que outra também passe **e** o limite inferior dela contra A seja maior que zero. Se A não passar, segue a primeira que passar **nesta ordem fixa: B, C, D**. Se mais de uma superar A, vale a mesma ordem. Nunca se escolhe a de maior resultado. Só uma por ativo vai para a confirmação, e **é a confirmação, em dados novos, que decide**: passar na exploração não é achado.
 - **Dados de exploração:** os da T034, já usados, que não confirmam nada. **Confirmação:** só ticks depois do congelamento desta tarefa e nunca antes de 04/01/2027.
 - **Relatar:** o do §7 da T034, com as recusas por spread, alvo curto, lado e região separadas. Quantidade por dia e acerto não são critério.
 - **Subgrupo não é achado:** qual confluência apareceu (FVG, OB ou liquidez) é só descrição.
@@ -84,6 +84,7 @@ Os vídeos não dão números. **Tudo marcado com † é escolha minha**, fixada
 ### 3.2 O que os contrastes não provam
 - As faixas deslocadas (25 a 53,6; 35 a 63,6; 60 a 88,6; 70 a 98,6) **se sobrepõem** à original. O contraste 1 mede "esta faixa contra as vizinhas", não "Fibonacci contra nada".
 - O stop no fundo do recuo encurta o R e facilita cumprir alvo de 1,5 vez o stop. O R daqui não se compara com o de um stop na origem.
+- **Contraste 3 não é simétrico:** o stop do par vem dos 25 minutos anteriores ao sinal, e o da operação, do toque até o sinal. O par não teve toque, então o tamanho dos dois stops pode ser diferente. O resultado em R carrega essa diferença.
 
 ### 3.3 Contagem cega, uma vez, antes de medir
 1. O programa conta quantas pernadas sobram em cada etapa, por célula: lado, região, toque, confluência, gatilho, prazo, spread, alvo mínimo, lote mínimo em US$ 200 e 300 (a confirmar no MT5), entradas. **Não calcula saída, ganho nem perda.**
@@ -92,13 +93,14 @@ Os vídeos não dão números. **Tudo marcado com † é escolha minha**, fixada
    - A versão A chegou a 400 entradas em pelo menos um ativo: a regra fica como está e segue para a medição.
    - Não chegou em nenhum: volta para o Aurilan com o funil, **uma única revisão**, novo texto e nova conferência. Se ainda não chegar, a tarefa encerra como "não opera o bastante".
 4. Célula abaixo de 400 não sai da conta de 60. O resultado dela sai como "insuficiente".
-5. Quantidade alta não escolhe versão. Dez ou quinze por dia não é critério.
-6. Valores de corpo (1 ATR), prazo (25 minutos) e tamanho da pernada (3 ATR) **não** serão testados em várias opções: cada opção a mais aumenta a chance de uma parecer boa por sorte.
+5. Relata também o tamanho do stop em ATR do M5 (mínimo, quartis e máximo), sem mudar a regra por causa dele.
+6. Quantidade alta não escolhe versão. Dez ou quinze por dia não é critério.
+7. Valores de corpo (1 ATR), prazo (25 minutos) e tamanho da pernada (3 ATR) **não** serão testados em várias opções: cada opção a mais aumenta a chance de uma parecer boa por sorte.
 
 ## 4. O que falta
 | Ponto | Quem |
 |---|---|
-| Conferir o rascunho 4 **antes** de qualquer resultado | Codex e Meta |
+| Conferir o rascunho 5 **antes** de qualquer resultado | Codex e Meta |
 | A T036 fechar | Codex e Meta |
 
 **Aviso, sem medição:** 400 entradas em 99 semanas são cerca de 4 por semana em cada ativo. Mesmo a versão A pode não chegar lá, e no ouro o limite de spread pode recusar muitas. A confirmação pode passar bem de janeiro de 2027.
