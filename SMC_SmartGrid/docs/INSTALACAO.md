@@ -1,6 +1,6 @@
 # Instalação, teste em demo e VPS
 
-> **V1.65, day trade em demo:** siga o `LEIA-ME.txt` do pacote. Os presets de H1 e H4 citados abaixo ficam arquivados na pasta `Arquivo_H1_H4`.
+> **V1.66, day trade em demo:** siga o `LEIA-ME.txt` do pacote. Os presets de H1 e H4 citados abaixo ficam arquivados na pasta `Arquivo_H1_H4`.
 
 ## 1. Instalar (Windows)
 1. No MetaTrader 5: **Arquivo → Abrir Pasta de Dados**.

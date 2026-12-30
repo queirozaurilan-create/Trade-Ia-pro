@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.66 — 30/12/2026
+Dados de versão antiga só valem com a resposta do usuário. Presets antigos decidem igual à V1.48. Detalhes: [docs/V166_RESULTADO.md](docs/V166_RESULTADO.md).
+
+- Botões É MINHA CONTA e COMEÇAR DO ZERO quando há estado até a V1.61 que parece ser desta conta.
+- Conferência do histórico antes do envio inclui valores e saldo.
+
 ## 1.65 — 30/12/2026
 Últimos pontos de Codex e Meta. Presets antigos decidem igual à V1.48. Detalhes: [docs/V165_RESULTADO.md](docs/V165_RESULTADO.md).
 
