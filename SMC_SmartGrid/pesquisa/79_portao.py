@@ -2,14 +2,19 @@
 """T038: trava de medicao. Garante uma tentativa so, com a regra, os programas e os precos que Codex e Meta aprovaram.
 Nao calcula nada de estrategia. A tarefa que mede importa este arquivo e chama `abre` antes de qualquer conta e `fecha` depois.
 
-Ordem: prepara (monta e confere os precos) -> manifesto publicado -> aceite de Codex e Meta -> abre (reserva publicada no GitHub) -> medicao -> fecha.
-A reserva e gravada ANTES de abrir preco. Se o programa cair depois dela, a tentativa esta gasta: so uma decisao nova, com outro nome de fase, abre outra."""
-import collections, datetime, hashlib, json, os, re, subprocess, zipfile
+Ordem: prepara -> manifesto publicado -> aceite de Codex e Meta -> abre -> medicao -> fecha.
+`abre` refaz a serie de precos a partir dos arquivos mensais e exige o mesmo resultado, byte a byte; isso so confere integridade. Depois publica a
+reserva no GitHub, e so entao entrega o manifesto a quem mede. Se o programa cair depois da reserva, a tentativa esta gasta: outra exige decisao do dono e outro ID.
+Cada tarefa que mede tem de estar em TAREFAS, com periodo, arquivos obrigatorios e a ordem das fases. Tarefa ou fase fora da lista nao abre."""
+import collections, datetime, hashlib, json, os, re, subprocess, tempfile, zipfile
 import numpy as np, pandas as pd
 RAMO = {'Codex': 'codex/auditoria', 'Meta': 'meta/pesquisa'}; MEU = 'claude/practical-wozniak-oq2emd'; GIT = 'queirozaurilan-create/Trade-Ia-pro'
 SEMANA = 7 * 86400000; SEG = 4 * 86400000; RESERVADO = 1799020800000      # 05/01/1970 foi segunda; 04/01/2027 00:00 UTC
 SIMBOLO = {'BTC': 'BTCUSDm', 'XAU': 'XAUUSDm'}; ORIGEM = 'https://ticks.ex2archive.com/ticks/{s}/{a}/{m}/Exness_{s}_{a}_{m}.zip'
-HORAS = {'BTC': 150, 'XAU': 80}; CURTAS = 0.04                              # horas com cotacao por semana; parte maxima de semanas curtas
+HORAS = {'BTC': 150, 'XAU': 80}; MINUTOS = 30; CURTAS = 0.04                # horas por semana com cotacao em pelo menos 30 minutos; parte maxima de semanas curtas
+SEMANAS = (26, 52)                                                         # tamanho permitido da confirmacao
+EU = 'SMC_SmartGrid/pesquisa/79_portao.py'
+TAREFAS = {}      # tarefa: dict(inicio, fim, arquivos=[regra, motor, medida, testes...], fases={'contagem': None, 'exploracao': 'contagem', 'confirmacao': 'exploracao'})
 sem_de = lambda ms: (ms - SEG) // SEMANA; ini_de = lambda s: SEG + s * SEMANA
 ms_de = lambda x: int(np.datetime64(x).astype('datetime64[ms]').astype('int64'))
 
@@ -72,38 +77,41 @@ def hora_publica(raiz, ramo, commit, envios=atividade):
 
 
 # ---------------------------------------------------------------- precos
-def prepara(ativo, zips, inicio, fim, destino):
-    """monta a cotacao [inicio, fim) a partir dos arquivos mensais oficiais, sem renomear nem escolher. Devolve a parte do manifesto"""
+def cotacoes(ativo, zips, de, ate, meses):
+    """blocos ms,bid,ask de [de, ate), lidos dos arquivos mensais oficiais, com simbolo e mes conferidos dentro do arquivo"""
+    s = SIMBOLO[ativo]
+    for z, m in zip(zips, meses):
+        with zipfile.ZipFile(z) as Z:
+            exige(len(Z.namelist()) == 1, f'{ativo} {m}: arquivo com mais de um conteudo')
+            for b in pd.read_csv(Z.open(Z.namelist()[0]), usecols=['Symbol', 'Timestamp', 'Bid', 'Ask'], chunksize=2000000):
+                exige((b.Symbol == s).all(), f'{ativo} {m}: o arquivo diz que o simbolo nao e {s}')
+                t = pd.to_datetime(b.Timestamp, format='ISO8601', utc=True).dt.tz_localize(None).values.astype('datetime64[ms]').astype('int64')
+                exige(((t >= ms_de(m + '-01')) & (t < ms_de(str(np.datetime64(m) + np.timedelta64(1, 'M')) + '-01'))).all(), f'{ativo} {m}: cotacao de outro mes')
+                k = (t >= de) & (t < ate)
+                if k.any(): yield pd.DataFrame(dict(t=t[k], b=b.Bid.values[k], a=b.Ask.values[k]))
+
+
+def prepara(ativo, zips, inicio, fim, destino=None):
+    """monta a cotacao [inicio, fim) e devolve a parte do manifesto. Com destino=None nao grava: so refaz a conta, para conferir"""
     s = SIMBOLO[ativo]; de, ate = ms_de(inicio), ms_de(fim); meses = [str(x) for x in np.arange(np.datetime64(inicio, 'M'), np.datetime64(fim, 'M') + np.timedelta64(1, 'M')) if ms_de(str(x) + '-01') < ate]
     exige([os.path.basename(z) for z in zips] == [f'Exness_{s}_{m[:4]}_{m[5:]}.zip' for m in meses], f'{ativo}: os arquivos nao sao os meses oficiais de {meses[0]} a {meses[-1]}, em ordem')
-    fontes = []
-    with open(destino, 'w') as g:
-        for z, m in zip(zips, meses):
-            fontes.append(dict(url=ORIGEM.format(s=s, a=m[:4], m=m[5:]), sha256=sha(z)))
-            with zipfile.ZipFile(z) as Z:
-                exige(len(Z.namelist()) == 1, f'{ativo} {m}: arquivo com mais de um conteudo')
-                for b in pd.read_csv(Z.open(Z.namelist()[0]), usecols=['Symbol', 'Timestamp', 'Bid', 'Ask'], chunksize=2000000):
-                    exige((b.Symbol == s).all(), f'{ativo} {m}: o arquivo diz que o simbolo nao e {s}')
-                    t = pd.to_datetime(b.Timestamp, format='ISO8601', utc=True).dt.tz_localize(None).values.astype('datetime64[ms]').astype('int64')
-                    exige(((t >= ms_de(m + '-01')) & (t < ms_de(str(np.datetime64(m) + np.timedelta64(1, 'M')) + '-01'))).all(), f'{ativo} {m}: cotacao de outro mes')
-                    k = (t >= de) & (t < ate); pd.DataFrame(dict(t=t[k], b=b.Bid.values[k], a=b.Ask.values[k])).to_csv(g, header=False, index=False)
-    return dict(simbolo=s, corretora='Exness, arquivo publico, conta Standard', fontes=fontes, arquivo=destino, sha256=sha(destino), **varre(ativo, destino, de, ate))
-
-
-def varre(ativo, arq, de, ate):
-    """todas as linhas: ordem do relogio, preco finito e possivel, nada fora de [de, ate), e a falta de cotacao pela regra fixa"""
-    ant = -1; horas = set(); n = 0; med = collections.defaultdict(list)
-    for b in pd.read_csv(arq, header=None, names=['t', 'b', 'a'], dtype={'t': 'int64', 'b': float, 'a': float}, chunksize=2000000):
-        t, x, y = b.t.to_numpy(), b.b.to_numpy(), b.a.to_numpy()
-        exige(t[0] >= ant and (np.diff(t) >= 0).all(), f'{ativo}: cotacao fora da ordem do relogio')
-        exige(t[0] >= de and t[-1] < ate, f'{ativo}: cotacao fora do periodo')
-        exige(np.isfinite(x).all() and np.isfinite(y).all() and (x > 0).all() and (y >= x).all(), f'{ativo}: preco impossivel')
-        ant = t[-1]; n += len(t); horas.update(np.unique(t // 3600000).tolist())
-        for s in np.unique(sem_de(t)): med[int(s)].append(float(np.median(x[sem_de(t) == s])))
-    s0, s1 = -((SEG - de) // SEMANA), sem_de(ate); c = collections.Counter(sem_de(h * 3600000) for h in horas); W = range(s0, s1)
-    exige(len(W) > 0, f'{ativo}: nenhuma semana inteira'); curtas = [s - s0 for s in W if c[s] < HORAS[ativo]]; lim = max(1, int(CURTAS * len(W)))
+    fontes = [dict(url=ORIGEM.format(s=s, a=m[:4], m=m[5:]), sha256=sha(z)) for z, m in zip(zips, meses)]
+    g = open(destino, 'wb') if destino else None; h = hashlib.sha256()
+    ant = -1; n = 0; minutos = collections.Counter(); ultimo = -1; med = collections.defaultdict(list)
+    try:
+        for b in cotacoes(ativo, zips, de, ate, meses):
+            t, x, y = b.t.to_numpy(), b.b.to_numpy(dtype=float), b.a.to_numpy(dtype=float)
+            exige(t[0] >= ant and (np.diff(t) >= 0).all(), f'{ativo}: cotacao fora da ordem do relogio')
+            exige(np.isfinite(x).all() and np.isfinite(y).all() and (x > 0).all() and (y >= x).all(), f'{ativo}: preco impossivel')
+            u = np.unique(t // 60000); u = u[u > ultimo]; minutos.update((u // 60).tolist()); ultimo = max(ultimo, int(t[-1] // 60000)); ant = t[-1]; n += len(t)
+            for w in np.unique(sem_de(t)): med[int(w)].append(float(np.median(x[sem_de(t) == w])))
+            c = b.to_csv(header=False, index=False).encode(); h.update(c); g and g.write(c)
+    finally:
+        if g: g.close()
+    s0, s1 = -((SEG - de) // SEMANA), sem_de(ate); W = range(s0, s1); exige(len(W) > 0, f'{ativo}: nenhuma semana inteira')
+    c = collections.Counter(sem_de(k * 3600000) for k, v in minutos.items() if v >= MINUTOS); curtas = [w - s0 for w in W if c[w] < HORAS[ativo]]; lim = max(1, int(CURTAS * len(W)))
     exige(len(curtas) <= lim, f'{ativo}: INCONCLUSIVO por falta de dados: {len(curtas)} semanas com menos de {HORAS[ativo]} horas de cotacao; o maximo e {lim}')
-    return dict(linhas=n, semanas=len(W), semanas_curtas=curtas, mediana={str(s - s0): round(float(np.median(med[s])), 2) for s in W if s in med})
+    return dict(simbolo=s, corretora='Exness, arquivo publico, conta Standard', fontes=fontes, sha256=h.hexdigest(), linhas=n, semanas=len(W), semanas_curtas=curtas, mediana={str(w - s0): round(float(np.median(med[w])), 2) for w in W if w in med})
 
 
 def confere_par(dados):
@@ -115,8 +123,15 @@ def confere_par(dados):
     exige(com and all(b['mediana'][s] > 5 * x['mediana'][s] for s in com), 'os precos de BTC e ouro parecem trocados')
 
 
-def mesmos_bytes(dados):
-    for a in dados: exige(os.path.exists(dados[a]['arquivo']) and sha(dados[a]['arquivo']) == dados[a]['sha256'], f'precos de {a} diferentes dos aprovados')
+def mesmos_bytes(dados, series):
+    for a in dados: exige(os.path.exists(series[a]) and sha(series[a]) == dados[a]['sha256'], f'precos de {a} diferentes dos aprovados')
+
+
+def confere_precos(m, zips, series):
+    """nada do que o manifesto diz sobre os precos e aceito sem refazer: periodo, simbolo, linhas, falhas e bytes saem de novo das fontes"""
+    exige(set(zips) == set(series) == set(SIMBOLO) == set(m['dados']), 'faltam precos de um ativo')
+    for a in SIMBOLO: exige(prepara(a, zips[a], m['inicio'], m['fim']) == m['dados'][a], f'{a}: o manifesto nao corresponde aos arquivos oficiais e ao periodo')
+    confere_par(m['dados']); mesmos_bytes(m['dados'], series)
 
 
 # ---------------------------------------------------------------- portao
@@ -133,6 +148,16 @@ def publica(raiz, arquivos, msg):
     git(raiz, 'push', '-q', 'origin', f'{novo}:refs/heads/{MEU}', falha=True); return novo
 
 
+def previa(raiz, tarefa, fase, c):
+    """resultado da fase anterior, publicado uma vez, com a mesma regra. None se a fase nao depende de outra"""
+    ant = TAREFAS[tarefa]['fases'][fase]
+    if ant is None: return None, None
+    a = nome(tarefa, ant, 'resultado'); t = no_ramo(raiz, MEU, a); exige(t is not None, f'a fase {ant} ainda nao tem resultado publicado')
+    exige(len(commits(raiz, a, f'origin/{MEU}')) == 1, f'o resultado da fase {ant} foi mudado depois de publicado')
+    x = json.loads(t); exige(x['commit'] == c, f'regra diferente da usada na fase {ant}'); exige(x['resultado'].get('segue') is True, f'a fase {ant} nao autoriza a seguinte')
+    return x['resultado'], hashlib.sha256(t).hexdigest()
+
+
 def inedito(raiz, arq, que):
     exige(not os.path.exists(f'{raiz}/{arq}') and not commits(raiz, arq, '--all'), f'{que} ja existe: esta fase so tem uma tentativa')
 
@@ -146,47 +171,56 @@ def confere(raiz, tarefa, fase):
     a = nome(tarefa, fase, 'manifesto'); t = no_ramo(raiz, MEU, a); exige(t is not None, f'{a} nao esta publicado')
     exige(len(commits(raiz, a, f'origin/{MEU}')) == 1, 'o manifesto foi mudado depois de publicado')
     m = json.loads(t); h = hashlib.sha256(t).hexdigest(); c = str(m.get('commit', ''))
+    exige(tarefa in TAREFAS, f'{tarefa} nao esta na lista de tarefas que podem medir'); R = TAREFAS[tarefa]; exige(fase in R['fases'], f'a fase {fase} nao existe na {tarefa}')
     exige(m.get('tarefa') == tarefa and m.get('fase') == fase, 'manifesto de outra tarefa ou fase')
-    exige(re.fullmatch('[0-9a-f]{40}', c) and m.get('arquivos') and 'SMC_SmartGrid/pesquisa/79_portao.py' in m['arquivos'], 'manifesto sem commit inteiro ou sem a lista de regra e programas')
-    for p in m['arquivos']:
+    exige(re.fullmatch('[0-9a-f]{40}', c), 'manifesto sem o commit inteiro')
+    for p in [EU, *R['arquivos']]:                       # a lista vem daqui, nao do manifesto
         g = git(raiz, 'show', f'{c}:{p}'); exige(g is not None, f'{p} nao existe no commit {c[:7]}')
         exige(os.path.exists(f'{raiz}/{p}') and open(f'{raiz}/{p}', 'rb').read() == g, f'{p} nao e igual ao do commit aprovado')
-    exige(ms_de(m['inicio']) < ms_de(m['fim']), 'periodo invalido')
+    if fase != 'confirmacao': exige((m['inicio'], m['fim']) == (R['inicio'], R['fim']) and ms_de(m['fim']) <= RESERVADO, 'periodo diferente do escrito na regra')
     for q in RAMO: assinado(raiz, q, nome(tarefa, fase, 'aceite', q), linha_aceite(tarefa, fase, m, h))
-    confere_par(m['dados']); return m, h
+    return m, h
 
 
-def confere_confirmacao(raiz, tarefa, m, explorada, envios):
-    """a janela comeca na primeira segunda-feira depois de o GitHub receber os dois registros da exploracao"""
-    a = nome(tarefa, explorada, 'resultado'); t = no_ramo(raiz, MEU, a); exige(t is not None and len(commits(raiz, a, f'origin/{MEU}')) == 1, 'resultado da exploracao ausente ou mudado')
-    x = json.loads(t); exige(x['commit'] == m['commit'], 'regra diferente da que foi explorada'); exige(x['resultado'].get('confirmar'), 'nada da exploracao pode ser confirmado')
-    l = linha_registro(tarefa, explorada, hashlib.sha256(t).hexdigest())
-    q = max(hora_publica(raiz, RAMO[i], assinado(raiz, i, nome(tarefa, explorada, 'registro', i), l), envios) for i in RAMO)
-    s0 = max(sem_de(RESERVADO), sem_de(q) + 1); s1 = s0 + int(x['resultado']['semanas'])
+def confere_confirmacao(raiz, tarefa, m, envios):
+    """a janela comeca na primeira segunda-feira depois de o GitHub receber os dois registros da exploracao, com 26 a 52 semanas"""
+    ant = TAREFAS[tarefa]['fases']['confirmacao']; x, h = previa(raiz, tarefa, 'confirmacao', m['commit']); exige(x is not None, 'confirmacao sem exploracao anterior')
+    n = x.get('semanas'); exige(type(n) is int and SEMANAS[0] <= n <= SEMANAS[1], f'a confirmacao tem de ter de {SEMANAS[0]} a {SEMANAS[1]} semanas'); l = linha_registro(tarefa, ant, h)
+    q = max(hora_publica(raiz, RAMO[i], assinado(raiz, i, nome(tarefa, ant, 'registro', i), l), envios) for i in RAMO)
+    s0 = max(sem_de(RESERVADO), sem_de(q) + 1); s1 = s0 + n
     exige((ms_de(m['inicio']), ms_de(m['fim'])) == (ini_de(s0), ini_de(s1)), f'a janela da confirmacao tem de ser de {np.datetime64(ini_de(s0), "ms")} a {np.datetime64(ini_de(s1), "ms")}')
-    return x['resultado']
+    return x
 
 
-def abre(raiz, tarefa, fase, explorada=None, envios=atividade, agora=None):
-    """confere, reserva a unica tentativa no GitHub e so entao le os precos aprovados"""
+def programas(raiz, tarefa, c):
+    """copia a regra e os programas do commit aprovado para uma pasta nova. E de la que a medicao roda"""
+    d = tempfile.mkdtemp(prefix='aprovado_')
+    for p in [EU, *TAREFAS[tarefa]['arquivos']]:
+        os.makedirs(os.path.dirname(f'{d}/{p}'), exist_ok=True); open(f'{d}/{p}', 'wb').write(git(raiz, 'show', f'{c}:{p}', falha=True))
+    return d
+
+
+def abre(raiz, tarefa, fase, zips, series, envios=atividade, agora=None):
+    """zips: arquivos mensais por ativo; series: a cotacao montada, que o motor vai ler. A fase, e nao quem chama, diz o que e obrigatorio"""
     atualiza(raiz); m, h = confere(raiz, tarefa, fase); agora = agora or int(datetime.datetime.now(datetime.timezone.utc).timestamp() * 1000)
-    if explorada: m['explorado'] = confere_confirmacao(raiz, tarefa, m, explorada, envios)
-    else: exige(ms_de(m['fim']) <= RESERVADO, 'a exploracao nao pode chegar a 04/01/2027')
+    m['anterior'] = confere_confirmacao(raiz, tarefa, m, envios) if fase == 'confirmacao' else previa(raiz, tarefa, fase, m['commit'])[0]
     exige(agora >= ms_de(m['fim']), 'o periodo ainda nao terminou')
     r, saida = nome(tarefa, fase, 'reserva'), nome(tarefa, fase, 'resultado'); inedito(raiz, r, 'a reserva'); inedito(raiz, saida, 'o resultado')
+    confere_precos(m, zips, series); m['series'] = dict(series); m['pasta'] = programas(raiz, tarefa, m['commit'])
     os.makedirs(os.path.dirname(f'{raiz}/{r}'), exist_ok=True); c = (json.dumps(dict(tarefa=tarefa, fase=fase, manifesto=h, quando=agora, quem=os.urandom(16).hex()), indent=1) + '\n').encode()
     try: f = os.open(f'{raiz}/{r}', os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError: raise Recusa('a reserva ja existe: outro processo chegou antes')
     with os.fdopen(f, 'wb') as g: g.write(c); g.flush(); os.fsync(g.fileno())
     try: publica(raiz, {r: c}, f'{tarefa}: reserva da tentativa unica, {fase}')
     except Recusa as e: raise Recusa(f'a reserva nao foi publicada, e nada foi medido. A reserva local fica; apagar so depois de conferir o GitHub. {e}')
-    atualiza(raiz); exige(no_ramo(raiz, MEU, r) == c, 'a reserva publicada nao e a minha'); mesmos_bytes(m['dados']); return m
+    atualiza(raiz); exige(no_ramo(raiz, MEU, r) == c, 'a reserva publicada nao e a minha'); mesmos_bytes(m['dados'], series); return m
 
 
 def fecha(raiz, tarefa, fase, m, resultado):
-    """publica o resultado, bom ou ruim, preso ao manifesto e aos precos. So com a minha reserva"""
+    """publica o resultado, bom ou ruim, preso ao manifesto e aos precos. So com a minha reserva. `segue` diz se a proxima fase pode abrir"""
+    exige(type(resultado.get('segue')) is bool, 'o resultado precisa dizer se a proxima fase pode abrir')
     r, s = nome(tarefa, fase, 'reserva'), nome(tarefa, fase, 'resultado'); atualiza(raiz)
-    exige(os.path.exists(f'{raiz}/{r}') and no_ramo(raiz, MEU, r) == open(f'{raiz}/{r}', 'rb').read(), 'sem a reserva desta tentativa'); mesmos_bytes(m['dados']); inedito(raiz, s, 'o resultado')
+    exige(os.path.exists(f'{raiz}/{r}') and no_ramo(raiz, MEU, r) == open(f'{raiz}/{r}', 'rb').read(), 'sem a reserva desta tentativa'); mesmos_bytes(m['dados'], m['series']); inedito(raiz, s, 'o resultado')
     c = (json.dumps(dict(tarefa=tarefa, fase=fase, commit=m['commit'], precos={a: m['dados'][a]['sha256'] for a in m['dados']}, resultado=resultado), indent=1, ensure_ascii=False, allow_nan=False) + '\n').encode()
     os.makedirs(os.path.dirname(f'{raiz}/{s}'), exist_ok=True)
     with open(f'{raiz}/{s}', 'xb') as g: g.write(c); g.flush(); os.fsync(g.fileno())

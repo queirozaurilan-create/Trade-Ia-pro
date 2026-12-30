@@ -1,5 +1,7 @@
 # T037 · Fibonacci + SMC com gatilho no M1 · rascunho 6 · **REGISTRADA, NADA MEDIDO, NADA NO ROBÔ**
 
+> **Encerrada em três rodadas, sem aceite.** Continua em `T040_regra_do_video.md`.
+
 **Origem:** resumo de três vídeos públicos de @genissonsilva_fx (reels Dfcr8FdBVOj, DflWKbOhOqO, DfkQF6yhKSN), enviado por Aurilan em 30/12/2026. **Eu não vi os vídeos**, só o resumo. É a regra como o autor explica, sem resultado verificado. Tarefa separada: **não altera a T034 nem o commit em conferência na T036.** Base das convenções: §2, §3 e §5 da T034, rascunho 7, em `c81c6a9`.
 
 **Decisões do Aurilan, 30/12/2026:**

@@ -1,4 +1,4 @@
-PASSOU monta os precos dos arquivos oficiais e corta no fim | 2136
+PASSOU monta os precos dos arquivos oficiais e corta no fim | 128160
 PASSOU arquivo do ouro entregue como BTC | BTC: os arquivos nao sao os meses oficiais de 2025-01 a 2025-03, em ordem
 PASSOU arquivo com nome de BTC e conteudo de ouro | BTC 2025-01: o arquivo diz que o simbolo nao e BTCUSDm
 PASSOU falta um mes | BTC: os arquivos nao sao os meses oficiais de 2025-01 a 2025-03, em ordem
@@ -22,22 +22,37 @@ PASSOU aceite revogado depois | colaboracao/revisoes/T900_exploracao_aceite_meta
 PASSOU    e nenhuma reserva foi gasta | 
 PASSOU manifesto trocado depois do aceite | o manifesto foi mudado depois de publicado
 PASSOU    e nenhuma reserva foi gasta | 
-PASSOU periodo que entra na reserva | a exploracao nao pode chegar a 04/01/2027
+PASSOU periodo que entra na reserva | periodo diferente do escrito na regra
 PASSOU    e nenhuma reserva foi gasta | 
 PASSOU regra mexida depois do aceite | colaboracao/tarefas/regra.md nao e igual ao do commit aprovado
-PASSOU seis processos ao mesmo tempo na mesma pasta: um chega ao motor | ['recusado: a reserva ja existe: outro processo chegou antes', 'recusado: a reserva ja existe: esta fase so tem uma tentativa', 'recusado: a reserva ja existe: outro proc
+PASSOU dados desde 01/01 com a regra e o manifesto dizendo 08/01 | BTC: o manifesto nao corresponde aos arquivos oficiais e ao periodo
+PASSOU    e nenhuma reserva foi gasta | 
+PASSOU serie trocada por "9,inf,inf" com o SHA novo no manifesto | BTC: o manifesto nao corresponde aos arquivos oficiais e ao periodo
+PASSOU    e nenhuma reserva foi gasta | 
+PASSOU serie trocada com o manifesto certo | precos de BTC diferentes dos aprovados
+PASSOU    e nenhuma reserva foi gasta | 
+PASSOU manifesto que esconde a regra da lista: a lista obrigatoria e a do programa | colaboracao/tarefas/regra.md nao e igual ao do commit aprovado
+PASSOU confirmacao sem exploracao | a fase exploracao ainda nao tem resultado publicado
+PASSOU repetir a fase com outro nome | a fase exploracao2 nao existe na T900
+PASSOU tarefa fora da lista | T901 nao esta na lista de tarefas que podem medir
+PASSOU uma cotacao por hora nao conta como hora com cotacao | BTC: INCONCLUSIVO por falta de dados: 12 semanas com menos de 150 horas de cotacao; o maximo e 1
+PASSOU seis processos ao mesmo tempo na mesma pasta: um chega ao motor | ['recusado: a reserva ja existe: outro processo chegou antes', 'motor', 'recusado: a reserva ja existe: outro processo chegou antes', 'recusado: a reserva ja existe: outr
 PASSOU copia nova depois do resultado | a reserva ja existe: esta fase so tem uma tentativa
 PASSOU cinco copias separadas ao mesmo tempo, tres vezes: uma chega ao motor em cada | [1, 1, 1]
 PASSOU queda no meio da medicao | ['motor']
 PASSOU depois da queda, na mesma pasta: recusa | a reserva ja existe: esta fase so tem uma tentativa
 PASSOU depois da queda, em copia nova: recusa | a reserva ja existe: esta fase so tem uma tentativa
 PASSOU reserva apagada do ramo: o historico ainda mostra | a reserva ja existe: esta fase so tem uma tentativa
-PASSOU GitHub recusa a reserva: nada e medido | a reserva nao foi publicada, e nada foi medido. A reserva local fica; apagar so depois de conferir o GitHub. git push: ca6deb9e436b79e05599c1c29f6e40e686f51b09 -> claude/
+PASSOU GitHub recusa a reserva: nada e medido | a reserva nao foi publicada, e nada foi medido. A reserva local fica; apagar so depois de conferir o GitHub. git push: b7f02687d06585a52f789185b26c38b566b345d5 -> claude/
 PASSOU precos mudam durante a medicao | precos de BTC diferentes dos aprovados
 PASSOU publicar resultado sem ter a reserva | sem a reserva desta tentativa
 PASSOU confirmacao: 30 semanas a partir da segunda depois do ultimo registro, pela hora do GitHub | 
 PASSOU janela que comeca antes do segundo registro | a janela da confirmacao tem de ser de 2027-03-15T00:00:00.000 a 2027-10-11T00:00:00.000
 PASSOU sem a hora do GitHub, a data do commit nao serve | o GitHub nao informa quando o registro foi enviado
-PASSOU regra trocada depois da exploracao | regra diferente da que foi explorada
-PASSOU resultado da exploracao trocado | resultado da exploracao ausente ou mudado
-TOTAL: 42 0
+PASSOU regra trocada depois da exploracao | regra diferente da usada na fase exploracao
+PASSOU resultado da exploracao trocado | o resultado da fase exploracao foi mudado depois de publicado
+PASSOU exploracao que nao passou nao abre a confirmacao | a fase exploracao nao autoriza a seguinte
+PASSOU confirmacao de 10 semanas | a confirmacao tem de ter de 26 a 52 semanas
+PASSOU confirmacao de 60 semanas | a confirmacao tem de ter de 26 a 52 semanas
+PASSOU a medicao roda da copia do commit aprovado | 
+TOTAL: 57 0
