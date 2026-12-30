@@ -9,3 +9,16 @@ V1.74, BTC_Fogo_30, conta de US$ 30, 28 dias a partir de cada data, precos da Ex
 2026.10.20 saldo=35.29 DDpatrimonio=48.3% travaDD=nunca riscoMax=10.64%  n=49 expR=0.075
 2026.10.27 saldo=23.89 DDpatrimonio=41.5% travaDD=nunca riscoMax=11.05%  n=49 expR=0.004
 2026.11.03 saldo=16.25 DDpatrimonio=50.1% travaDD=2026.11.25 riscoMax=11.20%  n=31 expR=-0.210
+
+Variante REJEITADA: protecao do lucro do dia armando em 20% em vez de 2%. Mesmas janelas:
+2026.09.01 saldo=15.40 DDpatrimonio=50.3% travaDD=2026.09.07 riscoMax=11.08%  n=21 expR=-0.393
+2026.09.08 saldo=17.77 DDpatrimonio=50.4% travaDD=2026.09.19 riscoMax=11.02%  n=54 expR=-0.088
+2026.09.15 saldo=15.78 DDpatrimonio=51.0% travaDD=2026.09.19 riscoMax=10.95%  n=19 expR=-0.363
+2026.09.22 saldo=22.71 DDpatrimonio=50.1% travaDD=2026.09.29 riscoMax=10.87%  n=41 expR=0.005
+2026.09.29 saldo=15.27 DDpatrimonio=50.8% travaDD=2026.10.02 riscoMax=10.53%  n=12 expR=-0.609
+2026.10.06 saldo=17.38 DDpatrimonio=50.4% travaDD=2026.10.13 riscoMax=11.29%  n=38 expR=-0.127
+2026.10.13 saldo=18.05 DDpatrimonio=51.4% travaDD=2026.10.18 riscoMax=10.68%  n=27 expR=-0.174
+2026.10.20 saldo=20.77 DDpatrimonio=50.7% travaDD=2026.10.29 riscoMax=11.00%  n=58 expR=-0.030
+2026.10.27 saldo=17.10 DDpatrimonio=50.1% travaDD=2026.11.03 riscoMax=10.91%  n=37 expR=-0.137
+2026.11.03 saldo=23.24 DDpatrimonio=50.1% travaDD=2026.11.09 riscoMax=11.18%  n=32 expR=0.023
+Todas perderam metade do patrimonio e travaram em 3 a 13 dias. O preset ficou com 2%.
