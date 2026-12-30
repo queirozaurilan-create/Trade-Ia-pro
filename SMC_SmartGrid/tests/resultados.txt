@@ -131,6 +131,16 @@ PASSOU V1.62 cesta inteira com comissao, spread mudando e preco piorando em cada
 PASSOU V1.62 cesta inteira com comissao, spread mudando e preco piorando em cada envio, banca 2000: soma ate o stop nunca passa de 1% — 1696 aberturas, 415 niveis extras, acima 0, maior 0.994%
 PASSOU piramide: outro grafico ocupa todo o risco antes da trava; a expansao nao sai — enviadas sem disputa 95, com o risco ja ocupado 0
 PASSOU grid: outro grafico ocupa todo o risco antes da trava; a expansao nao sai — enviadas sem disputa 275, com o risco ja ocupado 0
+PASSOU V1.67 arquivo de outro servidor com ordem em duvida: nao marca nada aqui e nao opera — marcas 0 e 0, pedidos 0
+PASSOU V1.67 o proprio arquivo com ordem em duvida: marca logo ao abrir — marcas 1 e 1, pedidos 0
+PASSOU V1.67 resposta sobre o estado antigo, variavel antiga trocada: nao vale, pergunta de novo e so entao usa — pergunta 110, copiou nao, cesta 1, em espera 0
+PASSOU V1.67 resposta sobre o estado antigo, arquivo antigo trocado: nao vale, pergunta de novo e so entao usa — pergunta 110, copiou nao, cesta 1, em espera 0
+PASSOU V1.67 resposta sobre o estado antigo, nada mudou: vale — pergunta 100, copiou sim, cesta 1, em espera 0
+PASSOU V1.67 resposta sobre o estado antigo, servidor trocado antes do clique: nao vale, pergunta de novo e so entao usa — pergunta 110, copiou nao, cesta 1, em espera 0
+PASSOU V1.67 resposta sobre o estado antigo, tudo mudou e ja nao tem prova: nao usa e fica em espera — pergunta 100, copiou nao, cesta 1, em espera 1
+PASSOU V1.67 posicao com stop esperando 4 dias: nao mexe, e depois da resposta volta a cuidar — posicoes 1->0, aviso nao, pedidos depois 1
+PASSOU V1.67 posicao sem stop esperando 4 dias: avisa, e depois da resposta poe stop ou fecha — posicoes 1->0, aviso sim, pedidos depois 2
+PASSOU V1.67 negocio antigo muda de tipo, hora ou volume entre a conferencia e o envio: recusa — 154 injecoes, abriu 0, recusou 145
 PASSOU timeout sem execucao: aguarda a conciliacao, sem reenviar — aguardou 120 s
 PASSOU timeout sem execucao: cesta vazia descartada
 PASSOU timeout sem execucao: robo volta a operar
@@ -356,9 +366,9 @@ PASSOU V1.53 diferenca aceita com DESTRAVAR e o registro aparece depois: vira sa
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; robo cai no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; internet cai por 2 minutos no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 83 tentativas, novas 0, fechou em 2 s, cestas 1
-PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.66|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
-PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.66|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
-PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.66|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
+PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.67|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
+PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.67|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
+PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.67|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
 PASSOU V1.53 sorteio 1 a 10, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 288 atrasados, 205 quedas, 174 ajustes, sementes erradas 0
 PASSOU V1.53 sorteio 11 a 20, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 272 atrasados, 229 quedas, 160 ajustes, sementes erradas 0
 PASSOU V1.53 sorteio 21 a 30, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 305 atrasados, 231 quedas, 175 ajustes, sementes erradas 0
@@ -473,4 +483,4 @@ PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua —
 PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
 PASSOU leitura e existencia falham juntas depois de ja ter lido: a emergencia do outro grafico nao e trocada — gravada 8 e 8, depois 8/11, entradas em 12 dias 0
 PASSOU trava apagada a mao no MT5: para de entrar; reiniciar o robo volta ao normal — entradas antes de reiniciar 0, depois 10
-TOTAL: 475 passaram, 0 falharam
+TOTAL: 485 passaram, 0 falharam

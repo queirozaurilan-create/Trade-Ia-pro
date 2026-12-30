@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 1.67 — 30/12/2026
+A resposta sobre dados antigos vale só para o que foi mostrado. Presets antigos decidem igual à V1.48. Detalhes: [docs/V167_RESULTADO.md](docs/V167_RESULTADO.md).
+
+- Arquivo de outro servidor não deixa marca de ordem pendente.
+- Aviso de posição sem stop durante a pergunta.
+- Conferência do histórico inclui tipo, hora e volume.
+
 ## 1.66 — 30/12/2026
 Dados de versão antiga só valem com a resposta do usuário. Presets antigos decidem igual à V1.48. Detalhes: [docs/V166_RESULTADO.md](docs/V166_RESULTADO.md).
 

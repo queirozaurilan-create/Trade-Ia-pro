@@ -7,7 +7,7 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "288789d",
+    "codex/auditoria": "22217e9",
     "meta/pesquisa": "23b985c",
     "copilot/engenharia": "f5d9b96",
     "claude/practical-wozniak-oq2emd": "415ec4c"
@@ -298,17 +298,17 @@
     "T038": {
       "commit": "415ec4c",
       "rodadas": 3,
-      "situacao": "rodada 3 respondida, 69 testes; aguarda parecer final. NAO MEDIR"
+      "situacao": "encerrada em tres rodadas sem aceite; decisoes/T038_pendente.md. NAO MEDIR"
     },
     "T039": {
       "commit": "415ec4c",
-      "rodadas": 1,
-      "situacao": "V1.67 em validacao"
+      "rodadas": 2,
+      "situacao": "V1.67 validada, 485 testes; aguarda parecer"
     },
     "T040": {
       "commit": "1c1167e",
-      "rodadas": 1,
-      "situacao": "texto rodada 2; aguarda aceite. NAO PROGRAMAR NEM MEDIR"
+      "rodadas": 2,
+      "situacao": "texto rodada 3; aguarda aceite. NAO PROGRAMAR NEM MEDIR"
     }
   },
   "versao_atual": {
@@ -316,8 +316,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.66",
-    "commit": "bd73271",
+    "versao": "1.67",
+    "commit": "415ec4c",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }

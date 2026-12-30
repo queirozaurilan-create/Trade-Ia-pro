@@ -14,6 +14,8 @@
 | "OB do vídeo" (Meta) | O vídeo não define OB. **A definição é escolha minha †**, e está dito |
 | Pernada sem rompimento é hipótese nova (Meta) | Concordo. É a hipótese testada |
 
+**Rodada 3:** fechadas a ponta dentro do candle da origem (§2 item 2, casos 12 a 14, 19 e 20) e a ordem dos motivos no mesmo tick (§3.3).
+
 **Rodada 2 (resposta a `T040_codex` e às notas M023 e M024 da Meta).** Quatro pontos fechados, sem filtro nem número novo:
 
 | Ponto | Decisão |
@@ -56,10 +58,10 @@ Os vídeos não dão números. **Tudo marcado com † é escolha minha**, fixada
    - O lado, e a região em B e D, têm de valer no toque (bid) **e** no sinal (ask na compra, bid na venda) †. Se falhar no toque, a pernada do M5 é descartada; se falhar no sinal, aquele sinal é recusado e o prazo continua.
 2. **Pernada, M5, sem exigir rompimento:**
    - **Origem (100%):** mínima de um pivô de fundo do M5 já conhecido. Enquanto ela vive, pivô de fundo mais alto é ignorado: vale o início do movimento.
-   - **Ponta (0%):** maior máxima depois do candle da origem, atualizada só no fechamento do M5, como no §3 item 4 da T034.
+   - **Ponta (0%):** maior bid **depois do tick que fez a origem**, incluindo o resto do próprio candle dela, e atualizada só no fechamento do M5. O que veio antes do fundo não é impulso e não conta, mesmo no mesmo candle. Mínima repetida: vale o último tick. Ponta repetida: vale o primeiro tick. Vale para toda origem, inclusive a primeira.
    - **Elegível** no primeiro fechamento do M5 em que ponta − origem é pelo menos 3 ATR do M5 daquele fechamento †. Tem 60 candles desde a origem para chegar lá; senão, a origem morre †.
    - **Acaba** com bid abaixo da origem, 60 candles depois de elegível †, 17:00 de Nova York, ou bid acima da ponta **depois de um recuo de 50% ou mais**.
-   - **Próxima origem:** entre os pivôs de fundo **já confirmados** naquele instante, com candle central depois da ponta antiga (fim por ponta nova) ou depois do fim (outros casos), e que nenhum bid furou desde o candle central, vale o mais baixo. Se não há nenhum, espera o primeiro que se confirmar. **Nada volta no tempo:** a pernada só existe do fechamento em que a origem foi escolhida em diante. Nesse instante ela começa com o que já se sabe: a ponta é a maior máxima desde o candle da origem, e o maior recuo é o menor bid depois dessa ponta. Se esse recuo já cruzou o nível de uma célula, vale o "toque cedo demais" do §2.1.
+   - **Próxima origem:** entre os pivôs de fundo **já confirmados** naquele instante, com candle central depois da ponta antiga (fim por ponta nova) ou depois do fim (outros casos), e que nenhum bid furou desde o candle central, vale o mais baixo. Se não há nenhum, espera o primeiro que se confirmar. **Nada volta no tempo:** a pernada só existe do fechamento em que a origem foi escolhida em diante. Nesse instante ela começa com o que já se sabe: a ponta, pela regra acima, e o maior recuo, que é o menor bid depois do tick da ponta. Se esse recuo já cruzou o nível de uma célula, vale o "toque cedo demais" do §2.1.
    - **O fim não depende da versão, do uso nem do descarte:** as quatro versões e os controles recebem as mesmas pernadas. Cada célula entra no máximo uma vez em cada uma e para nela se o bid voltar à ponta depois do toque.
 3. **Faixa, 50% a 76,4%, e toque:**
    - **Toque** é o primeiro bid em 50% **ou além**, com a pernada elegível e a ponta já conhecida. Congela ponta e níveis.
@@ -116,13 +118,18 @@ Origem 80, ponta 100, elegível, salvo quando dito. 50% = 90; 76,4% = 84,72.
 | 9 | Ponta 100 feita com o M5 aberto e bid em 90 antes do fechamento | Perdida para a faixa original: toque cedo demais |
 | 10 | FVG de 85 a 86; único bid entre o toque e o sinal: 89 | Sem confluência em C e D. A versão A segue |
 | 11 | Fundo do recuo 80,1, spread 0,5, stop 79,6. Sinal; 200 ms depois, bid 79,9 (origem furada) e ask 80,4 | **Entra** a 80,4. Só não entraria se o preço tivesse passado do stop |
-| 12 | Origem 80 no candle das 10:05, ponta 100 às 10:08, bid 89 às 10:12, origem confirmada às 10:20 com bid 92 | A pernada nasce às 10:20 com ponta 100 e recuo de 55%. Faixa original: perdida, toque cedo demais. Controle de 60% (nível 88): espera o toque. Bid acima de 100 encerra a pernada |
+| 12 | ATR 1. No candle das 10:05: 80 às 10:06 e 100 às 10:08. Nos dois candles seguintes, máxima 92 e mínima 89. Origem confirmada às 10:20 com bid 92 | A pernada nasce às 10:20 com ponta **100** e recuo de 55%. Faixa original (nível 90): perdida, toque cedo demais. Controle de 60% (nível 88): espera o toque. Bid acima de 100 encerra a pernada |
 | 13 | Igual ao 12, com os dados cortados às 10:15 | Não existe pernada, nível nem perda gravada |
-| 14 | Espelho do 12 em volta de 90: origem 100, ponta 80 às 10:08, bid 91 às 10:12, 88 às 10:20 | O mesmo do 12, na venda |
+| 14 | Espelho do 12 em volta de 90: 100 às 10:06, 80 às 10:08, depois mínima 88 e máxima 91; bid 88 às 10:20 | O mesmo do 12, na venda |
 | 15 | Envio com ask 89, stop 82, alvo 100 (11 ÷ 7 = 1,57). Execução a 90 (10 ÷ 8 = 1,25) | Entra. O alvo mínimo valeu no envio; o R usa 8 |
 | 16 | Envio com spread de 10% do stop; na execução o spread é 20% e o ask, 89,8 | Entra. Com ask 90,1, não entra: fora dos 50% |
 | 17 | Lado do M15 vira 100 ms depois do envio | Entra |
 | 18 | Antes de elegível, bid recua 30%, volta e faz ponta nova; só depois chega a 3 ATR | Controle de 25%: perdeu a ponta antiga e volta a esperar na nova. Faixa original: nada aconteceu |
+| 19 | Como o 12, mas o 100 vem **antes** do fundo: 100 às 10:05:01, 80 às 10:06. Depois do fundo, o maior bid é 92, às 10:12, e o menor depois dele, 89 | Ponta **92**, nível de 50% em 86. Recuo de 25%: a faixa original espera o toque. Cortando os dados em qualquer ponto antes de 10:20, não há pernada |
+| 20 | Espelho do 19 em volta de 90: 80 às 10:05:01, 100 às 10:06; depois, menor bid 88 às 10:12 e maior depois dele 91 | Ponta 88, nível 94. O mesmo do 19, na venda |
+| 21 | No mesmo tick, origem furada e 17:00 | Motivo: origem furada |
+| 22 | Na execução, o preço passou do alvo e está fora dos 50% | Motivo: passou do alvo |
+| 23 | Bid salta de 91 para 79 | Tocou e furou a origem no mesmo tick: conta como tocada, com motivo origem furada |
 
 ## 3. Comparação e critério
 - **Universo comum:** todas as pernadas elegíveis do M5 do ativo, **de compra e de venda**, cada lado com a sua sequência, **antes** de lado, região, confluência ou qualquer filtro. Cada uma tem uma identidade (ativo, lado, hora da origem e hora em que ficou elegível), a mesma nas quatro versões e nos controles. Sem operação = 0 nos contrastes 1 e 2. Algo vivo no corte em qualquer lado tira o par inteiro.
@@ -159,6 +166,8 @@ Origem 80, ponta 100, elegível, salvo quando dito. 50% = 90; 76,4% = 84,72.
    - Depois do toque: sem confluência (C e D); prazo; origem furada; volta à ponta; 60 candles; 17:00.
    - Na execução: sem cotação em 1 minuto; passou do stop; passou do alvo; fora dos 50%.
    - Preenchível; ou viva no corte, contada à parte.
+
+   **Empate no mesmo tick:** primeiro a ordem do §2.1 (sinal, execução, toque, fins). Dentro da execução: sem cotação, stop, alvo, 50%. Dentro dos fins: origem furada, volta à ponta, 17:00, 60 candles, prazo. Vale o primeiro da lista. Prazo que vence sem nenhuma confluência em C ou D recebe o motivo "sem confluência". O empate só muda o nome do motivo, nunca o número de preenchíveis.
 
    **Sinais recusados** são contados por sinal, com **todos** os motivos de cada um: lado, região, 50%, spread, alvo mínimo, horário. A pernada segue até o prazo. **À parte**, quantas caberiam no lote mínimo com US$ 200 e com US$ 300; sem a especificação do MT5, "desconhecido".
 3. Conta também quantas entradas voltariam se só aquele filtro saísse, com o resto igual: lado, região, confluência, 50% (sinal **e** execução juntos), spread e alvo. Tirar lado ou região vale no toque e no sinal. Para os motivos da execução, "não se aplica": são preço que não existiu. Para toque e gatilho, "não se aplica", porque sem eles não há evento. **Tirar o lado do M15** é deixar as pernadas de compra e de venda, que já estão no universo, seguirem com o mesmo toque e gatilho; as entradas a mais saem separadas em "contra o lado" e "sem lado". Não cria pernada nova. Entradas de compra e de venda vivas ao mesmo tempo são contadas à parte.
