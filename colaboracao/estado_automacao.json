@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "54c8ad5",
-    "meta/pesquisa": "836dce1",
-    "copilot/engenharia": "9d39694",
-    "claude/practical-wozniak-oq2emd": "22f421d"
+    "codex/auditoria": "962e473",
+    "meta/pesquisa": "f340bc4",
+    "copilot/engenharia": "f5d9b96",
+    "claude/practical-wozniak-oq2emd": "915aaca"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -233,32 +233,32 @@
     "T030": {
       "commit": "rascunho 1",
       "rodadas": 2,
-      "situacao": "aguarda texto reescrito. NAO MEDIR"
+      "situacao": "parada ate a T034 ter resposta. NAO MEDIR"
     },
     "T031": {
       "commit": "rascunho 1",
       "rodadas": 2,
-      "situacao": "aguarda texto reescrito. NAO MEDIR"
+      "situacao": "parada ate a T034 ter resposta. NAO MEDIR"
     },
     "T032": {
-      "commit": "56947c8",
-      "rodadas": 2,
-      "situacao": "veto resolvido; KOLD com dois aceites em aberto"
+      "commit": "915aaca",
+      "rodadas": 3,
+      "situacao": "KOLD com ate quatro diferencas na V1.62; aguarda conferencia"
     },
     "M011": {
-      "commit": "fbab67e",
-      "rodadas": 2,
-      "situacao": "identidade com servidor em arquivos e globais em aberto"
+      "commit": "915aaca",
+      "rodadas": 3,
+      "situacao": "servidor em arquivos e globais na V1.62; aguarda conferencia"
     },
     "T033": {
-      "commit": "4d3fa62",
-      "rodadas": 1,
-      "situacao": "V1.61 corrige os pontos da rodada 1; aguarda nova revisão"
+      "commit": "915aaca",
+      "rodadas": 3,
+      "situacao": "V1.62 responde a rodada 2; aguarda conferencia"
     },
     "T034": {
-      "commit": "22f421d",
-      "rodadas": 1,
-      "situacao": "rascunho 4 publicado; aguarda rodada 2 de Codex e Meta. NAO MEDIR"
+      "commit": "067c0b9",
+      "rodadas": 3,
+      "situacao": "rascunho 5 e motor causal publicados; aguarda aprovo de Codex e Meta. NAO MEDIR"
     },
     "M012": {
       "commit": "cbccfe4",
@@ -269,6 +269,11 @@
       "commit": "836dce1",
       "rodadas": 1,
       "situacao": "respondida em T034_M013_claude_resposta.md"
+    },
+    "M014": {
+      "commit": "f340bc4",
+      "rodadas": 1,
+      "situacao": "aceito: T034 rotulada como primeira visita"
     }
   },
   "versao_atual": {
@@ -276,8 +281,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.61",
-    "commit": "4d3fa62",
+    "versao": "1.62",
+    "commit": "915aaca",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }

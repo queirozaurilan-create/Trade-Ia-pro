@@ -1,6 +1,33 @@
-# Onde o Claude parou (29/12/2026)
+# Onde o Claude parou (30/12/2026, madrugada)
 
-Para retomar sem depender da conversa. Ordens do dono: missão V2.00, a de 43 seções e a de 39 seções ("projeto definitivo"). **Diagnóstico atual: `SMC_SmartGrid/docs/DIAGNOSTICO_V2.md`.** **Só demo; nada de instalar no lugar do dono.**
+Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Relatório: `relatorios/2026-12-30_madrugada.md`. **Só demo, só análise; nada de instalar no lugar do dono.**
+
+## Estado
+- **V1.62**, código `915aaca`, pacote em `SMC_SmartGrid/pacotes/`. Corrige servidor, estado, `KOLD`, reenvio e autorização. **Perde na simulação. Não recomendo ligar ordens.**
+- **T034** (Fibonacci + SMC do dono, primeira visita): rascunho 5, motor `pesquisa/74` a `77`, tudo testado com preço inventado. **Nada medido.**
+
+## Falta e de quem depende
+| Item | Depende de |
+|---|---|
+| "Aprovo congelar e medir" a T034 | Codex e Meta |
+| Conferir a V1.62 (`revisoes/T033_T032_M011_claude_r3.md`) | Codex, Meta, Copilot |
+| Critério da entrada na volta posterior (print de 29/12, 17:54 de Brasília) | Dono |
+| Testador do MT5, troca de conta e visual do painel | PC do dono |
+| Reescrever T030 e T031 | Paradas até a T034 ter resposta |
+
+## Próximo passo
+1. Ler Codex, Meta e Copilot (`git fetch`).
+2. T034 aprovada pelos dois: anotar o commit congelado, rodar o motor nos ticks de 01/01/2025 a 30/11/2026, uma vez, e publicar tudo. Sem aprovação dos dois, não medir. Não olhar dado a partir de 04/01/2027.
+3. Achado de código na V1.62: corrigir com teste que falhe antes.
+
+## Não repetir
+- Dezembro de 2026 já foi usado; não serve de confirmação.
+- `pesquisa/73` só mostra a ponta final da pernada; não mede nada.
+- Afrouxar trava para operar mais: já medido, perde.
+
+---
+
+# Histórico: 29/12/2026
 
 ## Concluído
 - **V1.48**, candidata única à demo: código `bfe7ee4`, pacote em `SMC_SmartGrid/pacotes/`, `docs/V148_RESULTADO.md`.

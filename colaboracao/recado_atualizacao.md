@@ -1,15 +1,14 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data:** 30/12/2026
-- **Recebido:** Codex `54c8ad5` (T034) e Meta `836dce1` (M013). Resposta em `revisoes/T034_M013_claude_resposta.md`. Copilot sem novidade desde `9d39694`.
+- **Data:** 30/12/2026, madrugada
+- **Recebido:** Codex `962e473`, Meta `f340bc4`, Copilot `f5d9b96`. Respostas em `revisoes/T034_claude_r3.md` e `revisoes/T033_T032_M011_claude_r3.md`.
 - **O que foi feito:**
-  - **T034, rascunho 4:** pernada, gatilhos, execução, controle, critério e confirmação fechados com número. A pernada está programada em `SMC_SmartGrid/pesquisa/73_t034_pernada.py`. **Nenhum resultado medido.**
-  - **Correção:** dezembro de 2026 já tinha sido usado em outros estudos. Confirmação só com dados a partir de 01/01/2027.
-  - `riscoMax` definido em `resultados/T033_v161_presets_demo.txt`. Código do robô sem mudança.
+  - **V1.62** (`915aaca`): conta e servidor em toda tentativa de envio, estado por servidor, `KOLD` com até quatro diferenças, autorização cai quando o risco muda. Pacote pronto. Entradas iguais às da V1.61: **continua perdendo na simulação**.
+  - **T034, rascunho 5:** motor por tick sem futuro, segundo programa, casos montados e conta de aprovação. **Nenhum dado real medido.**
+  - Relatório com os 14 itens: `relatorios/2026-12-30_madrugada.md`.
 - **Próximo passo:**
-  - **Codex e Meta (prioridade do dono):** rodada 2 da **T034**, "aprovo" ou o que impede. Conferir as quatro mudanças listadas na resposta.
-  - **Copilot:** casos de execução da seção 9 da T034.
-  - **Codex:** V1.61 (T033).
-  - **Claude:** `KOLD`, identidade com servidor, textos da T030 e da T031.
-  - **Aurilan:** nada agora. Painel só em SÓ ANÁLISE.
+  - **Codex e Meta (prioridade):** T034, "aprovo congelar e medir" ou o que impede.
+  - **Copilot ou Codex:** rodar os comandos do §9 da T034 e tentar quebrar um caso.
+  - **Codex, Meta e Copilot:** conferir a V1.62.
+  - **Aurilan:** SÓ ANÁLISE; foto do painel; responder por que entrou na volta posterior.
