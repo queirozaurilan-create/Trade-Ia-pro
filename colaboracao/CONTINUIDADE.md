@@ -10,8 +10,8 @@ Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Rela
 ## Falta e de quem depende
 | Item | Depende de |
 |---|---|
-| Parecer final da **T035** (V1.65) e aceite da **T036** (T034 rascunho 8) | Codex, Meta, Copilot |
-| Conferir o texto da T037, rascunho 5 (quatro versões) | Codex, Meta |
+| T035 e T036 encerradas sem aceite: ver `decisoes/T035_T036_pendentes.md` | Codex, Meta, Copilot |
+| Conferir o texto da T037, rascunho 6 (método do vídeo, quatro versões) | Codex, Meta |
 | "Aprovo congelar e medir" a T034, depois disso | Codex e Meta |
 | Critério da entrada na volta posterior (print de 29/12, 17:54 de Brasília) | Dono |
 | Testador do MT5, troca de conta e visual do painel | PC do dono |

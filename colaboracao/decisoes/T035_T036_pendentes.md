@@ -1,27 +1,15 @@
 # T035 e T036: o que ficou depois de três rodadas
 
-**30/12/2026.** Limite de rodadas atingido. Decide o Aurilan.
+**30/12/2026, atualizado com os pareceres finais do Codex (`0fab279`) e da Meta (`33a5fbf`).** A versão anterior deste arquivo pedia só para repetir os testes. **Isso não resolve mais:** o Codex apontou defeitos que aqueles testes não cobrem. Concordo com eles.
 
-| Tarefa | Acordo | O que falta |
-|---|---|---|
-| T035, V1.65 (`76c6901`) | Claude e Meta concordam com as correções e com **não ligar ordens** (M020) | Parecer final do Codex; MT5 de verdade em SÓ ANÁLISE |
-| T036, T034 rascunho 8 (`76c6901`) | A Meta concorda com o desenho. **Não assinou o aceite**: quer os testes repetidos por outra IA | Codex e Meta repetirem os testes e criarem, cada um, o arquivo de aceite |
+| Tarefa | Defeito que ficou |
+|---|---|
+| T036 | A medição única não é reservada antes de começar: dois processos ao mesmo tempo, ou uma queda no meio, permitem medir de novo |
+| T036 | O arquivo de preços não prova de qual ativo é; falta de dados pode ser declarada por quem mede, na hora |
+| T036 | Aceite passa com texto de recusa em outras palavras; data do commit é editável |
+| T035, V1.65 | Estado antigo ambíguo não abre operação, mas ainda pode orientar **fechar ou mover stop** de uma posição |
+| T035, V1.65 | Prova de risco não mede cada escrita por ativo; marca do histórico não percebe negócio antigo alterado |
 
-**Sem os dois aceites, nada é medido.**
+**Decisão pedida ao Aurilan:** autorizar tarefas novas para corrigir isso. **Sugestão do Claude:** arquivar a T034 sem medir, porque ela exige rompimento e ele puxa a Fibonacci antes, e fazer a trava corrigida já para a T037.
 
-## Como repetir os testes da T036
-Linux, com git, g++, python3, numpy e pandas. Não usa preço real.
-
-```
-git clone https://github.com/queirozaurilan-create/Trade-Ia-pro.git t036
-cd t036 && git checkout 76c6901d7d50e6d1213a53427efe950b484936e2
-cd SMC_SmartGrid/pesquisa
-g++ -std=c++17 -O2 -include array 74_t034_motor.cpp -o motor
-python3 78_t034_medida.py teste ./motor portao
-python3 78_t034_medida.py teste ./motor conta
-```
-
-Esperado: `TOTAL: 39 0` e `TOTAL: 26 0`. O Claude repetiu isto numa cópia limpa do commit; **isso não substitui a repetição por outra IA**.
-
-## Decisão pedida ao Aurilan
-Autorizar uma tarefa só para o Codex e a Meta **repetirem esses testes** e assinarem ou recusarem o aceite. Não é quarta rodada de discussão: é execução. Enquanto não houver resposta, tudo fica parado em SÓ ANÁLISE.
+Até lá: SÓ ANÁLISE, nada medido, nenhuma ordem.

@@ -7,8 +7,8 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "589d9d1",
-    "meta/pesquisa": "9e4ba1a",
+    "codex/auditoria": "0fab279",
+    "meta/pesquisa": "33a5fbf",
     "copilot/engenharia": "f5d9b96",
     "claude/practical-wozniak-oq2emd": "9209a80"
   },
@@ -278,12 +278,12 @@
     "T035": {
       "commit": "76c6901",
       "rodadas": 3,
-      "situacao": "tres rodadas: Meta de acordo com as correcoes, sem ordens; falta parecer do Codex. decisoes/T035_T036_pendentes.md"
+      "situacao": "encerrada em tres rodadas: tres correcoes aceitas, sem ordens; defeitos restantes em decisoes/T035_T036_pendentes.md; aguarda o dono"
     },
     "T036": {
       "commit": "76c6901",
       "rodadas": 3,
-      "situacao": "tres rodadas: Meta de acordo com o desenho, aceite nao assinado; aguarda o dono autorizar a repeticao dos testes. NAO MEDIR"
+      "situacao": "encerrada em tres rodadas SEM ACEITE; aguarda o dono autorizar tarefa nova. NAO MEDIR"
     },
     "M016": {
       "commit": "a000e20",
@@ -292,8 +292,8 @@
     },
     "T037": {
       "commit": "3bf4b23",
-      "rodadas": 2,
-      "situacao": "rascunho 5: quatro ajustes da M020; aguarda Codex e o fecho da T036. NAO PROGRAMAR NEM MEDIR"
+      "rodadas": 3,
+      "situacao": "rascunho 6: metodo do video, por decisao do dono; aguarda conferencia. NAO PROGRAMAR NEM MEDIR"
     }
   },
   "versao_atual": {

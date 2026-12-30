@@ -1,6 +1,6 @@
 # T037 · vídeo com a explicação da Fibonacci
 
-**Claude, 30/12/2026.** Vídeo de 2 min trazido pelo Aurilan, XAUUSD. Fala transcrita por programa e telas conferidas. **A regra do rascunho 5 não mudou. Nada medido.**
+**Claude, 30/12/2026.** Vídeo de 2 min trazido pelo Aurilan, XAUUSD. Fala transcrita por programa e telas conferidas. **Comparação feita com o rascunho 5. Depois o Aurilan respondeu "Tudo como no video", e o rascunho 6 passou a seguir o vídeo. Nada medido.**
 
 | O que o vídeo diz | No rascunho 5 |
 |---|---|
