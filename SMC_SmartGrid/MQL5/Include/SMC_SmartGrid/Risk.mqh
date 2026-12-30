@@ -482,6 +482,8 @@ public:
       int k=Staged(nm);
       bool ok=true;
       for(int i=0;i<k;i++) if(!GlobalVariableDel(m_pre+"TMP_"+nm[i])) ok=false;
+      if(GlobalVariableCheck(m_pre+"MIGN") && !GlobalVariableDel(m_pre+"MIGN")) ok=false;
+      if(GlobalVariableCheck(m_pre+"MIGS") && !GlobalVariableDel(m_pre+"MIGS")) ok=false;
       return ok;
      }
    //--- copia o que foi aceito para o lugar definitivo. Pode ser repetida: da sempre no mesmo resultado
