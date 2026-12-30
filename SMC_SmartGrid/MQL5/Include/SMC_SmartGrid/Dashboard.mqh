@@ -435,7 +435,7 @@ public:
          else Set(iSignal,(sd>0 ? "COMPRA " : "VENDA ")+TimeToString(g_view.lastTime,TIME_MINUTES)+(lc==BLOCK_NONE ? ", entrou" : (lc==BLOCK_PAUSED ? ", só análise" : ", recusado")),lc==BLOCK_NONE ? (sd>0 ? cGreen : cRed) : cYellow);
          Set(iEngine,Engine(b.active ? b.strategy : g_view.lastEngine),b.active || sd!=0 ? cText : cMuted);
          bool pre=GridInPreset();
-         Set(iGrid,b.active && b.mode==BASKET_GRID ? (g_gridOn ? "Ligado" : "Desligado")+", nível "+IntegerToString(b.used)+" de "+IntegerToString(b.maxLevels) : (!pre ? "Desligado neste preset" : (b.active && g_gridOn && InpGridAllEngines && b.maxLevels<=1 ? "Ligado, só coube 1 posição" : (g_gridOn ? "Ligado, até "+IntegerToString(g_prof.maxLevels)+" níveis" : "Desligado"))),
+         Set(iGrid,pre && g_gridOn && b.active && b.maxLevels<=1 && (b.mode==BASKET_GRID || InpGridAllEngines) ? "Ligado, só coube 1 posição" : b.active && b.mode==BASKET_GRID ? (g_gridOn ? "Ligado" : "Desligado")+", nível "+IntegerToString(b.used)+" de "+IntegerToString(b.maxLevels) : (!pre ? "Desligado neste preset" : (g_gridOn ? "Ligado, até "+IntegerToString(g_prof.maxLevels)+" níveis" : "Desligado")),
              pre && g_gridOn ? cYellow : cMuted);
          bool con=(TerminalInfoInteger(TERMINAL_CONNECTED)!=0),algo=(TerminalInfoInteger(TERMINAL_TRADE_ALLOWED)!=0 && MQLInfoInteger(MQL_TRADE_ALLOWED)!=0);
          bool real=(AccountInfoInteger(ACCOUNT_TRADE_MODE)==ACCOUNT_TRADE_MODE_REAL);

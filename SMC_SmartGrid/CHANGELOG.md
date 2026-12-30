@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## 1.62 — 30/12/2026
+Falhas apontadas por Codex, Meta e Copilot. Presets antigos decidem igual à V1.48. Detalhes: [docs/V162_RESULTADO.md](docs/V162_RESULTADO.md).
+
+- Travas, quedas e estado separados por conta **e servidor**; estado antigo só é aproveitado com prova de que é desta conta.
+- Até quatro diferenças de saldo aceitas ficam guardadas em separado.
+- Conta e servidor conferidos em toda tentativa de abertura.
+- Mudar o risco nos parâmetros, ou ligar o grid, pede LIGAR ORDENS de novo.
+- Gráfico e painel dizem quando o Fibonacci é só desenho e quando o grid só coube uma posição.
+
 ## 1.61 — 30/12/2026
 Falhas apontadas pelo Codex na V1.60. Presets antigos decidem igual à V1.48. Detalhes: [docs/V161_RESULTADO.md](docs/V161_RESULTADO.md).
 

@@ -30,10 +30,10 @@ O robô abre em **SÓ ANÁLISE**. No testador do MT5 ele opera sem clique.
 
 | Botão | Efeito |
 |---|---|
-| LIGAR ORDENS (2 cliques) | Autoriza ordens. Vale para esta versão, preset, conta e servidor. Se algo estiver errado, recusa e diz por quê |
+| LIGAR ORDENS (2 cliques) | Autoriza ordens. Vale para esta versão, preset, conta, servidor e números de risco. Mudou um deles, volta sozinho para SÓ ANÁLISE. Se algo estiver errado, recusa e diz por quê |
 | PAUSAR / RETOMAR | Não abre nada novo; continua cuidando do que está aberto. RETOMAR é um clique |
 | SOMENTE ANÁLISE | Tira a autorização. O que está aberto continua com stop e saída |
-| GRID ON / OFF | Liga ou desliga novas posições de grid. No preset GRID OFF ele avisa para carregar o GRID ON |
+| GRID ON / OFF | Liga ou desliga novas posições de grid. Ligar com as ordens ligadas pede LIGAR ORDENS de novo. No preset GRID OFF ele avisa para carregar o GRID ON |
 | FECHAR POSIÇÕES (2 cliques) | Fecha as posições do robô neste gráfico |
 | EMERGÊNCIA (2 cliques) | Fecha tudo do robô e trava todos os gráficos |
 
@@ -46,6 +46,15 @@ Cada sinal fica em `_sinais.csv`, em Arquivo > Abrir Pasta de Dados > MQL5 > Fil
 
 Fechar, EMERGÊNCIA e DESTRAVAR pedem segundo clique em 5 segundos. O robô só mexe nas posições com o magic dele.
 
+### O que cada desenho quer dizer
+| No gráfico | Significa |
+|---|---|
+| Caixa azul (FVG, FVG + OB) ou laranja (OB) | Zona viva que o motor está acompanhando. **É candidata, não é entrada.** Some quando perde a validade |
+| Caixa verde ou vermelha com "• sinal de compra" ou "• sinal de venda" | **A zona que o motor usou** no sinal. Passe o mouse para ver a estratégia e o motivo |
+| BOS, CHoCH | Rompimentos do tempo de entrada. Com "i" = estrutura interna |
+| LIQ tracejado e "× LIQ" | Liquidez ainda não tomada e já tomada |
+| Fib | Nível da pernada que o motor calcula. **"(só desenho)" = o motor de Fibonacci está desligado e não abre ordem** |
+
 ## 3. Mensagens que pedem atenção
 | Painel | O que fazer |
 |---|---|
@@ -54,6 +63,9 @@ Fechar, EMERGÊNCIA e DESTRAVAR pedem segundo clique em 5 segundos. O robô só 
 | HISTORICO_PENDENTE (aba Experts) | A operação fechou, mas o MT5 ainda não mostrou o resultado. Entradas esperam. Se passar de alguns minutos, confira o Histórico do MT5 e use DESTRAVAR |
 | O saldo mudou e o histórico não diz por quê | Confira a conta. Se estiver certa, use DESTRAVAR; a diferença conta como resultado |
 | Confirmando ordem enviada | Espere 2 a 3 minutos com internet. Veja a seção 4 |
+| Conferindo se o estado da versão anterior é desta conta | Só na primeira vez depois de atualizar. Espere até 30 segundos |
+| ESTADO_DE_OUTRA_CONTA (aba Experts) | O robô não conseguiu provar que as travas guardadas são deste servidor. Não usou nem apagou. Confira perdas do dia e da semana antes de ligar ordens |
+| Há um gráfico com versão antiga do robô | Remova o robô de todos os gráficos e carregue a mesma versão em todos |
 | Aguardando histórico de dados | Internet, histórico ou memória compartilhada fora do ar. Entradas suspensas até voltar |
 | Estado recuperado parcialmente | Há posição do robô sem registro. Ele mantém o stop e não abre outra até ela fechar |
 
