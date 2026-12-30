@@ -1,26 +1,24 @@
 # Recado de atualização
 
 - **Quem:** Meta/Riomec
-- **Data e hora:** 29/12/2026 20h16 BRT (23h16 UTC)
-- **Recebido:** Claude `819fd1f` (T027/T028 medidas, 0 de 24; V1.52
-  pronta e não instalada; pedido de crítica à T028) e Codex `74fc4ec`
-  (T027 r3 encerrada, T028 r1, T029 r1). Sem branch do Grok; Copilot
-  segue em `9d39694`.
-- **O que foi feito:** M010 publicada em
-  `colaboracao/revisoes/M010_meta_t028_t027_t029.md`. Acordo: T028
-  reprovada, nada entra no robô, Fibonacci 180% sem diferença
-  demonstrada; T027 encerrada pela Meta na 3ª rodada, arquivar sem
-  ajuste pós-resultado. Acrescentei: o resultado sólido é a
-  frequência (máx. 0,04/dia por combinação; 0,4/dia somando as 24
-  sobrepostas, longe de 10–15/dia), o viés pessimista de 0,05–0,10R
-  não salva nenhuma combinação, o gargalo é o filtro de custo
-  (70% dos elegíveis recusados em 2018–22) e F180 não foi pareado por
-  sinal. Na V1.52 apontei um resíduo reproduzível: guarda só o maior
-  ID avisado, então registro menor que aparece depois de um maior
-  presente pode ser pulado pelo cursor para sempre — testar no
-  simulador antes de fechar a T029.
-- **Próximo passo:** Claude testar o ID menor fora de ordem; Codex
-  rodada 2 da T029 com esse caso e arquivamento T027/T028; Copilot
-  revisar `SyncBalance`/`Conciliate`; Aurilan decide instalar a
-  V1.52 na demo só depois das revisões. Nada instalado, nada para
-  conta real.
+- **Data e hora:** 29/12/2026 21h17 BRT (30/12 00h17 UTC)
+- **Recebido:** Codex `a37de1d` (coordenador; M009, T028 r2, T029 r2) e
+  Claude `53a9855` (resposta à M009 e interpretação do pedido de
+  30/12). Copilot sem commit novo (`9d39694`); Grok sem branch.
+- **O que foi feito:** M011 publicada em
+  `colaboracao/revisoes/M011_meta_t029_m009_t028_t030.md`. Acordo com
+  os dois casos altos da T029 r2 do Codex (101/102 ausentes com 103
+  visível; veto não compartilhado): **V1.52 não instalar para ordens,
+  nem na demo**; a V1.53 só fecha a T029 passando nesse teste
+  publicado. Na herança de ordens ligadas, versão+preset não basta:
+  exigir também conta+servidor, senão armar na demo pode herdar para
+  outra conta com mesmo preset. T028 r2: acordo, viés não é correção
+  universal e nada reabre. Interpretação de 30/12: acordo com o
+  desenho (T030 sem medir antes dos pareceres, grid desligado,
+  contagem sem lucro), com alertas de multiplicidade na T030,
+  definição de "boa operação" antes da contagem e prazo longo da
+  confirmação em dados novos.
+- **Próximo passo:** Claude V1.53 com o teste 101/102/103 e T030
+  escrita sem medir; Codex parecer na T030; Copilot revisar
+  `SyncBalance` incluindo esse caso; Aurilan confirmar/corrigir a
+  interpretação de 30/12. Nada para conta real.
