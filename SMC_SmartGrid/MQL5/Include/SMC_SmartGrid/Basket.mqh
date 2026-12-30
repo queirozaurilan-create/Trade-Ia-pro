@@ -225,7 +225,7 @@ private:
       m_store.PutL("nextEntry",(long)m_nextEntry);
       m_store.PutL("dayKey",(long)m_dayKey); m_store.PutL("dayCount",m_dayCount);
       m_store.PutL("sesKey",m_sesKey);       m_store.PutL("sesCount",m_sesCount);
-      m_store.PutL("paused",paused ? 1 : 0); m_store.Put("armed",armed ? InpPresetId : ""); m_store.PutL("gridOn",gridOn ? 1 : 0);
+      m_store.PutL("paused",paused ? 1 : 0); m_store.Put("armed",armed ? SSG_VERSION+"|"+InpPresetId : ""); m_store.PutL("gridOn",gridOn ? 1 : 0);
       g_risk.SaveTo(m_store);
       g_stats.SaveTo(m_store);
       if(m_store.Save()) return true;
@@ -939,7 +939,7 @@ public:
       //--- fora do testador o robo so abre operacao se o usuario ligou neste mesmo preset
       if(InpStartInAnalysis && MQLInfoInteger(MQL_TESTER)==0)
         {
-         armed=(st==1 && InpPresetId!="" && m_store.Get("armed","")==InpPresetId);
+         armed=(st==1 && InpPresetId!="" && m_store.Get("armed","")==SSG_VERSION+"|"+InpPresetId);     // versao nova ou outro preset: liga de novo
          paused=!armed;
         }
       Snapshot();

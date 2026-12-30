@@ -72,10 +72,11 @@ private:
    datetime          m_balSince;
    bool              m_cashBlind;                    // o saldo mudou e o historico nao se le: nao da para saber se foi saque, deposito ou resultado
    bool              m_dealNew;                      // chegou aviso de negocio ainda nao conferido
-   ulong             m_dealMax;                      // maior registro ja avisado pelo MT5
+   ulong             m_told[];                       // registros avisados pelo MT5 e ainda nao publicados para os outros graficos
    datetime          m_dealAt,m_lastLook;
    bool              m_gap;                          // historico legivel, mas falta registro que explique o saldo
    double            m_cashId,m_cashT,m_cashBal;     // ponto conferido que acompanha as referencias, para o arquivo de estado
+   double            m_win,m_kbal,m_kold,m_csum;
    bool              m_accept;                       // o usuario aceitou a diferenca
 
    double            GV(const string n,const double def) const
@@ -94,6 +95,7 @@ private:
       m_lossSeq=(int)GV("LOSSSEQ",0.0); m_pauseUntil=(datetime)(long)GV("PAUSE",0.0);
       m_initial=GV("INITIAL",0.0); m_maxDD=GV("MAXDD",0.0);
       m_cashId=GV("CASHID",0.0); m_cashT=GV("CASHT",0.0); m_cashBal=GV("CASHBAL",-1.0);
+      m_win=GV("WIN",0.0); m_kbal=GV("KBAL",0.0); m_kold=GV("KOLD",0.0); m_csum=GV("CSUM",0.0);
      }
    //--- falha de leitura nunca vira "sem trava": guarda o ultimo valor conhecido e bloqueia entradas
    void              ReadLock()
@@ -146,7 +148,9 @@ private:
      }
    //--- depositos e saques nao sao lucro nem prejuizo: as referencias sao escaladas
    //--- na mesma proporcao, preservando as porcentagens de perda e drawdown.
-   //--- CASHBAL = saldo ja conferido ate o registro CASHID, igual para todos os graficos (V1.50).
+   //--- V1.53: a conta nao depende da ordem em que os registros aparecem. Numa janela de 1 a 2 dias (WIN),
+   //--- KBAL = saldo - soma de todos os registros, que nao muda enquanto o historico estiver completo, e
+   //--- CSUM = depositos e saques ja ajustados. Registro atrasado entra na soma quando aparecer, uma vez so.
    //--- Retorna false enquanto o historico nao explica o saldo: sem entradas e sem travas falsas.
    double            Balance() const { return AccountInfoDouble(ACCOUNT_BALANCE)+AccountInfoDouble(ACCOUNT_CREDIT); }
    bool              SyncBalance(const datetime now)
@@ -156,10 +160,11 @@ private:
       //--- saldo igual nao prova que nada aconteceu: um deposito pode cobrir exatamente uma perda (V1.51).
       //--- Confere o historico a cada aviso de negocio, por 10 s depois dele (o registro pode atrasar) e a cada minuto
       bool look=(m_dealNew || (now!=m_lastLook && (now-m_dealAt<=10 || now-m_lastLook>=60)));
-      if(same && !look && !m_cashBlind) { m_balSince=0; return true; }
-      bool must=(!same || m_dealNew || m_cashBlind);
+      bool dirty=SharedDirty();                       // aviso ou ajuste pela metade deixado por qualquer grafico
+      if(same && !look && !m_cashBlind && !dirty) { m_balSince=0; return true; }
+      bool must=(!same || m_dealNew || m_cashBlind || dirty);
       if(m_balSince==0 && must) m_balSince=now;
-      if(!Lock()) return false;
+      if(!PublishDeals() || !Lock()) { if(must) m_cashBlind=true; return !must; }
       m_gap=false;
       bool ok=RedoFlow();
       if(ok)
@@ -177,54 +182,104 @@ private:
          g_log.EventOnce("blind",300,LOG_BASIC,"HISTORICO_ILEGIVEL",m_gap ? "o saldo mudou e o histórico ainda não mostra por quê; novas entradas suspensas" : "o saldo mudou e o histórico não pode ser lido; novas entradas suspensas até conferir");
       return false;
      }
+   //--- avisos do MT5: uma variavel por registro, criada numa operacao so. Nenhum grafico apaga o aviso do outro
+   bool              PublishDeals()
+     {
+      int n=ArraySize(m_told);
+      if(n==0) return true;
+      while(n>0)
+        {
+         if(!SV("N_"+IntegerToString((long)m_told[n-1]),1.0)) return false;
+         if(!SV("DIRTY",1.0)) return false;
+         n--;
+         ArrayResize(m_told,n);
+        }
+      return true;
+     }
+   int               ToldDeals(ulong &id[]) const
+     {
+      string pre=m_pre+"N_";
+      int k=0;
+      ArrayResize(id,0);
+      for(int i=GlobalVariablesTotal()-1;i>=0;i--)
+        {
+         string n=GlobalVariableName(i);
+         if(StringFind(n,pre)!=0) continue;
+         ArrayResize(id,k+1);
+         id[k]=(ulong)StringToInteger(StringSubstr(n,StringLen(pre)));
+         k++;
+        }
+      return k;
+     }
+   bool              Flag(const string n) const
+     {
+      double v=0.0;
+      if(GlobalVariableGet(m_pre+n,v)) return v!=0.0;
+      return GlobalVariableCheck(m_pre+n);            // existe e nao se le: na duvida, vale
+     }
+   bool              SharedDirty() const { return ArraySize(m_told)>0 || Flag("DIRTY") || Flag("J_ON"); }
    bool              Conciliate(const double bal,const datetime now)
      {
       m_gap=false;
-      datetime from=(datetime)(long)GV("CASHT",0.0);
-      if(from==0)
-        {
-         //--- ponto de partida: so vale se o historico foi lido
-         if(!HistorySelect(now-86400,now+86400)) return false;
-         int k=HistoryDealsTotal();
-         ulong t=(k>0 ? HistoryDealGetTicket(k-1) : 0);
-         if(k>0 && t==0) return false;
-         return CommitFlow(0.0,t,now,bal);
-        }
+      bool first=(GV("CASHT",0.0)<=0.0);
       ulong cashId=(ulong)GV("CASHID",0.0);
       double ref=GV("CASHBAL",-1.0);                  // -1: estado de versao anterior a V1.50, sem saldo guardado
-      if(!HistorySelect(from-120,now+86400)) return false;
-      //--- uma leitura so, em variaveis locais: se um registro falhar, nada e aplicado e o cursor nao anda
-      double cash=0.0,all=0.0;
-      datetime newest=from;
+      datetime win=(datetime)(long)GV("WIN",0.0);
+      double kbal=GV("KBAL",0.0),kold=GV("KOLD",0.0),csum=GV("CSUM",0.0);
+      //--- estado de versao anterior, ou mexido por ela depois desta: monta a janela a partir do ponto conferido
+      bool old=(!first && (win==0 || GV("WID",-1.0)!=(double)cashId || MathAbs(GV("WBAL",-1.0)-ref)>=0.005));
+      if(first)    win=now-86400;
+      else if(old) win=(datetime)(long)GV("CASHT",0.0)-120;
+      datetime next=(now-win>172800 ? now-86400 : win);
+      ulong told[];
+      int seen[];
+      int nt=ToldDeals(told);
+      ArrayResize(seen,nt);
+      for(int k=0;k<nt;k++) seen[k]=0;
+      if(!HistorySelect(win,now+86400)) return false;
+      //--- uma leitura so, em variaveis locais: se um registro falhar, nada e aplicado
+      double all=0.0,cash=0.0,all1=0.0,cash1=0.0,allOld=0.0,cashOld=0.0;
+      datetime newest=(datetime)(long)GV("CASHT",0.0);
       ulong last=cashId;
       int n=HistoryDealsTotal();
       for(int i=0;i<n;i++)
         {
          SDeal d;
          if(!ReadDeal(i,d)) return false;
-         if(d.ticket<=cashId) continue;
-         all+=d.profit+d.costs;
-         if(d.type==DEAL_TYPE_BALANCE || d.type==DEAL_TYPE_CREDIT || d.type==DEAL_TYPE_BONUS) cash+=d.profit;
+         for(int k=0;k<nt;k++) if(told[k]==d.ticket) seen[k]=1;
+         if(d.time<win) continue;
+         double v=d.profit+d.costs,c=(d.type==DEAL_TYPE_BALANCE || d.type==DEAL_TYPE_CREDIT || d.type==DEAL_TYPE_BONUS ? d.profit : 0.0);
+         all+=v; cash+=c;
+         if(d.time>=next) { all1+=v; cash1+=c; }
+         if(d.ticket<=cashId) { allOld+=v; cashOld+=c; }
          if(d.ticket>last) last=d.ticket;
          if(d.time>newest) newest=d.time;
         }
-      //--- historico legivel, mas falta algum registro: nao aplica parte nem avanca, senao o atrasado se perderia
-      if(ref>=0.0 && !m_accept && MathAbs(bal-ref-all)>=0.02) { m_gap=true; return false; }
-      //--- registro avisado que ainda nao apareceu: dois ausentes podem se anular e o saldo bater
-      ulong told=(ulong)GV("NOTIFIED",0.0);
-      if(m_dealMax>told) told=m_dealMax;
-      if(told>last)
+      //--- registro avisado que ainda nao apareceu: os ausentes podem se anular e o saldo bater
+      int miss=0;
+      for(int k=0;k<nt;k++) if(seen[k]==0) miss++;
+      if(miss>0 && !m_accept) { m_gap=true; return false; }
+      if(first)    { kbal=bal-all; kold=kbal; csum=cash; }
+      else if(old) { kbal=(ref>=0.0 ? ref-allOld : bal-all); kold=kbal; csum=cashOld; }
+      if(MathAbs(bal-all-kbal)>=0.02)
         {
-         if(!m_accept) { m_gap=true; return false; }
-         if(!SV("NOTIFIED",0.0)) return false;
-         m_dealMax=0;
+         if(MathAbs(bal-all-kold)<0.02) kbal=kold;     // apareceu o registro de uma diferenca aceita antes
+         else if(m_accept) kbal=bal-all;
+         else { m_gap=true; return false; }
         }
-      if(last==cashId && ref>=0.0 && MathAbs(bal-ref)<0.005) return true;       // outro grafico ja conferiu
-      return CommitFlow(cash,last,newest,bal);
+      double flow=cash-csum;
+      if(MathAbs(flow)<0.005) flow=0.0;
+      if(first || old || next!=win || flow!=0.0 || last!=cashId || MathAbs(bal-ref)>=0.005 || kbal!=GV("KBAL",0.0))
+         if(!CommitFlow(flow,last,first ? now : newest,bal,next,kbal+all-all1,kold+all-all1,cash1)) return false;
+      //--- apaga os avisos ja conferidos. O que chegou durante a conferencia fica para a proxima
+      for(int k=0;k<nt;k++) GlobalVariableDel(m_pre+"N_"+IntegerToString((long)told[k]));
+      if(!Flag("DIRTY")) return true;
+      if(!SV("DIRTY",0.0)) return false;
+      return (ToldDeals(told)==0 || SV("DIRTY",1.0));
      }
    //--- grava tudo num rascunho, marca como valido e so entao aplica. Se o robo cair no meio,
    //--- quem vier depois repete a aplicacao, que da sempre o mesmo resultado
-   bool              CommitFlow(const double cash,const ulong id,const datetime tm,const double bal)
+   bool              CommitFlow(const double cash,const ulong id,const datetime tm,const double bal,const datetime win,const double kbal,const double kold,const double csum)
      {
       double k=1.0,eq=AccountInfoDouble(ACCOUNT_EQUITY),before=eq-cash;
       bool zero=(cash!=0.0 && (before<=0.0 || eq<=0.0));
@@ -237,16 +292,13 @@ private:
       ok=SV("J_CASHID",(double)id) && ok;
       ok=SV("J_CASHT",(double)(long)tm) && ok;
       ok=SV("J_CASHBAL",bal) && ok;
-      ok=SV("J_FLOW",cash!=0.0 ? 1.0 : 0.0) && ok;
+      ok=SV("J_WIN",(double)(long)win) && ok; ok=SV("J_KBAL",kbal) && ok; ok=SV("J_KOLD",kold) && ok;
+      ok=SV("J_CSUM",csum) && ok; ok=SV("J_WID",(double)id) && ok; ok=SV("J_WBAL",bal) && ok;
+      ok=SV("J_FLOW",cash) && ok;
       if(!ok || !SV("J_ON",1.0)) return false;
       if(cash!=0.0) GlobalVariablesFlush();
       if(!RedoFlow()) return false;
-      if(cash!=0.0)
-        {
-         ReadShared();
-         m_changed=true;
-         g_log.Event(LOG_BASIC,"FLUXO_DE_CAIXA","depósito/saque de "+DoubleToString(cash,2)+" ajustado nas referências de risco");
-        }
+      if(cash!=0.0) ReadShared();
       return true;
      }
    bool              CopyFlow(const string n) { double v=0.0; return GlobalVariableGet(m_pre+"J_"+n,v) && SV(n,v); }
@@ -262,14 +314,24 @@ private:
          ok=CopyFlow("DAYPEAK") && ok; ok=CopyFlow("INITIAL") && ok;
         }
       ok=CopyFlow("CASHID") && ok; ok=CopyFlow("CASHT") && ok; ok=CopyFlow("CASHBAL") && ok;
+      if(GlobalVariableCheck(m_pre+"J_WIN"))          // rascunho de versao anterior nao tem a janela
+        {
+         ok=CopyFlow("WIN") && ok; ok=CopyFlow("KBAL") && ok; ok=CopyFlow("KOLD") && ok;
+         ok=CopyFlow("CSUM") && ok; ok=CopyFlow("WID") && ok; ok=CopyFlow("WBAL") && ok;
+        }
       if(!ok || !SV("J_ON",0.0)) return false;
-      if(flow) GlobalVariablesFlush();
+      if(flow)                                         // registra aqui: vale tambem para o ajuste terminado por outro grafico
+        {
+         GlobalVariablesFlush();
+         m_changed=true;
+         g_log.Event(LOG_BASIC,"FLUXO_DE_CAIXA","depósito/saque de "+DoubleToString(GV("J_FLOW",0.0),2)+" ajustado nas referências de risco");
+        }
       return true;
      }
 
 public:
                      CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_uncVar(""),m_askRest(""),m_askTime(0),m_start(0),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_pendAdd(0),m_lockSeen(false),m_lockUnread(false),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
-                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_dealNew(false),m_dealMax(0),m_dealAt(0),m_lastLook(0),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_accept(false) {}
+                     m_initial(0),m_maxDD(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_dealNew(false),m_dealAt(0),m_lastLook(0),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_win(0),m_kbal(0),m_kold(0),m_csum(0),m_accept(false) {}
 
    bool              Init(const double token)
      {
@@ -339,6 +401,11 @@ public:
       if(GV("PEAK",0.0)>0.0) { ReadShared(); return; }
       if(st.GetD("risk.cashbal",-1.0)>=0.0)
         { SV("CASHID",st.GetD("risk.cashid",0.0)); SV("CASHT",st.GetD("risk.casht",0.0)); SV("CASHBAL",st.GetD("risk.cashbal",-1.0)); }
+      if(st.GetD("risk.win",0.0)>0.0)
+        {
+         SV("WIN",st.GetD("risk.win",0.0)); SV("KBAL",st.GetD("risk.kbal",0.0)); SV("KOLD",st.GetD("risk.kold",0.0)); SV("CSUM",st.GetD("risk.csum",0.0));
+         SV("WID",st.GetD("risk.cashid",0.0)); SV("WBAL",st.GetD("risk.cashbal",-1.0));
+        }
       SV("DAYEQ",st.GetD("risk.dayeq",0.0));   SV("WEEKEQ",st.GetD("risk.weekeq",0.0));
       SV("PEAK",st.GetD("risk.peak",0.0));     SV("DAYPEAK",st.GetD("risk.daypeak",0.0));
       SV("DAY",(double)st.GetL("risk.day",0)); SV("WEEK",(double)st.GetL("risk.week",0));
@@ -354,6 +421,7 @@ public:
       st.PutL("risk.day",(long)m_day); st.PutL("risk.week",(long)m_week);
       st.PutL("risk.lossseq",m_lossSeq); st.PutL("risk.pause",(long)m_pauseUntil);
       st.PutD("risk.cashid",m_cashId); st.PutD("risk.casht",m_cashT); st.PutD("risk.cashbal",m_cashBal);
+      st.PutD("risk.win",m_win); st.PutD("risk.kbal",m_kbal); st.PutD("risk.kold",m_kold); st.PutD("risk.csum",m_csum);
       st.PutD("risk.initial",m_initial); st.PutD("risk.maxdd",m_maxDD);
      }
    bool              TakeChanged() { bool c=m_changed; m_changed=false; return c; }
@@ -413,14 +481,18 @@ public:
    //--- reativacao manual: emergencia, drawdown e pausa por perdas.
    //--- limites diario e semanal so liberam na virada do periodo.
    //--- saldo que o historico nao explica ha mais de 10 s; so o usuario pode aceitar como resultado da conta
-   //--- o MT5 avisa o numero do registro antes de ele aparecer no historico: guarda o maior, para todos os graficos (V1.52)
+   //--- o MT5 avisa o numero do registro antes de ele aparecer no historico: proibe entradas em todos os graficos ate conferir
    void              MarkDeal(const ulong id)
      {
       m_dealNew=true;
       m_dealAt=TimeCurrent();
-      if(id>m_dealMax) m_dealMax=id;
-      if(m_pre!="" && (double)m_dealMax>GV("NOTIFIED",0.0)) SV("NOTIFIED",(double)m_dealMax);
+      if(id==0 || m_pre=="") return;
+      int n=ArraySize(m_told);
+      ArrayResize(m_told,n+1);
+      m_told[n]=id;
+      PublishDeals();
      }
+   bool              Reconciling() const { return m_cashBlind || SharedDirty(); }
    bool              BalanceGap() const { return m_cashBlind && m_gap && m_balSince>0 && TimeCurrent()-m_balSince>=10; }
    void              AcceptBalance() { m_accept=true; g_log.Event(LOG_BASIC,"SALDO_ACEITO","diferença de saldo sem registro aceita manualmente como resultado da conta"); }
    bool              ResetLocks(string &msg)
@@ -558,7 +630,7 @@ public:
       if((m_locks & LOCK_WEEKLY)!=0)    return BLOCK_WEEKLY_LOSS;
       if((m_locks & LOCK_DAILY)!=0)     return BLOCK_DAILY_LOSS;
       if((m_locks & LOCK_DAYPROFIT)!=0) return BLOCK_DAILY_TARGET;
-      if(m_lockUnread || m_pendAdd!=0 || m_cashBlind) return BLOCK_DATA_UNAVAILABLE;   // trava compartilhada ou historico fora do ar
+      if(m_lockUnread || m_pendAdd!=0 || m_cashBlind || SharedDirty()) return BLOCK_DATA_UNAVAILABLE;   // trava compartilhada ou historico fora do ar
       if(m_pauseUntil>TimeCurrent())    return BLOCK_CONSECUTIVE_LOSSES;
       return BLOCK_NONE;
      }

@@ -17,7 +17,7 @@
 #define SSG_ROWS     20
 #define SSG_BIAS     5
 #define PANEL_W      300
-#define PANEL_H      458
+#define PANEL_H      480
 #define PANEL_MIN_H  44
 
 enum ENUM_SSG_COMMAND
@@ -35,6 +35,7 @@ struct SEngineView
    double            score;
    int               strategy;
    int               dir;
+   int               signal;          // direcao do ultimo sinal valido; 0 = a ultima leitura nao pediu entrada
    bool              ready;
   };
 SEngineView g_view;
@@ -89,7 +90,7 @@ private:
 
    //--- indices dos elementos dinamicos
    CBias             m_bias;
-   int               iBg,iStatusBg,iStatus,iEq,iDay,iDD,iRisk,iStrat,iSmc,iTrend,iRegime,iSession,iSpread,iNews;
+   int               iBg,iStatusBg,iStatus,iEq,iDay,iDD,iRisk,iStrat,iSmc,iTrend,iRegime,iSession,iSpread,iNews,iSignal,iGrid,iRecon,iBal,iTotal,iWeek,iPos;
    int               iCell[SSG_BIAS],iDirL[SSG_BIAS],iDec[3],iDecT,iDecS;
    int               iRowL[SSG_ROWS],iRowV[SSG_ROWS];
    int               iTab[5];
@@ -272,35 +273,38 @@ public:
         }
       //--- leitura do robo
       y=134;
-      string rl[7];
-      rl[0]="Estratégia ligada"; rl[1]="SMC"; rl[2]="Filtro do robô ("+StringSubstr(EnumToString(InpTrendTimeframe),7)+")"; rl[3]="Mercado"; rl[4]="Sessão"; rl[5]="Spread"; rl[6]="Notícias";
-      int rv[7];
-      for(int i=0;i<7;i++)
+      string rl[10];
+      rl[0]="Estratégia ligada"; rl[1]="Último sinal"; rl[2]="SMC"; rl[3]="Filtro do robô ("+StringSubstr(EnumToString(InpTrendTimeframe),7)+")"; rl[4]="Mercado";
+      rl[5]="Sessão"; rl[6]="Spread"; rl[7]="Notícias"; rl[8]="Grid"; rl[9]="Saldo e histórico";
+      int rv[10];
+      for(int i=0;i<10;i++)
         {
-         Label("rl"+IntegerToString(i),TAB_MAIN,L,y+i*17,rl[i],8,cMuted);
-         rv[i]=Label("rv"+IntegerToString(i),TAB_MAIN,Rx,y+i*17,"-",8,cText,true,ANCHOR_RIGHT_UPPER);
+         Label("rl"+IntegerToString(i),TAB_MAIN,L,y+i*15,rl[i],8,cMuted);
+         rv[i]=Label("rv"+IntegerToString(i),TAB_MAIN,Rx,y+i*15,"-",8,cText,true,ANCHOR_RIGHT_UPPER);
         }
-      iStrat=rv[0]; iSmc=rv[1]; iTrend=rv[2]; iRegime=rv[3]; iSession=rv[4]; iSpread=rv[5]; iNews=rv[6];
+      iStrat=rv[0]; iSignal=rv[1]; iSmc=rv[2]; iTrend=rv[3]; iRegime=rv[4]; iSession=rv[5]; iSpread=rv[6]; iNews=rv[7]; iGrid=rv[8]; iRecon=rv[9];
       //--- situacao: por que nao entra, ou a operacao aberta
-      y=259;
+      y=288;
       Rect("decbg",TAB_MAIN,L,y,W,66,cCard,cCard);
       iDecT=Label("l_dec",TAB_MAIN,L+8,y+4,"Situação",7.5,cMuted);
       iDecS=Label("sc",TAB_MAIN,Rx-8,y+4,"",7.5,cMuted,false,ANCHOR_RIGHT_UPPER);
       for(int i=0;i<3;i++) iDec[i]=Label("dec"+IntegerToString(i+1),TAB_MAIN,L+8,y+18+i*15,i==0 ? "Iniciando análise" : "",8,cText);
       //--- conta
-      y=332;
+      y=358;
       double q=W/4.0;
-      string al[4];
+      string al[8];
       al[0]="Patrimônio"; al[1]="Hoje"; al[2]="Queda"; al[3]="Risco aberto";
-      int av[4];
+      al[4]="Saldo"; al[5]="Acumulado"; al[6]="Semana"; al[7]="Posições";
+      int av[8];
       double ax[4];
-      ax[0]=0.0; ax[1]=q*1.25; ax[2]=q*2.25; ax[3]=q*3.02;
-      for(int i=0;i<4;i++)
+      ax[0]=0.0; ax[1]=q*1.15; ax[2]=q*2.2; ax[3]=q*3.1;
+      for(int i=0;i<8;i++)
         {
-         Label("al"+IntegerToString(i),TAB_MAIN,L+ax[i],y,al[i],7.5,cMuted);
-         av[i]=Label("av"+IntegerToString(i),TAB_MAIN,L+ax[i],y+14,"-",8.5,cText,true);
+         double ry=y+(i/4)*28;
+         Label("al"+IntegerToString(i),TAB_MAIN,L+ax[i%4],ry,al[i],7,cMuted);
+         av[i]=Label("av"+IntegerToString(i),TAB_MAIN,L+ax[i%4],ry+12,"-",8,cText,true);
         }
-      iEq=av[0]; iDay=av[1]; iDD=av[2]; iRisk=av[3];
+      iEq=av[0]; iDay=av[1]; iDD=av[2]; iRisk=av[3]; iBal=av[4]; iTotal=av[5]; iWeek=av[6]; iPos=av[7];
       //--- abas de linhas
       for(int i=0;i<SSG_ROWS;i++)
         {
@@ -318,7 +322,7 @@ public:
       iBtn[CMD_CLOSE_SELL]=Button("b_cs",TAB_GRID,L+bw+6,y+29,bw,24,"FECHA VENDA",gray,7);
       iBtn[CMD_RESET]     =Button("b_rst",TAB_GRID,L+2*(bw+6),y+29,bw,24,"DESTRAVAR",gray,7.5);
       //--- comandos sempre visiveis
-      y=394;
+      y=416;
       iBtn[CMD_START]     =Button("b_start",TAB_BODY,L,y,hw,24,"LIGAR ORDENS",C'40,92,66');
       iBtn[CMD_PAUSE]     =Button("b_pause",TAB_BODY,L+hw+6,y,hw,24,"SÓ ANÁLISE",gray);
       iBtn[CMD_CLOSE_ALL] =Button("b_all",TAB_BODY,L,y+29,hw,24,"FECHAR TUDO",gray);
@@ -403,6 +407,16 @@ public:
          if(!InpEnableNewsFilter)       Set(iNews,"Filtro desligado",cMuted);
          else if(!g_news.Available())   Set(iNews,"Calendário indisponível",cYellow);
          else Set(iNews,win ? "Bloqueando agora" : "Livre",win ? cYellow : cText);
+         //--- sinal: so aparece quando a estrategia pediu mesmo uma entrada
+         int sd=g_view.signal;
+         string sn=(sd>0 ? "COMPRA" : "VENDA");
+         if(sd==0) Set(iSignal,"Nenhum",cMuted);
+         else Set(iSignal,sn+(g_view.block==BLOCK_NONE ? "" : (g_view.block==BLOCK_PAUSED ? " (só análise)" : " recusada")),g_view.block==BLOCK_NONE ? (sd>0 ? cGreen : cRed) : cYellow);
+         bool gridNow=(b.active ? b.mode==BASKET_GRID : CSignalEngine::Enabled(STRAT_GRID));
+         Set(iGrid,gridNow ? (g_basket.gridOn ? "Ligado" : "Pausado")+" "+IntegerToString(b.used)+"/"+IntegerToString(b.active ? b.maxLevels : g_prof.maxLevels) : "Desligado",gridNow ? cYellow : cMuted);
+         bool gap=(g_risk.BalanceGap() || g_basket.PendingResult());
+         bool rec=g_risk.Reconciling();
+         Set(iRecon,gap ? "Não batem, entrada proibida" : (rec ? "Conferindo" : "Conferidos"),gap ? cRed : (rec ? cYellow : cGreen));
          //--- situacao
          int lk=g_risk.LockBlock();
          if(b.active && s.count>0)
@@ -430,6 +444,10 @@ public:
          Set(iDay,g_sym.SignedMoney(day),Pnl(day));
          Set(iDD,Pct(dd),dd>0.6*g_prof.maxDD ? cRed : cText);
          Set(iRisk,Pct(rk),rk>0.9*g_prof.riskOpen ? cRed : cText);
+         Set(iBal,g_sym.MoneyText(AccountInfoDouble(ACCOUNT_BALANCE)),cText);
+         Set(iTotal,g_sym.SignedMoney(g_stats.pTotal),Pnl(g_stats.pTotal));
+         Set(iWeek,g_sym.SignedMoney(g_stats.pWeek),Pnl(g_stats.pWeek));
+         Set(iPos,IntegerToString(s.count),cText);
         }
       else if(m_tab==TAB_GRID)
         {

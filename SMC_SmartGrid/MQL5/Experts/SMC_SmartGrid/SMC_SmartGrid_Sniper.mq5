@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.52"
+#property version   "1.53"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -74,7 +74,7 @@ int OnInit()
    string err="";
    if(!ValidateInputs(err)) { Print("SSG: configuração inválida: ",err); return INIT_PARAMETERS_INCORRECT; }
    LoadProfile();
-   g_view.gate=BLOCK_NONE; g_view.block=BLOCK_NONE; g_view.detail=""; g_view.decision="Iniciando análise"; g_view.score=0.0; g_view.strategy=STRAT_NONE; g_view.dir=0; g_view.ready=false;
+   g_view.signal=0; g_view.gate=BLOCK_NONE; g_view.block=BLOCK_NONE; g_view.detail=""; g_view.decision="Iniciando análise"; g_view.score=0.0; g_view.strategy=STRAT_NONE; g_view.dir=0; g_view.ready=false;
    g_pending.active=false; g_pending.bars=0; g_pending.sig.Reset();
    if(!g_sym.Init(_Symbol)) { Print("SSG: especificações do símbolo indisponíveis"); return INIT_FAILED; }
    if(g_sym.Asset()==ASSET_OTHER && !InpAllowOtherSymbols)
@@ -231,7 +231,7 @@ int EntryGate(double &factor,string &why)
 //--- registra a decisao no CSV e no painel
 void Decide(const SSignal &s,const int code,const string detail,const double lots,const double risk)
   {
-   g_view.block=code; g_view.detail=detail;
+   g_view.block=code; g_view.detail=detail; g_view.signal=(s.valid ? s.dir : 0);
    if(s.strategy!=STRAT_NONE) { g_view.score=s.score; g_view.strategy=(code==BLOCK_NO_SETUP || code==BLOCK_NO_TREND ? STRAT_NONE : s.strategy); g_view.dir=s.dir; }
    if(g_view.strategy==STRAT_NONE) g_view.dir=0;
    if(code==BLOCK_NONE) g_view.decision="Entrada "+DirToString(s.dir)+" "+StrategyToString(s.strategy)+": "+s.note;
@@ -295,7 +295,7 @@ void EvaluateEntry()
    if(InpUseRefinement && !SelfManaged(s.strategy) && PeriodSeconds(InpRefineTimeframe)<PeriodSeconds(InpEntryTimeframe))
      {
       g_pending.active=true; g_pending.bars=0; g_pending.sig=s;
-      g_view.score=s.score; g_view.strategy=s.strategy; g_view.dir=s.dir;
+      g_view.score=s.score; g_view.strategy=s.strategy; g_view.dir=s.dir; g_view.signal=s.dir;
       g_view.decision="Sinal "+DirToString(s.dir)+" "+StrategyToString(s.strategy)+": aguardando confirmação "+StringSubstr(EnumToString(InpRefineTimeframe),7)+".";
       return;
      }

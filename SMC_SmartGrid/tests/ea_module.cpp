@@ -21,7 +21,7 @@ double ea_tester(){ return OnTester(); }
 double ea_get(const char* k){
   SBasketState b; g_basket.State(b);
   #define Q(n,e) if(!strcmp(k,n)) return (double)(e);
-  Q("active",b.active) Q("degraded",b.degraded) Q("id",b.id) Q("dir",b.dir) Q("mode",b.mode) Q("strategy",b.strategy) Q("used",b.used) Q("maxLevels",b.maxLevels)
+  Q("paused",g_basket.paused) Q("active",b.active) Q("degraded",b.degraded) Q("id",b.id) Q("dir",b.dir) Q("mode",b.mode) Q("strategy",b.strategy) Q("used",b.used) Q("maxLevels",b.maxLevels)
   Q("sl",b.sl) Q("slInitial",b.slInitial) Q("tp",b.tp) Q("risk",b.risk) Q("spacing",b.spacing) Q("atr",b.atr) Q("be",b.be) Q("trail",b.trail) Q("intent",b.intent) Q("peakMove",b.peakMove) Q("partial",b.partial) Q("ids",b.idCount) Q("closing",b.closing.s.size())
   Q("locks",g_risk.Locks()) Q("lockblock",g_risk.LockBlock()) Q("total",g_stats.Total()) Q("wins",g_stats.Wins()) Q("pf",g_stats.ProfitFactor()) Q("net",g_stats.Net()) Q("expR",g_stats.ExpectancyR()) Q("sumR",g_stats.SumR())
   Q("regime",g_regime.Current()) Q("regimedir",g_regime.RegimeDir()) Q("nextEntry",g_basket.NextEntry()) Q("openrisk",g_risk.OpenRisk(true)) Q("espaco",g_prof.riskOpen/100.0*g_risk.SizingBase()-g_risk.OpenRisk(false)) Q("paused",g_basket.paused) Q("gridOn",g_basket.gridOn) Q("block",g_view.block) Q("gate",g_view.gate) Q("ready",g_view.ready)
