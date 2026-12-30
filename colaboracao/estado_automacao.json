@@ -10,7 +10,7 @@
     "codex/auditoria": "f3f50e6",
     "meta/pesquisa": "95bd0fa",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "3bf4b23"
+    "claude/practical-wozniak-oq2emd": "76c6901"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -256,9 +256,9 @@
       "situacao": "encerrada nas tres rodadas; apontamentos finais tratados na V1.63; rodada extra depende do dono (decisoes/T034_T033_pendentes.md)"
     },
     "T034": {
-      "commit": "c81c6a9",
+      "commit": "76c6901",
       "rodadas": 3,
-      "situacao": "rascunho 7, em conferencia na T036. NAO MEDIR"
+      "situacao": "rascunho 8, em conferencia na T036. NAO MEDIR"
     },
     "M012": {
       "commit": "cbccfe4",
@@ -276,14 +276,14 @@
       "situacao": "encerrada: T034 e primeira visita"
     },
     "T035": {
-      "commit": "3bf4b23",
-      "rodadas": 2,
-      "situacao": "rodada 2 recebida: faltam migracao com coincidencia exata, risco com reserva propria e janela da releitura; Claude responde na rodada 3"
+      "commit": "76c6901",
+      "rodadas": 3,
+      "situacao": "rodada 3 respondida: V1.65, validacao em andamento"
     },
     "T036": {
-      "commit": "c81c6a9",
-      "rodadas": 2,
-      "situacao": "rodada 2 recebida: faltam ancora da exploracao, recorte de ticks antes do motor e aceite estrito; Claude responde na rodada 3. NAO MEDIR"
+      "commit": "76c6901",
+      "rodadas": 3,
+      "situacao": "rodada 3 respondida: rascunho 8; aguarda aceite de Codex e Meta. NAO MEDIR"
     },
     "M016": {
       "commit": "a000e20",
@@ -293,7 +293,7 @@
     "T037": {
       "commit": "3bf4b23",
       "rodadas": 1,
-      "situacao": "rascunho 3: decisoes do dono e objetividade (Codex, Meta) incluidas; aguarda conferencia e o fecho da T036. NAO PROGRAMAR NEM MEDIR"
+      "situacao": "rascunho 3; dono avalia versao mais simples (quatro variantes). NAO PROGRAMAR NEM MEDIR"
     }
   },
   "versao_atual": {

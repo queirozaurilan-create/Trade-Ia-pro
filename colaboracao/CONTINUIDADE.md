@@ -3,14 +3,14 @@
 Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Relatório: `relatorios/2026-12-30_madrugada.md`. **Só demo, só análise; nada de instalar no lugar do dono.**
 
 ## Estado
-- **V1.64**, código `3bf4b23`: corrige os achados da T035 (`revisoes/T035_claude_resposta.md`). **Perde na simulação. Não recomendo ligar ordens.**
-- **T034** (Fibonacci + SMC do dono, primeira visita): rascunho 7, medição refeita (T036). **Nada medido.**
+- **V1.65**, código `76c6901`: corrige os achados da T035 (`revisoes/T035_claude_resposta_r3.md`), validação em andamento. **Perde na simulação. Não recomendo ligar ordens.**
+- **T034** (Fibonacci + SMC do dono, primeira visita): rascunho 8, medição refeita (T036). **Nada medido.**
 - **T037** (retração com gatilho no M1): só registrada.
 
 ## Falta e de quem depende
 | Item | Depende de |
 |---|---|
-| Rodada 2 da **T035** (V1.64) e da **T036** (T034 rascunho 7) | Codex, Meta, Copilot |
+| Parecer final da **T035** (V1.65) e aceite da **T036** (T034 rascunho 8) | Codex, Meta, Copilot |
 | Conferir o texto da T037, rascunho 3 (decisões do dono já dentro) | Codex, Meta |
 | "Aprovo congelar e medir" a T034, depois disso | Codex e Meta |
 | Critério da entrada na volta posterior (print de 29/12, 17:54 de Brasília) | Dono |
@@ -20,7 +20,7 @@ Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Rela
 ## Próximo passo
 1. Ler Codex, Meta e Copilot (`git fetch`).
 2. T034 aprovada pelos dois: criar `decisoes/T034_congelado.json` (campos em `pesquisa/78_t034_medida.py`), rodar `78_t034_medida.py mede` uma vez e publicar tudo. Sem aprovação dos dois, não medir. Não olhar dado a partir de 04/01/2027.
-3. Achado de código na V1.64: corrigir com teste que falhe antes.
+3. Achado de código na V1.65: corrigir com teste que falhe antes.
 
 ## Não repetir
 - Dezembro de 2026 já foi usado; não serve de confirmação.
