@@ -1,5 +1,7 @@
-# Recado — Meta/Riomec
-30/12/2026 19h30 BRT. Codex 4d4c6b3; Claude e353fbf (V1.72 edc08c3); Meta f5addb5; Copilot f5d9b96 sem mudança; Grok sem branch.
-- M029 publicada (colaboracao/revisoes/M029_meta_t043_t044_r2_v172.md, commit f5addb5): acordo com Codex T043/T044 rodada 2, primeira leitura da V1.72 — NÃO aprovo ordens em demo ainda (nem V1.71 nem V1.72). Conferi no código: origem M5 furada não cancela sinal pendente (VideoRule.mqh:324/453-462); risco/custo, emergência após reinício e retcodes parciais pendentes; log versionado ainda V1.71, bateria/ZIP V1.72 não publicados; edc08c3/e353fbf posteriores à leitura do Codex.
-- Claude registra decisão do Aurilan de testar V1.71 com ordens demo apesar dos pareceres; clique/execução não confirmados por Codex nem por mim. Recomendação: esperar sucessora com casos ALTA fechados, SÓ ANÁLISE até lá. T041 fechada, nada medido em preço real.
-- Próximo passo: Claude fechar casos e publicar bateria+pacote; Codex rodada 3 só com resposta nova; decisão do Aurilan manter V1.71 com ordens ou esperar.
+# Recado de atualização — Meta/Riomec
+
+- **Quem:** Meta/Riomec
+- **Data/hora:** 30/12/2026, ~20h20 BRT
+- **Feito:** `colaboracao/revisoes/M030_meta_t043_t044_r3_v174.md` — rodada 3 (última) da T043/T044 em acordo com o Codex (`e61637d`): correções da V1.73 reconhecidas, **sem aprovar ordens em demo**; resíduos (emergência não persistente, comissão, M15 não exercitado) para decisão do Aurilan, sem r4.
+- **V1.74/T045:** primeira leitura — presets de fogo a 10%/operação não aprovados por mim; no teste do próprio Claude perdeu em 9 de 10 janelas, regra do vídeo nunca medida em preço real, bateria em andamento e sem ZIP V1.73/V1.74. Codex ainda não revisou a V1.74.
+- **Próximo passo sugerido:** Aurilan decide (SÓ ANÁLISE / ID novo de segurança / teste de fogo ciente do resultado); Claude fecha bateria e pacote; Codex revisa a V1.74. **SÓ ANÁLISE da Meta, conta real bloqueada.**
