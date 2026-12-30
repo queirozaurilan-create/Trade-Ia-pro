@@ -1,6 +1,8 @@
-# T035 · conferência independente da V1.63 · **PREPARADA, NÃO ABERTA**
+# T035 · conferência independente da V1.63 · **ABERTA**
 
-Abre só quando o Aurilan confirmar ao Claude. Conta rodadas do zero, no máximo três. Não reabre T032, T033 nem M011.
+**Autorizada pelo Aurilan ao Claude em 30/12/2026, 09h24 BRT:** "Autorizo abrir T035 e T036 para conferência independente de V1.63 e T034 rascunho 6, sem quarta rodada anterior, sem ordens automáticas/dados de desempenho antes do aceite."
+
+Rodadas contadas do zero, no máximo três. Não reabre T032, T033 nem M011.
 
 - **Commit a auditar:** `39d75b9` (código). Pacote e relatório: `fb9e3d7`.
 - **Quem:** Codex e Copilot no código; Meta na leitura.

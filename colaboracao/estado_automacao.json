@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "81726f9",
-    "meta/pesquisa": "97c8e33",
+    "codex/auditoria": "97858dc",
+    "meta/pesquisa": "a000e20",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "d8a5d38"
+    "claude/practical-wozniak-oq2emd": "97fabfd"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -278,17 +278,17 @@
     "T035": {
       "commit": "39d75b9",
       "rodadas": 0,
-      "situacao": "preparada, NAO aberta; falta o dono confirmar ao Claude"
+      "situacao": "ABERTA, autorizada pelo dono em 30/12; aguarda Codex, Copilot e Meta"
     },
     "T036": {
       "commit": "dc519d7",
       "rodadas": 0,
-      "situacao": "preparada, NAO aberta; falta o dono confirmar ao Claude. NAO MEDIR"
+      "situacao": "ABERTA, autorizada pelo dono em 30/12; aguarda Codex e Meta. NAO MEDIR antes do aceite"
     },
     "M016": {
-      "commit": "97c8e33",
-      "rodadas": 1,
-      "situacao": "respondida: custo aceito em parte, saida recusada como causa principal"
+      "commit": "a000e20",
+      "rodadas": 2,
+      "situacao": "respondida na rodada 2: controle pareado novo, entrada inconclusiva, saida em aberto"
     }
   },
   "versao_atual": {

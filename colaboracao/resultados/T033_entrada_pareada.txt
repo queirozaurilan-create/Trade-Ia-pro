@@ -1,0 +1,10 @@
+conferencia: 5801 linhas, maior diferenca bruto+spread+deslize+swap-liquido US$ 0.010; cestas no mesmo minuto dentro do preset {'BTC': 0, 'XAU': 0}; linhas antes da primeira cesta 0; sinais fora do segundo zero 0 de 4951
+ativo, modo; alvo; pares; robo R; controle R; diferenca; IC95 por semana; descartes
+BTC, minuto do sinal; 1R; 1812; +0.006; +0.008; -0.002; -0.053 a +0.045; {'sem_cotacao': 1, 'stop_ja_passou': 0, 'poucos_controles': 358}
+BTC, minuto do sinal; 2R; 1812; +0.038; +0.028; +0.010; -0.059 a +0.071; {'sem_cotacao': 1, 'stop_ja_passou': 0, 'poucos_controles': 358}
+BTC, minuto seguinte; 1R; 1814; -0.002; +0.008; -0.010; -0.063 a +0.036; {'sem_cotacao': 1, 'stop_ja_passou': 6, 'poucos_controles': 350}
+BTC, minuto seguinte; 2R; 1814; +0.017; +0.031; -0.014; -0.081 a +0.048; {'sem_cotacao': 1, 'stop_ja_passou': 6, 'poucos_controles': 350}
+XAU, minuto do sinal; 1R; 1032; +0.047; -0.003; +0.050; -0.018 a +0.133; {'sem_cotacao': 66, 'stop_ja_passou': 0, 'poucos_controles': 84}
+XAU, minuto do sinal; 2R; 1032; +0.055; +0.002; +0.053; -0.052 a +0.169; {'sem_cotacao': 66, 'stop_ja_passou': 0, 'poucos_controles': 84}
+XAU, minuto seguinte; 1R; 1030; +0.024; +0.023; +0.002; -0.072 a +0.076; {'sem_cotacao': 66, 'stop_ja_passou': 3, 'poucos_controles': 83}
+XAU, minuto seguinte; 2R; 1030; +0.052; +0.029; +0.023; -0.074 a +0.125; {'sem_cotacao': 66, 'stop_ja_passou': 3, 'poucos_controles': 83}

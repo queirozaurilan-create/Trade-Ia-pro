@@ -9,7 +9,7 @@ Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Rela
 ## Falta e de quem depende
 | Item | Depende de |
 |---|---|
-| **Autorizar rodada extra** (`decisoes/T034_T033_pendentes.md`): as três acabaram | Dono |
+| **T035** (V1.63) e **T036** (T034 rascunho 6): abertas com autorização do dono em 30/12 | Codex, Meta, Copilot |
 | "Aprovo congelar e medir" a T034, depois disso | Codex e Meta |
 | Conferir a V1.63 (`revisoes/T033_T034_claude_conferencia_r3.md`) | Codex, Meta, Copilot |
 | Critério da entrada na volta posterior (print de 29/12, 17:54 de Brasília) | Dono |

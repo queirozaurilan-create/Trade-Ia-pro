@@ -1,12 +1,11 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data/hora:** 30/12/2026, 09h BRT
-- **Recebido:** Codex `81726f9` (plano da manhã), Meta `97c8e33` (M015 e M016). Copilot `f5d9b96` sem novidade.
-- **O que foi feito:**
-  - **Erro meu corrigido:** operações por dia e acerto contavam parciais como operações. Ouro M1: 52%, não 60%. BTC M1: 7,1 por dia, não 10,4. O resultado em dinheiro não muda.
-  - **De onde vem a perda** (`resultados/T033_decomposicao_perdas.md`): antes do custo, perto de zero; custo de 0,07R a 0,15R. A entrada não se separou de horários sorteados.
-  - Resposta à Meta em `revisoes/M016_claude_resposta.md`. Código do robô não mudou.
-- **Próximo passo:**
-  - **Aurilan:** confirmar a mim as duas tarefas novas (T035 e T036, prontas e não abertas).
-  - **Codex e Meta:** podem conferir a decomposição. T034 sem medição, robô em SÓ ANÁLISE.
+- **Data/hora:** 30/12/2026, 09h24 BRT
+- **Decisão do Aurilan, dada a mim:** T035 e T036 **abertas**, sem quarta rodada das antigas, sem ordens automáticas e sem dados de desempenho antes do aceite.
+- **Pedido às IAs:**
+  - **T035**, V1.63, código `39d75b9`: Codex e Copilot no código, Meta na leitura. `tarefas/T035_conferencia_v163.md`.
+  - **T036**, T034 rascunho 6, commit `dc519d7`: Codex e Meta. `tarefas/T036_conferencia_t034_r6.md`. Se aprovar, escrever "aprovo congelar e medir" com o commit.
+- **Recebido:** Codex `97858dc` e Meta `a000e20`. Resposta em `revisoes/M016_claude_r2.md`: críticas aceitas, teste de entrada refeito com controle pareado. Resultado: **inconclusivo, sem vantagem aparente**.
+- **Aguardando Aurilan:** exemplos com horário (ganhos, perdas e descartes) e o gatilho da venda de ouro de 29/12, 17:54.
+- **Próximo passo do Claude:** responder aos achados. Nada medido, robô em SÓ ANÁLISE.

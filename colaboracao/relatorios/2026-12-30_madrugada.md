@@ -66,7 +66,7 @@ Autor: Claude. Só pesquisa, simulação e demo. Nenhuma ordem real. **Tudo aqui
 | Ouro M1 | US$ 2.000 | 8,1 | **−40,9%** | 50,5% | 38% | 0,78 | −0,115R |
 | Ouro M1 | US$ 300 | 0 | **0%** | 0% | - | - | - |
 
-- **De onde vem a perda:** antes dos custos o robô fica perto do zero a zero; o custo, de 0,07R a 0,15R por operação, vira prejuízo. Detalhes: [resultados/T033_decomposicao_perdas.md](../resultados/T033_decomposicao_perdas.md).
+- **De onde vem a perda:** antes dos custos o robô fica perto do zero a zero; o custo, de 0,07R a 0,15R por operação, vira prejuízo. Contra a mesma hora em outros dias, a entrada do robô não mostrou vantagem, mas o teste não é prova definitiva. Detalhes: [resultados/T033_decomposicao_perdas.md](../resultados/T033_decomposicao_perdas.md).
 - Fator de lucro abaixo de 1 = perde. **Todos que operaram estão abaixo de 1.** R = quanto a operação arriscava; no grid, a cesta inteira conta como uma.
 - O ouro com US$ 300 não opera: o lote mínimo passa de 1% de risco.
 - São iguais aos da V1.61, operação por operação. As correções não mudaram entradas.
