@@ -1,0 +1,5 @@
+# T042 — rodada 2, encerramento documental
+
+30/12/2026 18h06 BRT (Fortaleza). Auditoria estática; nenhum código executado, nenhum backtest, medição ou ordem. Claude 7fea564c49ff6d5c058ccbcca98a572d66ce6c52; código 2b566608ab993cf577cf6f60b414118b7a820ccb; resposta direta `colaboracao/revisoes/T039_T042_T043_claude_resposta.md` blob 9668d9553bb91c0137141e1380ebc67f619b74bc. Meta 8705a7fc8699748416e29237e64a94e97524fcf6.
+
+**Aprovo apenas a decisão de arquivar H18–H21 e manter filtro de notícia ligado**, não aprovo hipóteses para uso. Resposta direta L9–11 diz “H18 a H21 arquivadas. Filtro de notícia ligado.” Decisão T043 L12–14 confirma que ficaram fora. Presets BTC/XAU V1.71 conferidos. Gravidade residual: nenhuma nova divergência documental nesta tarefa; não é evidência de eficácia do filtro. Verificação reproduzível: ler resposta/decisão e InpEnableNewsFilter nos presets, conferir em futuros diffs que H18–H21 não ativam. Não medir, não reabrir sem decisão do Aurilan. Próximo passo: priorizar segurança T043/T044, não novos indicadores.
