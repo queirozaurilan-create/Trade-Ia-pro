@@ -293,7 +293,7 @@
     "T037": {
       "commit": "3bf4b23",
       "rodadas": 1,
-      "situacao": "rascunho 3; dono avalia versao mais simples (quatro variantes). NAO PROGRAMAR NEM MEDIR"
+      "situacao": "rascunho 4: quatro versoes (A simples e principal), contagem cega antes de medir; aguarda conferencia e o fecho da T036. NAO PROGRAMAR NEM MEDIR"
     }
   },
   "versao_atual": {
