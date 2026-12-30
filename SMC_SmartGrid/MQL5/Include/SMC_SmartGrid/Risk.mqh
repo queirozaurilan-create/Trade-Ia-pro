@@ -449,39 +449,42 @@ public:
       for(int i=0;i<6;i++) if(StringFind("0123456789ABCDEF",StringSubstr(rest,i,1))<0) return false;
       return true;
      }
-   //--- variaveis do estado antigo que seriam copiadas, com os valores. Vazio se outro grafico desta conta ja respondeu
-   string            OldVars(string &name[]) const
+   bool              Migrated() const { return GlobalVariableCheck(m_pre+"MIG"); }
+   //--- fotografia das variaveis do estado antigo: nomes e valores. Falso se alguma nao pode ser lida agora
+   bool              OldVars(string &name[],double &val[],string &all) const
      {
-      string s="",old=OldSpace();
+      string old=OldSpace();
       int k=0;
+      all="";
       ArrayResize(name,0);
-      if(GlobalVariableCheck(m_pre+"MIG")) return "";
+      ArrayResize(val,0);
       for(int i=GlobalVariablesTotal()-1;i>=0;i--)
         {
          string n=GlobalVariableName(i);
          if(StringFind(n,old)!=0) continue;
          string r=StringSubstr(n,StringLen(old));
          if(HasServer(r) || StringFind(r,"INST_")==0 || StringFind(r,"MUTEX")==0) continue;
-         ArrayResize(name,k+1);
-         name[k]=r;
-         k++;
          double v=0.0;
-         s+=r+"="+(GlobalVariableGet(n,v) ? DoubleToString(v,8) : "?")+"\n";
+         if(!GlobalVariableGet(n,v)) return false;
+         ArrayResize(name,k+1);
+         ArrayResize(val,k+1);
+         name[k]=r;
+         val[k]=v;
+         k++;
+         all+=r+"="+DoubleToString(v,8)+"\n";
         }
-      return s;
+      return true;
      }
-   //--- copia o estado antigo para o espaco com servidor, uma vez so por conta. O antigo fica como estava
-   bool              TakeOld(const bool mine)
+   //--- grava a fotografia no espaco com servidor, uma vez so por conta. Nao le o antigo de novo: vale o que o usuario
+   //--- respondeu. Sem fotografia, so marca que ja foi decidido. O antigo fica como estava
+   bool              TakeOld(const string &name[],const double &val[],const bool mine)
      {
       if(!Lock()) return false;
       bool ok=true;
-      if(!GlobalVariableCheck(m_pre+"MIG"))
+      if(!Migrated())
         {
-         string old=OldSpace();
-         string name[];
-         if(mine) OldVars(name);
-         int k=ArraySize(name);
-         for(int i=0;i<k && ok;i++) { double v=0.0; ok=(GlobalVariableGet(old+name[i],v) && SV(name[i],v)); }
+         int k=(mine ? ArraySize(name) : 0);
+         for(int i=0;i<k && ok;i++) ok=SV(name[i],val[i]);
          ok=(ok && SV("MIG",1.0));
          if(ok) { GlobalVariablesFlush(); ReadShared(); }
         }

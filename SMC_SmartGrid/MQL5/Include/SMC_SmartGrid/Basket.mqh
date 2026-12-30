@@ -914,7 +914,11 @@ public:
    bool              armed;             // o usuario clicou em LIGAR ORDENS com este preset
    bool              m_spaceOk,m_fromOld,m_foreign;
    bool              m_ask,m_oldFile,m_oldVars,m_oldAll;   // estado de versao antiga esperando a resposta do usuario
-   string            m_mark,m_markVars;                    // o que o usuario viu quando a pergunta apareceu
+   string            m_mark,m_markVars;                    // o que existia quando a pergunta apareceu
+   string            m_oldName[];                          // a mesma fotografia, para usar sem ler de novo
+   double            m_oldVal[];
+   CStateStore       m_oldStore;
+   int               m_oldState;
    int               m_answer;                             // 1 = e a minha conta, -1 = comecar do zero
    datetime          m_spaceSince;
    bool              hold;              // PAUSAR: ordens continuam autorizadas, mas nada novo entra ate RETOMAR
@@ -923,7 +927,7 @@ public:
    string            lastEntry;                      // motivo da ultima entrada, para o painel
 
                      CBasketManager():m_realized(0),m_openVol(-1.0),m_histDirty(true),m_blindSince(0),m_goneSince(0),m_nextTry(0),m_nextClose(0),m_nextEntry(0),m_dayKey(0),m_dayCount(0),m_sesKey(0),m_sesCount(0),
-                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),m_armKey(""),paused(false),armed(false),m_spaceOk(false),m_fromOld(false),m_foreign(false),m_ask(false),m_oldFile(false),m_oldVars(false),m_oldAll(false),m_mark(""),m_markVars(""),m_answer(0),m_spaceSince(0),hold(false),visual(-1),lastExpansion(BLOCK_NONE),lastEntry("")
+                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),m_armKey(""),paused(false),armed(false),m_spaceOk(false),m_fromOld(false),m_foreign(false),m_ask(false),m_oldFile(false),m_oldVars(false),m_oldAll(false),m_mark(""),m_markVars(""),m_oldState(0),m_answer(0),m_spaceSince(0),hold(false),visual(-1),lastExpansion(BLOCK_NONE),lastEntry("")
      { m.Reset(); sn.count=0; sn.volume=0.0; sn.avg=0.0; sn.floating=0.0; sn.dirSum=0; sn.noStop=0; sn.worstSL=0.0; }
 
    //--- autorizacao de ordens: vale so para esta versao, preset, conta e servidor
@@ -966,13 +970,22 @@ public:
          if(m_spaceSince==0) { m_spaceSince=TimeLocal(); g_log.Alarm("ESTADO_DE_OUTRA_CONTA","o arquivo de estado é de outro servidor com a mesma marca; o robô não opera aqui"); }
          return false;
         }
-      bool file=(have==0 && old.Load()!=0),vars=g_risk.HasOld();
-      if(!file && !vars) { m_spaceOk=true; m_ask=false; return true; }
+      int oldState=(have==0 ? old.Load() : 0);
+      bool file=(oldState!=0),vars=g_risk.HasOld();
+      if(!file && !vars)
+        {
+         //--- sumiu depois da pergunta e nao foi outro grafico que respondeu: comeca em espera
+         m_foreign=(m_ask && (m_mark!="" || !g_risk.Migrated()));
+         m_spaceOk=true; m_ask=false;
+         return true;
+        }
       //--- a resposta vale para o que existia quando a pergunta apareceu. Mudou depois: prova e pergunta de novo.
-      //--- Variaveis vazias aqui querem dizer que outro grafico desta conta ja respondeu por elas
+      //--- Variaveis ja migradas foram respondidas em outro grafico desta conta
       string nm[];
-      string nowVars=g_risk.OldVars(nm);
-      if(m_ask && m_answer>0 && (old.All()!=m_mark || (nowVars!="" && nowVars!=m_markVars)))
+      string nowVars="";
+      double vl[];
+      if(vars && !g_risk.OldVars(nm,vl,nowVars)) return false;          // leitura falhou: tenta de novo, sem decidir
+      if(m_ask && m_answer>0 && (oldState!=m_oldState || old.All()!=m_mark || (nowVars!=m_markVars && !g_risk.Migrated())))
         {
          m_ask=false; m_answer=0; m_spaceSince=0;
          g_log.Alarm("ESTADO_ANTIGO","os dados da versão anterior mudaram depois da pergunta; a resposta não foi usada");
@@ -993,12 +1006,16 @@ public:
          if(m_oldFile || m_oldVars)
            {
             m_ask=true; m_mark=old.All(); m_markVars=nowVars;
+            m_oldStore.From(old); m_oldState=oldState;
+            int k=ArraySize(nm);
+            ArrayResize(m_oldName,k); ArrayResize(m_oldVal,k);
+            for(int i=0;i<k;i++) { m_oldName[i]=nm[i]; m_oldVal[i]=vl[i]; }
             g_log.Alarm("ESTADO_ANTIGO","o estado da versão anterior parece ser desta conta. Responda no painel: É MINHA CONTA ou COMEÇAR DO ZERO. Até lá o robô não abre, não fecha e não move nada; stop e alvo já enviados continuam na corretora. FECHAR POSIÇÕES e EMERGÊNCIA funcionam");
            }
         }
       //--- a semelhanca nunca e prova definitiva: antes da resposta, nem trava nem dado antigo pode orientar uma posicao
       if(m_ask && m_answer==0) return false;
-      if(!g_risk.TakeOld(take && m_oldVars)) return false;
+      if(!g_risk.TakeOld(m_oldName,m_oldVal,take && m_oldVars)) return false;
       m_fromOld=(take && m_oldFile);
       m_foreign=!(take && m_oldAll);
       m_spaceOk=true; m_ask=false;
@@ -1008,6 +1025,7 @@ public:
       return true;
      }
    bool              Asking() const { return m_ask; }
+   bool              Answered() const { return m_answer!=0; }
    void              Answer(const bool mine) { if(m_ask) m_answer=(mine ? 1 : -1); }
    //--- posicao deste grafico sem stop na corretora: enquanto espera a resposta, ninguem cuida dela
    static bool       NoStopHere()
@@ -1049,9 +1067,9 @@ public:
       m_store.Init(StateFile());
       m.Reset();
       m_waitFrom=TimeCurrent();
-      if(m_fromOld) m_store.Rename(FileOf(OldSpace()));
-      int st=m_store.Load();
-      m_store.Rename(StateFile());
+      int st=0;
+      if(m_fromOld) { m_store.From(m_oldStore); st=m_oldState; }      // a fotografia respondida, sem ler o arquivo de novo
+      else st=m_store.Load();
       if(st==1)
         {
          LoadBasket();

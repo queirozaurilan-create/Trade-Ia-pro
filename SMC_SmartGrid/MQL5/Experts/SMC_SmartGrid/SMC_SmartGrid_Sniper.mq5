@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.67"
+#property version   "1.68"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -467,7 +467,7 @@ void RunCommand(const int cmd)
       if(cmd!=CMD_HOLD && cmd!=CMD_PAUSE && !urgent) { g_view.decision=AskText(); g_dash.Update(); return; }
       g_basket.Answer(cmd==CMD_HOLD);
       g_log.Event(LOG_BASIC,"COMANDO",cmd==CMD_HOLD ? "É MINHA CONTA" : "COMEÇAR DO ZERO");
-      if(!RecoverNow()) { g_view.decision=(g_basket.Asking() ? "Os dados antigos mudaram depois da pergunta. Confira a conta e responda de novo." : "Não consegui ler o estado agora; tento de novo no próximo preço."); g_dash.Update(); return; }
+      if(!RecoverNow()) { g_view.decision=(g_basket.Asking() && !g_basket.Answered() ? "Os dados antigos mudaram depois da pergunta. Confira a conta e responda de novo." : "Não consegui ler o estado agora; tento de novo no próximo preço."); g_dash.Update(); return; }
       if(!urgent)
         {
          g_view.decision=(cmd==CMD_HOLD ? "Estado anterior carregado." : "Começando do zero. O estado antigo ficou guardado.");
