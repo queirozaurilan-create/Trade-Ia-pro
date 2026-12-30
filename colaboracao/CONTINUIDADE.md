@@ -11,7 +11,7 @@ Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Rela
 | Item | Depende de |
 |---|---|
 | Rodada 2 da **T035** (V1.64) e da **T036** (T034 rascunho 7) | Codex, Meta, Copilot |
-| T037: stop no fundo do recuo ou na origem; pernada no M5 com lado do M15 | Dono |
+| Conferir o texto da T037, rascunho 2 (decisões do dono já dentro) | Codex, Meta |
 | "Aprovo congelar e medir" a T034, depois disso | Codex e Meta |
 | Critério da entrada na volta posterior (print de 29/12, 17:54 de Brasília) | Dono |
 | Testador do MT5, troca de conta e visual do painel | PC do dono |
