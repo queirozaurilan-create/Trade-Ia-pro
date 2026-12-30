@@ -9,11 +9,12 @@
 #include <functional>
 #include <unistd.h>
 #include <climits>
+#include <array>
 namespace fs=std::filesystem;
 static std::string SO; static int soN=0;
 #define L(n) *(void**)(&e.n)=dlsym(e.h,"ea_" #n)
 bool load(EA&e){ std::string p=H.dir+"/ea_"+std::to_string(getpid())+"_"+std::to_string(soN++)+".so"; fs::create_directories(H.dir); fs::copy_file(SO,p,fs::copy_options::overwrite_existing); e.h=dlopen(p.c_str(),RTLD_NOW|RTLD_LOCAL); fs::remove(p); if(!e.h){ fprintf(stderr,"%s\n",dlerror()); exit(2);} 
-  L(init);L(deinit);L(tick);L(timer);L(deal);L(click);L(tester);L(get);L(block);L(events);L(session);L(rollover);L(weekend);L(dash); *(void**)(&e.set)=dlsym(e.h,"ea_set_input"); *(void**)(&e.blockName)=dlsym(e.h,"ea_block_name"); *(void**)(&e.blockTotal)=dlsym(e.h,"ea_block_total");
+  L(init);L(deinit);L(tick);L(timer);L(deal);L(click);L(tester);L(get);L(block);L(events);L(zonas);L(session);L(rollover);L(weekend);L(dash); *(void**)(&e.set)=dlsym(e.h,"ea_set_input"); *(void**)(&e.blockName)=dlsym(e.h,"ea_block_name"); *(void**)(&e.blockTotal)=dlsym(e.h,"ea_block_total");
   for(auto&kv:e.inputs) if(!e.set(kv.first.c_str(),kv.second.c_str())){ fprintf(stderr,"input desconhecido %s\n",kv.first.c_str()); exit(2);} g_curSymbol=e.sym; H.chart=e.chart; return true; }
 int start(EA&e){ load(e); return e.init(); }
 void ctx(EA&e){ g_curSymbol=e.sym; H.chart=e.chart; }

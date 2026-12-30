@@ -5,16 +5,16 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.53"
+#define SSG_VERSION      "1.60"
 #define SSG_CONFIRM_SECONDS 120    // espera minima, com conexao e historico no ar, antes de dar uma ordem como perdida
 #define SSG_BLIND_SECONDS 15          // historico ilegivel com parte da posicao ja encerrada: fecha o resto
 #define SSG_INCOMPLETE_SECONDS 60     // operacao saiu sem resultado no historico: a partir daqui o painel avisa e aceita DESTRAVAR
-#define SSG_NAME         "SMC SMART GRID"
+#define SSG_NAME         "TRADE IA PRO"
 #define SSG_TAG          "SSG"
 #define SSG_MAX_LEVELS   6      // limite absoluto de posicoes por cesta
 #define SSG_MAX_IDS      16     // historico de position ids por cesta
 #define SSG_COMPONENTS   9      // componentes do score
-#define SSG_STRATEGIES   8
+#define SSG_STRATEGIES   9
 #define SSG_REGIMES      6
 #define SSG_SESSIONS     4
 #define SSG_MAGIC_SPAN   10     // magic base .. base+9 pertencem ao EA
@@ -45,7 +45,8 @@ enum ENUM_SSG_STRATEGY_MODE
    STRATEGY_ONLY_REVERSAL=5,// Somente E - Liquidity Reversal
    STRATEGY_ONLY_IMPULSE=6, // Somente F - Impulso H4
    STRATEGY_ONLY_SCORE=7,   // Somente G - Pontuacao tecnica (H4 ou recuo em M15)
-   STRATEGY_ONLY_DAY=8      // Somente H - Day trade M15/M5
+   STRATEGY_ONLY_DAY=8,     // Somente H - Day trade M15/M5
+   STRATEGY_ONLY_FIB=9      // Somente I - Fibonacci 61,8% (experimental)
   };
 
 enum ENUM_SSG_SCORE_ENTRY
@@ -64,7 +65,8 @@ enum ENUM_SSG_STRATEGY
    STRAT_REVERSAL=5,
    STRAT_IMPULSE=6,
    STRAT_SCORE=7,
-   STRAT_DAY=8
+   STRAT_DAY=8,
+   STRAT_FIB=9
   };
 //--- estrategias com stop, alvo e saida proprios (nao usam score SMC, parciais, break-even nem trailing geral)
 bool SelfManaged(const int strat) { return (strat==STRAT_IMPULSE || strat==STRAT_SCORE || strat==STRAT_DAY); }
@@ -186,6 +188,14 @@ enum ENUM_SSG_THEME
    THEME_BLACK=1            // Preto
   };
 
+enum ENUM_SSG_VISUAL
+  {
+   VISUAL_CLEAN=0,          // Limpo (so a operacao)
+   VISUAL_SMC=1,            // SMC essencial
+   VISUAL_FULL=2,           // SMC completo
+   VISUAL_CUSTOM=3          // Personalizado (usa cada opcao abaixo)
+  };
+
 enum ENUM_SSG_ASSET
   {
    ASSET_OTHER=0,
@@ -253,6 +263,8 @@ enum ENUM_SSG_BLOCK
    BLOCK_ORDER_UNCERTAIN,
    BLOCK_REFINE_EXPIRED,
    BLOCK_NO_PRESET,
+   BLOCK_HOLD,
+   BLOCK_OUTRANKED,
    BLOCK_COUNT
   };
 
@@ -309,6 +321,8 @@ string BlockToString(const int code)
       case BLOCK_ORDER_UNCERTAIN:    return "BLOCK_ORDER_UNCERTAIN";
       case BLOCK_REFINE_EXPIRED:     return "BLOCK_REFINE_EXPIRED";
       case BLOCK_NO_PRESET:          return "BLOCK_NO_PRESET";
+      case BLOCK_HOLD:               return "BLOCK_HOLD";
+      case BLOCK_OUTRANKED:          return "BLOCK_OUTRANKED";
      }
    return "BLOCK_UNKNOWN";
   }
@@ -367,6 +381,8 @@ string BlockToText(const int code)
       case BLOCK_ORDER_UNCERTAIN:    return "Confirmando ordem enviada";
       case BLOCK_REFINE_EXPIRED:     return "Refinamento M1 não confirmou";
       case BLOCK_NO_PRESET:          return "Sem preset deste ativo: carregue o arquivo .set";
+      case BLOCK_HOLD:               return "Pausado por você";
+      case BLOCK_OUTRANKED:          return "Outro motor foi escolhido neste candle";
      }
    return "Desconhecido";
   }
@@ -383,9 +399,14 @@ string StrategyToString(const int s)
       case STRAT_IMPULSE:  return "Impulso";
       case STRAT_SCORE:    return "Pontuação";
       case STRAT_DAY:      return "Day trade M15/M5";
+      case STRAT_FIB:      return "Fibonacci 61,8%";
      }
    return "-";
   }
+//--- nenhum motor intradiario passou no criterio de aprovacao: o painel e o diagnostico dizem isso
+bool StrategyApproved(const int s) { return s==STRAT_IMPULSE; }
+//--- sinais cuja entrada pode ser dividida em cesta (InpGridAllEngines). Rompimento fica de fora: preco medio contra um rompimento falho so aumenta a perda
+bool GridCapable(const int s) { return s==STRAT_SCALP || s==STRAT_TREND || s==STRAT_REVERSAL || s==STRAT_FIB; }
 
 string RegimeToString(const int r)
   {
@@ -458,11 +479,12 @@ struct SZone
    bool              inside;
    bool              external;    // OB originado de rompimento externo
    long              lastTouch;   // sequencia do ultimo toque
+   bool              conf;        // veio do timeframe de confirmacao
 
    void              Reset()
      {
       type=ZONE_FVG; dir=0; state=ZSTATE_ACTIVE; top=0.0; bottom=0.0; time=0; confirmed=0; ended=0;
-      age=0; touches=0; fill=0.0; inside=false; external=false; lastTouch=-1000000;
+      age=0; touches=0; fill=0.0; inside=false; external=false; lastTouch=-1000000; conf=false;
      }
   };
 
@@ -507,6 +529,11 @@ struct SSignal
    datetime          zoneTime;
    double            zoneTop;
    double            zoneBottom;
+   string            zoneName;    // o que a zona e: "OB M5", "FVG M15", "Fibonacci 61,8%"... vazio = sem zona
+   double            legA;        // Fibonacci: inicio e fim da pernada usada
+   double            legB;
+   datetime          legTimeA;
+   datetime          legTimeB;
    double            refPrice;    // fechamento do candle do sinal
    int               block;       // motivo quando nao valido
    string            note;
@@ -515,6 +542,7 @@ struct SSignal
      {
       valid=false; strategy=STRAT_NONE; dir=0; score=0.0; sl=0.0; tpHint=0.0;
       barTime=0; zoneTime=0; zoneTop=0.0; zoneBottom=0.0; refPrice=0.0;
+      zoneName=""; legA=0.0; legB=0.0; legTimeA=0; legTimeB=0;
       block=BLOCK_NO_SETUP; note="";
       for(int i=0;i<SSG_COMPONENTS;i++) comp[i]=0.0;
      }

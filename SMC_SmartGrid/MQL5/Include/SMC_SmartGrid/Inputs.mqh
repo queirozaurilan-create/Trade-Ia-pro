@@ -106,7 +106,14 @@ input double                 InpDayStopATR           = 3.00;             // Stop
 input double                 InpDayTargetR           = 5.00;             // Alvo (vezes o stop)
 input int                    InpDayMaxMinutes        = 1440;             // Tempo máximo da operação (min)
 
+input group "04F - FIBONACCI 61,8% (experimental)"
+input bool                   InpEnableFib            = false;            // I - Retração de 61,8% da última pernada
+input double                 InpFibLevel             = 0.618;            // Nível da retração
+input double                 InpFibToleranceATR      = 0.25;             // Tolerância ao redor do nível (ATR)
+input double                 InpFibMinLegATR         = 3.0;              // Tamanho mínimo da pernada (ATR)
+
 input group "05 - SMART GRID"
+input bool                   InpGridAllEngines       = false;            // Dividir em cesta também os sinais A, B, E e I (risco total = risco da cesta)
 input ENUM_SSG_GRID_MODE     InpGridMode             = GRID_HYBRID;      // Modo do grid
 input int                    InpMaxGridPositions     = 3;                // Máximo de posições (perfil personalizado, até 6)
 input int                    InpGridATRPeriod        = 14;               // Período do ATR
@@ -175,6 +182,9 @@ input int                    InpLossCooldownMinutes  = 20;               // Cool
 input double                 InpDailyProfitTarget    = 0.0;              // Meta diária % (0 = off)
 input double                 InpDailyProfitStart     = 0.0;              // Proteger lucro diário a partir de % (0 = off)
 input double                 InpDailyProfitGiveback  = 40.0;             // Devolução máxima do lucro diário (%)
+input double                 InpDailyTargetMoney     = 0.0;              // Meta diária em dinheiro (USD, 0 = off)
+input double                 InpDailyProtectMoney    = 0.0;              // Proteger lucro diário a partir de (USD, 0 = off)
+input double                 InpDailyLossMoney       = 0.0;              // Perda diária máxima em dinheiro (USD, 0 = só o %)
 input bool                   InpCloseOnDailyLock     = true;             // Encerrar posições na trava diária/semanal
 input double                 InpHighVolRiskFactor    = 0.50;             // Fator de risco em alta volatilidade
 input bool                   InpTesterResetDDWeekly  = false;            // Tester: rearmar trava de DD a cada semana
@@ -265,6 +275,7 @@ input ENUM_SSG_THEME         InpDashboardTheme       = THEME_DARK;       // Tema
 input int                    InpDashboardX           = 12;               // Posição X
 input int                    InpDashboardY           = 24;               // Posição Y
 input double                 InpDashboardScale       = 1.0;              // Escala (0.6 a 2.0)
+input ENUM_SSG_VISUAL        InpVisualMode           = VISUAL_SMC;       // Desenhos no gráfico
 input bool                   InpShowStructure        = true;             // Mostrar BOS/CHoCH
 input bool                   InpShowSMCZones         = true;             // Mostrar FVG e Order Blocks
 input bool                   InpCleanZones           = true;             // Zonas limpas: só contorno, as mais próximas do preço
@@ -283,6 +294,7 @@ input color                  InpColorFVGLine         = C'59,130,246';    // Zona
 input color                  InpColorOBLine          = C'217,119,6';     // Zonas limpas: contorno do Order Block
 input color                  InpColorNeutral         = C'100,116,139';   // Cor neutra
 input bool                   InpEnableCSVLogs        = true;             // Exportar CSV
+input bool                   InpSignalLog            = true;             // Diagnóstico: um registro por sinal de cada motor
 input ENUM_SSG_LOG_LEVEL     InpLogLevel             = LOG_DETAILED;     // Nível de log
 input bool                   InpEnableAlerts         = true;             // Alertas do terminal
 input bool                   InpEnablePush           = false;            // Notificação no celular
@@ -356,6 +368,8 @@ bool ValidateInputs(string &err)
    else if(InpScoreForce<1 || InpScoreForce>12)            err="Pontuação: a força mínima deve estar entre 1 e 12";
    else if(InpScoreMaxSpreadATR<0.0)                       err="Pontuação: o spread máximo não pode ser negativo";
    else if(InpScoreStopBufferATR<0.0 || InpScoreMinStopATR<0.1 || InpScoreMaxStopATR<InpScoreMinStopATR) err="Pontuação: stop máximo deve ser maior ou igual ao mínimo (0.1 ATR ou mais)";
+   else if(InpFibLevel<=0.2 || InpFibLevel>=0.9 || InpFibToleranceATR<=0.0 || InpFibMinLegATR<1.0) err="Fibonacci: nível entre 0.2 e 0.9, tolerância positiva e pernada mínima de 1 ATR";
+   else if(InpDailyTargetMoney<0.0 || InpDailyProtectMoney<0.0 || InpDailyLossMoney<0.0) err="Metas e limites em dinheiro não podem ser negativos";
    else if(InpMaxZonesPerType<1 || InpMaxZonesPerType>10)  err="MaxZonesPerType deve estar entre 1 e 10";
    else if(InpDashboardScale<0.6 || InpDashboardScale>2.0) err="DashboardScale deve estar entre 0.6 e 2.0";
    double w=InpWeightAlignment+InpWeightStructure+InpWeightFVG+InpWeightOrderBlock+InpWeightSweep+InpWeightCandle+InpWeightRegime+InpWeightVolume+InpWeightPremium;

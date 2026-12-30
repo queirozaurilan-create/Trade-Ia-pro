@@ -23,7 +23,7 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpMagicNumber` | Magic Number base (usa base..base+9) | 260100 |  |
 | `InpTradingProfile` | Perfil operacional | 2 | 0 = Personalizado (usa os inputs); 1 = Conservador; 2 = Moderado; 3 = Agressivo |
 | `InpTradingDirection` | Direção permitida | 0 | 0 = Compra e venda; 1 = Somente compra; 2 = Somente venda |
-| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal; 6 = Somente F - Impulso H4; 7 = Somente G - Pontuacao tecnica (H4 ou recuo em M15); 8 = Somente H - Day trade M15/M5 |
+| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal; 6 = Somente F - Impulso H4; 7 = Somente G - Pontuacao tecnica (H4 ou recuo em M15); 8 = Somente H - Day trade M15/M5; 9 = Somente I - Fibonacci 61,8% (experimental) |
 | `InpEnableScalping` | A - SMC Scalping | false | true / false |
 | `InpEnableTrendFollowing` | B - Trend Following | false | true / false |
 | `InpEnableSmartGrid` | C - Smart Grid | false | true / false |
@@ -136,10 +136,20 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpDayTargetR` | Alvo (vezes o stop) | 5.00 |  |
 | `InpDayMaxMinutes` | Tempo máximo da operação (min) | 1440 |  |
 
+## 04F - FIBONACCI 61,8% (experimental)
+
+| Parâmetro | Descrição | Padrão | Opções |
+|---|---|---|---|
+| `InpEnableFib` | I - Retração de 61,8% da última pernada | false | true / false |
+| `InpFibLevel` | Nível da retração | 0.618 |  |
+| `InpFibToleranceATR` | Tolerância ao redor do nível (ATR) | 0.25 |  |
+| `InpFibMinLegATR` | Tamanho mínimo da pernada (ATR) | 3.0 |  |
+
 ## 05 - SMART GRID
 
 | Parâmetro | Descrição | Padrão | Opções |
 |---|---|---|---|
+| `InpGridAllEngines` | Dividir em cesta também os sinais A, B, E e I (risco total = risco da cesta) | false | true / false |
 | `InpGridMode` | Modo do grid | 5 | 0 = Desativado; 1 = Distancia fixa (pontos); 2 = Dinamico por ATR; 3 = ATR com espacamento progressivo; 4 = Dividido dentro da zona estrutural; 5 = Hibrido ATR + estrutura |
 | `InpMaxGridPositions`† | Máximo de posições (perfil personalizado, até 6) | 3 |  |
 | `InpGridATRPeriod` | Período do ATR | 14 |  |
@@ -217,6 +227,9 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpDailyProfitTarget` | Meta diária % (0 = off) | 0.0 |  |
 | `InpDailyProfitStart` | Proteger lucro diário a partir de % (0 = off) | 0.0 |  |
 | `InpDailyProfitGiveback` | Devolução máxima do lucro diário (%) | 40.0 |  |
+| `InpDailyTargetMoney` | Meta diária em dinheiro (USD, 0 = off) | 0.0 |  |
+| `InpDailyProtectMoney` | Proteger lucro diário a partir de (USD, 0 = off) | 0.0 |  |
+| `InpDailyLossMoney` | Perda diária máxima em dinheiro (USD, 0 = só o %) | 0.0 |  |
 | `InpCloseOnDailyLock` | Encerrar posições na trava diária/semanal | true | true / false |
 | `InpHighVolRiskFactor` | Fator de risco em alta volatilidade | 0.50 |  |
 | `InpTesterResetDDWeekly` | Tester: rearmar trava de DD a cada semana | false | true / false |
@@ -319,6 +332,7 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpDashboardX` | Posição X | 12 |  |
 | `InpDashboardY` | Posição Y | 24 |  |
 | `InpDashboardScale` | Escala (0.6 a 2.0) | 1.0 |  |
+| `InpVisualMode` | Desenhos no gráfico | 1 | 0 = Limpo (so a operacao); 1 = SMC essencial; 2 = SMC completo; 3 = Personalizado (usa cada opcao abaixo) |
 | `InpShowStructure` | Mostrar BOS/CHoCH | true | true / false |
 | `InpShowSMCZones` | Mostrar FVG e Order Blocks | true | true / false |
 | `InpCleanZones` | Zonas limpas: só contorno, as mais próximas do preço | true | true / false |
@@ -337,6 +351,7 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpColorOBLine` | Zonas limpas: contorno do Order Block | C'217,119,6' |  |
 | `InpColorNeutral` | Cor neutra | C'100,116,139' |  |
 | `InpEnableCSVLogs` | Exportar CSV | true | true / false |
+| `InpSignalLog` | Diagnóstico: um registro por sinal de cada motor | true | true / false |
 | `InpLogLevel` | Nível de log | 1 | 0 = Basico; 1 = Detalhado; 2 = Debug |
 | `InpEnableAlerts` | Alertas do terminal | true | true / false |
 | `InpEnablePush` | Notificação no celular | false | true / false |

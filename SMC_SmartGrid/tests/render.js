@@ -11,7 +11,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   if(o.y==1)bg+=`<path d="M0 ${Y(o.p1)}H${W-90}" stroke="${c}" stroke-dasharray="${da}"/>`;
   else if(o.y==2)bg+=`<path d="M${X(o.t1)} ${Y(o.p1)}L${X(o.t2)} ${Y(o.p2)}" stroke="${c}" stroke-width="${g.WIDTH||1}" stroke-dasharray="${da}"/>`;
   else if(o.y==16){const a=X(o.t1),b=X(o.t2);bg+=`<rect x="${Math.min(a,b)}" y="${Y(Math.max(o.p1,o.p2))}" width="${Math.abs(b-a)}" height="${Math.abs(Y(o.p1)-Y(o.p2))}" fill="${g.FILL?c:'none'}" stroke="${c}" stroke-dasharray="${da}"/>`;}
-  else if(o.y==101)fg+=`<text x="${X(o.t1)}" y="${Y(o.p1)+(g.ANCHOR==2?-2:10)}" fill="${c}" font-size="9">${esc(T)}</text>`;
+  else if(o.y==101)fg+=`<text x="${X(o.t1)}" text-anchor="${[4,5,6].includes(g.ANCHOR)?'end':'start'}" y="${Y(o.p1)+([2,4].includes(g.ANCHOR)?-2:10)}" fill="${c}" font-size="9">${esc(T)}</text>`;
   else if(o.y==36||o.y==37)fg+=`<text x="${X(o.t1)-6}" y="${Y(o.p1)+(o.y==36?14:-4)}" fill="${o.y==36?'#29b6f6':'#ff7043'}" font-size="14">${o.y==36?'▲':'▼'}</text>`;
   else{ if(g.TF===0) continue; const fs=(g.FONTSIZE||8)*96/72,z=o.y==110?(/(scb|rkb)$/.test(o.n)?2:1):2;
    if(o.y==102){const a=g.ANCHOR||0,tx=[4,5,6].includes(a)?'-100%':[3,7,8].includes(a)?'-50%':'0',ty=[1,5,8].includes(a)?'-50%':[2,3,4].includes(a)?'-100%':'0';pn+=`<div class="l" data-n="${o.n}" style="z-index:3;left:${g.X}px;top:${g.Y}px;transform:translate(${tx},${ty});color:${c};font-size:${fs}px;font-weight:${/Semi/.test(o.s[1])?600:400}">${esc(T)}</div>`;}

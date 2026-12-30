@@ -1,4 +1,4 @@
-; SMC SMART GRID SNIPER V1.53 - BTC_Impulso_H4
+; TRADE IA PRO V1.60 - BTC_Impulso_H4
 ; Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=BTC_Impulso_H4
@@ -85,6 +85,11 @@ InpDayEndHour=20
 InpDayStopATR=3.00
 InpDayTargetR=5.00
 InpDayMaxMinutes=1440
+InpEnableFib=false
+InpFibLevel=0.618
+InpFibToleranceATR=0.25
+InpFibMinLegATR=3.0
+InpGridAllEngines=false
 InpGridMode=5
 InpMaxGridPositions=1
 InpGridATRPeriod=14
@@ -147,6 +152,9 @@ InpLossCooldownMinutes=0
 InpDailyProfitTarget=0.0
 InpDailyProfitStart=0.0
 InpDailyProfitGiveback=40.0
+InpDailyTargetMoney=0.0
+InpDailyProtectMoney=0.0
+InpDailyLossMoney=0.0
 InpCloseOnDailyLock=true
 InpHighVolRiskFactor=0.50
 InpTesterResetDDWeekly=false
@@ -229,6 +237,7 @@ InpDashboardTheme=0
 InpDashboardX=12
 InpDashboardY=24
 InpDashboardScale=1.0
+InpVisualMode=3
 InpShowStructure=false
 InpShowSMCZones=true
 InpCleanZones=true
@@ -240,6 +249,7 @@ InpShowPremium=false
 InpShowGridLevels=true
 InpShowArrows=true
 InpEnableCSVLogs=true
+InpSignalLog=true
 InpLogLevel=1
 InpEnableAlerts=true
 InpEnablePush=false

@@ -96,6 +96,7 @@ private:
    int               m_sesCount;
    bool              m_saveNeeded;
    datetime          m_lastModify;
+   string            m_armKey;          // para que versao, preset, conta e servidor o usuario ligou as ordens
    datetime          m_waitFrom;        // ultima queda de conexao/reinicio (reconciliacao)
 
    //--- leitura das posicoes proprias ---------------------------------
@@ -225,7 +226,8 @@ private:
       m_store.PutL("nextEntry",(long)m_nextEntry);
       m_store.PutL("dayKey",(long)m_dayKey); m_store.PutL("dayCount",m_dayCount);
       m_store.PutL("sesKey",m_sesKey);       m_store.PutL("sesCount",m_sesCount);
-      m_store.PutL("paused",paused ? 1 : 0); m_store.Put("armed",armed ? SSG_VERSION+"|"+InpPresetId : ""); m_store.PutL("gridOn",gridOn ? 1 : 0);
+      m_store.PutL("paused",paused ? 1 : 0); m_store.Put("armed",armed ? m_armKey : ""); m_store.PutL("hold",hold ? 1 : 0);
+      m_store.PutL("gridOn",g_gridOn ? 1 : 0); m_store.PutL("visual",visual);
       g_risk.SaveTo(m_store);
       g_stats.SaveTo(m_store);
       if(m_store.Save()) return true;
@@ -686,9 +688,10 @@ private:
       int c=g_exec.Environment(why);
       if(c!=BLOCK_NONE) return c;
       if(paused) return BLOCK_PAUSED;
+      if(hold)   return BLOCK_HOLD;
       if(!InpEnableTrading) return BLOCK_DISABLED;
       if(!PresetOk(why)) return BLOCK_NO_PRESET;
-      if(!gridOn) return BLOCK_GRID_OFF;
+      if(!g_gridOn) return BLOCK_GRID_OFF;
       c=g_risk.LockBlock();
       if(c!=BLOCK_NONE) return c;
       double f=1.0;
@@ -772,6 +775,7 @@ private:
       string why="",what="GRID nível "+IntegerToString(lv+1);
       double score=0.0,lots=0.0;
       int c=ExpansionGate(why);
+      if(c==BLOCK_GRID_OFF) { lastExpansion=c; return; }          // desligado no botao: sem registro a cada minuto
       double gap=(entry-m.sl)*m.dir;
       if(c==BLOCK_NONE && gap<MathMax(0.30*m.atr,g_sym.StopsDistance()+2.0*g_sym.Spread())) { c=BLOCK_INVALID_STOP; why="nível próximo demais do stop global"; }
       if(c==BLOCK_NONE)
@@ -901,13 +905,28 @@ public:
    void              ReleasePending() { Snapshot(); if(PendingResult() && sn.count==0) Finalize(true); }
    bool              paused;
    bool              armed;             // o usuario clicou em LIGAR ORDENS com este preset
-   bool              gridOn;
+   bool              hold;              // PAUSAR: ordens continuam autorizadas, mas nada novo entra ate RETOMAR
+   int               visual;            // desenho escolhido no painel; -1 = o do preset
    int               lastExpansion;
    string            lastEntry;                      // motivo da ultima entrada, para o painel
 
                      CBasketManager():m_realized(0),m_openVol(-1.0),m_histDirty(true),m_blindSince(0),m_goneSince(0),m_nextTry(0),m_nextClose(0),m_nextEntry(0),m_dayKey(0),m_dayCount(0),m_sesKey(0),m_sesCount(0),
-                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),paused(false),armed(false),gridOn(true),lastExpansion(BLOCK_NONE),lastEntry("")
+                     m_saveNeeded(false),m_lastModify(0),m_waitFrom(0),m_armKey(""),paused(false),armed(false),hold(false),visual(-1),lastExpansion(BLOCK_NONE),lastEntry("")
      { m.Reset(); sn.count=0; sn.volume=0.0; sn.avg=0.0; sn.floating=0.0; sn.dirSum=0; sn.noStop=0; sn.worstSL=0.0; }
+
+   //--- autorizacao de ordens: vale so para esta versao, preset, conta e servidor
+   static string     ArmKey() { return SSG_VERSION+"|"+InpPresetId+"|"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"|"+AccountInfoString(ACCOUNT_SERVER); }
+   void              Arm()     { armed=true; paused=false; hold=false; m_armKey=ArmKey(); }
+   void              Disarm()  { armed=false; paused=true; hold=false; m_armKey=""; }
+   //--- a conta mudou com o robo ligado: volta para somente analise
+   bool              CheckArm()
+     {
+      if(!armed || m_armKey==ArmKey()) return true;
+      Disarm();
+      g_log.Alarm("ORDENS_DESLIGADAS","conta ou servidor mudou; ligue as ordens de novo");
+      m_saveNeeded=true;
+      return false;
+     }
 
    //--- Recovery Engine --------------------------------------------------
    string            StateFile() const { return "SSG\\estado_"+IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))+"_"+g_sym.Name()+"_"+IntegerToString(InpMagicNumber)+".txt"; }
@@ -930,7 +949,8 @@ public:
          m_nextEntry=(datetime)m_store.GetL("nextEntry",0);
          m_dayKey=(datetime)m_store.GetL("dayKey",0); m_dayCount=m_store.GetI("dayCount",0);
          m_sesKey=m_store.GetL("sesKey",0);           m_sesCount=m_store.GetI("sesCount",0);
-         paused=(m_store.GetI("paused",0)==1);        gridOn=(m_store.GetI("gridOn",1)==1);
+         paused=(m_store.GetI("paused",0)==1);        g_gridOn=(m_store.GetI("gridOn",1)==1);
+         hold=(m_store.GetI("hold",0)==1);            visual=m_store.GetI("visual",-1);
          g_risk.RestoreFrom(m_store);
          g_stats.LoadFrom(m_store);
          //--- estado lido: ele diz se ainda existe ordem em duvida. Sem estado, a marca antiga fica e bloqueia
@@ -939,8 +959,10 @@ public:
       //--- fora do testador o robo so abre operacao se o usuario ligou neste mesmo preset
       if(InpStartInAnalysis && MQLInfoInteger(MQL_TESTER)==0)
         {
-         armed=(st==1 && InpPresetId!="" && m_store.Get("armed","")==SSG_VERSION+"|"+InpPresetId);     // versao nova ou outro preset: liga de novo
+         m_armKey=ArmKey();                            // versao, preset, conta ou servidor diferente: liga de novo
+         armed=(st==1 && InpPresetId!="" && m_store.Get("armed","")==m_armKey);
          paused=!armed;
+         if(!armed) { m_armKey=""; hold=false; }
         }
       Snapshot();
       if(st==-1) g_log.Alarm("BLOCK_RECOVERY","arquivo de estado corrompido");
@@ -987,7 +1009,7 @@ public:
       if(PositionSelectByTicket(sn.tickets[0]))
         {
          m.strategy=(int)(PositionGetInteger(POSITION_MAGIC)-InpMagicNumber);
-         if(m.strategy<STRAT_SCALP || m.strategy>STRAT_DAY) m.strategy=STRAT_SCALP;
+         if(m.strategy<STRAT_SCALP || m.strategy>STRAT_FIB) m.strategy=STRAT_SCALP;
          m.openTime=(datetime)PositionGetInteger(POSITION_TIME);
          m.tp=PositionGetDouble(POSITION_TP);
          string f[];
@@ -1085,7 +1107,7 @@ public:
       m.zoneTop=s.zoneTop; m.zoneBottom=s.zoneBottom;
       for(int i=0;i<SSG_MAX_LEVELS;i++) { m.price[i]=p.price[i]; m.lots[i]=p.lots[i]; }
       double tp=p.tp;
-      if(s.strategy==STRAT_GRID && tp<=0.0) tp=g_sym.NormPrice(p.price[0]+InpGridBasketTargetR*(p.price[0]-p.sl));
+      if((s.strategy==STRAT_GRID && tp<=0.0) || p.levels>1) tp=g_sym.NormPrice(p.price[0]+InpGridBasketTargetR*(p.price[0]-p.sl));
       m.tp=tp;
       m_realized=0.0; m_openVol=-1.0; m_blindSince=0;
       g_risk.Publish(p.risk);

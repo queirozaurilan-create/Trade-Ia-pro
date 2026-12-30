@@ -189,8 +189,8 @@ private:
       if(n==0) return true;
       while(n>0)
         {
+         if(!SV("DIRTY",1.0)) return false;            // o veto comum vem antes; o aviso sozinho tambem veta (SharedDirty)
          if(!SV("N_"+IntegerToString((long)m_told[n-1]),1.0)) return false;
-         if(!SV("DIRTY",1.0)) return false;
          n--;
          ArrayResize(m_told,n);
         }
@@ -217,7 +217,14 @@ private:
       if(GlobalVariableGet(m_pre+n,v)) return v!=0.0;
       return GlobalVariableCheck(m_pre+n);            // existe e nao se le: na duvida, vale
      }
-   bool              SharedDirty() const { return ArraySize(m_told)>0 || Flag("DIRTY") || Flag("J_ON"); }
+   //--- qualquer aviso pendente veta, mesmo sem a marca DIRTY (falha entre as duas gravacoes, T032 do Codex)
+   bool              AnyTold() const
+     {
+      string pre=m_pre+"N_";
+      for(int i=GlobalVariablesTotal()-1;i>=0;i--) if(StringFind(GlobalVariableName(i),pre)==0) return true;
+      return false;
+     }
+   bool              SharedDirty() const { return ArraySize(m_told)>0 || Flag("DIRTY") || Flag("J_ON") || AnyTold(); }
    bool              Conciliate(const double bal,const datetime now)
      {
       m_gap=false;
@@ -466,6 +473,11 @@ public:
          double day=100.0*(eq-m_dayEq)/m_dayEq;
          if(day<=-g_prof.dayLoss) SetLock(LOCK_DAILY,"BLOCK_DAILY_LOSS",StringFormat("perda diária de %.2f%% atingiu o limite de %.2f%%",-day,g_prof.dayLoss));
          double top=100.0*(m_dayPeak-m_dayEq)/m_dayEq;
+         double mf=g_sym.MoneyFactor(),won=eq-m_dayEq,best=m_dayPeak-m_dayEq;
+         if(InpDailyLossMoney>0.0 && won<=-InpDailyLossMoney*mf) SetLock(LOCK_DAILY,"BLOCK_DAILY_LOSS","perda diária de "+g_sym.MoneyText(-won)+" atingiu o limite de "+g_sym.MoneyText(InpDailyLossMoney*mf));
+         if(InpDailyTargetMoney>0.0 && won>=InpDailyTargetMoney*mf) SetLock(LOCK_DAYPROFIT,"BLOCK_DAILY_TARGET","meta diária de "+g_sym.MoneyText(InpDailyTargetMoney*mf)+" atingida");
+         if(InpDailyProtectMoney>0.0 && best>=InpDailyProtectMoney*mf && won<=best*(1.0-InpDailyProfitGiveback/100.0))
+            SetLock(LOCK_DAYPROFIT,"BLOCK_DAILY_TARGET","lucro diário protegido: pico "+g_sym.MoneyText(best)+", atual "+g_sym.MoneyText(won));
          if(InpDailyProfitTarget>0.0 && day>=InpDailyProfitTarget) SetLock(LOCK_DAYPROFIT,"BLOCK_DAILY_TARGET",StringFormat("meta diária de %.2f%% atingida",InpDailyProfitTarget));
          if(InpDailyProfitStart>0.0 && top>=InpDailyProfitStart && day<=top*(1.0-InpDailyProfitGiveback/100.0))
             SetLock(LOCK_DAYPROFIT,"BLOCK_DAILY_TARGET",StringFormat("lucro diário protegido: pico %.2f%%, atual %.2f%%",top,day));
@@ -660,6 +672,7 @@ public:
      }
    double            MaxDD() const       { return m_maxDD; }
    double            DayResult() const   { return m_dayEq>0.0 ? AccountInfoDouble(ACCOUNT_EQUITY)-m_dayEq : 0.0; }
+   double            DayStart() const    { return m_dayEq; }
 
    //--- risco publicado ----------------------------------------------
    void              Publish(const double risk) const
@@ -977,7 +990,8 @@ public:
      }
 
    //--- plano completo -----------------------------------------------
-   int               BuildPlan(const SSignal &s,const double factor,SPlan &p,string &why)
+   //--- basket: divide em niveis tambem os sinais GridCapable, com o risco total da cesta
+   int               BuildPlan(const SSignal &s,const double factor,SPlan &p,string &why,const bool basket=false)
      {
       p.Reset();
       why="";
@@ -999,9 +1013,10 @@ public:
       if(cp>InpMaxCostPercent) { why=StringFormat("custos = %.1f%% do stop",cp); return BLOCK_COST_TOO_HIGH; }
       p.price[0]=entry; p.levels=1;
       if(grid) GridLevels(entry,p.sl,s.dir,g_prof.maxLevels,atr,p);
-      else if(score) p.tp=ScoreTarget(s,entry,atr);
+      else if(basket && GridCapable(s.strategy) && GridAtr()>0.0) GridLevels(entry,p.sl,s.dir,g_prof.maxLevels,GridAtr(),p);
+      if(score) p.tp=ScoreTarget(s,entry,atr);
       else if(day)   p.tp=g_sym.NormPrice(entry+InpDayTargetR*dist*s.dir);
-      else if(!impulse)                                         // impulso nao tem alvo: sai pelo trailing
+      else if(!impulse && !grid)                                // impulso nao tem alvo: sai pelo trailing
         {
          code=FinalTarget(s,entry,p.sl,p.tp,why);
          if(code!=BLOCK_NONE) return code;
@@ -1011,7 +1026,11 @@ public:
       if(room<=0.0) { why="risco aberto total no limite"; return BLOCK_OPEN_RISK; }
       double perLevel=MathMin(g_prof.riskTrade/100.0*base*factor,room);
       double budget=MathMin((p.levels>1 ? g_prof.riskBasket : g_prof.riskTrade)/100.0*base*factor,room);
-      return Size(s.dir,budget,perLevel,p,why);
+      int planned=p.levels;
+      code=Size(s.dir,budget,perLevel,p,why);
+      //--- cesta dividida: o espacamento e o tempo do grid passam a valer
+      if(code==BLOCK_NONE && !grid && planned>1) { if(p.levels>1) p.atr=GridAtr(); else p.spacing=0.0; }
+      return code;
      }
   };
 

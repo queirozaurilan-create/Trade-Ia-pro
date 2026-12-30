@@ -1,12 +1,12 @@
 ﻿//+------------------------------------------------------------------+
 //| SMC_SmartGrid_Sniper.mq5                                         |
-//| SMC SMART GRID SNIPER EA - V1.44                                 |
+//| TRADE IA PRO (SMC SMART GRID SNIPER EA)                          |
 //|                                                                  |
 //| Sem DLL, sem WebRequest, sem licenca, sem prazo de expiracao.    |
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.53"
+#property version   "1.60"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -29,6 +29,9 @@ double    g_token=0.0;
 string    g_instVar="";
 datetime  g_lastMinute=0;
 bool      g_started=false;
+SPlan     g_plan;                            // plano da ultima tentativa de ordem, para o diagnostico
+bool      g_planned=false;
+int       g_planCode=BLOCK_NONE;
 bool      g_early[3]={false,false,false};   // candles analisados pelo relogio, antes do primeiro preco
 
 //+------------------------------------------------------------------+
@@ -74,7 +77,7 @@ int OnInit()
    string err="";
    if(!ValidateInputs(err)) { Print("SSG: configuração inválida: ",err); return INIT_PARAMETERS_INCORRECT; }
    LoadProfile();
-   g_view.signal=0; g_view.gate=BLOCK_NONE; g_view.block=BLOCK_NONE; g_view.detail=""; g_view.decision="Iniciando análise"; g_view.score=0.0; g_view.strategy=STRAT_NONE; g_view.dir=0; g_view.ready=false;
+   g_view.signal=0; g_view.lastDir=0; g_view.lastEngine=STRAT_NONE; g_view.lastTime=0; g_view.lastCode=BLOCK_NONE; g_gridOn=true; g_view.gate=BLOCK_NONE; g_view.block=BLOCK_NONE; g_view.detail=""; g_view.decision="Iniciando análise"; g_view.score=0.0; g_view.strategy=STRAT_NONE; g_view.dir=0; g_view.ready=false;
    g_pending.active=false; g_pending.bars=0; g_pending.sig.Reset();
    if(!g_sym.Init(_Symbol)) { Print("SSG: especificações do símbolo indisponíveis"); return INIT_FAILED; }
    if(g_sym.Asset()==ASSET_OTHER && !InpAllowOtherSymbols)
@@ -207,7 +210,9 @@ int EntryGate(double &factor,string &why)
    factor=1.0; why="";
    if(!InpEnableTrading) return BLOCK_DISABLED;
    if(!PresetOk(why))    return BLOCK_NO_PRESET;
+   g_basket.CheckArm();
    if(g_basket.paused)   return BLOCK_PAUSED;
+   if(g_basket.hold)     return BLOCK_HOLD;
    if(g_basket.Degraded()) return BLOCK_RECOVERY;
    int c=g_exec.Environment(why);
    if(c!=BLOCK_NONE) return c;
@@ -228,10 +233,54 @@ int EntryGate(double &factor,string &why)
    return BLOCK_NONE;
   }
 
+//+------------------------------------------------------------------+
+//| Diagnostico: uma linha por sinal identificado, com o destino     |
+//+------------------------------------------------------------------+
+bool BasketSplit() { return InpGridAllEngines && InpGridMode!=GRID_OFF && g_gridOn && g_sym.Hedging(); }
+string Sep(const double v,const int d) { return ";"+DoubleToString(v,d); }
+void SignalRow(const SSignal &s,const int code,const string why)
+  {
+   SPlan p;
+   p.Reset();
+   int pc=BLOCK_NONE;
+   string pw="";
+   if(g_planned) { p=g_plan; pc=g_planCode; g_planned=false; }
+   else if(InpSignalLog && g_log.Csv()) pc=g_risk.BuildPlan(s,1.0,p,pw,BasketSplit());
+   string line="";
+   if(InpSignalLog && g_log.Csv())
+     {
+      int dg=g_sym.Digits();
+      double entry=(p.price[0]>0.0 ? p.price[0] : s.refPrice),sl=(p.sl>0.0 ? p.sl : s.sl),dist=MathAbs(entry-sl),base=g_risk.SizingBase();
+      string way=(code==BLOCK_NONE ? "APROVADO" : "RECUSADO");
+      line=TimeToString(TimeCurrent(),TIME_DATE|TIME_SECONDS)+";"+_Symbol+";"+SSG_VERSION+";"+InpPresetId+";"+
+           IntegerToString((long)s.barTime)+"-"+IntegerToString(s.strategy)+(s.dir>0 ? "C" : "V")+";"+StrategyToString(s.strategy)+";"+(StrategyApproved(s.strategy) ? "aprovado" : "experimental")+";"+
+           (s.dir>0 ? "COMPRA" : "VENDA")+";"+way+";"+BlockToString(code)+";"+g_log.Clean(BlockToText(code)+(why!="" && code!=BLOCK_NONE ? ": "+why : ""));
+      line+=";"+StringSubstr(EnumToString(InpEntryTimeframe),7)+";"+StringSubstr(EnumToString(InpConfirmTimeframe),7)+";"+StringSubstr(EnumToString(InpTrendTimeframe),7)+";"+(InpUseRefinement ? StringSubstr(EnumToString(InpRefineTimeframe),7) : "-");
+      line+=Sep(s.score,1)+Sep(g_prof.minScore,0)+Sep(entry,dg)+Sep(sl,dg)+Sep(dist,dg)+Sep(g_iEntry.atr>0.0 ? dist/g_iEntry.atr : 0.0,2)+
+            Sep(g_sym.SpreadPoints(),0)+Sep(dist>0.0 ? 100.0*g_sym.Spread()/dist : 0.0,1)+Sep(p.lots[0],3)+";"+IntegerToString(p.levels)+Sep(p.risk,2)+Sep(base>0.0 ? 100.0*p.risk/base : 0.0,2)+
+            ";"+(pc==BLOCK_NONE ? "" : BlockToString(pc));
+      line+=";"+g_log.Clean(s.zoneName)+Sep(s.zoneTop,dg)+Sep(s.zoneBottom,dg)+";"+(s.zoneTime>0 ? TimeToString(s.zoneTime,TIME_DATE|TIME_MINUTES) : "")+
+            ";"+DirToString(g_sEntry.Trend(true))+";"+DirToString(g_sEntry.Trend(false))+";"+DirToString(g_sConf.Trend(true))+";"+DirToString(g_regime.trendDir)+";"+RegimeToString(g_regime.Current())+";"+g_log.Clean(s.note);
+     }
+   g_log.Signal(s.strategy,code,line);
+  }
+//--- os que ficaram pelo caminho nesta avaliacao; o escolhido ganha a linha dele quando tiver destino
+void LogCandidates()
+  {
+   int n=g_signals.CandidateCount();
+   for(int i=0;i<n;i++)
+     {
+      SCandidate c;
+      if(!g_signals.CandidateAt(i,c) || c.code==BLOCK_NONE) continue;
+      SignalRow(c.s,c.code,c.code==BLOCK_OUTRANKED ? StrategyToString(c.better) : (c.code==BLOCK_LOW_SCORE ? StringFormat("%.0f < %.0f",c.s.score,g_prof.minScore) : ""));
+     }
+  }
+
 //--- registra a decisao no CSV e no painel
 void Decide(const SSignal &s,const int code,const string detail,const double lots,const double risk)
   {
    g_view.block=code; g_view.detail=detail; g_view.signal=(s.valid ? s.dir : 0);
+   if(s.valid) { SignalRow(s,code,detail); g_view.lastDir=s.dir; g_view.lastEngine=s.strategy; g_view.lastTime=TimeCurrent(); g_view.lastCode=code; }
    if(s.strategy!=STRAT_NONE) { g_view.score=s.score; g_view.strategy=(code==BLOCK_NO_SETUP || code==BLOCK_NO_TREND ? STRAT_NONE : s.strategy); g_view.dir=s.dir; }
    if(g_view.strategy==STRAT_NONE) g_view.dir=0;
    if(code==BLOCK_NONE) g_view.decision="Entrada "+DirToString(s.dir)+" "+StrategyToString(s.strategy)+": "+s.note;
@@ -258,7 +307,7 @@ void Execute(const SSignal &s)
    SSignal x=s;
    if(!g_sym.Hedging() && x.strategy==STRAT_GRID) x.strategy=STRAT_SCALP;    // netting: entrada unica
    c=g_risk.FreshLockBlock(why);                       // outro grafico pode ter travado a conta enquanto este esperava
-   if(c==BLOCK_NONE) c=g_risk.BuildPlan(x,factor,p,why);
+   if(c==BLOCK_NONE) { c=g_risk.BuildPlan(x,factor,p,why,BasketSplit()); g_plan=p; g_planCode=c; g_planned=true; }
    if(c==BLOCK_NONE)
      {
       c=g_basket.OpenBasket(x,p);
@@ -281,12 +330,15 @@ void EvaluateEntry()
    SSignal s;
    s.Reset();
    g_signals.Evaluate(s);
-   if(gate==BLOCK_PAUSED)      // so analise: diz o que o robo esta vendo
+   LogCandidates();
+   if(s.valid && !g_basket.Active()) g_vis.Chosen(s);     // com operacao aberta, a zona mostrada e a dela
+   if(gate==BLOCK_PAUSED || gate==BLOCK_HOLD)      // so analise: diz o que o robo esta vendo
       why=(s.valid ? "haveria "+DirToString(s.dir)+" "+StrategyToString(s.strategy) : BlockToText(s.block));
    if(g_basket.Active())
      {
       SBasketState b;
       g_basket.State(b);
+      if(s.valid) SignalRow(s,BLOCK_MAX_POSITIONS,"já há operação aberta neste gráfico");
       g_view.decision=(b.mode==BASKET_GRID && b.used<b.maxLevels && !b.be ? BlockToText(BLOCK_GRID_WAIT_CONFIRM)+"." : "Gerenciando cesta "+StrategyToString(b.strategy)+".");
       return;
      }
@@ -349,21 +401,59 @@ void OnTick()
      }
   }
 
+//--- conferencias antes de ligar as ordens. Mercado fechado nao impede: a ordem so sai quando abrir
+bool ReadyToArm(string &why)
+  {
+   why="";
+   if(!g_recovered) { why="o MT5 ainda não conectou"; return false; }
+   if(!PresetOk(why)) return false;
+   int c=g_exec.Environment(why);
+   if(c!=BLOCK_NONE && c!=BLOCK_MARKET_CLOSED) { why=BlockToText(c); return false; }
+   if(!g_view.ready) { why="o histórico ainda está carregando"; return false; }
+   if(g_risk.CriticalLock()) { why=BlockToText(g_risk.LockBlock())+", use DESTRAVAR na aba POSIÇÃO"; return false; }
+   if(g_risk.Reconciling() || g_risk.BalanceGap() || g_basket.PendingResult()) { why="saldo e histórico ainda não conferem"; return false; }
+   if(g_basket.Degraded()) { why=BlockToText(BLOCK_RECOVERY); return false; }
+   why="";
+   return true;
+  }
+//--- existe cesta neste preset?
+bool GridInPreset() { return CDashboard::GridInPreset(); }
+//--- sinal que esperava o gatilho quando o usuario mandou parar
+void DropPending(const int code) { if(g_pending.active) { g_pending.active=false; SignalRow(g_pending.sig,code,"comando no painel"); } }
+
 void RunCommand(const int cmd)
   {
    if(cmd==CMD_NONE) return;
    string msg="";
    switch(cmd)
      {
-      case CMD_START:       g_basket.paused=false; g_basket.armed=true; g_view.decision="Ordens ligadas. Esperando o próximo sinal."; g_log.Event(LOG_BASIC,"COMANDO","START"); break;
-      case CMD_PAUSE:       g_basket.paused=true; g_basket.armed=false; g_pending.active=false; g_view.decision="Só análise. Posição já aberta continua protegida."; g_log.Event(LOG_BASIC,"COMANDO","PAUSE"); break;
-      case CMD_GRID:        g_basket.gridOn=!g_basket.gridOn; g_view.decision=(g_basket.gridOn ? "Expansões ligadas." : "Expansões desligadas."); g_log.Event(LOG_BASIC,"COMANDO",g_basket.gridOn ? "GRID ON" : "GRID OFF"); break;
+      case CMD_START:
+         if(!ReadyToArm(msg)) { g_view.decision="Não liguei: "+msg+"."; g_log.Event(LOG_BASIC,"COMANDO","LIGAR ORDENS recusado: "+msg); break; }
+         g_basket.Arm(); g_view.decision="Ordens ligadas. Esperando o próximo sinal."; g_log.Event(LOG_BASIC,"COMANDO","START"); break;
+      case CMD_PAUSE:       DropPending(BLOCK_PAUSED); g_basket.Disarm(); g_view.decision="Só análise. Posição já aberta continua protegida."; g_log.Event(LOG_BASIC,"COMANDO","PAUSE"); break;
+      case CMD_HOLD:
+         if(g_basket.paused) { g_view.decision="As ordens já estão desligadas."; break; }
+         g_basket.hold=!g_basket.hold;
+         if(g_basket.hold) DropPending(BLOCK_HOLD);
+         g_view.decision=(g_basket.hold ? "Pausado. Nada novo entra; posição aberta continua protegida." : "Retomado. Esperando o próximo sinal.");
+         g_log.Event(LOG_BASIC,"COMANDO",g_basket.hold ? "PAUSAR" : "RETOMAR");
+         break;
+      case CMD_GRID:
+         if(!GridInPreset()) { g_view.decision="Este preset é sem grid. Para usar, carregue o preset GRID ON."; break; }
+         g_gridOn=!g_gridOn;
+         g_view.decision=(g_gridOn ? "Grid ligado: vale para as próximas entradas." : "Grid desligado: nenhum nível novo. O que está aberto continua protegido.");
+         g_log.Event(LOG_BASIC,"COMANDO",g_gridOn ? "GRID ON" : "GRID OFF");
+         break;
+      case CMD_VISUAL:
+         g_basket.visual=(g_vis.ModeNow()+1)%3;
+         g_vis.OnBar();
+         break;
       case CMD_BE:          g_view.decision=(g_basket.CmdBreakEven() ? "Break-even aplicado." : "Break-even ainda não é possível neste preço."); break;
       case CMD_CLOSE_ALL:   g_basket.CmdCloseAll("MANUAL_CLOSE_ALL"); g_view.decision="Encerrando posições próprias."; break;
       case CMD_CLOSE_BUY:   g_basket.CmdCloseDir(1);  g_view.decision="Encerrando compras próprias."; break;
       case CMD_CLOSE_SELL:  g_basket.CmdCloseDir(-1); g_view.decision="Encerrando vendas próprias."; break;
       case CMD_CLOSE_PROFIT:g_view.decision=IntegerToString(g_basket.CmdCloseProfit())+" posições lucrativas encerradas."; break;
-      case CMD_EMERGENCY:   g_pending.active=false; g_risk.Emergency("acionada pelo painel"); g_basket.CmdCloseAll("EMERGENCY_STOP"); g_view.decision="PARADA DE EMERGÊNCIA. Use DESTRAVAR, na aba POSIÇÃO, para reativar."; break;
+      case CMD_EMERGENCY:   DropPending(BLOCK_EMERGENCY); g_risk.Emergency("acionada pelo painel"); g_basket.CmdCloseAll("EMERGENCY_STOP"); g_view.decision="PARADA DE EMERGÊNCIA. Use DESTRAVAR, na aba POSIÇÃO, para reativar."; break;
       case CMD_RESET:
          if(!g_risk.ManualLock() && g_basket.PendingResult()) { g_basket.ReleasePending(); g_view.decision="Operação liberada sem resultado. Ela não entra nas estatísticas."; break; }
          if(!g_risk.ManualLock() && g_risk.BalanceGap())      { g_risk.AcceptBalance(); g_view.decision="Diferença de saldo aceita como resultado da conta."; break; }

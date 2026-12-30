@@ -514,6 +514,26 @@ public:
       int k=(external ? 1 : 0);
       return isHigh ? m_refHigh[k].price : m_refLow[k].price;
      }
+   //--- ultima pernada: do ultimo fundo externo confirmado ate a maxima desde entao (venda: espelho).
+   //--- E a mesma conta para o motor Fibonacci e para o desenho
+   bool              Leg(const int dir,double &a,double &b,datetime &ta,datetime &tb) const
+     {
+      a=(dir>0 ? m_refLow[1].price : m_refHigh[1].price);
+      ta=(dir>0 ? m_refLow[1].time : m_refHigh[1].time);
+      b=0.0; tb=0;
+      if(a<=0.0 || ta==0 || m_n<3 || m_trend[1]!=dir || m_r[0].time>ta) return false;
+      for(int i=0;i<m_n;i++)
+        {
+         if(m_r[i].time<ta) continue;
+         if((m_r[i].close-a)*dir<0.0) return false;                    // perdeu a origem: pernada encerrada
+         double x=(dir>0 ? m_r[i].high : m_r[i].low);
+         if(b==0.0 || (x-b)*dir>0.0) { b=x; tb=m_r[i].time; }
+        }
+      return ((b-a)*dir>0.0 && tb>ta);
+     }
+   int               LiqCount() const { return ArraySize(m_liq); }
+   bool              LiqAt(const int i,SLiquidity &out) const
+     { if(i<0 || i>=ArraySize(m_liq)) return false; out=m_liq[i]; return true; }
    double            LowestLow(const int bars) const
      {
       double v=0.0;

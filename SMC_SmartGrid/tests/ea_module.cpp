@@ -24,7 +24,7 @@ double ea_get(const char* k){
   Q("paused",g_basket.paused) Q("active",b.active) Q("degraded",b.degraded) Q("id",b.id) Q("dir",b.dir) Q("mode",b.mode) Q("strategy",b.strategy) Q("used",b.used) Q("maxLevels",b.maxLevels)
   Q("sl",b.sl) Q("slInitial",b.slInitial) Q("tp",b.tp) Q("risk",b.risk) Q("spacing",b.spacing) Q("atr",b.atr) Q("be",b.be) Q("trail",b.trail) Q("intent",b.intent) Q("peakMove",b.peakMove) Q("partial",b.partial) Q("ids",b.idCount) Q("closing",b.closing.s.size())
   Q("locks",g_risk.Locks()) Q("lockblock",g_risk.LockBlock()) Q("total",g_stats.Total()) Q("wins",g_stats.Wins()) Q("pf",g_stats.ProfitFactor()) Q("net",g_stats.Net()) Q("expR",g_stats.ExpectancyR()) Q("sumR",g_stats.SumR())
-  Q("regime",g_regime.Current()) Q("regimedir",g_regime.RegimeDir()) Q("nextEntry",g_basket.NextEntry()) Q("openrisk",g_risk.OpenRisk(true)) Q("espaco",g_prof.riskOpen/100.0*g_risk.SizingBase()-g_risk.OpenRisk(false)) Q("paused",g_basket.paused) Q("gridOn",g_basket.gridOn) Q("block",g_view.block) Q("gate",g_view.gate) Q("ready",g_view.ready)
+  Q("regime",g_regime.Current()) Q("regimedir",g_regime.RegimeDir()) Q("nextEntry",g_basket.NextEntry()) Q("openrisk",g_risk.OpenRisk(true)) Q("espaco",g_prof.riskOpen/100.0*g_risk.SizingBase()-g_risk.OpenRisk(false)) Q("paused",g_basket.paused) Q("gridOn",g_gridOn) Q("armed",g_basket.armed) Q("hold",g_basket.hold) Q("visual",g_vis.ModeNow()) Q("lock.dia",g_risk.Locks()&1) Q("fib.nivel",InpFibLevel) Q("atrEntrada",g_iEntry.atr) Q("sig.vistos",g_log.SignalDay(0,0)) Q("sig.entraram",g_log.SignalDay(0,1)) Q("sig.recusados",g_log.SignalDay(0,2)) Q("dirty",g_risk.Reconciling()) Q("block",g_view.block) Q("gate",g_view.gate) Q("ready",g_view.ready)
   Q("prof.riskBasket",g_prof.riskBasket) Q("prof.riskOpen",g_prof.riskOpen) Q("prof.maxLevels",g_prof.maxLevels) Q("base",g_risk.SizingBase()) Q("dd",g_risk.MaxDD()) Q("ddnow",g_risk.Drawdown()) Q("day",g_risk.DayResult()*100/AccountInfoDouble(ACCOUNT_EQUITY)) Q("evals",g_log.Evaluations()) Q("lastExp",g_basket.lastExpansion)
   if(!strcmp(k,"try.enche")){ g_risk.Publish(g_prof.riskOpen/100.0*g_risk.SizingBase()); return 0; } if(!strcmp(k,"try.emerg")){ g_risk.Emergency("teste"); return 0; }
   if(!strcmp(k,"try.libera")){ if(!g_basket.WaitingOrder()) g_risk.ClearSend(); return 0; }
@@ -39,6 +39,13 @@ int ea_block_total(){ return BLOCK_COUNT; }
 // eventos estruturais serializados (teste de repintura)
 const char* ea_events(int last){ static std::string s; s.clear(); int n=g_sEntry.EventCount();
   for(int i=(n>last?n-last:0);i<n;i++){ SStructEvent e; e.Reset(); g_sEntry.EventAt(i,e); char b[160]; snprintf(b,160,"%ld|%d|%d|%d|%.5f\n",(long)e.time,e.type,e.dir,(int)e.external,e.level); s+=b; } return s.c_str(); }
+// o que os motores enxergam agora: zonas vivas, liquidez e pernada (comparar com o desenho); "sinal" = ultimo sinal escolhido em Evaluate
+const char* ea_zonas(const char* q){ static std::string s; s.clear(); char b[256];
+  if(!strcmp(q,"zonas")) for(int c=0;c<2;c++){ CStructure&g=c?g_sConf:g_sEntry; for(int i=0;i<g.ZoneCount();i++){ SZone z; z.Reset(); g.ZoneAt(i,z); if(z.state>=ZSTATE_EXHAUSTED) continue; snprintf(b,256,"%ld|%d|%d|%.5f|%.5f|%d\n",(long)z.time,z.type,z.dir,z.top,z.bottom,c); s+=b; } }
+  if(!strcmp(q,"liq")) for(int i=0;i<g_sEntry.LiqCount();i++){ SLiquidity l; g_sEntry.LiqAt(i,l); if(!l.active) continue; snprintf(b,256,"%ld|%.5f\n",(long)l.time,l.price); s+=b; }
+  if(!strcmp(q,"fib")) for(int d=-1;d<2;d+=2){ double x=0,y=0; datetime ta=0,tb=0; if(g_sEntry.Leg(d,x,y,ta,tb)){ snprintf(b,256,"%d|%.5f\n",d,y-InpFibLevel*(y-x)); s+=b; } }
+  if(!strcmp(q,"sinal")) for(int i=0;i<g_signals.CandidateCount();i++){ SCandidate c; g_signals.CandidateAt(i,c); if(c.code!=BLOCK_NONE||c.s.zoneName=="") continue; snprintf(b,256,"%ld|%d|%d|%.5f|%.5f|%.5f|%.5f|%.5f|%s\n",(long)c.s.barTime,c.s.strategy,c.s.dir,c.s.zoneTop,c.s.zoneBottom,c.s.sl,c.s.legA,c.s.legB,c.s.zoneName.s.c_str()); s+=b; }
+  return s.c_str(); }
 // sessoes e fuso
 int ea_session(long t){ return g_time.SessionMask(t); }
 int ea_rollover(long t){ return g_time.MinutesFromRollover(t); }

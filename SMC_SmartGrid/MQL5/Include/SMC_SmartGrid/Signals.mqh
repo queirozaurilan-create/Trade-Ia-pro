@@ -25,9 +25,21 @@ struct SBannedZone
    datetime          until;
   };
 
+//--- botao GRID do painel: desligado, nenhuma cesta nova e nenhum nivel novo
+bool g_gridOn=true;
+
+//--- um sinal formado e o que aconteceu com ele
+struct SCandidate
+  {
+   SSignal           s;
+   int               code;        // BLOCK_NONE = passou pelos filtros do motor
+   int               better;      // motor que venceu este candle; 0 = nenhum
+  };
+
 class CSignalEngine
   {
 private:
+   SCandidate        m_cand[];    // sinais formados na ultima avaliacao
    SBannedZone       m_ban[];
    CVwap             m_vwap;
    double            m_brkLevel[2];      // breakout aguardando reteste [0]=venda [1]=compra
@@ -108,7 +120,7 @@ private:
         {
          if(rd!=dir) v=0.0;
          else if(strat==STRAT_TREND || strat==STRAT_BREAKOUT) v=1.0;
-         else if(strat==STRAT_SCALP) v=0.9;
+         else if(strat==STRAT_SCALP || strat==STRAT_FIB) v=0.9;
          else v=0.7;
         }
       else if(r==REGIME_RANGE)      v=(strat==STRAT_GRID || strat==STRAT_REVERSAL ? 1.0 : (strat==STRAT_SCALP ? 0.6 : 0.3));
@@ -183,13 +195,13 @@ public:
         {
          hf=g_sEntry.TouchedZone(dir,ZONE_FVG,3,zf);
          if(hf) qf=CStructure::ZoneQuality(zf);
-         else { hf=g_sConf.TouchedZone(dir,ZONE_FVG,2,zf); if(hf) qf=CStructure::ZoneQuality(zf); }
+         else { hf=g_sConf.TouchedZone(dir,ZONE_FVG,2,zf); if(hf) { qf=CStructure::ZoneQuality(zf); zf.conf=true; } }
         }
       if(InpEnableOrderBlocks)
         {
          ho=g_sEntry.TouchedZone(dir,ZONE_OB,3,zo);
          if(ho) qo=CStructure::ZoneQuality(zo);
-         else { ho=g_sConf.TouchedZone(dir,ZONE_OB,2,zo); if(ho) qo=CStructure::ZoneQuality(zo); }
+         else { ho=g_sConf.TouchedZone(dir,ZONE_OB,2,zo); if(ho) { qo=CStructure::ZoneQuality(zo); zo.conf=true; } }
         }
       //--- FVG e OB do mesmo deslocamento sao em parte a mesma informacao
       if(hf && ho && zf.confirmed<=zo.confirmed && zf.time>=zo.time) qf*=0.5;
@@ -233,12 +245,13 @@ public:
       int r=g_regime.Current(),rd=g_regime.RegimeDir();
       if(r==REGIME_UNKNOWN) return BLOCK_DATA_UNAVAILABLE;
       if(SelfManaged(strat)) return BLOCK_NONE;                // a propria regra e o filtro
+      if(strat==STRAT_GRID && !g_gridOn) return BLOCK_GRID_OFF;
       if(r==REGIME_LOW_VOL && strat!=STRAT_BREAKOUT) return BLOCK_LOW_VOLATILITY;
       if(r==REGIME_HIGH_VOL && strat!=STRAT_SCALP && strat!=STRAT_REVERSAL) return BLOCK_HIGH_VOLATILITY;
       if(rd!=0 && rd!=dir && !(strat==STRAT_SCALP && InpAllowCounterTrend)) return BLOCK_NO_TREND;
       if(strat==STRAT_TREND && g_regime.trendDir!=dir) return BLOCK_NO_TREND;
       if(strat==STRAT_TREND && g_regime.confDir==-dir) return BLOCK_NO_TREND;
-      if((strat==STRAT_SCALP || strat==STRAT_BREAKOUT) && g_regime.trendDir==-dir && !InpAllowCounterTrend) return BLOCK_NO_TREND;
+      if((strat==STRAT_SCALP || strat==STRAT_BREAKOUT || strat==STRAT_FIB) && g_regime.trendDir==-dir && !InpAllowCounterTrend) return BLOCK_NO_TREND;
       //--- grid contra tendencia H1 plena e o cenario classico de ruina: nunca
       if(strat==STRAT_GRID && g_regime.trendDir==-dir) return BLOCK_NO_TREND;
       return BLOCK_NONE;
@@ -256,6 +269,7 @@ public:
          case STRAT_IMPULSE:  return InpEnableImpulse;
          case STRAT_SCORE:    return InpEnableScore;
          case STRAT_DAY:      return InpEnableDay;
+         case STRAT_FIB:      return InpEnableFib;
         }
       return false;
      }
@@ -294,7 +308,7 @@ private:
          s.sl=(dir>0 ? MathMin(z.bottom,sw) : MathMax(z.top,sw));
          UseZone(z,s);
         }
-      else { s.zoneTime=a.time; s.zoneTop=MathMax(ext,band); s.zoneBottom=MathMin(ext,band); }
+      else { s.zoneTime=a.time; s.zoneTop=MathMax(ext,band); s.zoneBottom=MathMin(ext,band); s.zoneName="Faixa EMA 20/50"; }
       s.note="pullback na tendência "+(hasZone ? "com zona SMC" : "na faixa EMA20/50");
       return true;
      }
@@ -315,6 +329,7 @@ private:
       s.zoneTime=(hasZone ? z.time : 0);
       s.zoneTop   =(dir>0 ? g_sym.bid : s.sl);
       s.zoneBottom=(dir>0 ? s.sl : g_sym.bid);
+      s.zoneName="Faixa do grid";
       s.note=(edge ? "borda da faixa lateral" : "pullback em zona com espaço para cesta");
       return true;
      }
@@ -334,7 +349,7 @@ private:
          if(reached && FCandle(dir)>=0.5)
            {
             s.sl=m_brkStop[k];
-            s.zoneTime=a.time; s.zoneTop=m_brkLevel[k]+0.25*atr; s.zoneBottom=m_brkLevel[k]-0.25*atr;
+            s.zoneTime=a.time; s.zoneTop=m_brkLevel[k]+0.25*atr; s.zoneBottom=m_brkLevel[k]-0.25*atr; s.zoneName="Rompimento";
             s.note="reteste do rompimento";
             m_brkLevel[k]=0.0;
             return true;
@@ -361,7 +376,7 @@ private:
          return false;
         }
       s.sl=stop;
-      s.zoneTime=a.time; s.zoneTop=level+0.25*atr; s.zoneBottom=level-0.25*atr;
+      s.zoneTime=a.time; s.zoneTop=level+0.25*atr; s.zoneBottom=level-0.25*atr; s.zoneName="Rompimento";
       s.note="rompimento de consolidação";
       return true;
      }
@@ -395,6 +410,7 @@ private:
       s.zoneTime=e.origin;
       s.zoneTop   =MathMax(e.level,e.extreme);
       s.zoneBottom=MathMin(e.level,e.extreme);
+      s.zoneName="Varredura";
       s.note="varredura de liquidez em "+DoubleToString(e.level,g_sym.Digits());
       return true;
      }
@@ -443,9 +459,42 @@ private:
       s.tpHint=g_score.Level50(dir);
       return true;
      }
-   void              UseZone(const SZone &z,SSignal &s) { s.zoneTime=z.time; s.zoneTop=z.top; s.zoneBottom=z.bottom; }
+   void              UseZone(const SZone &z,SSignal &s)
+     {
+      s.zoneTime=z.time; s.zoneTop=z.top; s.zoneBottom=z.bottom;
+      s.zoneName=(z.type==ZONE_OB ? "OB " : "FVG ")+StringSubstr(EnumToString(z.conf ? InpConfirmTimeframe : InpEntryTimeframe),7);
+     }
+   //--- retracao de 61,8% da ultima pernada confirmada, com candle a favor. EXPERIMENTAL
+   bool              SetupFib(const int dir,SSignal &s) const
+     {
+      double atr=g_iEntry.atr,a=0.0,b=0.0;
+      datetime ta=0,tb=0;
+      MqlRates c;
+      if(atr<=0.0 || !g_sEntry.Bar(0,c) || !g_sEntry.Leg(dir,a,b,ta,tb)) return false;
+      if((b-a)*dir<InpFibMinLegATR*atr) return false;
+      double lv=b-InpFibLevel*(b-a),tol=InpFibToleranceATR*atr;
+      //--- o recuo tem de vir depois do fim da pernada e tocar o nivel em um dos 3 ultimos candles fechados
+      bool touched=false;
+      for(int i=0;i<3;i++)
+        {
+         MqlRates r;
+         if(!g_sEntry.Bar(i,r) || r.time<=tb) break;
+         if(((dir>0 ? r.low : r.high)-lv)*dir<=tol) touched=true;
+        }
+      if(!touched || (c.close-lv)*dir<=0.0 || FCandle(dir)<0.5) return false;
+      s.sl=a;                                                        // origem da pernada: abaixo dela o recuo deixou de existir
+      s.legA=a; s.legB=b; s.legTimeA=ta; s.legTimeB=tb;
+      s.zoneTime=ta; s.zoneTop=lv+tol; s.zoneBottom=lv-tol;
+      s.zoneName="Fibonacci "+FibName();
+      s.note="retração de "+FibName()+" em "+DoubleToString(lv,g_sym.Digits());
+      return true;
+     }
 
 public:
+   static string     FibName() { string n=DoubleToString(100.0*InpFibLevel,1); StringReplace(n,".",","); return n+"%"; }
+   int               CandidateCount() const { return ArraySize(m_cand); }
+   bool              CandidateAt(const int i,SCandidate &out) const
+     { if(i<0 || i>=ArraySize(m_cand)) return false; out=m_cand[i]; return true; }
    //--- zonas que ja geraram prejuizo nao sao reutilizadas
    void              BanZone(const int dir,const double top,const double bottom,const datetime until)
      {
@@ -477,12 +526,13 @@ public:
    void              Evaluate(SSignal &best)
      {
       best.Reset();
+      ArrayResize(m_cand,0,16);
       int bestPrio=99;
       int blockRank=0;
       SSignal blocked;
       blocked.Reset();
       double watch=-1.0;
-      for(int st=STRAT_SCALP;st<=STRAT_DAY;st++)
+      for(int st=STRAT_SCALP;st<=STRAT_FIB;st++)
         {
          if(!Enabled(st)) continue;
          for(int dir=1;dir>=-1;dir-=2)
@@ -500,16 +550,12 @@ public:
             s.score=Score(st,dir,c,z,hz);
             for(int i=0;i<SSG_COMPONENTS;i++) s.comp[i]=c[i];
             bool setup=false;
-            if(allow==BLOCK_NONE)
+            if(allow==BLOCK_NONE) setup=Setup(st,dir,hz,z,s);
+            else if(InpSignalLog && !SelfManaged(st) && !(st==STRAT_BREAKOUT && InpBreakoutRetest))
               {
-               if(st==STRAT_SCALP)    setup=SetupScalp(dir,hz,z,s);
-               if(st==STRAT_TREND)    setup=SetupTrend(dir,hz,z,s);
-               if(st==STRAT_GRID)     setup=SetupGrid(dir,hz,z,s);
-               if(st==STRAT_BREAKOUT) setup=SetupBreakout(dir,s);
-               if(st==STRAT_REVERSAL) setup=SetupReversal(dir,s);
-               if(st==STRAT_IMPULSE)  setup=SetupImpulse(dir,s);
-               if(st==STRAT_SCORE)    setup=SetupScore(dir,s);
-               if(st==STRAT_DAY)      setup=SetupDay(dir,s);
+               //--- so diagnostico: o desenho se formou, mas a tendencia ou o mercado nao deixa este motor agir
+               SSignal d=s;
+               if(Setup(st,dir,hz,z,d)) Candidate(d,allow);
               }
             int code=BLOCK_NONE,rank=0;
             if(allow!=BLOCK_NONE)            { code=allow;            rank=1; }
@@ -517,6 +563,7 @@ public:
             else if(!SelfManaged(st) && s.score<g_prof.minScore) { code=BLOCK_LOW_SCORE;  rank=4; s.note+=StringFormat(" (score %.0f < %.0f)",s.score,g_prof.minScore); }
             else if((s.refPrice-s.sl)*dir<=0.0) { code=BLOCK_STRUCTURE_INVALID; rank=5; }
             else if(ZoneBanned(s))           { code=BLOCK_ZONE_USED;  rank=5; }
+            if(setup) Candidate(s,code);
             if(code!=BLOCK_NONE)
               {
                //--- guarda o quase-sinal mais avancado para explicar o bloqueio
@@ -533,7 +580,33 @@ public:
            }
         }
       if(!best.valid && blockRank>0) best=blocked;
+      //--- quem passou nos filtros e perdeu a vez para outro motor
+      int nc=ArraySize(m_cand);
+      for(int i=0;i<nc && best.valid;i++)
+         if(m_cand[i].code==BLOCK_NONE && (m_cand[i].s.strategy!=best.strategy || m_cand[i].s.dir!=best.dir))
+           { m_cand[i].code=BLOCK_OUTRANKED; m_cand[i].better=best.strategy; }
      }
+private:
+   bool              Setup(const int st,const int dir,const bool hz,const SZone &z,SSignal &s)
+     {
+      if(st==STRAT_SCALP)    return SetupScalp(dir,hz,z,s);
+      if(st==STRAT_TREND)    return SetupTrend(dir,hz,z,s);
+      if(st==STRAT_GRID)     return SetupGrid(dir,hz,z,s);
+      if(st==STRAT_BREAKOUT) return SetupBreakout(dir,s);
+      if(st==STRAT_REVERSAL) return SetupReversal(dir,s);
+      if(st==STRAT_IMPULSE)  return SetupImpulse(dir,s);
+      if(st==STRAT_SCORE)    return SetupScore(dir,s);
+      if(st==STRAT_DAY)      return SetupDay(dir,s);
+      if(st==STRAT_FIB)      return SetupFib(dir,s);
+      return false;
+     }
+   void              Candidate(const SSignal &s,const int code)
+     {
+      int n=ArraySize(m_cand);
+      ArrayResize(m_cand,n+1,16);
+      m_cand[n].s=s; m_cand[n].code=code; m_cand[n].better=0;
+     }
+public:
    int               Priority(const int st) const
      {
       if(SelfManaged(st)) return 0;
@@ -549,7 +622,7 @@ public:
       if(r==REGIME_HIGH_VOL) return (st==STRAT_REVERSAL ? 0 : 1);
       if(st==STRAT_TREND) return 0;
       if(st==STRAT_BREAKOUT) return 1;
-      if(st==STRAT_SCALP) return 2;
+      if(st==STRAT_SCALP || st==STRAT_FIB) return 2;
       if(st==STRAT_GRID) return 3;
       return 4;
      }

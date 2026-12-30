@@ -13,6 +13,7 @@ private:
    int               m_hDecision;
    int               m_hTrades;
    int               m_hEvents;
+   int               m_hSignals;
    int               m_month;
    string            m_keys[];          // controle de repeticao
    datetime          m_keyTime[];
@@ -37,6 +38,8 @@ private:
       if(m_hDecision!=INVALID_HANDLE) FileClose(m_hDecision);
       if(m_hTrades!=INVALID_HANDLE)   FileClose(m_hTrades);
       if(m_hEvents!=INVALID_HANDLE)   FileClose(m_hEvents);
+      if(m_hSignals!=INVALID_HANDLE)  FileClose(m_hSignals);
+      m_hSignals=INVALID_HANDLE;
       m_hDecision=INVALID_HANDLE; m_hTrades=INVALID_HANDLE; m_hEvents=INVALID_HANDLE;
      }
    //--- arquivos mensais, para nao crescerem sem limite
@@ -54,11 +57,15 @@ private:
       m_hDecision=OpenAppend(base+"_decisoes.csv","data;simbolo;timeframe;estrategia;regime;direcao;score;c_tendencia;c_estrutura;c_fvg;c_ob;c_sweep;c_candle;c_regime;c_volume;c_pd;spread_pts;atr;adx;lote;risco;codigo;detalhe");
       m_hTrades  =OpenAppend(base+"_cestas.csv",CestaHeader());
       m_hEvents  =OpenAppend(base+"_eventos.csv","data;simbolo;nivel;evento;detalhe");
+      if(InpSignalLog) m_hSignals=OpenAppend(base+"_sinais.csv",SignalHeader());
      }
+   int               m_sigDay[SSG_STRATEGIES+1][3];     // hoje: identificados, aprovados, recusados
+   int               m_sigWhy[BLOCK_COUNT];              // hoje: motivos de recusa de sinais identificados
+   datetime          m_sigDate;
 
 public:
-                     CLogger():m_sym(""),m_csv(false),m_hDecision(INVALID_HANDLE),m_hTrades(INVALID_HANDLE),m_hEvents(INVALID_HANDLE),m_month(0),m_evals(0),m_tester(false)
-     { for(int i=0;i<BLOCK_COUNT;i++) m_blocks[i]=0; }
+                     CLogger():m_sym(""),m_csv(false),m_hDecision(INVALID_HANDLE),m_hTrades(INVALID_HANDLE),m_hEvents(INVALID_HANDLE),m_hSignals(INVALID_HANDLE),m_sigDate(0),m_month(0),m_evals(0),m_tester(false)
+     { for(int i=0;i<BLOCK_COUNT;i++) m_blocks[i]=0; ClearDay(); }
 
    void              Init(const string sym)
      {
@@ -67,11 +74,63 @@ public:
       m_csv=(InpEnableCSVLogs && MQLInfoInteger(MQL_OPTIMIZATION)==0);
      }
    void              Shutdown() { CloseFiles(); }
+   bool              Csv() const { return m_csv; }
    void              Flush()
      {
       if(m_hDecision!=INVALID_HANDLE) FileFlush(m_hDecision);
       if(m_hTrades!=INVALID_HANDLE)   FileFlush(m_hTrades);
       if(m_hEvents!=INVALID_HANDLE)   FileFlush(m_hEvents);
+      if(m_hSignals!=INVALID_HANDLE)  FileFlush(m_hSignals);
+     }
+   void              ClearDay()
+     {
+      for(int i=0;i<=SSG_STRATEGIES;i++) { m_sigDay[i][0]=0; m_sigDay[i][1]=0; m_sigDay[i][2]=0; }
+      for(int i=0;i<BLOCK_COUNT;i++) m_sigWhy[i]=0;
+     }
+   //--- diagnostico: um registro por sinal identificado, com o destino dele. Sai em SSG\\<ativo>_..._sinais.csv
+   string            SignalHeader() const
+     { return "data;simbolo;versao;preset;sinal;motor;aprovacao_do_motor;direcao;situacao;codigo;motivo;tf_entrada;tf_confirmacao;tf_contexto;tf_gatilho;nota;nota_minima;preco;stop;distancia_stop;distancia_stop_atr;spread_pts;spread_pct_do_stop;lote;niveis;risco;risco_pct;bloqueio_do_plano;zona;zona_topo;zona_base;zona_inicio;estrutura_externa;estrutura_interna;estrutura_confirmacao;tendencia_contexto;regime;detalhe"; }
+   void              Signal(const int strat,const int code,const string line)
+     {
+      datetime d=TimeCurrent()-TimeCurrent()%86400;
+      if(d!=m_sigDate) { m_sigDate=d; ClearDay(); }
+      if(strat>0 && strat<=SSG_STRATEGIES)
+        {
+         m_sigDay[strat][0]++;
+         m_sigDay[strat][code==BLOCK_NONE ? 1 : 2]++;
+         if(code>=0 && code<BLOCK_COUNT) m_sigWhy[code]++;
+        }
+      if(!m_csv || !InpSignalLog) return;
+      Rotate(TimeCurrent());
+      if(m_hSignals!=INVALID_HANDLE) FileWriteString(m_hSignals,line+"\r\n");
+     }
+   int               SignalDay(const int strat,const int what) const
+     {
+      if(m_sigDate!=TimeCurrent()-TimeCurrent()%86400) return 0;
+      if(strat>0) return m_sigDay[strat][what];
+      int n=0;
+      for(int i=1;i<=SSG_STRATEGIES;i++) n+=m_sigDay[i][what];
+      return n;
+     }
+   //--- k-esimo motivo de recusa mais comum hoje; -1 = nao ha
+   int               SignalTop(const int k,int &count) const
+     {
+      count=0;
+      if(m_sigDate!=TimeCurrent()-TimeCurrent()%86400) return -1;
+      int prev=-1,prevN=1000000000;
+      for(int r=0;r<=k;r++)
+        {
+         int best=-1;
+         for(int i=1;i<BLOCK_COUNT;i++)
+           {
+            if(m_sigWhy[i]<=0 || m_sigWhy[i]>prevN || (m_sigWhy[i]==prevN && i<=prev)) continue;
+            if(best<0 || m_sigWhy[i]>m_sigWhy[best]) best=i;
+           }
+         if(best<0) return -1;
+         prev=best; prevN=m_sigWhy[best];
+        }
+      count=prevN;
+      return prev;
      }
    string            CestaHeader()
      { return "abertura;fechamento;simbolo;cesta;estrategia;modo;direcao;regime;sessao;posicoes;lotes;score;risco;resultado_bruto;custos;resultado_liquido;resultado_R;max_flutuante;min_flutuante;motivo_saida"; }

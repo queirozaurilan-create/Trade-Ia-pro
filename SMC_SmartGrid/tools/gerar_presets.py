@@ -83,16 +83,28 @@ _m15 = dict(InpEntryTimeframe=15, InpRefineTimeframe=5, InpConfirmTimeframe=1638
 P['Recuo_M15'] = ({**P['Pontuacao_H4'][0], **_m15}, P['Pontuacao_H4'][1], P['Pontuacao_H4'][2])
 P['Impulso_H1'] = ({**P['Impulso_H4'][0], 'InpEntryTimeframe': 16385, 'InpConfirmTimeframe': 16385, 'InpImpulseH4Filter': 'true', 'InpMagicNumber': 260200}, P['Impulso_H4'][1], None)
 P['DayTrade_M5'] = ({**P['Impulso_H1'][0], 'InpEntryTimeframe': 5, 'InpRefineTimeframe': 1, 'InpEnableImpulse': 'false', 'InpImpulseH4Filter': 'false', 'InpEnableDay': 'true', 'InpStrategyMode': 8, 'InpMagicNumber': 260400, 'InpRiskPercent': 0.25, 'InpBasketRiskPercent': 0.25}, P['Impulso_H4'][1], None)
+# --- V1.60: day trade operacional para DEMO. Todos os motores SMC, Fibonacci 61,8% e rompimento; H1 so da o contexto.
+# Nenhum destes motores mostrou lucro comprovado (docs/V160_RESULTADO.md): e para observar em demo.
+_dt = {**M5, **custom(70, 1, 1, 2, 3, 5, 10, 3, 0, 0, 0), **ONLY(InpEnableScalping='true', InpEnableTrendFollowing='true', InpEnableBreakout='true', InpEnableReversal='true'), 'InpEnableFib': 'true',
+       'InpConfirmTimeframe': 15, 'InpTrendTimeframe': 16385, 'InpMacroTimeframe': 16385, 'InpEnableSessionFilter': 'false', 'InpLossCooldownMinutes': 5, 'InpGridCooldownMinutes': 0, 'InpTimeStopTrend': 720,
+       'InpDailyProfitStart': 2, 'InpDailyProfitGiveback': 40, 'InpEnablePyramid': 'false', 'InpGridLotMode': 0, 'InpVisualMode': 1}
+_btc, _xau = dict(InpLowLiquidityVolume=0, InpBTCActiveSessions='false'), dict(InpSessionAsia='true')
+P['DayTrade_GRID_OFF'] = ({**_dt, 'InpGridMode': 0, 'InpMagicNumber': 260500}, _btc, _xau)
+P['DayTrade_GRID_ON'] = ({**_dt, 'InpGridMode': 2, 'InpEnableSmartGrid': 'true', 'InpGridAllEngines': 'true', 'InpMagicNumber': 260520}, _btc, _xau)
+P['Rapido_M1'] = ({**_dt, 'InpGridMode': 0, 'InpEntryTimeframe': 1, 'InpUseRefinement': 'false', 'InpMagicNumber': 260540, 'InpTimeStopScalping': 60, 'InpTimeStopIntraday': 120, 'InpTimeStopTrend': 240},
+                  {**_btc, 'InpMinStopATR': 2.0, 'InpMaxStopATR': 6.0}, {**_xau, 'InpMinStopATR': 1.6, 'InpMaxStopATR': 5.0})
+V160 = ('DayTrade_GRID_OFF', 'DayTrade_GRID_ON', 'Rapido_M1')
 TABELA = []
 RAIZ = ('Impulso_H4', 'Pontuacao_H4', 'Impulso_H1', 'DayTrade_M5')
-NOTA = {'DayTrade_M5': 'EXPERIMENTAL, somente demo e somente BTC. Nao passou no criterio de aprovacao; esta em observacao (docs/V140_RESULTADO.md).', 'Impulso_H1': 'EXPERIMENTAL, somente demo. Rode em um segundo grafico do mesmo ativo, junto com Pontuacao_H4 (docs/V130_RESULTADO.md).', 'Impulso_H4': 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.', 'Pontuacao_H4': 'EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).'}
+NOTA = {**{k: 'EXPERIMENTAL, somente DEMO. Nenhum motor deste preset tem lucro comprovado (docs/V160_RESULTADO.md).' for k in V160}, 'DayTrade_M5': 'EXPERIMENTAL, somente demo e somente BTC. Nao passou no criterio de aprovacao; esta em observacao (docs/V140_RESULTADO.md).', 'Impulso_H1': 'EXPERIMENTAL, somente demo. Rode em um segundo grafico do mesmo ativo, junto com Pontuacao_H4 (docs/V130_RESULTADO.md).', 'Impulso_H4': 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.', 'Pontuacao_H4': 'EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).'}
+(R / 'Presets/DayTrade_Demo').mkdir(exist_ok=True)
 for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
     for n, (common, b, x) in P.items():
         if (x if a == 'XAU' else b) is None or (a == 'ETH' and not n.startswith(('Pontuacao', 'Recuo', 'Impulso_H1'))): continue
         nota = NOTA.get(n, 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.')
-        o = {**base, **common, **(x if a == 'XAU' else b), 'InpPresetId': f'{a}_{n}'}
+        o = {'InpVisualMode': 3, **base, **common, **(x if a == 'XAU' else b), 'InpPresetId': f'{a}_{n}'}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; SMC SMART GRID SNIPER V1.53 - {a}_{n}', f'; {nota}',
+        out = [f'; TRADE IA PRO V1.60 - {a}_{n}', f'; {nota}',
                f'; Use somente em {a}USD. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')
@@ -100,7 +112,7 @@ for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
         if n in ('Pontuacao_H4', 'Impulso_H1'):      # mesma regra com metade do risco: a soma dos graficos fica abaixo da trava de 15% (docs/V141_CORRECOES.md)
             m = [l.replace('InpRiskPercent=0.5', 'InpRiskPercent=0.25').replace('InpBasketRiskPercent=0.5', 'InpBasketRiskPercent=0.25') for l in out]; m[0] += '_R025'; m = [l + '_R025' if l.startswith('InpPresetId=') else l for l in m]
             assert sum(x != y for x, y in zip(m, out)) == 4; (R / 'Presets/Risco_025').mkdir(exist_ok=True); (R / 'Presets/Risco_025' / f'{a}_{n}_R025.set').write_bytes(('\r\n'.join(m) + '\r\n').encode('ascii'))
-        (R / 'Presets' / ('' if n in RAIZ else 'Estudo') / f'{a}_{n}.set').write_bytes(('\r\n'.join(out) + '\r\n').encode('ascii'))
+        (R / 'Presets' / ('DayTrade_Demo' if n in V160 else '' if n in RAIZ else 'Estudo') / f'{a}_{n}.set').write_bytes(('\r\n'.join(out) + '\r\n').encode('ascii'))
 L = ['//+------------------------------------------------------------------+', '//| PresetList.mqh - gerado por tools/gerar_presets.py: nao editar     |', '//| nome | estrategia | tempo operacional                              |', '//+------------------------------------------------------------------+', '#ifndef SSG_PRESETLIST_MQH', '#define SSG_PRESETLIST_MQH', '', 'string PresetTable()', '  {', '   string t=";";'] + [f'   t+="{x};";' for x in sorted(TABELA)] + ['   return t;', '  }', '', '#endif']
 (INC / 'PresetList.mqh').write_bytes(b'\xef\xbb\xbf' + ('\r\n'.join(L) + '\r\n').encode('utf-8'))
 # --- documentacao de parametros
@@ -127,7 +139,7 @@ HOW = {'BLOCK_NO_PRESET': 'Aperte F7, clique em Carregar e escolha o preset do a
  'BLOCK_CONSECUTIVE_LOSSES': 'Libera após `InpLossPauseMinutes`.', 'BLOCK_NEWS_UNAVAILABLE': 'Calendário do MT5 fora do ar: verifique a conexão ou mude `InpNewsUnavailablePolicy`.',
  'BLOCK_HIGH_SPREAD': 'Spread acima da fração permitida do ATR ou do stop. Em M1 é comum.', 'BLOCK_COST_TOO_HIGH': 'Spread + comissão + slippage passam de `InpMaxCostPercent` do stop.',
  'BLOCK_MIN_LOT_RISK': 'O lote mínimo arriscaria mais que o permitido. O registro mostra o patrimônio necessário. O robô não aumenta o risco.', 'BLOCK_MIN_LOT': '', 'BLOCK_FOREIGN_POSITION': 'Conta netting com posição que não é do robô: use conta hedging ou outra conta.',
- 'BLOCK_ORDER_UNCERTAIN': 'Uma ordem, deste ou de outro gráfico, está sem confirmação da corretora. Ninguém abre nova até conferir. Se o gráfico dela foi fechado, abra-o de novo ou confira as posições e use DESTRAVAR.', 'BLOCK_LOW_SCORE': 'O registro mostra a nota de cada componente.', 'BLOCK_NO_SETUP': 'Situação normal na maior parte do tempo.'}
+ 'BLOCK_ORDER_UNCERTAIN': 'Uma ordem, deste ou de outro gráfico, está sem confirmação da corretora. Ninguém abre nova até conferir. Se o gráfico dela foi fechado, abra-o de novo ou confira as posições e use DESTRAVAR.', 'BLOCK_HOLD': 'Clique em RETOMAR.', 'BLOCK_OUTRANKED': 'Só aparece no diagnóstico: dois motores deram sinal no mesmo candle e o robô usou o outro.', 'BLOCK_GRID_OFF': 'Clique em GRID OFF para ligar, se o preset tiver grid.', 'BLOCK_LOW_SCORE': 'O registro mostra a nota de cada componente.', 'BLOCK_NO_SETUP': 'Situação normal na maior parte do tempo.'}
 b = ['# Códigos de bloqueio', '', 'Cada recusa grava um código em `Files/SSG/*_decisoes.csv`; a aba STATS mostra os mais frequentes.', '', '| Código | Significado | O que fazer |', '|---|---|---|']
 for k in re.findall(r'^\s*(BLOCK_\w+),?$', dfn, re.M):
     if k in txt: b.append(f'| `{k}` | {txt[k]} | {HOW.get(k, "")} |')
