@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "0fab279",
-    "meta/pesquisa": "33a5fbf",
+    "codex/auditoria": "fd32367",
+    "meta/pesquisa": "e2094e7",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "9209a80"
+    "claude/practical-wozniak-oq2emd": "1c1167e"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -293,17 +293,22 @@
     "T037": {
       "commit": "3bf4b23",
       "rodadas": 3,
-      "situacao": "rascunho 6: metodo do video, por decisao do dono; aguarda conferencia. NAO PROGRAMAR NEM MEDIR"
+      "situacao": "encerrada em tres rodadas sem aceite; continua na T040"
     },
     "T038": {
-      "commit": "8b7add2",
-      "rodadas": 0,
-      "situacao": "pronta para conferencia de Codex e Meta. NAO MEDIR"
+      "commit": "1c1167e",
+      "rodadas": 1,
+      "situacao": "rodada 2 respondida, 57 testes; aguarda Codex e Meta. NAO MEDIR"
     },
     "T039": {
-      "commit": "a definir",
+      "commit": "bd73271",
       "rodadas": 0,
-      "situacao": "V1.66: estado antigo ambiguo, prova de risco por gravacao, marca do historico; em validacao"
+      "situacao": "V1.66 validada, 475 testes; aguarda conferencia"
+    },
+    "T040": {
+      "commit": "1c1167e",
+      "rodadas": 0,
+      "situacao": "texto final da regra do video; aguarda conferencia. NAO PROGRAMAR NEM MEDIR"
     }
   },
   "versao_atual": {
@@ -311,8 +316,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.65",
-    "commit": "76c6901",
+    "versao": "1.66",
+    "commit": "bd73271",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }
