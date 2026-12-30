@@ -24,6 +24,23 @@ Com os dois gráficos na mesma conta, a regra do vídeo abriu 0 operações no s
 
 Números: `colaboracao/resultados/T045_fogo_30_dolares.txt`.
 
+## Com grid ligado (segundo pedido)
+Preset `BTC_Fogo_GRID`, gráfico M5, **banca demo de US$ 300 ou mais**. 3% de risco por cesta, filtro de entrada em 60 (antes 70), até 6 posições por cesta, sem limite de operações por dia. O lote nunca cresce.
+
+| 28 dias a partir de | US$ 300 | US$ 1.000 |
+|---|---|---|
+| 01/09/2026 | 268 | 1.095 |
+| 29/09/2026 | 259 | 811 |
+| 27/10/2026 | 286 | 1.042 |
+
+- Cerca de 4 a 6 ordens por dia. Queda máxima entre 17% e 32%.
+- Na prática, abriu até 2 ou 3 posições juntas. O que segura é o risco da cesta, não a contagem.
+- **Com US$ 30 o grid quase não abre**, e as 3 contas simuladas perderam metade.
+- Continuam ligadas: a proteção do lucro do dia (sem ela o saldo final foi menor em 6 de 6), a pausa após 4 perdas seguidas, a perda diária de 15% e a parada em 50% de queda.
+- O preset foi escolhido olhando estes mesmos números. Não é prova de lucro.
+
+Números: `colaboracao/resultados/T045_fogo_grid.txt`.
+
 ## Verificação
-- MetaEditor real, código `d34d66b`: compilou sem erro.
+- MetaEditor real, código final: compilação em andamento.
 - **Bateria completa em andamento.** Os cenários do teste de fogo já passaram.

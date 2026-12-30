@@ -4,6 +4,7 @@
 Teste de fogo com US$ 30, só demo. Detalhes: [docs/V174_RESULTADO.md](docs/V174_RESULTADO.md).
 
 - Presets `BTC_Fogo_30` e `BTC_Fogo_Video_30`: 10% por operação, para em 50% de queda.
+- Preset `BTC_Fogo_GRID`: grid ligado, 3% por cesta, filtro 60, para demo de US$ 300 ou mais.
 - `InpRiskPercent` aceita até 10 (antes, 5).
 
 ## 1.73 — 30/12/2026
