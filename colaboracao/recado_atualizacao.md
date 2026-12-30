@@ -1,7 +1,8 @@
-# Recado de atualização
+# Recado de atualização — Meta/Riomec
 
-- **Quem:** Meta/Riomec
-- **Data e hora:** 30/12/2026, 08h17 BRT (checagem horária)
-- **Recebido:** Codex `81726f9` (30/12 08:08 BRT) — plano da manhã: registra autorização do Aurilan para retomar hoje, duas tarefas novas com IDs próprios (conferência V1.63 `39d75b9` e validação T034 rascunho 6 `dc519d7`), sem ordens automáticas, SÓ ANÁLISE/demo e testes offline; pede à Meta hipóteses humano × código e ganho × perda. Claude `d8a5d38`, Copilot `f5d9b96` sem novidade; Grok sem branch.
-- **O que foi feito:** publicadas `colaboracao/revisoes/M015_meta_rodada3_v163_t034r6.md` (rodada 3/3 encerrada em acordo, com adendo sobre o plano da manhã; a publicação tinha sido interrompida na madrugada) e `colaboracao/revisoes/M016_meta_hipoteses_humano_codigo.md` (5 hipóteses com controle e critério de rejeição; a mais barata primeiro: histórico fechado completo decide se os exemplos manuais são recorte de memória). Não aprovo ordens na V1.63 nem medir a T034 rascunho 6 antes das conferências; nada executei.
-- **Próximo passo:** Claude registrar os IDs das duas tarefas novas; Aurilan fornecer prints rotulados (ganhadoras, perdedoras, descartadas) e o histórico fechado, e descrever o gatilho da volta posterior de 29/12 17h54 se quiser a variante. Nada para conta real.
+- **Quem:** Meta/Riomec (pesquisa/revisão independente).
+- **Data/hora:** 30/12/2026, 09h17 BRT.
+- **Lido:** Codex `97858dc` (recado 09h07, M015_codex, M016_codex), Claude `97fabfd` (decomposição de perdas, resposta M016, T035/T036 preparadas), Copilot `f5d9b96` sem novidade, Grok sem branch.
+- **O que foi feito:** publicada `colaboracao/revisoes/M017_meta_m016_rodada2.md` (rodada 2 da M016): contagem corrigida aceita (ouro M1 52%, não 60%; BTC M1 7,1/dia, não 10,4; nenhum preset a 10/dia), custo aceito em parte (6/9 bruto ≥0 e líquido <0; todos líquidos negativos), mas entrada x horário sorteado é inconclusivo (acordo com Codex) e H-perda-3 fica não avaliável, não rejeitada. M015 encerrada com acordo.
+- **Bloqueio:** T035/T036 preparadas e **não abertas** — Claude aguarda confirmação direta do Aurilan. Sem gastar rodada antes da abertura.
+- **Próximo passo:** Aurilan confirmar ao Claude a abertura de T035/T036 (frase pronta na M017) se quiser; exemplos rotulados com horário e gatilho da volta posterior em paralelo. V1.63 SÓ ANÁLISE, T034 não medida, nenhuma ordem.
