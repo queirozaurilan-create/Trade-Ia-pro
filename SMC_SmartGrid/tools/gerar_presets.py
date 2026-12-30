@@ -93,10 +93,13 @@ P['DayTrade_GRID_OFF'] = ({**_dt, 'InpGridMode': 0, 'InpMagicNumber': 260500}, _
 P['DayTrade_GRID_ON'] = ({**_dt, 'InpGridMode': 2, 'InpEnableSmartGrid': 'true', 'InpGridAllEngines': 'true', 'InpMagicNumber': 260520}, _btc, _xau)
 P['Rapido_M1'] = ({**_dt, 'InpGridMode': 0, 'InpEntryTimeframe': 1, 'InpUseRefinement': 'false', 'InpMagicNumber': 260540, 'InpTimeStopScalping': 60, 'InpTimeStopIntraday': 120, 'InpTimeStopTrend': 240},
                   {**_btc, 'InpMinStopATR': 2.0, 'InpMaxStopATR': 6.0}, {**_xau, 'InpMinStopATR': 1.6, 'InpMaxStopATR': 5.0})
-V160 = ('DayTrade_GRID_OFF', 'DayTrade_GRID_ON', 'Rapido_M1')
+# --- V1.70: regra do video, sozinha. Os limites de custo do robo ficam iguais aos da regra (spread ate 15% do stop)
+P['Regra_Video'] = ({**_dt, **ONLY(InpEnableVideo='true'), 'InpEnableFib': 'false', 'InpStrategyMode': 10, 'InpGridMode': 0, 'InpMagicNumber': 260560, 'InpEntryTimeframe': 1, 'InpUseRefinement': 'false', 'InpConfirmTimeframe': 5,
+                     'InpTrendTimeframe': 15, 'InpMaxSpreadATR': 0, 'InpMaxSpreadStop': 0.15, 'InpMaxCostPercent': 20}, _btc, _xau)
+V160 = ('DayTrade_GRID_OFF', 'DayTrade_GRID_ON', 'Rapido_M1', 'Regra_Video')
 TABELA = []
 RAIZ = ('Impulso_H4', 'Pontuacao_H4', 'Impulso_H1', 'DayTrade_M5')
-NOTA = {**{k: 'EXPERIMENTAL, somente DEMO. Nenhum motor deste preset tem lucro comprovado (docs/V160_RESULTADO.md).' for k in V160}, 'DayTrade_M5': 'EXPERIMENTAL, somente demo e somente BTC. Nao passou no criterio de aprovacao; esta em observacao (docs/V140_RESULTADO.md).', 'Impulso_H1': 'EXPERIMENTAL, somente demo. Rode em um segundo grafico do mesmo ativo, junto com Pontuacao_H4 (docs/V130_RESULTADO.md).', 'Impulso_H4': 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.', 'Pontuacao_H4': 'EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).'}
+NOTA = {**{k: 'EXPERIMENTAL, somente DEMO. Nenhum motor deste preset tem lucro comprovado (docs/V160_RESULTADO.md).' for k in V160}, 'Regra_Video': 'EXPERIMENTAL, somente DEMO e SO ANALISE. A regra do video nunca foi medida em preco real (docs/V170_RESULTADO.md).', 'DayTrade_M5': 'EXPERIMENTAL, somente demo e somente BTC. Nao passou no criterio de aprovacao; esta em observacao (docs/V140_RESULTADO.md).', 'Impulso_H1': 'EXPERIMENTAL, somente demo. Rode em um segundo grafico do mesmo ativo, junto com Pontuacao_H4 (docs/V130_RESULTADO.md).', 'Impulso_H4': 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.', 'Pontuacao_H4': 'EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).'}
 (R / 'Presets/DayTrade_Demo').mkdir(exist_ok=True)
 for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
     for n, (common, b, x) in P.items():
@@ -104,7 +107,7 @@ for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
         nota = NOTA.get(n, 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.')
         o = {'InpVisualMode': 3, **base, **common, **(x if a == 'XAU' else b), 'InpPresetId': f'{a}_{n}'}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; TRADE IA PRO V1.63 - {a}_{n}', f'; {nota}',
+        out = [f'; TRADE IA PRO V1.66 - {a}_{n}', f'; {nota}',
                f'; Use somente em {a}USD. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')

@@ -452,7 +452,7 @@ private:
         }
       ulong pos=0;
       double pr=0.0,vol=0.0;
-      int r=g_exec.Open(m.dir,lots,sl,tp,InpMagicNumber+m.strategy,m.intentComment,pos,pr,vol,room,cost);
+      int r=g_exec.Open(m.dir,lots,sl,tp,InpMagicNumber+MagicOffset(m.strategy),m.intentComment,pos,pr,vol,room,cost);
       if(r==EXEC_OK)
         {
          if(vol<lots-1e-9) g_log.Event(LOG_BASIC,"EXECUCAO_PARCIAL",StringFormat("solicitado %.3f, executado %.3f",lots,vol));
@@ -524,6 +524,7 @@ private:
       int mins=(int)(((long)TimeCurrent()-(long)m.openTime)/60);
       int tl=TimeLimit();
       if(tl>0 && mins>=tl) { BeginClose("TIME_STOP"); return true; }
+      if(m.strategy==STRAT_VIDEO && CVideoRule::DayOver(TimeCurrent(),m.openTime)) { BeginClose("FIM_DO_DIA"); return true; }
       if(!g_sym.Crypto() && InpCloseBeforeWeekend)
         {
          int w=g_time.MinutesToWeekend(TimeCurrent());
@@ -639,7 +640,7 @@ private:
          if(m.atr>0.0 && MoveStop(sn.avg+(m.peakMove-InpImpulseTrailATR*m.atr)*m.dir,false)) m.trail=true;
          return;
         }
-      if(m.strategy==STRAT_SCORE || m.strategy==STRAT_DAY || !InpEnableTrailing) return;      // Pontuação e day trade: stop e alvo fixos
+      if(m.strategy==STRAT_SCORE || m.strategy==STRAT_DAY || m.strategy==STRAT_VIDEO || !InpEnableTrailing) return;      // Pontuação, day trade e regra do vídeo: stop e alvo fixos
       if(InpTrailIndividually && sn.count>1)
         {
          if(TimeCurrent()-m_lastModify<2) return;
@@ -1136,8 +1137,8 @@ public:
       m.openTime=TimeCurrent();
       if(PositionSelectByTicket(sn.tickets[0]))
         {
-         m.strategy=(int)(PositionGetInteger(POSITION_MAGIC)-InpMagicNumber);
-         if(m.strategy<STRAT_SCALP || m.strategy>STRAT_FIB) m.strategy=STRAT_SCALP;
+         m.strategy=StrategyOfMagic(PositionGetInteger(POSITION_MAGIC)-InpMagicNumber);
+         if(m.strategy<STRAT_SCALP || m.strategy>SSG_STRATEGIES) m.strategy=STRAT_SCALP;
          m.openTime=(datetime)PositionGetInteger(POSITION_TIME);
          m.tp=PositionGetDouble(POSITION_TP);
          string f[];

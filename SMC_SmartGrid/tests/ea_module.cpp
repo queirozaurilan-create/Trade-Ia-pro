@@ -46,6 +46,11 @@ const char* ea_zonas(const char* q){ static std::string s; s.clear(); char b[256
   if(!strcmp(q,"fib")) for(int d=-1;d<2;d+=2){ double x=0,y=0; datetime ta=0,tb=0; if(g_sEntry.Leg(d,x,y,ta,tb)){ snprintf(b,256,"%d|%.5f\n",d,y-InpFibLevel*(y-x)); s+=b; } }
   if(!strcmp(q,"sinal")) for(int i=0;i<g_signals.CandidateCount();i++){ SCandidate c; g_signals.CandidateAt(i,c); if(c.code!=BLOCK_NONE||c.s.zoneName=="") continue; snprintf(b,256,"%ld|%d|%d|%.5f|%.5f|%.5f|%.5f|%.5f|%s|%ld\n",(long)c.s.barTime,c.s.strategy,c.s.dir,c.s.zoneTop,c.s.zoneBottom,c.s.sl,c.s.legA,c.s.legB,c.s.zoneName.s.c_str(),(long)c.s.legTimeB); s+=b; }
   return s.c_str(); }
+// regra do video, direto nos ticks de um arquivo "ms,bid,ask": so precos inventados. Escreve cada sinal, aceito ou recusado
+int ea_video(const char* in,const char* out){ FILE*f=fopen(in,"r"),*o=fopen(out,"w"); if(!f||!o) return -1; char s[200]; int n=0; g_video.Reset(); bool first=true;
+  while(fgets(s,200,f)){ char*p; long t=strtol(s,&p,10); if(*p!=',') continue; double b=strtod(p+1,&p),a=strtod(p+1,&p); if(first){ g_video.Start(t); first=false; } g_video.Tick(t,b,a);
+    for(int d=1;d>=-1;d-=2){ SSignal q; q.Reset(); if(!g_video.Signal(d,q)) continue; n++; fprintf(o,"%s;%ld;%s;%.5f;%.5f;%.5f;%.5f;%s\n",d>0?"C":"V",t,g_video.Refused(d)?"recusado":"ok",q.sl,q.tpHint,q.legA,q.legB,g_video.Note(d).s.c_str()); } }
+  fclose(f); fclose(o); return n; }
 // sessoes e fuso
 int ea_session(long t){ return g_time.SessionMask(t); }
 int ea_rollover(long t){ return g_time.MinutesFromRollover(t); }

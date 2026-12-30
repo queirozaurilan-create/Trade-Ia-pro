@@ -23,7 +23,7 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpMagicNumber` | Magic Number base (usa base..base+9) | 260100 |  |
 | `InpTradingProfile` | Perfil operacional | 2 | 0 = Personalizado (usa os inputs); 1 = Conservador; 2 = Moderado; 3 = Agressivo |
 | `InpTradingDirection` | Direção permitida | 0 | 0 = Compra e venda; 1 = Somente compra; 2 = Somente venda |
-| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal; 6 = Somente F - Impulso H4; 7 = Somente G - Pontuacao tecnica (H4 ou recuo em M15); 8 = Somente H - Day trade M15/M5; 9 = Somente I - Fibonacci 61,8% (experimental) |
+| `InpStrategyMode` | Modo de estratégia | 0 | 0 = Automatico (pelo regime); 1 = Somente A - SMC Scalping; 2 = Somente B - Trend Following; 3 = Somente C - Smart Grid; 4 = Somente D - Breakout; 5 = Somente E - Liquidity Reversal; 6 = Somente F - Impulso H4; 7 = Somente G - Pontuacao tecnica (H4 ou recuo em M15); 8 = Somente H - Day trade M15/M5; 9 = Somente I - Fibonacci 61,8% (experimental); 10 = Somente J - Regra do video (experimental) |
 | `InpEnableScalping` | A - SMC Scalping | false | true / false |
 | `InpEnableTrendFollowing` | B - Trend Following | false | true / false |
 | `InpEnableSmartGrid` | C - Smart Grid | false | true / false |
@@ -144,6 +144,14 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpFibLevel` | Nível da retração | 0.618 |  |
 | `InpFibToleranceATR` | Tolerância ao redor do nível (ATR) | 0.25 |  |
 | `InpFibMinLegATR` | Tamanho mínimo da pernada (ATR) | 3.0 |  |
+
+## 04G - REGRA DO VÍDEO (experimental; use em M1)
+
+| Parâmetro | Descrição | Padrão | Opções |
+|---|---|---|---|
+| `InpEnableVideo` | J - M15 dá o lado, recuo de 50% no M5, CHoCH com força no M1 | false | true / false |
+| `InpVideoRegion` | Exigir desconto/prêmio também no M15 (menos entradas) | false | true / false |
+| `InpVideoZone` | Exigir FVG ou order block no recuo (menos entradas) | false | true / false |
 
 ## 05 - SMART GRID
 

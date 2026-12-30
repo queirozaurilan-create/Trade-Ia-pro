@@ -22,6 +22,7 @@ string PresetTable()
    t+="BTC_Pontuacao_Original_H4|7|16388;";
    t+="BTC_Rapido_M1|0|1;";
    t+="BTC_Recuo_M15|7|15;";
+   t+="BTC_Regra_Video|10|1;";
    t+="BTC_Scalping_M1|0|1;";
    t+="BTC_Scalping_M5|0|5;";
    t+="BTC_SmartGrid|3|16385;";
@@ -42,6 +43,7 @@ string PresetTable()
    t+="XAU_Pontuacao_Original_H4|7|16388;";
    t+="XAU_Rapido_M1|0|1;";
    t+="XAU_Recuo_M15|7|15;";
+   t+="XAU_Regra_Video|10|1;";
    t+="XAU_Scalping_M1|0|1;";
    t+="XAU_Scalping_M5|0|5;";
    t+="XAU_SmartGrid|3|16385;";

@@ -314,6 +314,26 @@ private:
             if(full) Line(keep,nk,VX+"FL_"+id,ta,a,tb,b,C'167,139,250',STYLE_DOT);
            }
         }
+      //--- regra do video: pernada do M5 no lado do M15, com 50%, 61,8% e 76,4%
+      if(CSignalEngine::Enabled(STRAT_VIDEO) && g_video.Side15()!=0)
+        {
+         double a=0.0,b=0.0;
+         datetime ta=0,tb=0;
+         int st=0;
+         if(g_video.Leg(g_video.Side15(),a,b,ta,tb,st))
+           {
+            double lv[3]={0.5,0.618,0.764};
+            string nm[3]={"50%","61,8%","76,4%"};
+            string id=IntegerToString((long)ta)+"_"+IntegerToString((long)tb);
+            Line(keep,nk,VX+"VL_"+id,ta,a,tb,b,C'167,139,250',STYLE_DOT);
+            for(int i=0;i<3;i++)
+              {
+               double y=b-lv[i]*(b-a);
+               Line(keep,nk,VX+"V"+IntegerToString(i)+"_"+id,tb,y,right,y,C'167,139,250',i==0 ? STYLE_SOLID : STYLE_DASH);
+               Note(keep,nk,VX+"VT"+IntegerToString(i)+"_"+id,right,y,"Fib "+nm[i],C'167,139,250',ANCHOR_RIGHT_LOWER);
+              }
+           }
+        }
       //--- a zona exata do sinal que o robo escolheu
       if(SignalZone())
         {

@@ -20,8 +20,9 @@ private:
 
 public:
    double            bid,ask;
+   long              msc;               // hora do ultimo tick, em milissegundos
 
-                     CSymbolSpec():m_sym(""),m_asset(ASSET_OTHER),m_point(0),m_tickSize(0),m_contract(0),m_volMin(0),m_volMax(0),m_volStep(0),m_volLimit(0),m_digits(0),m_volDigits(2),m_moneyFactor(1.0),m_hedging(true),bid(0),ask(0) {}
+                     CSymbolSpec():m_sym(""),m_asset(ASSET_OTHER),m_point(0),m_tickSize(0),m_contract(0),m_volMin(0),m_volMax(0),m_volStep(0),m_volLimit(0),m_digits(0),m_volDigits(2),m_moneyFactor(1.0),m_hedging(true),bid(0),ask(0),msc(0) {}
 
    static int        DetectAsset(const string sym)
      {
@@ -66,6 +67,7 @@ public:
       if(!SymbolInfoTick(m_sym,t)) return false;
       if(t.bid<=0.0 || t.ask<=0.0 || t.ask<t.bid) return false;
       bid=t.bid; ask=t.ask;
+      msc=(t.time_msc>0 ? (long)t.time_msc : (long)t.time*1000);
       return true;
      }
    string            Name() const        { return m_sym; }

@@ -972,6 +972,14 @@ public:
      {
       double dist=0.0;
       double buf=InpStopBufferATR*g_iEntry.atr;
+      if(s.strategy==STRAT_VIDEO)                               // o stop e o da regra, com o spread ja dentro; nao estica nem encurta
+        {
+         sl=g_sym.NormPrice(s.sl);
+         dist=(entry-sl)*s.dir;
+         if(sl<=0.0 || dist<=0.0) { why="preço já além do stop"; return BLOCK_INVALID_STOP; }
+         if(dist<g_sym.StopsDistance()+g_sym.Spread()) { why="stop menor que o mínimo da corretora"; return BLOCK_INVALID_STOP; }
+         return BLOCK_NONE;
+        }
       switch(InpStopLossMode)
         {
          case SL_ATR:   dist=InpStopLossATRMultiplier*g_iEntry.atr; break;
@@ -1174,7 +1182,12 @@ public:
       p.price[0]=entry; p.levels=1;
       if(grid) GridLevels(entry,p.sl,s.dir,g_prof.maxLevels,atr,p);
       else if(basket && GridCapable(s.strategy) && GridAtr()>0.0) GridLevels(entry,p.sl,s.dir,g_prof.maxLevels,GridAtr(),p);
-      if(score) p.tp=ScoreTarget(s,entry,atr);
+      if(s.strategy==STRAT_VIDEO)
+        {
+         p.tp=g_sym.NormPrice(s.tpHint);
+         if((p.tp-entry)*s.dir<(VR_MIN_RR-0.01)*dist) { why=StringFormat("alvo oferece %.2fR",(p.tp-entry)*s.dir/dist); return BLOCK_LOW_RR; }
+        }
+      else if(score) p.tp=ScoreTarget(s,entry,atr);
       else if(day)   p.tp=g_sym.NormPrice(entry+InpDayTargetR*dist*s.dir);
       else if(!impulse && !grid)                                // impulso nao tem alvo: sai pelo trailing
         {

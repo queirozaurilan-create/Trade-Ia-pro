@@ -12,6 +12,7 @@
 #define SSG_SIGNALS_MQH
 #include "Score.mqh"
 #include "DayTrade.mqh"
+#include "VideoRule.mqh"
 
 #define CK_NA    0
 #define CK_REQ   1
@@ -270,6 +271,7 @@ public:
          case STRAT_SCORE:    return InpEnableScore;
          case STRAT_DAY:      return InpEnableDay;
          case STRAT_FIB:      return InpEnableFib;
+         case STRAT_VIDEO:    return InpEnableVideo;
         }
       return false;
      }
@@ -439,6 +441,18 @@ private:
       s.sl=s.refPrice-InpDayStopATR*g_day.Atr()*dir;
       return true;
      }
+   //--- regra do video: a conta toda esta em VideoRule.mqh, tick a tick
+   bool              SetupVideo(const int dir,SSignal &s) const
+     {
+      int d=(g_video.Side15()!=0 ? g_video.Side15() : dir);
+      if(!g_video.Signal(dir,s)) { s.note=(g_video.Side15()==0 ? "" : (d>0 ? "M15 de alta, " : "M15 de baixa, "))+g_video.Status(d); return false; }
+      s.note=g_video.Note(dir);
+      s.zoneTime=s.legTimeA;
+      s.zoneTop   =MathMax(s.legB-VR_LEVEL*(s.legB-s.legA),s.legB-VR_DEEP*(s.legB-s.legA));
+      s.zoneBottom=MathMin(s.legB-VR_LEVEL*(s.legB-s.legA),s.legB-VR_DEEP*(s.legB-s.legA));
+      s.zoneName="Recuo 50% a 76,4%";
+      return true;
+     }
    //--- pontuacao tecnica: forca minima no candle fechado; reentrada opcional
    bool              SetupScore(const int dir,SSignal &s) const
      {
@@ -533,7 +547,7 @@ public:
       SSignal blocked;
       blocked.Reset();
       double watch=-1.0;
-      for(int st=STRAT_SCALP;st<=STRAT_FIB;st++)
+      for(int st=STRAT_SCALP;st<=SSG_STRATEGIES;st++)
         {
          if(!Enabled(st)) continue;
          for(int dir=1;dir>=-1;dir-=2)
@@ -563,6 +577,7 @@ public:
             else if(!setup)                  { code=BLOCK_NO_SETUP;   rank=2; }
             else if(!SelfManaged(st) && s.score<g_prof.minScore) { code=BLOCK_LOW_SCORE;  rank=4; s.note+=StringFormat(" (score %.0f < %.0f)",s.score,g_prof.minScore); }
             else if((s.refPrice-s.sl)*dir<=0.0) { code=BLOCK_STRUCTURE_INVALID; rank=5; }
+            else if(st==STRAT_VIDEO)         { if(g_video.Refused(dir)) { code=BLOCK_VIDEO_RULE; rank=5; } }
             else if(ZoneBanned(s))           { code=BLOCK_ZONE_USED;  rank=5; }
             if(setup) Candidate(s,code);
             if(code!=BLOCK_NONE)
@@ -599,6 +614,7 @@ private:
       if(st==STRAT_SCORE)    return SetupScore(dir,s);
       if(st==STRAT_DAY)      return SetupDay(dir,s);
       if(st==STRAT_FIB)      return SetupFib(dir,s);
+      if(st==STRAT_VIDEO)    return SetupVideo(dir,s);
       return false;
      }
    void              Candidate(const SSignal &s,const int code)

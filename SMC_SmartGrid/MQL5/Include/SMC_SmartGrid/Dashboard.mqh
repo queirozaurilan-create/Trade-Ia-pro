@@ -230,7 +230,7 @@ private:
      {
       string nm="";
       int n=0;
-      for(int i=STRAT_SCALP;i<=STRAT_FIB;i++) if(CSignalEngine::Enabled(i)) { n++; nm=StrategyToString(i); }
+      for(int i=STRAT_SCALP;i<=SSG_STRATEGIES;i++) if(CSignalEngine::Enabled(i)) { n++; nm=StrategyToString(i); }
       return n==0 ? "Nenhum" : (n==1 ? nm : IntegerToString(n)+" motores ligados");
      }
    static string     Engine(const int s) { return s==STRAT_NONE ? "-" : StrategyToString(s)+(StrategyApproved(s) ? "" : " (experimental)"); }
@@ -242,7 +242,7 @@ public:
       if(InpGridMode==GRID_OFF) return false;
       if(CSignalEngine::Enabled(STRAT_GRID)) return true;
       if(!InpGridAllEngines) return false;
-      for(int i=STRAT_SCALP;i<=STRAT_FIB;i++) if(GridCapable(i) && CSignalEngine::Enabled(i)) return true;
+      for(int i=STRAT_SCALP;i<=SSG_STRATEGIES;i++) if(GridCapable(i) && CSignalEngine::Enabled(i)) return true;
       return false;
      }
                      CDashboard():m_on(false),m_min(false),m_tab(TAB_MAIN),m_k(1.0),m_f(1.0),m_x(0),m_y(0),m_confirm(CMD_NONE),m_confirmUntil(0) {}
@@ -494,9 +494,14 @@ public:
          Row(i++,"Viraram operação",IntegerToString(g_log.SignalDay(0,1)),cGreen);
          Row(i++,"Recusados",IntegerToString(g_log.SignalDay(0,2)),cYellow);
          Row(i++,"Motor (tudo experimental)","vistos / entraram / recusados",cMuted);
-         for(int k=STRAT_SCALP;k<=STRAT_FIB;k++)
+         for(int k=STRAT_SCALP;k<=SSG_STRATEGIES;k++)
             if(CSignalEngine::Enabled(k))
                Row(i++,"  "+StrategyToString(k),IntegerToString(g_log.SignalDay(k,0))+" / "+IntegerToString(g_log.SignalDay(k,1))+" / "+IntegerToString(g_log.SignalDay(k,2)),cText);
+         if(CSignalEngine::Enabled(STRAT_VIDEO))
+           {
+            Row(i++,"Regra do vídeo, compra",g_video.Status(1),cText);
+            Row(i++,"Regra do vídeo, venda",g_video.Status(-1),cText);
+           }
          Row(i++,"Por que foram recusados","",cMuted);
          for(int k=0;k<5;k++)
            {

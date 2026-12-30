@@ -54,3 +54,4 @@ Cada recusa grava um código em `Files/SSG/*_decisoes.csv`; a aba STATS mostra o
 | `BLOCK_NO_PRESET` | Sem preset deste ativo: carregue o arquivo .set | Aperte F7, clique em Carregar e escolha o preset do ativo. Presets de versões anteriores à V1.45 não servem. |
 | `BLOCK_HOLD` | Pausado por você | Clique em RETOMAR. |
 | `BLOCK_OUTRANKED` | Outro motor foi escolhido neste candle | Só aparece no diagnóstico: dois motores deram sinal no mesmo candle e o robô usou o outro. |
+| `BLOCK_VIDEO_RULE` | A regra do vídeo recusou o sinal |  |

@@ -112,6 +112,11 @@ input double                 InpFibLevel             = 0.618;            // Nív
 input double                 InpFibToleranceATR      = 0.25;             // Tolerância ao redor do nível (ATR)
 input double                 InpFibMinLegATR         = 3.0;              // Tamanho mínimo da pernada (ATR)
 
+input group "04G - REGRA DO VÍDEO (experimental; use em M1)"
+input bool                   InpEnableVideo          = false;            // J - M15 dá o lado, recuo de 50% no M5, CHoCH com força no M1
+input bool                   InpVideoRegion          = false;            // Exigir desconto/prêmio também no M15 (menos entradas)
+input bool                   InpVideoZone            = false;            // Exigir FVG ou order block no recuo (menos entradas)
+
 input group "05 - SMART GRID"
 input bool                   InpGridAllEngines       = false;            // Dividir em cesta também os sinais A, B, E e I (risco total = risco da cesta)
 input ENUM_SSG_GRID_MODE     InpGridMode             = GRID_HYBRID;      // Modo do grid
@@ -369,6 +374,7 @@ bool ValidateInputs(string &err)
    else if(InpScoreMaxSpreadATR<0.0)                       err="Pontuação: o spread máximo não pode ser negativo";
    else if(InpScoreStopBufferATR<0.0 || InpScoreMinStopATR<0.1 || InpScoreMaxStopATR<InpScoreMinStopATR) err="Pontuação: stop máximo deve ser maior ou igual ao mínimo (0.1 ATR ou mais)";
    else if(InpFibLevel<=0.2 || InpFibLevel>=0.9 || InpFibToleranceATR<=0.0 || InpFibMinLegATR<1.0) err="Fibonacci: nível entre 0.2 e 0.9, tolerância positiva e pernada mínima de 1 ATR";
+   else if((InpStrategyMode==STRATEGY_ONLY_VIDEO || (InpStrategyMode==STRATEGY_AUTO && InpEnableVideo)) && InpEntryTimeframe!=PERIOD_M1) err="Regra do vídeo: o timeframe de entrada tem de ser M1";
    else if(InpDailyTargetMoney<0.0 || InpDailyProtectMoney<0.0 || InpDailyLossMoney<0.0) err="Metas e limites em dinheiro não podem ser negativos";
    else if(InpMaxZonesPerType<1 || InpMaxZonesPerType>10)  err="MaxZonesPerType deve estar entre 1 e 10";
    else if(InpDashboardScale<0.6 || InpDashboardScale>2.0) err="DashboardScale deve estar entre 0.6 e 2.0";

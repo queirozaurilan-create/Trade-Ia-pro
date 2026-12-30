@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.68"
+#property version   "1.70"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -80,6 +80,7 @@ void ReleaseInstance()
   }
 
 //+------------------------------------------------------------------+
+string g_videoNote="";          // ultima etapa da regra do video ja registrada
 int OnInit()
   {
    string err="";
@@ -100,6 +101,7 @@ int OnInit()
    g_sEntry.Init(_Symbol,InpEntryTimeframe,InpSwingLookback,InpInternalLookback);
    g_sConf.Init(_Symbol,InpConfirmTimeframe,InpSwingLookback,InpInternalLookback);
    g_sTrend.Init(_Symbol,InpTrendTimeframe,InpSwingLookback,InpInternalLookback);
+   g_video.Reset(); g_videoNote="";
    g_flagEntry=true; g_flagConf=true; g_flagTrend=true; g_flagMacro=InpUseMacroFilter;
    g_recovered=false; g_started=true;
    g_basket.MarkFromFile();
@@ -126,6 +128,8 @@ int OnInit()
      }
    if(CSignalEngine::Enabled(STRAT_DAY) && (InpEntryTimeframe!=PERIOD_M5 || g_sym.Asset()!=ASSET_BTC))
       g_log.Event(LOG_BASIC,"AVISO","o Day trade M15/M5 é experimental e só teve resultado no BTC, com entrada em M5 (docs/V140_RESULTADO.md)");
+   if(CSignalEngine::Enabled(STRAT_VIDEO))
+      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V170_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_FORCE && InpEntryTimeframe!=PERIOD_H4)
       g_log.Event(LOG_BASIC,"AVISO","a Pontuação por nota perdeu dinheiro de M1 a H1 nos testes; use H4 (docs/PONTUACAO_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_PULLBACK && InpEntryTimeframe!=PERIOD_M15)
@@ -343,7 +347,7 @@ void EvaluateEntry()
    LogCandidates();
    if(s.valid && !g_basket.Active()) g_vis.Chosen(s);     // com operacao aberta, a zona mostrada e a dela
    if(gate==BLOCK_PAUSED || gate==BLOCK_HOLD)      // so analise: diz o que o robo esta vendo
-      why=(s.valid ? "haveria "+DirToString(s.dir)+" "+StrategyToString(s.strategy) : BlockToText(s.block));
+      why=(s.valid ? "haveria "+DirToString(s.dir)+" "+StrategyToString(s.strategy) : BlockToText(s.block)+(s.strategy==STRAT_VIDEO && s.note!="" ? ": "+s.note : ""));
    if(g_basket.Active())
      {
       SBasketState b;
@@ -405,10 +409,22 @@ bool RecoverNow()
    g_recovered=true;
    return true;
   }
+//--- a regra do video acompanha cada tick, com ou sem ordens ligadas
+void FollowVideo()
+  {
+   g_video.Tick(g_sym.msc,g_sym.bid,g_sym.ask);
+   int d=g_video.Side15();
+   if(!g_video.Ready() || d==0) return;
+   string n=(d>0 ? "compra: " : "venda: ")+g_video.Note(d);
+   if(n==g_videoNote) return;
+   g_videoNote=n;
+   g_log.Event(LOG_DETAILED,"REGRA_VIDEO",n);
+  }
 void OnTick()
   {
    if(WrongAccount()) return;
    if(!g_sym.Tick()) return;
+   if(CSignalEngine::Enabled(STRAT_VIDEO)) FollowVideo();
    if(!g_recovered)
      {
       if(TerminalInfoInteger(TERMINAL_CONNECTED)==0) return;    // posicoes ainda nao sincronizadas

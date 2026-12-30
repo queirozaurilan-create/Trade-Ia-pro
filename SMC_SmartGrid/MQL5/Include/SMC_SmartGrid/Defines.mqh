@@ -5,7 +5,7 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.68"
+#define SSG_VERSION      "1.70"
 #define SSG_CONFIRM_SECONDS 120    // espera minima, com conexao e historico no ar, antes de dar uma ordem como perdida
 #define SSG_BLIND_SECONDS 15          // historico ilegivel com parte da posicao ja encerrada: fecha o resto
 #define SSG_INCOMPLETE_SECONDS 60     // operacao saiu sem resultado no historico: a partir daqui o painel avisa e aceita DESTRAVAR
@@ -16,7 +16,7 @@
 #define SSG_MAX_LEVELS   6      // limite absoluto de posicoes por cesta
 #define SSG_MAX_IDS      16     // historico de position ids por cesta
 #define SSG_COMPONENTS   9      // componentes do score
-#define SSG_STRATEGIES   9
+#define SSG_STRATEGIES   10
 #define SSG_REGIMES      6
 #define SSG_SESSIONS     4
 #define SSG_MAGIC_SPAN   10     // magic base .. base+9 pertencem ao EA
@@ -48,7 +48,8 @@ enum ENUM_SSG_STRATEGY_MODE
    STRATEGY_ONLY_IMPULSE=6, // Somente F - Impulso H4
    STRATEGY_ONLY_SCORE=7,   // Somente G - Pontuacao tecnica (H4 ou recuo em M15)
    STRATEGY_ONLY_DAY=8,     // Somente H - Day trade M15/M5
-   STRATEGY_ONLY_FIB=9      // Somente I - Fibonacci 61,8% (experimental)
+   STRATEGY_ONLY_FIB=9,     // Somente I - Fibonacci 61,8% (experimental)
+   STRATEGY_ONLY_VIDEO=10   // Somente J - Regra do video (experimental)
   };
 
 enum ENUM_SSG_SCORE_ENTRY
@@ -68,10 +69,14 @@ enum ENUM_SSG_STRATEGY
    STRAT_IMPULSE=6,
    STRAT_SCORE=7,
    STRAT_DAY=8,
-   STRAT_FIB=9
+   STRAT_FIB=9,
+   STRAT_VIDEO=10
   };
 //--- estrategias com stop, alvo e saida proprios (nao usam score SMC, parciais, break-even nem trailing geral)
-bool SelfManaged(const int strat) { return (strat==STRAT_IMPULSE || strat==STRAT_SCORE || strat==STRAT_DAY); }
+bool SelfManaged(const int strat) { return (strat==STRAT_IMPULSE || strat==STRAT_SCORE || strat==STRAT_DAY || strat==STRAT_VIDEO); }
+//--- so ha 10 numeros magicos por grafico: a decima estrategia usa o final 0, que estava livre
+int MagicOffset(const int strat) { return strat%SSG_MAGIC_SPAN; }
+int StrategyOfMagic(const long offset) { return offset==0 ? STRAT_VIDEO : (int)offset; }
 
 enum ENUM_SSG_REGIME
   {
@@ -267,6 +272,7 @@ enum ENUM_SSG_BLOCK
    BLOCK_NO_PRESET,
    BLOCK_HOLD,
    BLOCK_OUTRANKED,
+   BLOCK_VIDEO_RULE,
    BLOCK_COUNT
   };
 
@@ -309,6 +315,7 @@ string BlockToString(const int code)
       case BLOCK_LOW_SCORE:          return "BLOCK_LOW_SCORE";
       case BLOCK_INVALID_STOP:       return "BLOCK_INVALID_STOP";
       case BLOCK_LOW_RR:             return "BLOCK_LOW_RR";
+      case BLOCK_VIDEO_RULE:         return "BLOCK_VIDEO_RULE";
       case BLOCK_MIN_LOT_RISK:       return "BLOCK_MIN_LOT_RISK";
       case BLOCK_OPEN_RISK:          return "BLOCK_OPEN_RISK";
       case BLOCK_EXPOSURE:           return "BLOCK_EXPOSURE";
@@ -369,6 +376,7 @@ string BlockToText(const int code)
       case BLOCK_LOW_SCORE:          return "Score abaixo do mínimo";
       case BLOCK_INVALID_STOP:       return "Stop inválido";
       case BLOCK_LOW_RR:             return "Risco-retorno insuficiente";
+      case BLOCK_VIDEO_RULE:         return "A regra do vídeo recusou o sinal";
       case BLOCK_MIN_LOT_RISK:       return "Lote mínimo excede o risco";
       case BLOCK_OPEN_RISK:          return "Risco aberto no limite";
       case BLOCK_EXPOSURE:           return "Exposição no limite";
@@ -402,6 +410,7 @@ string StrategyToString(const int s)
       case STRAT_SCORE:    return "Pontuação";
       case STRAT_DAY:      return "Day trade M15/M5";
       case STRAT_FIB:      return "Fibonacci 61,8%";
+      case STRAT_VIDEO:    return "Regra do vídeo";
      }
    return "-";
   }
