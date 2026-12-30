@@ -25,6 +25,8 @@ OB, FVG, BOS, CHoCH e liquidez são as condições usadas pelos motores SMC, nã
 ## Resultado no simulador, 01/09 a 30/11/2026
 Preços da Exness, spread real, custos incluídos. Período já conhecido: serve para ver o comportamento, **não prova nada sobre o futuro**.
 
+> **Correção, 30/12/2026:** as colunas de operações por dia e acerto contavam cada parcial e cada nível do grid como uma operação. Os números certos da V1.63, que faz as mesmas operações da V1.61 e da V1.62, estão em `colaboracao/resultados/T033_decomposicao_perdas.md`. O resultado em dinheiro não muda.
+
 | Preset | Banca | Operações por dia | Acerto | Antes dos custos | **Depois dos custos** | Maior queda |
 |---|---|---|---|---|---|---|
 | BTC GRID OFF | US$ 300 | 4,9 | 43% | -0,5% | **-28,2%** | 31% |

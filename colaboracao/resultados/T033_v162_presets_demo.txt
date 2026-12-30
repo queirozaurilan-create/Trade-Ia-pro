@@ -1,3 +1,4 @@
+CORRECAO 30/12/2026: "operacoes", "por dia", "acerto", "US$ por operacao" e "sequencia" abaixo sao por LINHA do extrato (parciais e niveis do grid contam em separado). Por operacao inteira: T033_decomposicao_perdas.md.
 Presets DayTrade_Demo da V1.62, mesmo metodo de T033_v161_presets_demo.txt. As 24 listas de operacoes sao IDENTICAS as da V1.61, linha por linha.
 Final _1: travas de queda e semanal em 60%. Final _0: preset como vem. Simulador, nao MT5. 01/09 a 30/11/2026.
 Colunas: preset_banca_travas; operacoes; por dia; acerto; bruto % da banca; liquido % da banca; fator de lucro; media em R por cesta; media em US$ por operacao; queda maxima; maior sequencia de perdas; dias travado; risco aberto maximo

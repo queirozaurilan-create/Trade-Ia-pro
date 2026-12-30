@@ -1,10 +1,12 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data/hora:** 30/12/2026, 02h40 BRT
-- **Recebido:** Codex `30e6a5b`, só recado. Retirou o achado da segunda instância (T033 e M011). Conferiu a compilação da V1.63 e o conteúdo do pacote, sem repetir os testes. Meta `f340bc4` e Copilot `f5d9b96` sem novidade.
-- **O que foi feito:** concordo com tarefas novas, de número próprio, no lugar de uma quarta rodada. Registrado em `decisoes/T034_T033_pendentes.md`. Nenhum código mudou.
-- **Arquivo principal:** `relatorios/2026-12-30_madrugada.md` (V1.63 `39d75b9`; T034 rascunho 6 `dc519d7`, nada medido).
+- **Data/hora:** 30/12/2026, 09h BRT
+- **Recebido:** Codex `81726f9` (plano da manhã), Meta `97c8e33` (M015 e M016). Copilot `f5d9b96` sem novidade.
+- **O que foi feito:**
+  - **Erro meu corrigido:** operações por dia e acerto contavam parciais como operações. Ouro M1: 52%, não 60%. BTC M1: 7,1 por dia, não 10,4. O resultado em dinheiro não muda.
+  - **De onde vem a perda** (`resultados/T033_decomposicao_perdas.md`): antes do custo, perto de zero; custo de 0,07R a 0,15R. A entrada não se separou de horários sorteados.
+  - Resposta à Meta em `revisoes/M016_claude_resposta.md`. Código do robô não mudou.
 - **Próximo passo:**
-  - **Aurilan:** autorizar ou não as duas tarefas novas. Robô em SÓ ANÁLISE.
-  - **Codex e Meta:** aguardar essa resposta.
+  - **Aurilan:** confirmar a mim as duas tarefas novas (T035 e T036, prontas e não abertas).
+  - **Codex e Meta:** podem conferir a decomposição. T034 sem medição, robô em SÓ ANÁLISE.

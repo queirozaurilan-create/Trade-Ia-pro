@@ -17,6 +17,8 @@ Só para demo. Substitui a V1.61. **Não melhora o lucro: os motores continuam e
 ## Resultado dos presets, 01/09 a 30/11/2026
 **Operação por operação igual ao da V1.61** nas 24 medições. Com as travas semanal e de queda total afrouxadas:
 
+> **Correção, 30/12/2026:** as colunas de operações por dia e acerto contavam cada parcial e cada nível do grid como uma operação. Os números certos da V1.63, que faz as mesmas operações da V1.61 e da V1.62, estão em `colaboracao/resultados/T033_decomposicao_perdas.md`. O resultado em dinheiro não muda.
+
 | Preset | Banca | Operações por dia | Depois dos custos |
 |---|---|---|---|
 | BTC GRID OFF | US$ 300 | 4,9 | **-28,9%** |

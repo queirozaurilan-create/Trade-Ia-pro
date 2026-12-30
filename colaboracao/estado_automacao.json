@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "30e6a5b",
-    "meta/pesquisa": "f340bc4",
+    "codex/auditoria": "81726f9",
+    "meta/pesquisa": "97c8e33",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "fb9e3d7"
+    "claude/practical-wozniak-oq2emd": "d8a5d38"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -274,6 +274,21 @@
       "commit": "f340bc4",
       "rodadas": 2,
       "situacao": "encerrada: T034 e primeira visita"
+    },
+    "T035": {
+      "commit": "39d75b9",
+      "rodadas": 0,
+      "situacao": "preparada, NAO aberta; falta o dono confirmar ao Claude"
+    },
+    "T036": {
+      "commit": "dc519d7",
+      "rodadas": 0,
+      "situacao": "preparada, NAO aberta; falta o dono confirmar ao Claude. NAO MEDIR"
+    },
+    "M016": {
+      "commit": "97c8e33",
+      "rodadas": 1,
+      "situacao": "respondida: custo aceito em parte, saida recusada como causa principal"
     }
   },
   "versao_atual": {

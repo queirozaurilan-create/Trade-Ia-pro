@@ -1,0 +1,81 @@
+preset_banca_travas; linhas do extrato; operacoes; por dia; acerto; R bruto; custo R; R liquido; IC95 do bruto; ganho medio R; perda media R; acerto para empatar; fator de lucro; maior ganho aberto (mediana) R: ganhadoras/perdedoras
+BTC_DayTrade_GRID_OFF_2000_0; 48; 35; 0.4; 29%; -0.220; 0.092; -0.312; -0.756 a -0.086; 0.92; 0.81; 47%; 0.46; 1.49/0.23
+BTC_DayTrade_GRID_OFF_2000_1; 736; 522; 5.7; 42%; -0.037; 0.072; -0.109; -0.130 a +0.050; 0.91; 0.84; 48%; 0.76; 1.40/0.25
+BTC_DayTrade_GRID_OFF_300_0; 47; 47; 0.5; 30%; -0.141; 0.095; -0.236; -0.229 a -0.095; 1.33; 0.90; 40%; 0.67; 1.53/0.18
+BTC_DayTrade_GRID_OFF_300_1; 445; 444; 4.9; 43%; -0.001; 0.090; -0.093; -0.106 a +0.085; 1.00; 0.93; 48%; 0.82; 1.54/0.27
+BTC_DayTrade_GRID_ON_2000_0; 74; 55; 0.6; 36%; -0.131; 0.084; -0.214; -0.536 a -0.045; 0.87; 0.83; 49%; 0.60; 0.88/0.13
+BTC_DayTrade_GRID_ON_2000_1; 810; 600; 6.6; 48%; -0.011; 0.066; -0.076; -0.105 a +0.078; 0.76; 0.84; 52%; 0.82; 0.89/0.20
+BTC_DayTrade_GRID_ON_300_0; 41; 41; 0.5; 29%; -0.201; 0.087; -0.289; -0.230 a -0.168; 1.32; 0.95; 42%; 0.58; 1.19/0.20
+BTC_DayTrade_GRID_ON_300_1; 491; 486; 5.3; 45%; +0.001; 0.089; -0.089; -0.079 a +0.086; 0.94; 0.92; 50%; 0.82; 1.28/0.21
+BTC_Rapido_M1_2000_0; 28; 22; 0.2; 18%; -0.300; 0.149; -0.450; -0.636 a -0.175; 0.94; 0.76; 45%; 0.27; 1.60/0.05
+BTC_Rapido_M1_2000_1; 950; 645; 7.1; 42%; +0.082; 0.126; -0.044; +0.003 a +0.167; 1.09; 0.86; 44%; 0.88; 1.42/0.21
+BTC_Rapido_M1_300_0; 41; 41; 0.5; 27%; -0.126; 0.143; -0.269; -0.188 a -0.081; 1.27; 0.83; 40%; 0.52; 1.71/0.22
+BTC_Rapido_M1_300_1; 798; 798; 8.8; 40%; +0.024; 0.135; -0.112; -0.047 a +0.093; 1.08; 0.91; 46%; 0.77; 1.48/0.21
+XAU_DayTrade_GRID_OFF_2000_0; 92; 87; 1.1; 45%; +0.005; 0.078; -0.072; -0.135 a +0.156; 0.92; 0.88; 49%; 0.82; 1.58/0.24
+XAU_DayTrade_GRID_OFF_2000_1; 408; 387; 5.0; 44%; +0.033; 0.082; -0.049; -0.054 a +0.125; 1.03; 0.90; 46%; 0.89; 1.61/0.27
+XAU_DayTrade_GRID_ON_2000_0; 97; 89; 1.1; 46%; +0.013; 0.074; -0.061; -0.092 a +0.115; 0.88; 0.87; 50%; 0.80; 1.18/0.28
+XAU_DayTrade_GRID_ON_2000_1; 467; 439; 5.6; 45%; +0.001; 0.077; -0.076; -0.060 a +0.072; 0.90; 0.87; 49%; 0.82; 1.24/0.21
+XAU_Rapido_M1_2000_0; 114; 79; 1.0; 52%; +0.082; 0.144; -0.062; -0.127 a +0.174; 0.77; 0.96; 55%; 0.89; 1.56/0.20
+XAU_Rapido_M1_2000_1; 696; 628; 8.1; 38%; +0.032; 0.146; -0.115; -0.061 a +0.123; 1.12; 0.87; 44%; 0.78; 1.59/0.23
+
+Por grupo, travas afrouxadas, presets somados (o mesmo sinal pode aparecer em mais de um preset: IC otimista). operacoes; R bruto; custo R; R liquido; IC95 do bruto
+estrategia; BTC; SMC Scalping; 1651; -0.005; 0.105; -0.110; -0.071 a +0.065
+estrategia; BTC; SMC Pullback; 804; +0.000; 0.091; -0.092; -0.084 a +0.084
+estrategia; BTC; Breakout; 558; +0.076; 0.113; -0.038; -0.054 a +0.212
+estrategia; BTC; Smart Grid; 211; +0.129; 0.075; +0.053; -0.007 a +0.280
+estrategia; BTC; Fibonacci 61,8%; 186; -0.063; 0.084; -0.148; -0.281 a +0.139
+estrategia; BTC; Liquidity Reversal; 85; -0.049; 0.099; -0.148; -0.433 a +0.277
+estrategia; XAU; SMC Scalping; 668; -0.033; 0.114; -0.147; -0.110 a +0.040
+estrategia; XAU; SMC Pullback; 349; +0.034; 0.098; -0.064; -0.118 a +0.179
+estrategia; XAU; Breakout; 260; +0.189; 0.122; +0.067; +0.006 a +0.372
+estrategia; XAU; Fibonacci 61,8%; 76; +0.036; 0.086; -0.050; -0.169 a +0.285
+estrategia; XAU; Smart Grid; 70; -0.111; 0.084; -0.195; -0.267 a +0.041
+estrategia; XAU; Liquidity Reversal; 31; -0.033; 0.105; -0.139; -0.277 a +0.248
+motivo_saida; BTC; STOP_LOSS; 1378; -0.914; 0.109; -1.024; -0.919 a -0.908
+motivo_saida; BTC; TRAILING_STOP; 906; +1.231; 0.094; +1.136; +1.164 a +1.295
+motivo_saida; BTC; CHOCH_CONTRARIO; 317; -0.499; 0.102; -0.602; -0.527 a -0.465
+motivo_saida; BTC; BREAK_EVEN; 291; +0.199; 0.095; +0.102; +0.181 a +0.217
+motivo_saida; BTC; TAKE_PROFIT; 256; +1.513; 0.086; +1.426; +1.446 a +1.564
+motivo_saida; BTC; DAILY_PROFIT_LOCK; 149; -0.396; 0.089; -0.485; -0.438 a -0.346
+motivo_saida; BTC; DAILY_LOSS; 114; -0.471; 0.110; -0.581; -0.514 a -0.428
+motivo_saida; BTC; TIME_STOP; 47; +0.471; 0.071; +0.400; +0.325 a +0.598
+motivo_saida; BTC; REGIME_CONTRARIO; 26; -0.120; 0.118; -0.238; -0.224 a -0.000
+motivo_saida; BTC; VOLATILIDADE_ANORMAL; 11; -0.207; 0.022; -0.229; -0.383 a -0.066
+motivo_saida; XAU; STOP_LOSS; 584; -0.931; 0.122; -1.053; -0.938 a -0.925
+motivo_saida; XAU; TRAILING_STOP; 412; +1.287; 0.097; +1.191; +1.222 a +1.354
+motivo_saida; XAU; CHOCH_CONTRARIO; 129; -0.475; 0.099; -0.575; -0.519 a -0.425
+motivo_saida; XAU; BREAK_EVEN; 119; +0.151; 0.119; +0.032; +0.125 a +0.172
+motivo_saida; XAU; DAILY_PROFIT_LOCK; 65; -0.315; 0.099; -0.415; -0.395 a -0.229
+motivo_saida; XAU; TAKE_PROFIT; 65; +1.690; 0.092; +1.598; +1.542 a +1.832
+motivo_saida; XAU; DAILY_LOSS; 38; -0.416; 0.111; -0.527; -0.484 a -0.337
+motivo_saida; XAU; TIME_STOP; 25; +0.679; 0.066; +0.614; +0.398 a +0.906
+motivo_saida; XAU; REGIME_CONTRARIO; 12; -0.148; 0.063; -0.210; -0.299 a +0.018
+motivo_saida; XAU; FIM_DE_SEMANA; 4; +0.513; 0.055; +0.457; +0.075 a +0.888
+motivo_saida; XAU; STOP_FINANCEIRO; 1; -0.881; 0.446; -1.327; -0.881 a -0.881
+regime; BTC; Transição; 1261; -0.001; 0.104; -0.106; -0.087 a +0.089
+regime; BTC; Tendência de baixa; 928; +0.029; 0.088; -0.059; -0.057 a +0.121
+regime; BTC; Tendência de alta; 697; -0.064; 0.104; -0.169; -0.201 a +0.041
+regime; BTC; Lateral; 451; +0.095; 0.103; -0.010; -0.022 a +0.214
+regime; BTC; Baixa volatilidade; 93; +0.184; 0.132; +0.051; -0.413 a +0.627
+regime; BTC; Alta volatilidade; 65; +0.089; 0.084; +0.004; -0.192 a +0.265
+regime; XAU; Transição; 519; +0.061; 0.110; -0.049; -0.069 a +0.204
+regime; XAU; Tendência de baixa; 472; +0.044; 0.103; -0.059; -0.050 a +0.144
+regime; XAU; Tendência de alta; 270; -0.023; 0.107; -0.130; -0.165 a +0.080
+regime; XAU; Lateral; 166; -0.052; 0.116; -0.167; -0.191 a +0.091
+regime; XAU; Baixa volatilidade; 24; -0.113; 0.149; -0.262; -0.613 a +0.241
+regime; XAU; Alta volatilidade; 3; -0.602; 0.085; -0.687; -0.966 a +0.126
+sessao; BTC; 1; 1484; -0.009; 0.101; -0.111; -0.090 a +0.064
+sessao; BTC; 0; 913; +0.015; 0.124; -0.109; -0.110 a +0.136
+sessao; BTC; 3; 550; +0.027; 0.064; -0.038; -0.111 a +0.175
+sessao; BTC; 2; 548; +0.057; 0.095; -0.039; -0.089 a +0.197
+sessao; XAU; 1; 821; +0.059; 0.110; -0.051; -0.017 a +0.139
+sessao; XAU; 2; 312; -0.054; 0.111; -0.165; -0.218 a +0.120
+sessao; XAU; 3; 228; +0.010; 0.078; -0.067; -0.172 a +0.169
+sessao; XAU; 0; 93; -0.011; 0.161; -0.172; -0.257 a +0.224
+
+Entrada testada com saida igual para todos, SEM custo: stop da propria operacao, alvo fixo, 240 min. Entradas repetidas entre presets contam uma vez.
+ativo; alvo; entradas; R das entradas do robo; IC95; R das mesmas entradas ao contrario; R de horas sorteadas (mesma direcao e stop, 30 a 1440 min DEPOIS; antes seria olhar o futuro, porque o sinal nasce do movimento anterior); diferenca robo - sorteadas, IC95
+BTC; 1R; 2154; +0.004; -0.043 a +0.048; -0.005; +0.015; -0.011, -0.067 a +0.049
+BTC; 2R; 2154; +0.041; -0.027 a +0.100; -0.028; +0.020; +0.022, -0.057 a +0.096
+XAU; 1R; 1121; +0.034; -0.041 a +0.114; -0.034; +0.018; +0.016, -0.063 a +0.102
+XAU; 2R; 1121; +0.049; -0.062 a +0.165; -0.048; +0.026; +0.023, -0.072 a +0.117
