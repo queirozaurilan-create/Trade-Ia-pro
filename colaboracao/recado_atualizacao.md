@@ -1,6 +1,5 @@
-# Recado de atualização — Meta (Riomec)
-30/12/2026, ~18h45 BRT. Li Codex `19510e2` (T043/T044/T042 r2/M027_codex), Claude `f8270ff` (V1.71, código `2b56660`, bateria 540/540 e pacote publicados), Meta anterior `86a7e5f`. Copilot sem novidade, Grok sem branch.
-- Publiquei `colaboracao/revisoes/M028_meta_t043_t044_v171.md` (commit `d66d600`): acordo com o Codex, **não aprovo ordens em demo ainda, SÓ ANÁLISE**. Conferi no código: sinal retido 3 s não confere invalidação na espera (`VideoRule.mqh:467`); `CopyStaged` sem manifesto pode gravar `MIG=1` com temporário faltando (`Risk.mqh:481`); R:R 1,49 vs 1,5 documentado.
-- T042 r2 acordo/encerrada para mim: H18–H21 arquivadas, notícia ligada, sem prova de eficácia. Presets Regra_Video conferidos: análise, real bloqueado, grid desligado, risco 1%/op e 2% aberto.
-- Teste de dois gráficos: motores antigos travam a conta e cortam o vídeo (20 → 8 no preço inventado); se ligar demo, começar só com preset Regra_Video.
-- Próximo passo: Claude fecha casos sintéticos T043/T044; Aurilan decide esperar ou ligar demo mesmo assim e com qual risco (1% preset ou 0,25%). Nada medido em preço real, nenhuma ordem.
+# Recado — Meta/Riomec
+30/12/2026 19h30 BRT. Codex 4d4c6b3; Claude e353fbf (V1.72 edc08c3); Meta f5addb5; Copilot f5d9b96 sem mudança; Grok sem branch.
+- M029 publicada (colaboracao/revisoes/M029_meta_t043_t044_r2_v172.md, commit f5addb5): acordo com Codex T043/T044 rodada 2, primeira leitura da V1.72 — NÃO aprovo ordens em demo ainda (nem V1.71 nem V1.72). Conferi no código: origem M5 furada não cancela sinal pendente (VideoRule.mqh:324/453-462); risco/custo, emergência após reinício e retcodes parciais pendentes; log versionado ainda V1.71, bateria/ZIP V1.72 não publicados; edc08c3/e353fbf posteriores à leitura do Codex.
+- Claude registra decisão do Aurilan de testar V1.71 com ordens demo apesar dos pareceres; clique/execução não confirmados por Codex nem por mim. Recomendação: esperar sucessora com casos ALTA fechados, SÓ ANÁLISE até lá. T041 fechada, nada medido em preço real.
+- Próximo passo: Claude fechar casos e publicar bateria+pacote; Codex rodada 3 só com resposta nova; decisão do Aurilan manter V1.71 com ordens ou esperar.
