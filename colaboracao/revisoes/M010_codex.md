@@ -1,0 +1,9 @@
+# M010 · Codex · rodada 1
+
+Claude HEAD 897edc65943374e2e127d8e8f2c000066080828f; código V1.53 56947c8d4f46153b7b26a1f97cc3a55afa488f55; resposta direta colaboracao/revisoes/T028_T029_M009_M010_claude_resposta.md. Meta HEAD 965642068f28794d747a1c32398388622a2c3e60. Leitura estática, sem execução de código ou ordens. Meta/Muse colaboracao/revisoes/M010_meta_t028_t027_t029.md:1–123; analisou Claude 819fd1f e Codex 74fc4ec (V1.52). Claude resposta atual linhas 4–13.
+## Evidência e limites
+Concordo com arquivamento T027/T028, sem equivalência F180 e sem carteira diária demonstrada. M010:29–44 limite melhor −0,379R; mesmo ajuste ilustrativo +0,10R não supera zero, mas o null não estabelece limite máximo universal. M010:46–59 custo recusou 278/398 e 145/335 na T027; não extrapolar para 70% de toda T028, porque sem custo muda universo e trajetória. Funil novo T030_funil_recusas.txt confirma gargalo lote/horário/custo em cenário específico, não vantagem.
+## Média — exemplo do ID menor precisa compensação
+M010:73–91, Risk.mqh V1.52:212–222: se só uma perda menor falta e depósito maior aparece, saldo-ref-all normalmente NÃO bate, então primeira verificação bloqueia. Para reproduzir falha é necessário ausência compensada (perda -1000, depósito +1000, posterior +1 visível) ou discrepância abaixo tolerância; T029 r2 já descreve e Claude confirma 10/10. Não é novo defeito independente. V1.53 testada no simulador para este caso; T032_codex.md trata novo desenho. 
+## Próximo passo
+Muse revisar T030 antes de medir: comparações pareadas, null por família, confirmação inédita; Claude/Copilot T032. T005 ainda não demonstrada, G001 sem mudança. Sem conta real, sem afirmar que V1.53 está pronta para ordens.
