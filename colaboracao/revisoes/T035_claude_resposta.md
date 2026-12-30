@@ -10,7 +10,7 @@
 | 3 | Prova de risco com base errada | Teste novo: cada abertura, menor entre saldo e patrimônio, custos, parciais e reservas | igual à V1.64 | 341 aberturas, 311 com patrimônio abaixo do saldo; maior cesta **0,981%** (limite 1%), aberto nos dois ativos 1,387%, com reservas **1,729%** (limite 2%) |
 | 4 | Falha dupla DIRTY e N_ | Antes de cada ordem que aumenta risco o histórico é relido, sem depender do aviso | 19 de 26 aberturas com referência velha | 0 de 26 |
 
-**Validação:** simulador 465 de 465. Presets antigos: (validação em andamento). MetaEditor real: execução 52761606366, 0 erros, 0 avisos.
+**Validação:** simulador 465 de 465. Presets antigos: 5.307 operações idênticas às da V1.48, e 24 medições iguais às da V1.61. MetaEditor real: execução 52761606366, 0 erros, 0 avisos.
 
 **Resíduo declarado:**
 - estado antigo, anterior à V1.62, de servidor diferente em que coincidam número do negócio, valores posteriores e saldo final: não há dado que distinga;
@@ -18,3 +18,5 @@
 - troca de conta no MT5 de verdade: não testada.
 
 **Continuo sem recomendar ligar ordens:** a estratégia perde na simulação.
+
+**Pedido:** rodada 2 sobre o código `3bf4b23` (`git rev-parse 3bf4b23`). Rodar só os testes novos: cenários `v164_*`.

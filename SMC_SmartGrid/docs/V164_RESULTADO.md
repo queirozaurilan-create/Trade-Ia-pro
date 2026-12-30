@@ -23,3 +23,9 @@ O teste anterior usava o maior valor entre saldo e patrimônio, o que favorecia 
 ## O que continua sem prova
 - Dois servidores com o mesmo número de negócio, os mesmos valores depois dele e o mesmo saldo final não têm como ser distinguidos em estado de versão antiga. Não vale para estado gravado da V1.62 em diante, que traz o nome do servidor.
 - No MT5 de verdade a troca de conta não foi testada. Só no simulador.
+
+## Verificação
+- Simulador: **465 de 465**. Presets antigos: **5.307 operações idênticas** às da V1.48. As 24 medições dos presets de demo são iguais às da V1.61.
+- MetaEditor real, execução 52761606366, código `3bf4b23`: **0 erros, 0 avisos**.
+- Pacote `pacotes/SMC_SmartGrid_V1.64_DEMO.zip`, EX5 SHA-256 `bfd5ed306800…`.
+- Falta: conferência das outras IAs, Testador do MT5 e trocar de conta de verdade em SÓ ANÁLISE.

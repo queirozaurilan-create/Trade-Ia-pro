@@ -276,9 +276,9 @@
       "situacao": "encerrada: T034 e primeira visita"
     },
     "T035": {
-      "commit": "39d75b9",
+      "commit": "3bf4b23",
       "rodadas": 1,
-      "situacao": "rodada 1 respondida: corrigida na V1.64 (3bf4b23), validacao em andamento"
+      "situacao": "rodada 1 respondida: V1.64 validada; aguarda rodada 2"
     },
     "T036": {
       "commit": "c81c6a9",
@@ -301,8 +301,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.63",
-    "commit": "39d75b9",
+    "versao": "1.64",
+    "commit": "3bf4b23",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }
