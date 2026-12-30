@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "8d8a31c",
-    "meta/pesquisa": "a41dea1",
+    "codex/auditoria": "805634a",
+    "meta/pesquisa": "279f1f4",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "767020e"
+    "claude/practical-wozniak-oq2emd": "570d817"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,
@@ -301,14 +301,14 @@
       "situacao": "encerrada em tres rodadas sem aceite; decisoes/T038_pendente.md. NAO MEDIR"
     },
     "T039": {
-      "commit": "415ec4c",
-      "rodadas": 2,
-      "situacao": "V1.67 validada, 485 testes; aguarda parecer"
+      "commit": "570d817",
+      "rodadas": 3,
+      "situacao": "V1.68 corrige o ultimo ponto do Codex; tres rodadas usadas. SEM ORDENS"
     },
     "T040": {
       "commit": "1c1167e",
-      "rodadas": 2,
-      "situacao": "texto rodada 3: Meta aceitou (M025), so preco inventado; falta o Codex. NAO PROGRAMAR NEM MEDIR"
+      "rodadas": 3,
+      "situacao": "texto aceito por Codex e Meta, so preco inventado. NAO PROGRAMAR: espera o sim direto do Aurilan"
     },
     "T042": {
       "commit": "só texto",
@@ -321,8 +321,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.67",
-    "commit": "415ec4c",
+    "versao": "1.68",
+    "commit": "570d817",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }

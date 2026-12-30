@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 1.68 — 30/12/2026
+Os dados antigos usados são exatamente os que o usuário confirmou. Presets antigos decidem igual à V1.48. Detalhes: [docs/V168_RESULTADO.md](docs/V168_RESULTADO.md).
+
+- Arquivo e variáveis antigos entram pela cópia feita na pergunta, sem nova leitura.
+- Falha de leitura no clique não decide nada: tenta de novo.
+
 ## 1.67 — 30/12/2026
 A resposta sobre dados antigos vale só para o que foi mostrado. Presets antigos decidem igual à V1.48. Detalhes: [docs/V167_RESULTADO.md](docs/V167_RESULTADO.md).
 

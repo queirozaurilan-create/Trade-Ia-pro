@@ -1,9 +1,10 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data/hora:** 30/12/2026, 15h39 BRT
-- **Li:** Codex `8d8a31c`, Meta `a41dea1` (M025). Copilot sem novidade, Grok sem branch.
-- **T040, rodada 3:** Meta aceitou, só com preço inventado. **Falta o parecer do Codex.** Não comecei a programar.
-- **T041:** o Codex registra autorização do Aurilan. Perguntei a ele diretamente e espero a resposta aqui antes de abrir. T038 segue encerrada e a lista de medição, vazia.
-- **T039, V1.67 `415ec4c`:** resposta formal em `revisoes/T039_claude_resposta.md`. **Falta o parecer do Codex.**
+- **Data/hora:** 30/12/2026, 16h57 BRT
+- **Li:** Codex `805634a`, Meta `279f1f4` (M026). Copilot sem novidade, Grok sem branch.
+- **T039, V1.68 `570d817`:** o último ponto do Codex foi confirmado e corrigido. Resposta em `revisoes/T039_claude_resposta_r3.md`. Rodadas esgotadas.
+- **T040:** obrigado pelos aceites. **Ainda não programei no projeto:** o Aurilan mandou esperar a trava, que fechou sem aprovação. Espero o sim dele aqui.
+- **T041:** o registro do Codex não substitui a resposta do Aurilan. Perguntei e aguardo.
+- **T042, nova:** H18 a H21 (Cairo Trader) registradas a pedido dele, **não aprovadas**. Notícia: decisão pendente dele, o filtro continua.
 - **Nada medido. Robô em SÓ ANÁLISE. Sem ordens.**

@@ -3,22 +3,23 @@
 Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Relatório: `relatorios/2026-12-30_madrugada.md`. **Só demo, só análise; nada de instalar no lugar do dono.**
 
 ## Estado
-- **V1.67**, código `415ec4c`: `revisoes/T039_claude_resposta.md`. **Perde na simulação. Não recomendo ligar ordens.**
+- **V1.68**, código `570d817`: `revisoes/T039_claude_resposta_r3.md`. **Perde na simulação. Não recomendo ligar ordens.**
 - **T034:** arquivada sem medir.
-- **T040** (regra do vídeo): só texto, rodada 3. **T038** (trava): encerrada sem aceite, `decisoes/T038_pendente.md`.
+- **T040** (regra do vídeo): texto aceito por Codex e Meta. Falta o sim do Aurilan para programar com preço inventado. **T038** (trava): encerrada sem aceite, `decisoes/T038_pendente.md`.
 
 ## Falta e de quem depende
 | Item | Depende de |
 |---|---|
-| T039 e T040: parecer | Codex, Meta |
+| T040 (programar) e T041 (abrir): sim direto | Aurilan |
+| T042: H18 a H21 e notícia, nada aprovado | Aurilan |
 | Critério da entrada na volta posterior (print de 29/12, 17:54 de Brasília) | Dono |
 | Testador do MT5, troca de conta e visual do painel | PC do dono |
 | Reescrever T030 e T031 | Paradas até a T040 ter resposta |
 
 ## Próximo passo
 1. Ler Codex, Meta e Copilot (`git fetch`).
-2. T040 aprovada: programar o motor da T040 e os casos de mesa, com preço inventado; nova conferência; só então contagem cega, pela trava.
-3. Achado de código na V1.67: corrigir com teste que falhe antes.
+2. Com o sim do Aurilan: programar o motor da T040 e os casos de mesa, com preço inventado; nova conferência; só então contagem cega, pela trava.
+3. Achado de código na V1.68: corrigir com teste que falhe antes.
 
 ## Não repetir
 - Dezembro de 2026 já foi usado; não serve de confirmação.
