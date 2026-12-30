@@ -375,6 +375,7 @@ public:
       m_last=t;
      }
    int               Side15() const { return m_side*m_d; }
+   bool              Alive() const { return m_alive && m_to==sigTa; }      // a pernada do sinal ainda existe
    bool              Leg(double &a,double &b,datetime &ta,datetime &tb,int &state) const
      {
       if(!m_alive || !m_elig) return false;
@@ -450,15 +451,17 @@ public:
       if(!m_ready || Missed(t)) { m_ready=Warm(t); if(!m_ready) return; }
       Both(t,bid,ask,false);
       m_last=t;
-      if(m_buy.fresh || m_sell.fresh) { m_sig=t; m_sigDir=(m_buy.fresh && !m_buy.refused ? 1 : (m_sell.fresh ? -1 : 1)); }
+      if(m_buy.fresh || m_sell.fresh) { m_lost=""; m_sig=t; m_sigDir=(m_buy.fresh && !m_buy.refused ? 1 : (m_sell.fresh ? -1 : 1)); }
       else if(m_sig>0)                               // ordem ainda nao enviada: a estrutura tem de continuar valendo a cada preco
         {
          const bool buy=(m_sigDir>0);
          double sl=(buy ? m_buy.sigSl : m_sell.sigSl),tp=(buy ? m_buy.sigTp : m_sell.sigTp),px=(buy ? bid : ask);
+         const bool good=!(buy ? m_buy.refused : m_sell.refused);      // o recusado so espera para ser registrado
          if(t>m_sig+VR_HOLD_MS)                 m_lost="o MT5 demorou mais de 3 segundos para liberar os indicadores";
-         else if((px-sl)*m_sigDir<=0.0)         m_lost="o preço passou do stop antes da entrada";
-         else if((px-tp)*m_sigDir>=0.0)         m_lost="o preço chegou ao alvo antes da entrada";
-         else if(!(buy ? m_buy.refused : m_sell.refused) && Side15()!=m_sigDir) m_lost="o M15 mudou de lado antes da entrada";
+         else if(good && (px-sl)*m_sigDir<=0.0) m_lost="o preço passou do stop antes da entrada";
+         else if(good && (px-tp)*m_sigDir>=0.0) m_lost="o preço chegou ao alvo antes da entrada";
+         else if(good && !(buy ? m_buy.Alive() : m_sell.Alive())) m_lost="a pernada acabou antes da entrada";
+         else if(good && Side15()!=m_sigDir)    m_lost="o M15 mudou de lado antes da entrada";
          if(m_lost!="") m_sig=0;
         }
      }

@@ -1,0 +1,10 @@
+sementes 100 a 129
+{'sinais': 68, 'caiu pelo stop': 2788, 'caiu so pela pernada': 0, 'caiu so pelo M15': 0, 'sobreviveu': 13600}
+PASSOU erros 0
+sementes 130 a 159
+{'sinais': 77, 'caiu pelo stop': 3157, 'caiu so pela pernada': 0, 'caiu so pelo M15': 0, 'sobreviveu': 15400}
+PASSOU erros 0
+sementes 160 a 189
+{'sinais': 73, 'caiu pelo stop': 2993, 'caiu so pela pernada': 9, 'caiu so pelo M15': 0, 'sobreviveu': 14591}
+PASSOU erros 0
+Nota: nestas 90 sementes nenhuma volta derrubou o sinal so pelo M15; esse caso esta no codigo, mas nao foi exercitado.

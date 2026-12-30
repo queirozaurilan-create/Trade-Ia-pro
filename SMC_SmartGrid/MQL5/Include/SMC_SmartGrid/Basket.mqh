@@ -1044,7 +1044,8 @@ public:
          if(PositionGetString(POSITION_SYMBOL)!=g_sym.Name()) continue;
          long mg=PositionGetInteger(POSITION_MAGIC);
          if(mg<InpMagicNumber || mg>=InpMagicNumber+SSG_MAGIC_SPAN) continue;
-         if(!g_exec.Close(tk,PositionGetDouble(POSITION_VOLUME))) left++;
+         g_exec.Close(tk,PositionGetDouble(POSITION_VOLUME));
+         if(PositionSelectByTicket(tk)) left++;         // pedido aceito nao e posicao fechada: so conta quando ela some
         }
       return left;
      }

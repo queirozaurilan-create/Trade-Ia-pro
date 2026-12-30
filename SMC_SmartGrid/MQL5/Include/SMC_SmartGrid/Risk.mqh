@@ -505,7 +505,7 @@ public:
       for(int i=0;i<k;i++) if(!SV(nm[i],vl[i])) return false;
       if(!SV("MIG",1.0)) return false;
       GlobalVariablesFlush();                        // a conclusao vai para o disco antes de apagar os temporarios
-      DropStaged();
+      if(!DropStaged()) g_log.Event(LOG_BASIC,"ESTADO_ANTIGO","importação pronta; sobraram variáveis temporárias sem efeito");
       GlobalVariablesFlush();
       ReadShared();
       return true;

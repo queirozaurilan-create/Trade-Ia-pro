@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.72 - BTC_Impulso_H1
+; TRADE IA PRO V1.73 - BTC_Impulso_H1
 ; EXPERIMENTAL, somente demo. Rode em um segundo grafico do mesmo ativo, junto com Pontuacao_H4 (docs/V130_RESULTADO.md).
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=BTC_Impulso_H1

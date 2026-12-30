@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.72"
+#property version   "1.73"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -80,6 +80,8 @@ void ReleaseInstance()
   }
 
 //+------------------------------------------------------------------+
+bool     g_rawClose=false,g_rawEmergency=false;
+datetime g_rawAt=0;
 string g_videoNote="";          // ultima etapa da regra do video ja registrada
 int OnInit()
   {
@@ -104,6 +106,7 @@ int OnInit()
    g_video.Reset(); g_videoNote="";
    g_flagEntry=true; g_flagConf=true; g_flagTrend=true; g_flagMacro=InpUseMacroFilter;
    g_recovered=false; g_started=true;
+   g_rawClose=false; g_rawEmergency=false;
    g_basket.MarkFromFile();
    if(InpStartInAnalysis && MQLInfoInteger(MQL_TESTER)==0) { g_basket.paused=true; g_basket.armed=false; }     // Recover() confirma
    g_dash.Create();
@@ -129,7 +132,7 @@ int OnInit()
    if(CSignalEngine::Enabled(STRAT_DAY) && (InpEntryTimeframe!=PERIOD_M5 || g_sym.Asset()!=ASSET_BTC))
       g_log.Event(LOG_BASIC,"AVISO","o Day trade M15/M5 é experimental e só teve resultado no BTC, com entrada em M5 (docs/V140_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_VIDEO))
-      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V172_RESULTADO.md)");
+      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V173_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_FORCE && InpEntryTimeframe!=PERIOD_H4)
       g_log.Event(LOG_BASIC,"AVISO","a Pontuação por nota perdeu dinheiro de M1 a H1 nos testes; use H4 (docs/PONTUACAO_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_PULLBACK && InpEntryTimeframe!=PERIOD_M15)
@@ -409,6 +412,10 @@ bool RecoverNow()
    g_basket.Recover();
    g_news.Refresh(true);
    g_recovered=true;
+   //--- comando dado antes de o estado existir continua valendo
+   if(g_rawEmergency) { g_risk.Emergency("acionada pelo painel"); g_basket.Disarm(); g_basket.RequestSave(); }
+   if(g_rawEmergency || g_rawClose) g_basket.CmdCloseAll(g_rawEmergency ? "EMERGENCY_STOP" : "MANUAL_CLOSE_ALL");
+   g_rawEmergency=false; g_rawClose=false;
    return true;
   }
 //--- a regra do video acompanha cada tick, com ou sem ordens ligadas
@@ -475,6 +482,16 @@ bool GridInPreset() { return CDashboard::GridInPreset(); }
 //--- sinal que esperava o gatilho quando o usuario mandou parar
 void DropPending(const int code) { if(g_pending.active) { g_pending.active=false; SignalRow(g_pending.sig,code,"comando no painel"); } }
 
+//--- FECHAR e EMERGENCIA sem estado carregado: fecha pelo ativo e numero magico, e repete ate nao sobrar nada
+void RawClose()
+  {
+   g_rawAt=TimeLocal();
+   if(WrongAccount()) return;
+   int left=g_basket.CloseRaw();
+   g_rawClose=(left>0);
+   g_view.decision=(left==0 ? "Posições deste gráfico fechadas. O estado ainda não foi carregado; nada novo entra." : "Faltam "+IntegerToString(left)+" posições. Continuo tentando; se não fechar, feche pelo MT5.");
+   if(left>0) g_log.EventOnce("fechar",60,LOG_BASIC,"FECHAR","ainda faltam "+IntegerToString(left)+" posições; feche pelo MT5 se não sumirem");
+  }
 void RunCommand(const int cmd)
   {
    if(cmd==CMD_NONE) return;
@@ -488,14 +505,7 @@ void RunCommand(const int cmd)
       g_basket.Answer(cmd==CMD_HOLD);
       g_log.Event(LOG_BASIC,"COMANDO",cmd==CMD_HOLD ? "É MINHA CONTA" : "COMEÇAR DO ZERO");
       bool okNow=RecoverNow();
-      if(!okNow && urgent)                            // sem estado: fecha direto o que tem o ativo e o numero magico deste grafico
-        {
-         int left=g_basket.CloseRaw();
-         g_view.decision=(left==0 ? "Posições deste gráfico fechadas. Ainda não consegui gravar o estado; nada novo entra." : "Faltam "+IntegerToString(left)+" posições. Clique de novo ou feche pelo MT5.");
-         if(left>0) g_log.Alarm("FECHAR","não consegui fechar "+IntegerToString(left)+" posições; feche pelo MT5");
-         g_dash.Update();
-         return;
-        }
+      if(!okNow && urgent) { g_rawEmergency=(g_rawEmergency || cmd==CMD_EMERGENCY); if(cmd==CMD_EMERGENCY) g_risk.Emergency("acionada pelo painel"); RawClose(); g_dash.Update(); return; }
       if(!okNow) { g_view.decision=(g_basket.Asking() && !g_basket.Answered() ? "Os dados antigos mudaram depois da pergunta. Confira a conta e responda de novo." : "Não consegui ler o estado agora; tento de novo no próximo preço."); g_dash.Update(); return; }
       if(!urgent)
         {
@@ -503,6 +513,15 @@ void RunCommand(const int cmd)
          g_basket.RequestSave(); g_dash.Update();
          return;
         }
+     }
+   //--- estado ainda nao carregado e sem pergunta na tela (importacao parada, historico chegando)
+   if(!g_recovered && (cmd==CMD_CLOSE_ALL || cmd==CMD_EMERGENCY) && !WrongAccount())
+     {
+      g_log.Event(LOG_BASIC,"COMANDO",cmd==CMD_EMERGENCY ? "EMERGENCIA sem estado" : "FECHAR sem estado");
+      if(cmd==CMD_EMERGENCY) { g_rawEmergency=true; g_risk.Emergency("acionada pelo painel"); }
+      RawClose();
+      g_dash.Update();
+      return;
      }
    switch(cmd)
      {
@@ -562,6 +581,7 @@ void OnTimer()
       g_sym.Refresh();
       g_log.Flush();
      }
+   if(!g_recovered && g_rawClose && now-g_rawAt>=5) RawClose();
    if(!g_view.ready && MQLInfoInteger(MQL_TESTER)==0)     // analisa ja na abertura do grafico, mesmo com mercado parado
      {
       g_sym.Tick();

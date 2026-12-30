@@ -99,7 +99,7 @@ P['Regra_Video'] = ({**_dt, **ONLY(InpEnableVideo='true'), 'InpEnableFib': 'fals
 V160 = ('DayTrade_GRID_OFF', 'DayTrade_GRID_ON', 'Rapido_M1', 'Regra_Video')
 TABELA = []
 RAIZ = ('Impulso_H4', 'Pontuacao_H4', 'Impulso_H1', 'DayTrade_M5')
-NOTA = {**{k: 'EXPERIMENTAL, somente DEMO. Nenhum motor deste preset tem lucro comprovado (docs/V160_RESULTADO.md).' for k in V160}, 'Regra_Video': 'EXPERIMENTAL, somente DEMO. A regra do video nunca foi medida em preco real (docs/V172_RESULTADO.md).', 'DayTrade_M5': 'EXPERIMENTAL, somente demo e somente BTC. Nao passou no criterio de aprovacao; esta em observacao (docs/V140_RESULTADO.md).', 'Impulso_H1': 'EXPERIMENTAL, somente demo. Rode em um segundo grafico do mesmo ativo, junto com Pontuacao_H4 (docs/V130_RESULTADO.md).', 'Impulso_H4': 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.', 'Pontuacao_H4': 'EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).'}
+NOTA = {**{k: 'EXPERIMENTAL, somente DEMO. Nenhum motor deste preset tem lucro comprovado (docs/V160_RESULTADO.md).' for k in V160}, 'Regra_Video': 'EXPERIMENTAL, somente DEMO. A regra do video nunca foi medida em preco real (docs/V173_RESULTADO.md).', 'DayTrade_M5': 'EXPERIMENTAL, somente demo e somente BTC. Nao passou no criterio de aprovacao; esta em observacao (docs/V140_RESULTADO.md).', 'Impulso_H1': 'EXPERIMENTAL, somente demo. Rode em um segundo grafico do mesmo ativo, junto com Pontuacao_H4 (docs/V130_RESULTADO.md).', 'Impulso_H4': 'Regra validada em BTC H4; vantagem pequena e irregular. Comece em demo.', 'Pontuacao_H4': 'EXPERIMENTAL, somente demo: positiva em BTC, ETH e ouro no H4, negativa em 5 outros ativos (docs/PONTUACAO_RESULTADO.md).'}
 (R / 'Presets/DayTrade_Demo').mkdir(exist_ok=True)
 for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
     for n, (common, b, x) in P.items():
@@ -107,7 +107,7 @@ for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
         nota = NOTA.get(n, 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.')
         o = {'InpVisualMode': 3, **base, **common, **(x if a == 'XAU' else b), 'InpPresetId': f'{a}_{n}'}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; TRADE IA PRO V1.72 - {a}_{n}', f'; {nota}',
+        out = [f'; TRADE IA PRO V1.73 - {a}_{n}', f'; {nota}',
                f'; Use somente em {a}USD. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')
