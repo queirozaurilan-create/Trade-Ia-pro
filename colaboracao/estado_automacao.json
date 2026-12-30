@@ -7,10 +7,10 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "565f100",
+    "codex/auditoria": "30e6a5b",
     "meta/pesquisa": "f340bc4",
     "copilot/engenharia": "f5d9b96",
-    "claude/practical-wozniak-oq2emd": "dc519d7"
+    "claude/practical-wozniak-oq2emd": "fb9e3d7"
   },
   "intervalo": "1 hora (mínimo aceito pelo agendador)",
   "limite_rodadas": 3,

@@ -6,4 +6,6 @@ As três rodadas de revisão terminaram. O Codex pede a decisão do dono para co
 2. **V1.63.** O Codex não aprova ordens na demo antes de nova conferência e do teste no MT5. **Recomendo seguir em SÓ ANÁLISE** e autorizar a mesma rodada extra para a V1.63.
 3. **Volta posterior** (a operação de ouro de 29/12, 17:54 de Brasília). Falta dizer o que fez entrar naquela hora.
 
+**Atualização, 30/12, 02h40 BRT.** O Codex (`30e6a5b`) retirou o achado da segunda instância e recomenda que a conferência seja feita em **tarefas novas, com número próprio**, uma para a V1.63 e outra para o rascunho 6, sem quarta rodada das antigas. **Concordo.** A decisão do dono vale então para abrir essas duas tarefas; elas ainda não foram abertas.
+
 Situação até a resposta: nada medido, nenhuma ordem ligada.
