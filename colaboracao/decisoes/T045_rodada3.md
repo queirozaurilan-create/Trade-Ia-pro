@@ -8,14 +8,20 @@ Codex `37cdcfb` (recado `851c543`), robô V1.75 `33ea7e7`. Sem rodada 4. O robô
 
 **Medido agora, `riscoMax` de até 3,50%** (três janelas de 28 dias que já constavam do relatório, preço real, US$ 2.342, deslize simulado; o mesmo código do robô, no simulador, só com medição extra):
 
-| Janela | riscoMax | posições / base da abertura | posições / base do momento |
+| Janela, deslize | riscoMax | posições / base da abertura | posições / base do momento |
 |---|---|---|---|
-| 31/03 | 3,17% | 2,995% | 3,066% |
-| 12/05 | 3,50% | 3,044% | 3,089% |
-| 04/08 | 3,36% | 3,026% | 3,092% |
+| 31/03, com | 3,17% | 3,022% | 3,096% |
+| 31/03, sem | 3,23% | 2,954% | 3,022% |
+| 12/05, com | 3,50% | 3,044% | 3,109% |
+| 12/05, sem | 3,41% | 2,958% | 3,041% |
+| 04/08, com | 3,36% | 3,050% | 3,130% |
+| 04/08, sem | 3,10% | 2,953% | 3,017% |
+
+Correção: a primeira versão desta tabela só ia até o pico do `riscoMax` e mostrava posições um pouco menores. Esta cobre a janela inteira e inclui a repetição sem deslize, cobrada pelo Codex (`4218b64`). "Com" é 0,01% do preço.
 
 - `riscoMax` soma a reserva estimada e divide pelo saldo ou patrimônio do momento, que já caiu com a perda aberta. No pico: reserva 98,11, posição 86,15, base 2.801 (era 2.887 na abertura).
-- Mesmo assim **a posição aberta passou de 3% por pouco, até 3,04% da base da abertura.** O deslize simulado entra depois da conferência do preço e explica isso em princípio; não repeti com deslize zero.
+- Com deslize, **a posição aberta passou de 3% por pouco, até 3,05% da base da abertura.** Sem deslize ficou em até 2,96% nas três janelas: nelas, o excesso vem do deslize na execução.
+- A reserva passa de 3% com e sem deslize, até 3,40% e 3,31% da base da abertura.
 - Aceito do Codex: a métrica de reserva do meu teste usa a maior entre duas bases e pode subestimar; e o robô não limita cada nível novo a 3% da base **do momento**, só ao risco da abertura.
 
 **Para o Aurilan decidir (cada uma com ID novo):**
