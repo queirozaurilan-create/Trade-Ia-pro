@@ -58,6 +58,9 @@ int ea_espera(const char* in,int*c){ FILE*f=fopen(in,"r"); if(!f) return -1; cha
     for(int d=1;d>=-1;d-=2){ if(!g_video.Formed(d)||g_video.Refused(d)) continue; SSignal q; q.Reset(); g_video.Signal(d,q); double x0=d>0?b:a,lo=q.sl-d*(0.2*fabs(x0-q.sl)); c[0]++;
       for(int k=0;k<=240;k++){ CVideoRule r=g_video; double x=x0+(lo-x0)*k/240.0,sp=a-b,nb=d>0?x:x-sp; r.Tick(t+500,nb,nb+sp); double A,B; datetime ta,tb; int st; bool leg=r.Leg(d,A,B,ta,tb,st)&&A==q.legA,lado=r.Side15()==d,stop=(x-q.sl)*d<=0; r.Tick(t+1000,b,a); SSignal z; z.Reset(); bool vivo=r.Signal(d,z),quer=leg&&lado&&!stop; if(k==0&&!vivo&&quer) ruim++; if(vivo!=quer) ruim++; if(!quer){ if(stop) c[1]++; else if(!leg) c[2]++; else c[3]++; } else c[4]++; } } }
   fclose(f); return ruim; }
+// folga da confirmacao M1: poe um sinal pendente a x ATR do preco e pergunta se ele continua esperando. passo=1: candle M1 fechou
+int ea_folga(int d,double x,int caso,int bars){ g_sym.Refresh(); double at=g_iEntry.atr,px=g_sym.ExitPrice(d); if(at<=0||px<=0) return -1; SSignal s; s.Reset(); s.valid=true; s.dir=d; s.strategy=STRAT_BREAKOUT; s.score=90; s.refPrice=px-d*x*at; s.sl=caso==1?px+d*0.01*at:px-d*3*at;
+  bool ok=g_pending.active; SPending v=g_pending; g_pending.active=true; g_pending.bars=bars; g_pending.sig=s; ProcessPending(caso==2); int r=g_pending.active?1:0; g_pending=v; return r; }
 int ea_session(long t){ return g_time.SessionMask(t); }
 int ea_rollover(long t){ return g_time.MinutesFromRollover(t); }
 int ea_weekend(long t){ return g_time.MinutesToWeekend(t); }
