@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.77 - XAU_Regra_Video
+; TRADE IA PRO V1.78 - XAU_Regra_Video
 ; EXPERIMENTAL, somente DEMO. A regra do video nunca foi medida em preco real (docs/V174_RESULTADO.md).
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=XAU_Regra_Video

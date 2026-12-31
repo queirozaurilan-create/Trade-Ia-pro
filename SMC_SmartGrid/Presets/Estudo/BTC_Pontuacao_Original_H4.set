@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.77 - BTC_Pontuacao_Original_H4
+; TRADE IA PRO V1.78 - BTC_Pontuacao_Original_H4
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=BTC_Pontuacao_Original_H4

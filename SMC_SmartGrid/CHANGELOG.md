@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## V1.78 (31/12/2026): virada do dia e da semana à prova de falha, só demo
+
+Rodada 2 do Codex na T046. Estratégia, risco e limites não mudaram.
+
+- **Virada do dia e da semana:** grava a referência, solta a trava e só então grava a data, um gráfico de cada vez. Antes soltava a trava primeiro, e uma leitura que falhasse parecia dia novo. Isso já existia antes da V1.76.
+- **Enquanto a virada não termina**, nenhuma operação abre, em todos os presets.
+- **Pico** do dia, da sessão e da conta só sobe, mesmo com dois gráficos gravando juntos. Pico da sessão não gravado impede abertura.
+- **Queda no meio da troca de sessão:** a referência já gravada é aproveitada.
+- **Cotação mais de 30 min à frente do relógio do servidor** não vira dia, semana nem sessão.
+
 ## V1.77 (31/12/2026): correção da trava por sessão, só demo
 
 Três falhas achadas pelo Codex na V1.76 (T046), confirmadas e corrigidas. Estratégia, risco e limites não mudaram.

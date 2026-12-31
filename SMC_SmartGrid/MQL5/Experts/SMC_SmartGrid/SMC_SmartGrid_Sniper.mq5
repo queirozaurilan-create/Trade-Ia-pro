@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.77"
+#property version   "1.78"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -132,7 +132,7 @@ int OnInit()
    if(CSignalEngine::Enabled(STRAT_DAY) && (InpEntryTimeframe!=PERIOD_M5 || g_sym.Asset()!=ASSET_BTC))
       g_log.Event(LOG_BASIC,"AVISO","o Day trade M15/M5 é experimental e só teve resultado no BTC, com entrada em M5 (docs/V140_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_VIDEO))
-      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V177_RESULTADO.md)");
+      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V178_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_FORCE && InpEntryTimeframe!=PERIOD_H4)
       g_log.Event(LOG_BASIC,"AVISO","a Pontuação por nota perdeu dinheiro de M1 a H1 nos testes; use H4 (docs/PONTUACAO_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_PULLBACK && InpEntryTimeframe!=PERIOD_M15)

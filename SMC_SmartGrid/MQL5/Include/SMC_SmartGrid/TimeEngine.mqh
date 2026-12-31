@@ -66,6 +66,8 @@ public:
       m_autoOffset=(int)MathRound((double)diff/1800.0)*1800;
       m_autoValid=true;
      }
+   //--- a hora da ultima cotacao nao pode estar muito a frente do relogio do servidor: se estiver, dia e sessao novos esperam
+   bool              Plausible(const datetime server) const { return MQLInfoInteger(MQL_TESTER)!=0 || (long)server-(long)TimeTradeServer()<=1800; }
    int               OffsetAt(const datetime server)
      {
       if(m_autoValid) return m_autoOffset;

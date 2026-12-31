@@ -39,7 +39,7 @@ void Host::rollSwap(){ for(auto&p:pos){ Sym&s=sym(p.sym); p.swap+=(p.dir>0?s.swa
 void Host::cash(double v){ balance+=v; Deal d; d.ticket=++seq; d.pos=0; d.t=now; d.type=DEAL_TYPE_BALANCE; d.entry=0; d.profit=v; deals.push_back(d); }
 
 // ---------- tempo ----------
-datetime TimeCurrent(){ return H.now; } datetime TimeLocal(){ return H.now+H.localSkew; } datetime TimeTradeServer(){ return H.now; } datetime TimeGMT(){ return H.now-H.gmtOffset; }
+datetime TimeCurrent(){ return H.now; } datetime TimeLocal(){ return H.now+H.localSkew; } datetime TimeTradeServer(){ return H.now+H.serverSkew; } datetime TimeGMT(){ return H.now-H.gmtOffset; }
 void TimeToStruct(datetime t,MqlDateTime&s){ time_t x=t; tm g; gmtime_r(&x,&g); s={g.tm_year+1900,g.tm_mon+1,g.tm_mday,g.tm_hour,g.tm_min,g.tm_sec,g.tm_wday,g.tm_yday}; }
 datetime StructToTime(MqlDateTime&s){ tm g{}; g.tm_year=s.year-1900; g.tm_mon=s.mon-1; g.tm_mday=s.day; g.tm_hour=s.hour; g.tm_min=s.min; g.tm_sec=s.sec; return timegm(&g); }
 MString TimeToString(datetime t,int f){ MqlDateTime s; TimeToStruct(t,s); char b[64]; std::string r; if(f&TIME_DATE){ snprintf(b,64,"%04d.%02d.%02d",s.year,s.mon,s.day); r=b; } if(f&(TIME_MINUTES|TIME_SECONDS)){ if(!r.empty()) r+=" "; snprintf(b,64,(f&TIME_SECONDS)?"%02d:%02d:%02d":"%02d:%02d",s.hour,s.min,s.sec); r+=b; } return r; }

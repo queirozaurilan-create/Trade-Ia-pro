@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.77 - XAU_Scalping_M5
+; TRADE IA PRO V1.78 - XAU_Scalping_M5
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=XAU_Scalping_M5
