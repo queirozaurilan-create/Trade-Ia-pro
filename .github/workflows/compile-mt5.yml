@@ -31,7 +31,7 @@ jobs:
           Copy-Item SMC_SmartGrid\MQL5 C:\ssg\MQL5 -Recurse
           New-Item -ItemType Directory -Force out | Out-Null
           $fail = $false
-          foreach ($f in @('Experts\SMC_SmartGrid\SMC_SmartGrid_Sniper','Scripts\SMC_SmartGrid\SSG_ExportNews')) {
+          foreach ($f in @('Experts\SMC_SmartGrid\SMC_SmartGrid_Sniper','Experts\SMC_SmartGrid\SMC_SmartGrid_BTC_GRID_PRONTO','Scripts\SMC_SmartGrid\SSG_ExportNews')) {
             $src = "C:\ssg\MQL5\$f.mq5"; $log = "C:\ssg\" + (Split-Path $f -Leaf) + '.log'
             Start-Process $ed -ArgumentList "/compile:`"$src`"", "/inc:`"C:\ssg\MQL5`"", "/log:`"$log`"" -Wait
             $t = Get-Content $log -Encoding Unicode
