@@ -3,14 +3,14 @@
 Para retomar sem depender da conversa. Ordem em vigor: "Missão madrugada". Relatório: `relatorios/2026-12-30_madrugada.md`. **Só demo, só análise; nada de instalar no lugar do dono.**
 
 ## Estado
-- **V1.75**, código `33ea7e7`: regra do vídeo no robô, `decisoes/T043_regra_no_robo.md`. **Nunca medida em preço real. Não recomendo ligar ordens.**
+- **V1.76**, código `8f5a6db`: regra do vídeo no robô, `decisoes/T043_regra_no_robo.md`. **Nunca medida em preço real. Não recomendo ligar ordens.**
 - **T034:** arquivada sem medir.
 - **T040** (regra do vídeo): texto aceito por Codex e Meta. Programado na V1.75 por ordem do Aurilan. **T038** (trava): encerrada sem aceite, `decisoes/T038_pendente.md`.
 
 ## Falta e de quem depende
 | Item | Depende de |
 |---|---|
-| Medir a V1.75 em preço real; abrir a T041: sim direto | Aurilan |
+| Medir a V1.76 em preço real; abrir a T041: sim direto | Aurilan |
 | T043: conferir o motor da V1.75 | Codex, Meta |
 | T042: H18 a H21 e notícia, nada aprovado | Aurilan |
 | Critério da entrada na volta posterior (print de 29/12, 17:54 de Brasília) | Dono |

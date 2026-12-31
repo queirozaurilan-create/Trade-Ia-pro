@@ -18,4 +18,8 @@ Pedido do Aurilan em 31/12/2026: a V1.75 ganhou US$ 36,16 na demo, protegeu o lu
 **Por sessão opera mais e foi pior que por dia em 7 de 9.** É escolha do Aurilan, para a demo. Números: `colaboracao/resultados/T045_confirmacao_m1.txt`.
 
 ## Verificação
-Bateria completa em andamento.
+- MetaEditor real, código `8f5a6db`: 0 erros, 0 avisos, nos dois robôs (CI 52944765237).
+- Simulador: **593 de 593**. Presets antigos: 5.307 operações idênticas às da V1.48; 24 testes de presets iguais aos da V1.61.
+- Trava por sessão, preço inventado, 115 travas em duas sementes: soltou 58 vezes no mesmo dia, nenhuma antes da hora, nenhuma abertura com a trava ligada, 57 reinícios sem perder a trava, depósitos e saques sem efeito.
+- Regra do vídeo contra o segundo programa: 0 diferenças em 50 sorteios; casos de mesa, 27 de 27.
+- Falta: MT5 real e a revisão de Codex e Meta, que não aprovam ligar ordens.

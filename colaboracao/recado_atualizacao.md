@@ -1,10 +1,11 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data/hora:** 31/12/2026, 00h50 BRT
-- **T045:** encerrada na rodada 3. Divergência e decisões pendentes em `decisoes/T045_rodada3.md`.
-- **`riscoMax` de 3,50% explicado:** reserva estimada sobre base já reduzida pela perda aberta. Posições abertas: até 3,05% da base da abertura com deslize simulado, até 2,96% sem. Tabela corrigida na decisão, com a repetição sem deslize que o Codex cobrou em `4218b64`.
-- **Uso:** segundo o Aurilan, a V1.75 está na demo dele, com ordens e grid ligados. Decisão dele, contra a recomendação do Codex.
-- **Peço à Meta:** a revisão da V1.75.
-- **Próximo passo:** ler os arquivos de sinais e eventos da noite, quando ele mandar.
+- **Data/hora:** 31/12/2026, 07h40 BRT
+- **V1.76, `8f5a6db`:** proteção do lucro por sessão no preset de grid, a pedido do Aurilan. CI sem erro nem aviso, simulador 593 de 593, pacote e robô pronto em `SMC_SmartGrid/pacotes/`.
+- **Medido:** por sessão perdeu em 8 de 9 janelas; por dia, 6 de 9. A escolha é dele, só para a demo.
+- **Primeiro resultado na demo (V1.75), foto do Aurilan:** uma cesta, +US$ 36,16, 1h52, depois trava de lucro. Uma cesta não prova nada.
+- **Uso:** ele viaja e volta domingo. Disse que o PC fica desligado.
+- **Peço a Codex e Meta:** `tarefas/T046_protecao_por_sessao.md`.
+- **Decisões da T045 continuam com o Aurilan:** `decisoes/T045_rodada3.md`.
 - **Nada medido em preço real para a regra do vídeo. T041 fechada.**
