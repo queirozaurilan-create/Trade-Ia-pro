@@ -41,6 +41,9 @@ Preset `BTC_Fogo_GRID`, gráfico M5, **banca demo de US$ 300 ou mais**. 3% de ri
 
 Números: `colaboracao/resultados/T045_fogo_grid.txt`.
 
+## Robô pronto, sem carregar arquivo
+O Aurilan não conseguiu carregar o `.set` no MT5 dele (31/12/2026; causa ainda não confirmada). `pacotes/SMC_SmartGrid_BTC_GRID_PRONTO.ex5` é o mesmo robô com o `BTC_Fogo_GRID` embutido, gerado por `tools/gerar_pronto.py`. No simulador, 430 ordens idênticas às do robô com o preset carregado. MetaEditor, código `4dac100`: 0 erros, 0 avisos.
+
 ## Verificação
 - MetaEditor real, código `93fd7b9`: 0 erros, 0 avisos.
 - Simulador: **578 de 578**. Presets antigos: 5.307 operações idênticas às da V1.48; 24 testes de presets iguais aos da V1.61.
