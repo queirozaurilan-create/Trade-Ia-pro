@@ -7,7 +7,7 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "f9b688b",
+    "codex/auditoria": "995ef69",
     "meta/pesquisa": "31dfe8b",
     "copilot/engenharia": "f5d9b96",
     "claude/practical-wozniak-oq2emd": "33ea7e7"
@@ -332,8 +332,8 @@
     },
     "T046": {
       "commit": "3fb2910",
-      "rodadas": 2,
-      "situacao": "rodada 2 do Codex respondida com a V1.78; V1.76 e V1.77 não devem ser instaladas; espera a rodada 3, a última"
+      "rodadas": 3,
+      "situacao": "encerrada; decisão do Aurilan em decisoes/T046_rodada3.md"
     }
   },
   "versao_atual": {
