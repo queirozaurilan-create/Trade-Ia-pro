@@ -48,3 +48,15 @@ semprot_2342_2026.09.01 saldo=1618.82  DDpatrimonio=46.7% travaDD=nunca
 semprot_2342_2026.09.29 saldo=1402.34  DDpatrimonio=45.7% travaDD=nunca 
 semprot_2342_2026.10.27 saldo=1768.91  DDpatrimonio=42.6% travaDD=nunca 
 Pior que com a protecao em 7 de 9; prejuizo em 9 de 9.
+
+31/12/2026, pergunta do Aurilan: protecao por operacao em vez de por dia. Copia de teste, robo nao mudou: a protecao fecha a operacao, zera a referencia e continua operando no mesmo dia. Mesmas 9 janelas:
+porop_2342_2026.01.06 saldo=1693.70 DDpatrimonio=45.3% travaDD=nunca 
+porop_2342_2026.02.17 saldo=1179.00 DDpatrimonio=50.3% travaDD=2026.03.08 
+porop_2342_2026.03.31 saldo=1197.99 DDpatrimonio=50.0% travaDD=2026.04.20 
+porop_2342_2026.05.12 saldo=1946.13 DDpatrimonio=35.8% travaDD=nunca 
+porop_2342_2026.06.23 saldo=1622.18 DDpatrimonio=41.1% travaDD=nunca 
+porop_2342_2026.08.04 saldo=1384.10 DDpatrimonio=42.2% travaDD=nunca 
+porop_2342_2026.09.01 saldo=1180.77 DDpatrimonio=50.1% travaDD=2026.09.17 
+porop_2342_2026.09.29 saldo=1175.89 DDpatrimonio=50.2% travaDD=2026.10.19 
+porop_2342_2026.10.27 saldo=2027.52 DDpatrimonio=35.8% travaDD=nunca 
+Pior que a protecao por dia em 7 de 9; prejuizo em 9 de 9; parada de 50% atingida em 4 de 9 (com a protecao por dia: 0 de 9).
