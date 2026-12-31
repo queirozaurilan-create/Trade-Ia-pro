@@ -26,26 +26,3 @@ s50_300_2026.10.27 saldo=307.91 DDpatrimonio=24.0% travaDD=nunca riscoMax=3.11% 
 s70_300_2026.09.01 saldo=276.25 DDpatrimonio=21.7% travaDD=nunca riscoMax=3.14% posicoesPorGrafico=2  n=107 expR=-0.030 ordens 134
 s70_300_2026.09.29 saldo=185.40 DDpatrimonio=41.5% travaDD=nunca riscoMax=3.39% posicoesPorGrafico=2  n=133 expR=-0.140 ordens 151
 s70_300_2026.10.27 saldo=246.51 DDpatrimonio=31.9% travaDD=nunca riscoMax=3.19% posicoesPorGrafico=2  n=105 expR=-0.060 ordens 122
-n=23 expR=-0.268
-n=46 expR=-0.130
-n=37 expR=-0.210
-n=43 expR=-0.176
-n=57 expR=-0.082
-n=108 expR=0.038
-n=133 expR=-0.057
-n=100 expR=0.031
-n=123 expR=-0.029
-n=119 expR=-0.050
-n=106 expR=0.035
-n=273 expR=-0.016
-n=154 expR=-0.156
-n=242 expR=-0.014
-n=268 expR=-0.083
-n=218 expR=-0.070
-n=240 expR=-0.003
-n=121 expR=-0.028
-n=116 expR=-0.091
-n=102 expR=0.041
-n=107 expR=-0.030
-n=133 expR=-0.140
-n=105 expR=-0.060 ordens -1
