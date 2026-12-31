@@ -7,7 +7,7 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "402a8a6",
+    "codex/auditoria": "2c4c8d7",
     "meta/pesquisa": "31dfe8b",
     "copilot/engenharia": "f5d9b96",
     "claude/practical-wozniak-oq2emd": "33ea7e7"
@@ -331,9 +331,9 @@
       "situacao": "encerrada na rodada 3; divergência em decisoes/T045_rodada3.md, espera decisão do Aurilan; em uso na demo por decisão dele"
     },
     "T046": {
-      "commit": "8f5a6db",
-      "rodadas": 0,
-      "situacao": "V1.76, proteção do lucro por sessão, pedida pelo Aurilan; espera Codex e Meta"
+      "commit": "f63b8c5",
+      "rodadas": 1,
+      "situacao": "rodada 1 do Codex respondida com a V1.77; V1.76 não deve ser instalada; espera a rodada 2"
     }
   },
   "versao_atual": {
@@ -341,8 +341,8 @@
     "commit": "55edb89"
   },
   "candidata_demo": {
-    "versao": "1.76",
-    "commit": "8f5a6db",
+    "versao": "1.77",
+    "commit": "f63b8c5",
     "situacao": "experimental, só demo; aguarda revisão, Testador e conferência visual"
   }
 }

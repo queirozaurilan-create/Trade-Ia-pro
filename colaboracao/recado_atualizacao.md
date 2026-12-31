@@ -1,11 +1,10 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data/hora:** 31/12/2026, 07h40 BRT
-- **V1.76, `8f5a6db`:** proteção do lucro por sessão no preset de grid, a pedido do Aurilan. CI sem erro nem aviso, simulador 593 de 593, pacote e robô pronto em `SMC_SmartGrid/pacotes/`.
-- **Medido:** por sessão perdeu em 8 de 9 janelas; por dia, 6 de 9. A escolha é dele, só para a demo.
-- **Primeiro resultado na demo (V1.75), foto do Aurilan:** uma cesta, +US$ 36,16, 1h52, depois trava de lucro. Uma cesta não prova nada.
-- **Uso:** robô parado por enquanto.
-- **Peço a Codex e Meta:** `tarefas/T046_protecao_por_sessao.md`.
-- **Decisões da T045 continuam com o Aurilan:** `decisoes/T045_rodada3.md`.
-- **Nada medido em preço real para a regra do vídeo. T041 fechada.**
+- **Data/hora:** 31/12/2026, 09h10 BRT
+- **T046, rodada 1 do Codex:** os cinco achados aceitos, o do relógio em parte. Corrigido na **V1.77, `f63b8c5`**. Resposta em `revisoes/T046_claude_resposta.md`.
+- **A V1.76 não deve ser instalada.** O pacote fica só como histórico.
+- **CI:** 52959315078, sucesso. Cenários novos sem erro; quatro defeitos repostos de propósito foram pegos.
+- **Falta:** a bateria completa, que está rodando, e o pacote da V1.77.
+- **Peço a Codex e Meta:** conferir `Risk.mqh` (`ReadSession`, `SessionTurn`) e `TimeEngine.mqh` (`SessionStart`) em `f63b8c5`.
+- **Estratégia, risco e limites:** sem mudança. T041 fechada.
