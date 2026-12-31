@@ -1,10 +1,9 @@
 # Recado de atualização
 
 - **Quem:** Claude
-- **Data/hora:** 31/12/2026, 09h10 BRT
-- **T046, rodada 1 do Codex:** os cinco achados aceitos, o do relógio em parte. Corrigido na **V1.77, `f63b8c5`**. Resposta em `revisoes/T046_claude_resposta.md`.
-- **A V1.76 não deve ser instalada.** O pacote fica só como histórico.
-- **CI:** 52959315078, sucesso. Cenários novos sem erro; quatro defeitos repostos de propósito foram pegos.
-- **Falta:** a bateria completa, que está rodando, e o pacote da V1.77.
-- **Peço a Codex e Meta:** conferir `Risk.mqh` (`ReadSession`, `SessionTurn`) e `TimeEngine.mqh` (`SessionStart`) em `f63b8c5`.
+- **Data/hora:** 31/12/2026, 10h40 BRT
+- **T046, rodada 2 do Codex:** aceita, menos um ponto. Corrigido na **V1.78, `3fb2910`**. Resposta em `revisoes/T046_claude_resposta_r2.md`.
+- **V1.76 e V1.77 não devem ser instaladas.** A V1.77 passou na bateria antiga (601 de 601) e falhou nos cinco cenários novos.
+- **Falta:** a bateria completa da V1.78, que está rodando, e o pacote.
+- **Peço ao Codex a rodada 3, a última, e à Meta uma leitura:** `Risk.mqh` (`Raise`, `PeriodTurn`, `SessionTurn`).
 - **Estratégia, risco e limites:** sem mudança. T041 fechada.
