@@ -1,3 +1,5 @@
+> **NÃO INSTALAR a V1.76.** A trava tinha falhas, corrigidas na V1.77 e na V1.78.
+
 # V1.76: proteção do lucro por sessão no preset de grid
 
 Pedido do Aurilan em 31/12/2026: a V1.75 ganhou US$ 36,16 na demo, protegeu o lucro e ficaria parada até a virada do dia. Só conta demo.

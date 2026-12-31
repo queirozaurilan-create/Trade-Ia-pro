@@ -1,3 +1,16 @@
+PASSOU V1.78 virada do dia com leitura ou gravacao falhando: travas ficam, nada abre, e volta sozinho — 10 casos, erros 0 
+PASSOU V1.78 virada da semana com leitura ou gravacao falhando: idem — 4 casos, erros 0 
+PASSOU V1.78 queda de energia em cada passo da virada do dia: nunca solta com a referencia velha, e refaz — 9 casos, erros 0 
+PASSOU V1.78 dois graficos gravando o pico juntos: o pico nao cai — 5 casos, erros 0 
+PASSOU V1.78 cotacao 4 h adiantada em relacao ao servidor: nao vira dia nem sessao — 8 casos, erros 0 
+PASSOU V1.77 trava diaria de outro grafico, ou deixada pela versao antiga: a troca de sessao nao solta, o dia seguinte solta — 4 casos, erros 0 
+PASSOU V1.77 trava de sessao: solta so quando comeca a sessao seguinte — 4 casos, erros 0 
+PASSOU V1.77 leitura ou gravacao da referencia falha na troca de sessao: a trava fica; quando volta, solta e a referencia esta inteira — 20 casos, erros 0 
+PASSOU V1.77 referencia da sessao ilegivel por 30 h: nenhuma abertura — 9 casos, erros 0 
+PASSOU V1.77 relogio que volta: a sessao ja vista nao solta de novo — 3 casos, erros 0 
+PASSOU V1.77 queda de energia em cada passo da troca de sessao: ao voltar, refaz inteira — 23 casos, erros 0 
+PASSOU V1.77 dois graficos virando a sessao ao mesmo tempo: uma troca so, sem abrir no meio — 16 casos, 12 com o outro no meio, erros 0 
+PASSOU V1.77 hora de inicio da sessao: um ano, verao e inverno, servidor em UTC, +2 e +3 — 316224 leituras, 2358 sessoes, erros 0 
 PASSOU V1.76 protecao do lucro por sessao, semente 171: solta na hora certa, travado nao abre, reinicio nao solta, deposito e saque nao mexem — travas 47, soltas no mesmo dia 25, antes da hora 0, aberturas travado 0, reinicios 23 (perdidas 0), caixa 19 (erros 0)
 PASSOU protecao por sessao: invariantes (SL sempre presente e nunca afastado, uma direcao, sem martingale, risco aberto)
 PASSOU V1.76 protecao do lucro por sessao, semente 182: solta na hora certa, travado nao abre, reinicio nao solta, deposito e saque nao mexem — travas 68, soltas no mesmo dia 33, antes da hora 0, aberturas travado 0, reinicios 34 (perdidas 0), caixa 20 (erros 0)
@@ -42,9 +55,9 @@ PASSOU V1.72 sinal do video esperando o indicador, passa do stop e volta: nao en
 PASSOU V1.72 sinal do video esperando o indicador, toca o alvo e volta: nao entra
 PASSOU V1.72 sinal do video esperando o indicador, indicador so volta depois de 3 s: nao entra
 PASSOU V1.72 sinal do video esperando o indicador, indicador volta em 3 s: entra
-PASSOU V1.72 importacao aceita e interrompida, um temporario some: fica bloqueada, nao da por pronta — MIG 2, temporarios 38, entradas 0
-PASSOU V1.72 importacao aceita e interrompida, todos somem: fica bloqueada, nao da por pronta — MIG 2, temporarios 38, entradas 0
-PASSOU V1.72 importacao aceita e interrompida, um valor muda: fica bloqueada, nao da por pronta — MIG 2, temporarios 38, entradas 0
+PASSOU V1.72 importacao aceita e interrompida, um temporario some: fica bloqueada, nao da por pronta — MIG 2, temporarios 37, entradas 0
+PASSOU V1.72 importacao aceita e interrompida, todos somem: fica bloqueada, nao da por pronta — MIG 2, temporarios 37, entradas 0
+PASSOU V1.72 importacao aceita e interrompida, um valor muda: fica bloqueada, nao da por pronta — MIG 2, temporarios 37, entradas 0
 PASSOU V1.72 EMERGENCIA com posicao sem stop, pergunta aberta e gravacao falhando: fecha a deste grafico e nao mexe na de outro — minhas 0, alheia 1
 PASSOU V1.72 FECHAR com posicao sem stop, pergunta aberta e gravacao falhando: fecha a deste grafico e nao mexe na de outro — minhas 0, alheia 1
 PASSOU V1.72 outro grafico com importacao pela metade: este nao abre nada ate terminar — durante 0, depois 6
@@ -474,13 +487,13 @@ PASSOU V1.53 diferenca aceita com DESTRAVAR e o registro aparece depois: vira sa
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; robo cai no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; internet cai por 2 minutos no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 83 tentativas, novas 0, fechou em 2 s, cestas 1
-PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.76|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
-PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.76|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
-PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.76|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
-PASSOU V1.53 sorteio 1 a 10, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 275 atrasados, 209 quedas, 166 ajustes, sementes erradas 0
-PASSOU V1.53 sorteio 11 a 20, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 275 atrasados, 220 quedas, 168 ajustes, sementes erradas 0
-PASSOU V1.53 sorteio 21 a 30, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 308 atrasados, 206 quedas, 181 ajustes, sementes erradas 0
-PASSOU V1.53 sorteio 31 a 40, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 303 atrasados, 219 quedas, 159 ajustes, sementes erradas 0
+PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.78|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
+PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.78|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
+PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.78|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
+PASSOU V1.53 sorteio 1 a 10, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 272 atrasados, 185 quedas, 170 ajustes, sementes erradas 0
+PASSOU V1.53 sorteio 11 a 20, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 275 atrasados, 229 quedas, 159 ajustes, sementes erradas 0
+PASSOU V1.53 sorteio 21 a 30, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 303 atrasados, 204 quedas, 161 ajustes, sementes erradas 0
+PASSOU V1.53 sorteio 31 a 40, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 302 atrasados, 202 quedas, 164 ajustes, sementes erradas 0
 PASSOU V1.53 vinda da V1.52 com saque no intervalo: ajusta uma vez — ajustes 1, dd 0.30->0.30
 PASSOU V1.53 depois de voltar a V1.52, que ja ajustou o saque: nao ajusta de novo — ajustes 0, dd 0.30->0.30
 PASSOU V1.60 mesma conta e servidor: continua ligado — ligado 1->1, ordens novas 54
@@ -585,7 +598,7 @@ PASSOU risco publicado depois da entrada inclui custos — planejado 373.90, pub
 PASSOU alvo financeiro TP_MONEY nao implementado: recusado ao iniciar, em vez de usar outro alvo calado
 PASSOU travas com falha: leitura da trava falha — codigo 1 = diaria, 8 = emergencia; gravada durante a falha 8, entradas durante 0, depois 8/11, entradas em 12 dias 0, trava final 8
 PASSOU travas com falha: troca condicional falha — codigo 1 = diaria, 8 = emergencia; gravada durante a falha 8, entradas durante 0, depois 8/11, entradas em 12 dias 0, trava final 8
-PASSOU travas com falha: trava ainda nao existe e o mutex esta ocupado — codigo 1 = diaria, 8 = emergencia; gravada durante a falha 8, entradas durante 0, depois 11/11, entradas em 12 dias 0, trava final 8
+PASSOU travas com falha: trava ainda nao existe e o mutex esta ocupado — codigo 1 = diaria, 8 = emergencia; gravada durante a falha 8, entradas durante 0, depois 8/8, entradas em 12 dias 0, trava final 8
 PASSOU leitura da trava indisponivel por 15 dias: nenhuma entrada; depois volta sozinho — variavel existe sim, entradas durante 0, depois 6
 PASSOU emergencia sem gravar + RESET que tambem falha: a emergencia continua — reset devolveu 0, depois da volta 8/8, entradas em 12 dias 0
 PASSOU com o acesso de volta, o RESET libera nos dois graficos — reset devolveu 1
