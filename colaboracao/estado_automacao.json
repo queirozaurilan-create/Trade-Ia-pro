@@ -7,7 +7,7 @@
     "claude/practical-wozniak-oq2emd"
   ],
   "ultimos_commits": {
-    "codex/auditoria": "3a6d7cb",
+    "codex/auditoria": "851c543",
     "meta/pesquisa": "31dfe8b",
     "copilot/engenharia": "f5d9b96",
     "claude/practical-wozniak-oq2emd": "33ea7e7"
@@ -327,8 +327,8 @@
     },
     "T045": {
       "commit": "33ea7e7",
-      "rodadas": 1,
-      "situacao": "rodada 1 de Codex e Meta respondida; em uso na demo por decisão do Aurilan; pede rodada 2 sobre a V1.75"
+      "rodadas": 3,
+      "situacao": "encerrada na rodada 3; divergência em decisoes/T045_rodada3.md, espera decisão do Aurilan; em uso na demo por decisão dele"
     }
   },
   "versao_atual": {
