@@ -1,0 +1,38 @@
+V1.74/V1.75, BTC_Fogo_GRID, banca de US$ 2.342, 28 dias, precos da Exness ja usados antes. Sem filtro de noticia. rX = InpRefineMaxRunATR; 'sem' = sem confirmacao M1; 'com' = 0.8.
+Escolha de 1.2 feita em 01/09, 29/09 e 27/10/2026. As outras 6 datas so conferem.
+r0.8_2342_2026.01.06 saldo=1168.47 DDpatrimonio=50.1% travaDD=2026.01.28 riscoMax=3.20% posicoesPorGrafico=3  n=106 expR=-0.223 ordens 141
+r0.8_2342_2026.02.17 saldo=1617.12 DDpatrimonio=39.3% travaDD=nunca riscoMax=3.16% posicoesPorGrafico=2  n=97 expR=-0.128 ordens 130
+r0.8_2342_2026.03.31 saldo=1441.71 DDpatrimonio=48.8% travaDD=nunca riscoMax=3.40% posicoesPorGrafico=3  n=138 expR=-0.112 ordens 186
+r0.8_2342_2026.05.12 saldo=2647.74 DDpatrimonio=14.9% travaDD=nunca riscoMax=3.50% posicoesPorGrafico=3  n=95 expR=0.063 ordens 132
+r0.8_2342_2026.06.23 saldo=1951.50 DDpatrimonio=29.7% travaDD=nunca riscoMax=3.33% posicoesPorGrafico=2  n=109 expR=-0.032 ordens 145
+r0.8_2342_2026.08.04 saldo=1185.52 DDpatrimonio=50.3% travaDD=nunca riscoMax=3.39% posicoesPorGrafico=3  n=115 expR=-0.187 ordens 156
+r1.2_2342_2026.01.06 saldo=1429.61 DDpatrimonio=41.1% travaDD=nunca riscoMax=3.15% posicoesPorGrafico=3  n=120 expR=-0.132 ordens 160
+r1.2_2342_2026.02.17 saldo=1724.71 DDpatrimonio=39.2% travaDD=nunca riscoMax=3.23% posicoesPorGrafico=2  n=101 expR=-0.102 ordens 135
+r1.2_2342_2026.03.31 saldo=1833.39 DDpatrimonio=31.6% travaDD=nunca riscoMax=3.17% posicoesPorGrafico=3  n=120 expR=-0.066 ordens 163
+r1.2_2342_2026.05.12 saldo=2562.00 DDpatrimonio=17.6% travaDD=nunca riscoMax=3.50% posicoesPorGrafico=3  n=95 expR=0.052 ordens 132
+r1.2_2342_2026.06.23 saldo=1928.65 DDpatrimonio=29.8% travaDD=nunca riscoMax=3.34% posicoesPorGrafico=3  n=98 expR=-0.041 ordens 129
+r1.2_2342_2026.08.04 saldo=1202.45 DDpatrimonio=49.6% travaDD=nunca riscoMax=3.36% posicoesPorGrafico=3  n=119 expR=-0.178 ordens 161
+r0.8_2342_2026.09.01 saldo=2555.82 DDpatrimonio=17.3% 
+r0.8_2342_2026.09.29 saldo=1616.47 DDpatrimonio=40.5% 
+r0.8_2342_2026.10.27 saldo=2568.70 DDpatrimonio=18.7% 
+r1.2_2342_2026.09.01 saldo=2583.37 DDpatrimonio=17.5% 
+r1.2_2342_2026.09.29 saldo=1906.08 DDpatrimonio=33.4% 
+r1.2_2342_2026.10.27 saldo=2399.56 DDpatrimonio=18.4% 
+r1.6_2342_2026.09.01 saldo=2583.37 DDpatrimonio=17.5% 
+r1.6_2342_2026.09.29 saldo=1654.44 DDpatrimonio=41.1% 
+r1.6_2342_2026.10.27 saldo=2399.56 DDpatrimonio=18.4% 
+r2.0_2342_2026.09.01 saldo=2583.37 DDpatrimonio=17.5% 
+r2.0_2342_2026.09.29 saldo=1663.49 DDpatrimonio=39.9% 
+r2.0_2342_2026.10.27 saldo=2399.56 DDpatrimonio=18.4% 
+com_2342_2026.09.01 saldo=2555.82 DDpatrimonio=17.3% travaDD=nunca riscoMax=3.28% posicoesPorGrafico=2  n=109 expR=0.037 ordens 147
+com_2342_2026.09.29 saldo=1616.47 DDpatrimonio=40.5% travaDD=nunca riscoMax=3.22% posicoesPorGrafico=2  n=130 expR=-0.099 ordens 169
+com_2342_2026.10.27 saldo=2568.70 DDpatrimonio=18.7% travaDD=nunca riscoMax=3.45% posicoesPorGrafico=3  n=99 expR=0.045 ordens 144
+com_300_2026.09.01 saldo=268.47 DDpatrimonio=19.1% travaDD=nunca riscoMax=3.21% posicoesPorGrafico=2  n=123 expR=-0.029 ordens 148
+com_300_2026.09.29 saldo=259.14 DDpatrimonio=28.6% travaDD=nunca riscoMax=3.47% posicoesPorGrafico=2  n=119 expR=-0.050 ordens 147
+com_300_2026.10.27 saldo=285.95 DDpatrimonio=25.7% travaDD=nunca riscoMax=3.11% posicoesPorGrafico=2  n=106 expR=0.035 ordens 127
+sem_2342_2026.09.01 saldo=2272.49 DDpatrimonio=21.2% travaDD=nunca riscoMax=3.22% posicoesPorGrafico=3  n=98 expR=-0.012 ordens 137
+sem_2342_2026.09.29 saldo=1575.68 DDpatrimonio=47.4% travaDD=nunca riscoMax=3.41% posicoesPorGrafico=2  n=124 expR=-0.101 ordens 166
+sem_2342_2026.10.27 saldo=2490.37 DDpatrimonio=19.0% travaDD=nunca riscoMax=3.54% posicoesPorGrafico=3  n=96 expR=0.046 ordens 146
+sem_300_2026.09.01 saldo=267.95 DDpatrimonio=26.7% travaDD=nunca riscoMax=3.18% posicoesPorGrafico=3  n=128 expR=-0.037 ordens 159
+sem_300_2026.09.29 saldo=312.70 DDpatrimonio=26.7% travaDD=nunca riscoMax=3.18% posicoesPorGrafico=2  n=110 expR=0.015 ordens 142
+sem_300_2026.10.27 saldo=247.65 DDpatrimonio=25.1% travaDD=nunca riscoMax=3.32% posicoesPorGrafico=3  n=121 expR=-0.040 ordens 145

@@ -9,7 +9,7 @@ Todos os presets de day trade são **experimentais, só demo** ([resultado](V160
 |---|---|
 | BTC_DayTrade_GRID_OFF, XAU_DayTrade_GRID_OFF | Uma posição por vez. Vários motores SMC. Perdeu na simulação |
 | BTC_DayTrade_GRID_ON, XAU_DayTrade_GRID_ON | Até 3 posições, 1% de risco no total |
-| BTC_Regra_Video, XAU_Regra_Video | Regra do vídeo, uma posição por vez. **Comece por este**. Nunca medida ([V174](V174_RESULTADO.md)) |
+| BTC_Regra_Video, XAU_Regra_Video | Regra do vídeo, uma posição por vez. **Comece por este**. Nunca medida ([V175](V175_RESULTADO.md)) |
 | BTC_Rapido_M1, XAU_Rapido_M1 | Entradas em M1. O que mais perdeu na simulação |
 
 Use **um** preset por ativo. Dois juntos dobram a exposição.
@@ -22,6 +22,7 @@ Use **um** preset por ativo. Dois juntos dobram a exposição.
 | InpDailyProtectMoney | 0 | Depois de ganhar esse valor, para se devolver 40% do pico |
 | InpDailyLossMoney | 0 | Para no dia ao perder esse valor |
 | InpMaxDailyLossPercent, Weekly, Drawdown | 3, 5, 10 | Perda máxima do dia, da semana e queda total |
+| InpRefineMaxRunATR | 0,8 | Quanto o preço pode andar, em ATR, sem o M1 confirmar. 1,2 no `BTC_Fogo_GRID` |
 | InpCommissionPerLot | 0 | Comissão da corretora por lote, ida e volta. **Preencha se a sua conta cobra** |
 | InpVisualMode | 1 | 0 Limpo, 1 SMC essencial, 2 SMC completo |
 

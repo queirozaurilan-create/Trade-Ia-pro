@@ -44,6 +44,7 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpUseMacroFilter` | Exigir macro não contrário | false | true / false |
 | `InpUseRefinement` | Refinar entrada no timeframe menor | true | true / false |
 | `InpRefineMaxBars` | Validade do refinamento (candles) | 5 |  |
+| `InpRefineMaxRunATR` | Desistir se o preço andar isto sem confirmar (ATR) | 0.80 |  |
 
 ## 03 - SMART MONEY CONCEPTS
 

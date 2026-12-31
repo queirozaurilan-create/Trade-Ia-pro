@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.74"
+#property version   "1.75"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -132,7 +132,7 @@ int OnInit()
    if(CSignalEngine::Enabled(STRAT_DAY) && (InpEntryTimeframe!=PERIOD_M5 || g_sym.Asset()!=ASSET_BTC))
       g_log.Event(LOG_BASIC,"AVISO","o Day trade M15/M5 é experimental e só teve resultado no BTC, com entrada em M5 (docs/V140_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_VIDEO))
-      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V174_RESULTADO.md)");
+      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V175_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_FORCE && InpEntryTimeframe!=PERIOD_H4)
       g_log.Event(LOG_BASIC,"AVISO","a Pontuação por nota perdeu dinheiro de M1 a H1 nos testes; use H4 (docs/PONTUACAO_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_PULLBACK && InpEntryTimeframe!=PERIOD_M15)
@@ -381,7 +381,7 @@ void ProcessPending(const bool newRefine)
    double px=g_sym.ExitPrice(s.dir);
    string why="";
    if((px-s.sl)*s.dir<=0.0)                                   why="preço invalidou a estrutura";
-   else if((px-s.refPrice)*s.dir>0.8*g_iEntry.atr)            why="preço se afastou sem confirmação";
+   else if((px-s.refPrice)*s.dir>InpRefineMaxRunATR*g_iEntry.atr)            why="preço se afastou sem confirmação";
    if(why!="") { g_pending.active=false; Decide(s,BLOCK_REFINE_EXPIRED,why,0.0,0.0); return; }
    if(!newRefine) return;
    g_pending.bars++;

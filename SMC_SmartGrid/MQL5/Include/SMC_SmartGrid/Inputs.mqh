@@ -31,6 +31,7 @@ input ENUM_TIMEFRAMES        InpMacroTimeframe       = PERIOD_D1;        // Cont
 input bool                   InpUseMacroFilter       = false;            // Exigir macro não contrário
 input bool                   InpUseRefinement        = true;             // Refinar entrada no timeframe menor
 input int                    InpRefineMaxBars        = 5;                // Validade do refinamento (candles)
+input double                 InpRefineMaxRunATR      = 0.80;             // Desistir se o preço andar isto sem confirmar (ATR)
 
 input group "03 - SMART MONEY CONCEPTS"
 input bool                   InpEnableBOS            = true;             // BOS
@@ -358,6 +359,7 @@ bool ValidateInputs(string &err)
    else if(InpMaxGridPositions<1 || InpMaxGridPositions>SSG_MAX_LEVELS) err="MaxGridPositions deve estar entre 1 e 6";
    else if(InpMaxPyramidPositions<1 || InpMaxPyramidPositions>SSG_MAX_LEVELS) err="MaxPyramidPositions deve estar entre 1 e 6";
    else if(InpGridDistanceMultiplier<1.0)                  err="GridDistanceMultiplier deve ser >= 1";
+   else if(InpRefineMaxRunATR<=0.0 || InpRefineMaxRunATR>3.0) err="RefineMaxRunATR deve estar entre 0 e 3";
    else if(InpRiskPercent<=0.0 || InpRiskPercent>10.0)     err="RiskPercent deve estar entre 0 e 10";
    else if(InpBasketRiskPercent<=0.0 || InpBasketRiskPercent>10.0) err="BasketRiskPercent deve estar entre 0 e 10";
    else if(InpMaxOpenRiskPercent<=0.0 || InpMaxOpenRiskPercent>20.0) err="MaxOpenRiskPercent deve estar entre 0 e 20";

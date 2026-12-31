@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.74 - XAU_Pontuacao_Original_H4
+; TRADE IA PRO V1.75 - XAU_Pontuacao_Original_H4
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=XAU_Pontuacao_Original_H4
@@ -24,6 +24,7 @@ InpMacroTimeframe=16408
 InpUseMacroFilter=false
 InpUseRefinement=true
 InpRefineMaxBars=5
+InpRefineMaxRunATR=0.80
 InpEnableBOS=true
 InpEnableCHoCH=true
 InpEnableFVG=true

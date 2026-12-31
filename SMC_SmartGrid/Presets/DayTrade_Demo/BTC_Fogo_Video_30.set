@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.74 - BTC_Fogo_Video_30
+; TRADE IA PRO V1.75 - BTC_Fogo_Video_30
 ; EXPERIMENTAL, TESTE DE FOGO, somente DEMO de US$ 30. Risco de 10% por operacao: pode perder metade do saldo em poucas semanas (docs/V174_RESULTADO.md).
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=BTC_Fogo_Video_30
@@ -24,6 +24,7 @@ InpMacroTimeframe=16385
 InpUseMacroFilter=false
 InpUseRefinement=false
 InpRefineMaxBars=5
+InpRefineMaxRunATR=0.80
 InpEnableBOS=true
 InpEnableCHoCH=true
 InpEnableFVG=true

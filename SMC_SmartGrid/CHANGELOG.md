@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.75 — 31/12/2026
+Detalhes: [docs/V175_RESULTADO.md](docs/V175_RESULTADO.md).
+
+- `InpRefineMaxRunATR`: folga da confirmação do M1. 1,2 no `BTC_Fogo_GRID`; 0,8 nos outros, como antes.
+
 ## 1.74 — 30/12/2026
 Teste de fogo com US$ 30, só demo. Detalhes: [docs/V174_RESULTADO.md](docs/V174_RESULTADO.md).
 

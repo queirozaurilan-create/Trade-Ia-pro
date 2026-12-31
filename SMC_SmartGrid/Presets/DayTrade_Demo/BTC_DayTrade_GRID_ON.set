@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.74 - BTC_DayTrade_GRID_ON
+; TRADE IA PRO V1.75 - BTC_DayTrade_GRID_ON
 ; EXPERIMENTAL, somente DEMO. Nenhum motor deste preset tem lucro comprovado (docs/V160_RESULTADO.md).
 ; Use somente em BTCUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=BTC_DayTrade_GRID_ON
@@ -24,6 +24,7 @@ InpMacroTimeframe=16385
 InpUseMacroFilter=false
 InpUseRefinement=true
 InpRefineMaxBars=5
+InpRefineMaxRunATR=0.80
 InpEnableBOS=true
 InpEnableCHoCH=true
 InpEnableFVG=true
