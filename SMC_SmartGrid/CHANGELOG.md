@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## V1.77 (31/12/2026): correção da trava por sessão, só demo
+
+Três falhas achadas pelo Codex na V1.76 (T046), confirmadas e corrigidas. Estratégia, risco e limites não mudaram.
+
+- **Trava própria da sessão (código 32).** Antes ela dividia o código 16 com a proteção diária, e um gráfico por sessão podia soltar a trava de um gráfico por dia. Agora a diária só solta na virada do dia.
+- **Trava deixada por versão antiga** fica até a virada do dia. Antes era solta na primeira abertura.
+- **Leitura que falha** não parece mais sessão nova. Sem a referência da sessão conferida, o robô não abre operação.
+- **Troca de sessão em passos seguros:** grava a referência inteira e só depois solta a trava. Queda no meio é refeita.
+- **Relógio:** a marca da sessão é a hora UTC em que ela começou e só anda para a frente.
+
 ## 1.76 — 31/12/2026
 Detalhes: [docs/V176_RESULTADO.md](docs/V176_RESULTADO.md).
 

@@ -14,6 +14,7 @@
 #define LOCK_DRAWDOWN   4
 #define LOCK_EMERGENCY  8
 #define LOCK_DAYPROFIT  16
+#define LOCK_SESPROFIT  32         // lucro protegido por sessao: separada da diaria, cada uma com o seu vencimento
 #define SSG_RESERVE_SECONDS 600.0  // risco publicado sem posicao visivel: so depois disso e orfao
 #define SSG_LOCK_SECONDS 60.0      // trava entre graficos sem renovacao: dono travou
 
@@ -62,7 +63,11 @@ private:
    bool              m_lockSeen;        // a trava compartilhada ja foi lida alguma vez
    bool              m_lockUnread;      // existe trava, mas o valor atual nao e conhecido: sem entradas
    double            m_dayEq,m_weekEq,m_peak,m_dayPeak,m_initial,m_maxDD;
-   double            m_sesEq,m_sesPeak,m_sesKey;     // protecao do lucro por sessao: referencia, pico e dia*10+sessao
+   //--- protecao do lucro por sessao: patrimonio e pico da sessao, hora em que ela comecou (UTC) e dia do servidor
+   double            m_sesEq,m_sesPeak,m_sesKey,m_sesDay;
+   int               m_sesSt;           // -1 ilegivel, 0 nao existe, 1 troca de sessao pela metade, 2 valida
+   bool              m_sesReady;        // referencia conferida: sem ela nao abre operacao
+   double            m_sesLost;         // pico visto e ainda nao gravado
    datetime          m_day,m_week;
    datetime          m_lastSync;
    int               m_lossSeq;
@@ -93,11 +98,62 @@ private:
       Print("SSG: falha ao gravar variável global ",m_pre+n);
       return false;
      }
+   //--- nao existir e nao conseguir ler sao coisas diferentes: a segunda nunca pode parecer sessao nova
+   void              ReadSession()
+     {
+      string n[5]={"SP_OK","SP_EQ","SP_PEAK","SP_KEY","SP_DAY"};
+      double v[5];
+      int have=0;
+      m_sesSt=0;
+      for(int i=0;i<5;i++)
+        {
+         v[i]=0.0;
+         if(GlobalVariableGet(m_pre+n[i],v[i])) { have++; continue; }
+         if(GlobalVariableCheck(m_pre+n[i])) { m_sesSt=-1; return; }
+        }
+      if(have<5) return;
+      m_sesEq=v[1]; m_sesPeak=v[2]; m_sesKey=v[3]; m_sesDay=v[4];
+      if(m_sesEq>0.0) m_sesSt=(v[0]==1.0 ? 2 : 1);
+     }
+   //--- comecou outra sessao (ou outro dia)? Grava tudo com a vez na mao e so por ultimo solta a trava de lucro da sessao.
+   //--- Se cair no meio, SP_OK=0 faz refazer. Sem referencia anterior conferida, a trava nao e solta: espera a proxima virada
+   void              SessionTurn(const datetime now,const datetime day,const double eq)
+     {
+      double start=(double)(long)g_time.SessionStart(now),d=(double)(long)day;
+      if(m_sesSt==2 && d<=m_sesDay && start<=m_sesKey)
+        {
+         m_sesReady=true;
+         double top=MathMax(eq,m_sesLost);
+         if(top>m_sesPeak) { m_sesPeak=top; m_sesLost=(SV("SP_PEAK",top) ? 0.0 : top); }
+         return;
+        }
+      m_sesReady=false;
+      if(m_sesSt<0 || !Lock()) return;
+      ReadShared();                                    // outro grafico pode ter acabado de virar
+      bool ok=(m_sesSt>=0),had=false;
+      if(ok && !(m_sesSt==2 && d<=m_sesDay && start<=m_sesKey))
+        {
+         bool known=(m_sesSt>0);
+         if(known) ok=SV("SP_OK",0.0);
+         ok=ok && SV("SP_EQ",eq) && SV("SP_PEAK",eq) && SV("SP_KEY",known ? MathMax(start,m_sesKey) : start) && SV("SP_DAY",known ? MathMax(d,m_sesDay) : d);
+         if(ok) GlobalVariablesFlush();
+         had=(ok && known && (m_locks & LOCK_SESPROFIT)!=0);
+         if(had) ok=ChangeLocks(0,LOCK_SESPROFIT);
+         ok=ok && SV("SP_OK",1.0);
+         m_sesLost=0.0;
+         ReadSession();
+         ok=ok && m_sesSt==2;
+         m_changed=true;
+        }
+      Unlock();
+      if(ok && had) { GlobalVariablesFlush(); g_log.Event(LOG_BASIC,"TRAVA","proteção do lucro liberada: "+g_time.SessionName(now)); }
+      m_sesReady=ok;
+     }
    void              ReadShared()
      {
       ReadLock();
       m_dayEq=GV("DAYEQ",0.0); m_weekEq=GV("WEEKEQ",0.0); m_peak=GV("PEAK",0.0); m_dayPeak=GV("DAYPEAK",0.0);
-      m_sesEq=GV("SESEQ",0.0); m_sesPeak=GV("SESPEAK",0.0); m_sesKey=GV("SESKEY",0.0);
+      ReadSession();
       m_day=(datetime)(long)GV("DAY",0.0); m_week=(datetime)(long)GV("WEEK",0.0);
       m_lossSeq=(int)GV("LOSSSEQ",0.0); m_pauseUntil=(datetime)(long)GV("PAUSE",0.0);
       m_initial=GV("INITIAL",0.0); m_maxDD=GV("MAXDD",0.0);
@@ -354,7 +410,10 @@ private:
       ok=SV("J_WEEKEQ",zero ? eq : m_weekEq*k) && ok;
       ok=SV("J_PEAK",zero ? eq : m_peak*k) && ok;
       ok=SV("J_DAYPEAK",zero ? eq : m_dayPeak*k) && ok;
-      ok=SV("J_SESEQ",zero ? eq : m_sesEq*k) && ok; ok=SV("J_SESPEAK",zero ? eq : m_sesPeak*k) && ok;
+      if(m_sesSt<0) return false;                      // referencia da sessao ilegivel: tenta de novo
+      ok=SV("J_SP_ON",m_sesSt>0 ? 1.0 : 0.0) && ok;
+      if(m_sesSt>0) { ok=SV("J_SP_EQ",zero ? eq : m_sesEq*k) && ok; ok=SV("J_SP_PEAK",zero ? eq : m_sesPeak*k) && ok; }
+      if(cash!=0.0) m_sesLost=0.0;
       ok=SV("J_INITIAL",zero ? eq : m_initial*k) && ok;
       ok=SV("J_CASHID",(double)id) && ok;
       ok=SV("J_CASHT",(double)(long)tm) && ok;
@@ -380,7 +439,9 @@ private:
         {
          ok=CopyFlow("DAYEQ") && ok; ok=CopyFlow("WEEKEQ") && ok; ok=CopyFlow("PEAK") && ok;
          ok=CopyFlow("DAYPEAK") && ok; ok=CopyFlow("INITIAL") && ok;
-         if(GlobalVariableCheck(m_pre+"J_SESEQ")) { ok=CopyFlow("SESEQ") && ok; ok=CopyFlow("SESPEAK") && ok; }     // rascunho ate a V1.75 nao tem
+         double sp=0.0;                                // rascunho ate a V1.76 nao tem
+         if(GlobalVariableGet(m_pre+"J_SP_ON",sp)) { if(sp==1.0) { ok=CopyFlow("SP_EQ") && ok; ok=CopyFlow("SP_PEAK") && ok; } }
+         else if(GlobalVariableCheck(m_pre+"J_SP_ON")) ok=false;
         }
       ok=CopyFlow("CASHID") && ok; ok=CopyFlow("CASHT") && ok; ok=CopyFlow("CASHBAL") && ok;
       if(GlobalVariableCheck(m_pre+"J_WIN"))          // rascunho de versao anterior nao tem a janela
@@ -402,7 +463,7 @@ private:
 
 public:
                      CRiskEngine():m_pre(""),m_riskVar(""),m_riskTick(""),m_uncVar(""),m_askRest(""),m_askTime(0),m_start(0),m_token(0),m_lock(0),m_gridAtrHandle(INVALID_HANDLE),m_gridAtr(0),m_locks(0),m_pendAdd(0),m_lockSeen(false),m_lockUnread(false),m_dayEq(0),m_weekEq(0),m_peak(0),m_dayPeak(0),
-                     m_initial(0),m_maxDD(0),m_sesEq(0),m_sesPeak(0),m_sesKey(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_dealNew(false),m_dealAt(0),m_lastLook(0),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_win(0),m_kbal(0),m_kold(0),m_csum(0),m_accept(false),m_space(""),m_server(""),m_login(0) { ArrayResize(m_x,SSG_EXC); for(int i=0;i<SSG_EXC;i++) m_x[i]=0.0; }
+                     m_initial(0),m_maxDD(0),m_sesEq(0),m_sesPeak(0),m_sesKey(0),m_sesDay(0),m_sesSt(0),m_sesReady(false),m_sesLost(0),m_day(0),m_week(0),m_lastSync(0),m_lossSeq(0),m_pauseUntil(0),m_changed(false),m_lockReason(""),m_refBal(-1.0),m_balSince(0),m_cashBlind(false),m_dealNew(false),m_dealAt(0),m_lastLook(0),m_gap(false),m_cashId(0),m_cashT(0),m_cashBal(-1.0),m_win(0),m_kbal(0),m_kold(0),m_csum(0),m_accept(false),m_space(""),m_server(""),m_login(0) { ArrayResize(m_x,SSG_EXC); for(int i=0;i<SSG_EXC;i++) m_x[i]=0.0; }
 
    bool              Init(const double token)
      {
@@ -634,7 +695,11 @@ public:
         }
       SV("DAYEQ",st.GetD("risk.dayeq",0.0));   SV("WEEKEQ",st.GetD("risk.weekeq",0.0));
       SV("PEAK",st.GetD("risk.peak",0.0));     SV("DAYPEAK",st.GetD("risk.daypeak",0.0));
-      SV("SESEQ",st.GetD("risk.seseq",0.0));   SV("SESPEAK",st.GetD("risk.sespeak",0.0)); SV("SESKEY",st.GetD("risk.seskey",0.0));
+      if(st.GetI("risk.sp_st",0)>0)
+        {
+         SV("SP_EQ",st.GetD("risk.sp_eq",0.0)); SV("SP_PEAK",st.GetD("risk.sp_peak",0.0)); SV("SP_KEY",st.GetD("risk.sp_key",0.0)); SV("SP_DAY",st.GetD("risk.sp_day",0.0));
+         SV("SP_OK",st.GetI("risk.sp_st",0)==2 ? 1.0 : 0.0);
+        }
       SV("DAY",(double)st.GetL("risk.day",0)); SV("WEEK",(double)st.GetL("risk.week",0));
       SV("LOSSSEQ",st.GetD("risk.lossseq",0.0)); SV("PAUSE",(double)st.GetL("risk.pause",0));
       SV("INITIAL",st.GetD("risk.initial",m_initial)); SV("MAXDD",st.GetD("risk.maxdd",0.0));
@@ -645,7 +710,7 @@ public:
      {
       st.PutL("risk.locks",m_locks);   st.PutD("risk.dayeq",m_dayEq);  st.PutD("risk.weekeq",m_weekEq);
       st.PutD("risk.peak",m_peak);     st.PutD("risk.daypeak",m_dayPeak);
-      st.PutD("risk.seseq",m_sesEq);   st.PutD("risk.sespeak",m_sesPeak); st.PutD("risk.seskey",m_sesKey);
+      st.PutL("risk.sp_st",m_sesSt); st.PutD("risk.sp_eq",m_sesEq); st.PutD("risk.sp_peak",m_sesPeak); st.PutD("risk.sp_key",m_sesKey); st.PutD("risk.sp_day",m_sesDay);
       st.PutL("risk.day",(long)m_day); st.PutL("risk.week",(long)m_week);
       st.PutL("risk.lossseq",m_lossSeq); st.PutL("risk.pause",(long)m_pauseUntil);
       st.PutD("risk.cashid",m_cashId); st.PutD("risk.casht",m_cashT); st.PutD("risk.cashbal",m_cashBal);
@@ -667,30 +732,15 @@ public:
       if(m_peak<=0.0) { m_peak=eq; SV("PEAK",eq); }
       if(d>m_day)
         {
-         bool had=((m_locks & (LOCK_DAILY|LOCK_DAYPROFIT))!=0);
-         if(had && !ChangeLocks(0,LOCK_DAILY|LOCK_DAYPROFIT)) return;    // trava segue valendo; nova tentativa no proximo segundo
+         bool had=((m_locks & (LOCK_DAILY|LOCK_DAYPROFIT|LOCK_SESPROFIT))!=0);
+         if(had && !ChangeLocks(0,LOCK_DAILY|LOCK_DAYPROFIT|LOCK_SESPROFIT)) return;    // trava segue valendo; nova tentativa no proximo segundo
          m_day=d; m_dayEq=eq; m_dayPeak=eq;
          SV("DAY",(double)(long)d); SV("DAYEQ",eq); SV("DAYPEAK",eq);
          if(had) { g_log.Event(LOG_BASIC,"TRAVA","trava diária liberada: novo dia"); }
          m_changed=true;
         }
-      //--- protecao do lucro por sessao: ao comecar outra sessao a trava de lucro solta e a conta recomeca do patrimonio de agora.
-      //--- Fora de sessao (fim de semana e intervalo) nada recomeca, so na virada do dia. A perda diaria nao muda
-      if(InpProfitLockScope==PROFIT_BY_SESSION)
-        {
-         int si=g_time.SessionIndex(now),was=(int)((long)m_sesKey%10);
-         long di=(long)d/86400;
-         if(m_sesKey<=0.0 || (long)m_sesKey/10!=di || (si>0 && si!=was))
-           {
-            bool had=((m_locks & LOCK_DAYPROFIT)!=0);
-            if(had && !ChangeLocks(0,LOCK_DAYPROFIT)) return;
-            m_sesEq=eq; m_sesPeak=eq; m_sesKey=(double)(di*10+si);
-            SV("SESEQ",m_sesEq); SV("SESPEAK",m_sesPeak); SV("SESKEY",m_sesKey);
-            if(had) { GlobalVariablesFlush(); g_log.Event(LOG_BASIC,"TRAVA","proteção do lucro liberada: "+g_time.SessionName(now)); }
-            m_changed=true;
-           }
-         if(eq>m_sesPeak) { m_sesPeak=eq; SV("SESPEAK",eq); }
-        }
+      //--- protecao do lucro por sessao. Fora de sessao (fim de semana e intervalo) nada recomeca, so na virada do dia. A perda diaria nao muda
+      if(InpProfitLockScope==PROFIT_BY_SESSION) SessionTurn(now,d,eq);
       if(w>m_week)
         {
          int clear=LOCK_WEEKLY;
@@ -718,11 +768,18 @@ public:
          if(InpDailyProtectMoney>0.0 && best>=InpDailyProtectMoney*mf && won<=best*(1.0-InpDailyProfitGiveback/100.0))
             SetLock(LOCK_DAYPROFIT,"BLOCK_DAILY_TARGET","lucro diário protegido: pico "+g_sym.MoneyText(best)+", atual "+g_sym.MoneyText(won));
          if(InpDailyProfitTarget>0.0 && day>=InpDailyProfitTarget) SetLock(LOCK_DAYPROFIT,"BLOCK_DAILY_TARGET",StringFormat("meta diária de %.2f%% atingida",InpDailyProfitTarget));
-         bool bySes=(InpProfitLockScope==PROFIT_BY_SESSION && m_sesEq>0.0);
-         double gain=day;
-         if(bySes) { gain=100.0*(eq-m_sesEq)/m_sesEq; top=100.0*(m_sesPeak-m_sesEq)/m_sesEq; }
-         if(InpDailyProfitStart>0.0 && top>=InpDailyProfitStart && gain<=top*(1.0-InpDailyProfitGiveback/100.0))
-            SetLock(LOCK_DAYPROFIT,"BLOCK_DAILY_TARGET",(bySes ? "lucro da sessão" : "lucro diário")+StringFormat(" protegido: pico %.2f%%, atual %.2f%%",top,gain));
+         if(InpProfitLockScope==PROFIT_BY_DAY)
+           {
+            if(InpDailyProfitStart>0.0 && top>=InpDailyProfitStart && day<=top*(1.0-InpDailyProfitGiveback/100.0))
+               SetLock(LOCK_DAYPROFIT,"BLOCK_DAILY_TARGET",StringFormat("lucro diário protegido: pico %.2f%%, atual %.2f%%",top,day));
+           }
+         else if(m_sesReady && InpDailyProfitStart>0.0)
+           {
+            double gain=100.0*(eq-m_sesEq)/m_sesEq;
+            top=100.0*(m_sesPeak-m_sesEq)/m_sesEq;
+            if(top>=InpDailyProfitStart && gain<=top*(1.0-InpDailyProfitGiveback/100.0))
+               SetLock(LOCK_SESPROFIT,"BLOCK_DAILY_TARGET",StringFormat("lucro da sessão protegido: pico %.2f%%, atual %.2f%%",top,gain));
+           }
         }
       if(m_weekEq>0.0)
         {
@@ -893,17 +950,19 @@ public:
       if((m_locks & LOCK_DRAWDOWN)!=0)  { why="MAX_DRAWDOWN"; return true; }
       if(InpCloseOnDailyLock && (m_locks & LOCK_DAILY)!=0)     { why="DAILY_LOSS"; return true; }
       if(InpCloseOnDailyLock && (m_locks & LOCK_WEEKLY)!=0)    { why="WEEKLY_LOSS"; return true; }
-      if(InpCloseOnDailyLock && (m_locks & LOCK_DAYPROFIT)!=0) { why="DAILY_PROFIT_LOCK"; return true; }
+      if(InpCloseOnDailyLock && (m_locks & (LOCK_DAYPROFIT|LOCK_SESPROFIT))!=0) { why="DAILY_PROFIT_LOCK"; return true; }
       why="";
       return false;
      }
+   string            ProfitBack() const { return (m_locks & LOCK_DAYPROFIT)!=0 ? "na virada do dia" : "na próxima sessão ou na virada do dia"; }
    int               LockBlock() const
      {
       if((m_locks & LOCK_EMERGENCY)!=0) return BLOCK_EMERGENCY;
       if((m_locks & LOCK_DRAWDOWN)!=0)  return BLOCK_DRAWDOWN;
       if((m_locks & LOCK_WEEKLY)!=0)    return BLOCK_WEEKLY_LOSS;
       if((m_locks & LOCK_DAILY)!=0)     return BLOCK_DAILY_LOSS;
-      if((m_locks & LOCK_DAYPROFIT)!=0) return BLOCK_DAILY_TARGET;
+      if((m_locks & (LOCK_DAYPROFIT|LOCK_SESPROFIT))!=0) return BLOCK_DAILY_TARGET;
+      if(InpProfitLockScope==PROFIT_BY_SESSION && (!m_sesReady || m_sesSt!=2)) return BLOCK_DATA_UNAVAILABLE;     // sem a referencia da sessao nao abre
       if(m_lockUnread || m_pendAdd!=0 || m_cashBlind || SharedDirty()) return BLOCK_DATA_UNAVAILABLE;   // trava compartilhada ou historico fora do ar
       if(m_pauseUntil>TimeCurrent())    return BLOCK_CONSECUTIVE_LOSSES;
       return BLOCK_NONE;

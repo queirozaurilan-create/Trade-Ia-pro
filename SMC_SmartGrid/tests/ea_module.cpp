@@ -61,6 +61,7 @@ int ea_espera(const char* in,int*c){ FILE*f=fopen(in,"r"); if(!f) return -1; cha
 // folga da confirmacao M1: poe um sinal pendente a x ATR do preco e pergunta se ele continua esperando. passo=1: candle M1 fechou
 int ea_folga(int d,double x,int caso,int bars){ g_sym.Refresh(); double at=g_iEntry.atr,px=g_sym.ExitPrice(d); if(at<=0||px<=0) return -1; SSignal s; s.Reset(); s.valid=true; s.dir=d; s.strategy=STRAT_BREAKOUT; s.score=90; s.refPrice=px-d*x*at; s.sl=caso==1?px+d*0.01*at:px-d*3*at;
   bool ok=g_pending.active; SPending v=g_pending; g_pending.active=true; g_pending.bars=bars; g_pending.sig=s; ProcessPending(caso==2); int r=g_pending.active?1:0; g_pending=v; return r; }
+long ea_sesstart(long t){ return g_time.SessionStart(t); }
 int ea_session(long t){ return g_time.SessionMask(t); }
 int ea_rollover(long t){ return g_time.MinutesFromRollover(t); }
 int ea_weekend(long t){ return g_time.MinutesToWeekend(t); }

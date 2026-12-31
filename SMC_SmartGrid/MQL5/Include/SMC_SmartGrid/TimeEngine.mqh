@@ -107,6 +107,14 @@ public:
       if((m & SES_ASIA)!=0)    return 1;
       return 0;
      }
+   //--- hora UTC em que comecou a sessao de agora (0 = fora de sessao). So anda para a frente: serve de marca para saber se comecou outra
+   datetime          SessionStart(const datetime server)
+     {
+      int i=SessionIndex(server);
+      if(i==0) return 0;
+      datetime utc=ToUTC(server),loc=(i==3 ? NewYork(utc) : (i==2 ? London(utc) : utc+9*3600));
+      return utc-(datetime)((long)loc%86400-(i==1 ? 9 : 8)*3600);
+     }
    string            SessionName(const datetime server)
      {
       int m=SessionMask(server);

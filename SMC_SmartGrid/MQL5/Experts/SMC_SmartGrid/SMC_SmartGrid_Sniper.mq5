@@ -6,7 +6,7 @@
 //| Nenhum resultado financeiro e garantido. Teste em conta demo.    |
 //+------------------------------------------------------------------+
 #property copyright "SMC SMART GRID SNIPER EA"
-#property version   "1.76"
+#property version   "1.77"
 #property description "EA adaptativo: SMC, regime de mercado, Smart Grid com risco limitado e pirâmide."
 #property description "Sem martingale. Todo risco é calculado antes da primeira entrada."
 #property strict
@@ -132,7 +132,7 @@ int OnInit()
    if(CSignalEngine::Enabled(STRAT_DAY) && (InpEntryTimeframe!=PERIOD_M5 || g_sym.Asset()!=ASSET_BTC))
       g_log.Event(LOG_BASIC,"AVISO","o Day trade M15/M5 é experimental e só teve resultado no BTC, com entrada em M5 (docs/V140_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_VIDEO))
-      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V176_RESULTADO.md)");
+      g_log.Event(LOG_BASIC,"AVISO","a Regra do vídeo é experimental e ainda não foi medida em preço real (docs/V177_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_FORCE && InpEntryTimeframe!=PERIOD_H4)
       g_log.Event(LOG_BASIC,"AVISO","a Pontuação por nota perdeu dinheiro de M1 a H1 nos testes; use H4 (docs/PONTUACAO_RESULTADO.md)");
    if(CSignalEngine::Enabled(STRAT_SCORE) && InpScoreEntry==SCORE_ENTRY_PULLBACK && InpEntryTimeframe!=PERIOD_M15)
@@ -596,7 +596,7 @@ void OnTimer()
       string w="";
       g_view.gate=EntryGate(f,w);
       if(g_view.gate==BLOCK_NONE && g_risk.PendingOrder(w)) g_view.gate=BLOCK_ORDER_UNCERTAIN;
-      if(g_view.gate==BLOCK_DAILY_TARGET) g_view.decision="Lucro protegido. Volta "+(InpProfitLockScope==PROFIT_BY_SESSION ? "na próxima sessão." : "na virada do dia.");
+      if(g_view.gate==BLOCK_DAILY_TARGET) g_view.decision="Lucro protegido. Volta "+g_risk.ProfitBack()+".";
       if(g_view.gate==BLOCK_NO_PRESET || g_view.gate==BLOCK_ORDER_UNCERTAIN) g_view.decision=BlockToText(g_view.gate)+": "+w+".";
       if(g_view.gate==BLOCK_NOT_CONNECTED || g_view.gate==BLOCK_TRADE_NOT_ALLOWED || g_view.gate==BLOCK_REAL_ACCOUNT) g_view.decision=BlockToText(g_view.gate)+".";
      }
