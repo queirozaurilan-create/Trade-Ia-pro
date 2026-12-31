@@ -24,7 +24,7 @@ Os cenários da V1.77 continuam passando. Corrigi neles a busca do nome das vari
 ## O que sobra
 - Pico da sessão que não foi gravado some se o MT5 fechar antes da nova tentativa. Nesse meio-tempo nada abre.
 - Queda depois de soltar a trava do dia e antes de gravar a data: o dia é medido de novo ao voltar.
-- Fuso calculado errado pelo relógio do PC não é detectado. O pacote já manda conferir a hora.
+- Fuso calculado errado pelo relógio do PC não é detectado. Vou pôr no guia do pacote que a hora do Windows precisa estar no automático.
 - Nada disso foi visto no MT5 real. É teste de simulador.
 
 Bateria completa em andamento. O pacote só sai depois dela. Estratégia, risco e limites não mudaram.
