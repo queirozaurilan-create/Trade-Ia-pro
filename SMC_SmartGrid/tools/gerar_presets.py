@@ -103,7 +103,7 @@ P['Fogo_30'] = ({**P['DayTrade_GRID_OFF'][0], **_fogo, 'InpMagicNumber': 260570}
 P['Fogo_Video_30'] = ({**P['Regra_Video'][0], **_fogo, 'InpMagicNumber': 260580}, _btc, None)
 # grid ligado na demo, pedido pelo dono: banca de US$ 300 ou mais (com US$ 30 so cabe uma posicao). Limites em % proporcionais a 3% por operacao
 P['Fogo_GRID'] = ({**P['DayTrade_GRID_ON'][0], 'InpRiskPercent': 3, 'InpBasketRiskPercent': 3, 'InpMaxOpenRiskPercent': 6, 'InpMaxDailyLossPercent': 15, 'InpMaxWeeklyLossPercent': 25, 'InpMaxDrawdownPercent': 50,
-                    'InpRefineMaxRunATR': 1.2, 'InpMinimumEntryScore': 60, 'InpMaxGridPositions': 6, 'InpMaxPositions': 100, 'InpMaxMarginUsagePercent': 90, 'InpMinimumMarginLevel': 100, 'InpMaxSymbolExposure': 400,
+                    'InpRefineMaxRunATR': 1.2, 'InpProfitLockScope': 1, 'InpMinimumEntryScore': 60, 'InpMaxGridPositions': 6, 'InpMaxPositions': 100, 'InpMaxMarginUsagePercent': 90, 'InpMinimumMarginLevel': 100, 'InpMaxSymbolExposure': 400,
                     'InpMaxAccountExposure': 400, 'InpMagicNumber': 260590}, _btc, None)
 V160 = ('Fogo_GRID', 'Fogo_30', 'Fogo_Video_30', 'DayTrade_GRID_OFF', 'DayTrade_GRID_ON', 'Rapido_M1', 'Regra_Video')
 TABELA = []
@@ -116,7 +116,7 @@ for a, base in (('BTC', BTC), ('ETH', BTC), ('XAU', XAU)):
         nota = NOTA.get(n, 'PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.')
         o = {'InpVisualMode': 3, **base, **common, **(x if a == 'XAU' else b), 'InpPresetId': f'{a}_{n}'}
         assert set(o) <= NAMES, set(o) - NAMES
-        out = [f'; TRADE IA PRO V1.75 - {a}_{n}', f'; {nota}',
+        out = [f'; TRADE IA PRO V1.76 - {a}_{n}', f'; {nota}',
                f'; Use somente em {a}USD. Conta real continua bloqueada (InpAllowRealAccount=false).']
         for g, t, k, v, c in inputs:
             if t not in SKIP: out.append(f'{k}={o.get(k, val(t, v))}')

@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.76 — 31/12/2026
+Detalhes: [docs/V176_RESULTADO.md](docs/V176_RESULTADO.md).
+
+- `InpProfitLockScope`: proteção do lucro por dia ou por sessão. Por sessão no `BTC_Fogo_GRID`; por dia nos outros, como antes.
+
 ## 1.75 — 31/12/2026
 Detalhes: [docs/V175_RESULTADO.md](docs/V175_RESULTADO.md).
 

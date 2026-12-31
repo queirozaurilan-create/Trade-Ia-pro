@@ -1,4 +1,4 @@
-; TRADE IA PRO V1.75 - XAU_Scalping_M1
+; TRADE IA PRO V1.76 - XAU_Scalping_M1
 ; PRESET DE ESTUDO: reprovado ou sem vantagem comprovada. Nao use em conta real.
 ; Use somente em XAUUSD. Conta real continua bloqueada (InpAllowRealAccount=false).
 InpPresetId=XAU_Scalping_M1
@@ -156,6 +156,7 @@ InpLossCooldownMinutes=20
 InpDailyProfitTarget=0.0
 InpDailyProfitStart=0.0
 InpDailyProfitGiveback=40.0
+InpProfitLockScope=0
 InpDailyTargetMoney=0.0
 InpDailyProtectMoney=0.0
 InpDailyLossMoney=0.0

@@ -15,7 +15,7 @@ Cada recusa grava um código em `Files/SSG/*_decisoes.csv`; a aba STATS mostra o
 | `BLOCK_DAILY_LOSS` | Limite de perda diária | Libera sozinho na virada do dia do servidor. |
 | `BLOCK_WEEKLY_LOSS` | Limite de perda semanal | Libera sozinho na virada da semana. |
 | `BLOCK_DRAWDOWN` | Drawdown máximo atingido | Exige DESTRAVAR. Entenda a causa antes. |
-| `BLOCK_DAILY_TARGET` | Lucro diário protegido |  |
+| `BLOCK_DAILY_TARGET` | Lucro protegido |  |
 | `BLOCK_CONSECUTIVE_LOSSES` | Pausa por perdas seguidas | Libera após `InpLossPauseMinutes`. |
 | `BLOCK_MAX_TRADES_DAY` | Limite diário de operações |  |
 | `BLOCK_MAX_TRADES_SESSION` | Limite de operações da sessão |  |

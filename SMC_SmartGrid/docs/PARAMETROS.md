@@ -236,6 +236,7 @@ Gerado de `Inputs.mqh` por `tools/gerar_presets.py`. As cores não entram nos pr
 | `InpDailyProfitTarget` | Meta diária % (0 = off) | 0.0 |  |
 | `InpDailyProfitStart` | Proteger lucro diário a partir de % (0 = off) | 0.0 |  |
 | `InpDailyProfitGiveback` | Devolução máxima do lucro diário (%) | 40.0 |  |
+| `InpProfitLockScope` | Proteção do lucro: por dia ou por sessão | 0 | 0 = Por dia; 1 = Por sessão (Ásia, Londres, Nova York) |
 | `InpDailyTargetMoney` | Meta diária em dinheiro (USD, 0 = off) | 0.0 |  |
 | `InpDailyProtectMoney` | Proteger lucro diário a partir de (USD, 0 = off) | 0.0 |  |
 | `InpDailyLossMoney` | Perda diária máxima em dinheiro (USD, 0 = só o %) | 0.0 |  |

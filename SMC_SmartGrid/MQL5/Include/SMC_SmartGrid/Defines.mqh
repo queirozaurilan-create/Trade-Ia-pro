@@ -5,7 +5,7 @@
 #ifndef SSG_DEFINES_MQH
 #define SSG_DEFINES_MQH
 
-#define SSG_VERSION      "1.75"
+#define SSG_VERSION      "1.76"
 #define SSG_CONFIRM_SECONDS 120    // espera minima, com conexao e historico no ar, antes de dar uma ordem como perdida
 #define SSG_BLIND_SECONDS 15          // historico ilegivel com parte da posicao ja encerrada: fecha o resto
 #define SSG_INCOMPLETE_SECONDS 60     // operacao saiu sem resultado no historico: a partir daqui o painel avisa e aceita DESTRAVAR
@@ -162,6 +162,11 @@ enum ENUM_SSG_TRAIL_MODE
    TRAIL_PEAK=4             // Devolucao maxima do lucro de pico
   };
 
+enum ENUM_SSG_PROFIT_SCOPE
+  {
+   PROFIT_BY_DAY=0,         // Por dia
+   PROFIT_BY_SESSION=1      // Por sessão (Ásia, Londres, Nova York)
+  };
 enum ENUM_SSG_NEWS_POLICY
   {
    NEWS_POLICY_BLOCK=0,     // Bloquear novas entradas
@@ -353,7 +358,7 @@ string BlockToText(const int code)
       case BLOCK_DAILY_LOSS:         return "Limite de perda diária";
       case BLOCK_WEEKLY_LOSS:        return "Limite de perda semanal";
       case BLOCK_DRAWDOWN:           return "Drawdown máximo atingido";
-      case BLOCK_DAILY_TARGET:       return "Lucro diário protegido";
+      case BLOCK_DAILY_TARGET:       return "Lucro protegido";
       case BLOCK_CONSECUTIVE_LOSSES: return "Pausa por perdas seguidas";
       case BLOCK_MAX_TRADES_DAY:     return "Limite diário de operações";
       case BLOCK_MAX_TRADES_SESSION: return "Limite de operações da sessão";

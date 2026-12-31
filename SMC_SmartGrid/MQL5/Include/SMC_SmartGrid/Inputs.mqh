@@ -188,6 +188,7 @@ input int                    InpLossCooldownMinutes  = 20;               // Cool
 input double                 InpDailyProfitTarget    = 0.0;              // Meta diária % (0 = off)
 input double                 InpDailyProfitStart     = 0.0;              // Proteger lucro diário a partir de % (0 = off)
 input double                 InpDailyProfitGiveback  = 40.0;             // Devolução máxima do lucro diário (%)
+input ENUM_SSG_PROFIT_SCOPE   InpProfitLockScope      = PROFIT_BY_DAY;    // Proteção do lucro: por dia ou por sessão
 input double                 InpDailyTargetMoney     = 0.0;              // Meta diária em dinheiro (USD, 0 = off)
 input double                 InpDailyProtectMoney    = 0.0;              // Proteger lucro diário a partir de (USD, 0 = off)
 input double                 InpDailyLossMoney       = 0.0;              // Perda diária máxima em dinheiro (USD, 0 = só o %)
