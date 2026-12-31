@@ -1,4 +1,9 @@
-PASSOU V1.74 fogo com GRID, US$ 300: so abre depois de LIGAR, sempre com stop, ate 6 posicoes, lote nunca cresce, risco aberto ate 6% — entradas 457, mais posicoes juntas 2, maior risco aberto 2.95%, menor saldo 192.52, ruim 0, cresce 0
+PASSOU V1.75 cesta de grid com comissao, US$ 300: risco da cesta ate 3% do saldo em que ela abriu — ordens 401, mais posicoes juntas 2, maior 2.92%, sobre o menor entre saldo e patrimonio 2.92%
+PASSOU V1.75 cesta de grid com comissao, US$ 2342: risco da cesta ate 3% do saldo em que ela abriu — ordens 464, mais posicoes juntas 3, maior 2.96%, sobre o menor entre saldo e patrimonio 2.96%
+PASSOU V1.75 cesta de grid com comissao, US$ 50000: risco da cesta ate 3% do saldo em que ela abriu — ordens 444, mais posicoes juntas 3, maior 2.97%, sobre o menor entre saldo e patrimonio 2.97%
+PASSOU V1.75 confirmacao M1 com folga de 1.2: desiste menos vezes que com 0.8 — desistencias 84 e 79, ordens 431 e 430
+PASSOU V1.75 folga acima de 3: o robo nao inicia
+PASSOU V1.74 fogo com GRID, US$ 300: so abre depois de LIGAR, sempre com stop, ate 6 posicoes, lote nunca cresce, risco da cesta ate 3% — entradas 444, mais posicoes juntas 2, maior risco aberto 2.95%, menor saldo 190.43, ruim 0, cresce 0
 PASSOU V1.74 fogo, os dois graficos juntos com US$ 30: uma posicao em cada, sempre com stop, risco somado ate 20% (o video pode ficar parado: a protecao do lucro do dia vale para a conta toda) — video 0, antigos 120, maior soma 9.81%, menor saldo 15.59
 PASSOU V1.74 BTC_Fogo_30 com US$ 30: abre so depois de LIGAR, uma posicao com stop, ate 10% por operacao, para em 50% de queda — entradas 216, maior risco 9.86%, menor saldo 15.59, depois da trava 0
 PASSOU V1.74 BTC_Fogo_Video_30 com US$ 30: abre so depois de LIGAR, uma posicao com stop, ate 10% por operacao, para em 50% de queda — entradas 19, maior risco 9.18%, menor saldo 25.90, depois da trava 0
@@ -135,7 +140,7 @@ PASSOU preset XAU_DayTrade_GRID_OFF.set — 23 cestas
 PASSOU preset XAU_Rapido_M1.set — 113 cestas 
 PASSOU preset BTC_Fogo_Video_30.set — 7 cestas 
 PASSOU preset BTC_Regra_Video.set — 8 cestas 
-PASSOU preset BTC_Fogo_GRID.set — 242 cestas 
+PASSOU preset BTC_Fogo_GRID.set — 227 cestas 
 PASSOU preset XAU_Regra_Video.set — 7 cestas 
 PASSOU preset BTC_DayTrade_GRID_OFF.set — 52 cestas 
 PASSOU preset XAU_DayTrade_GRID_ON.set — 227 cestas 
@@ -459,9 +464,9 @@ PASSOU V1.53 diferenca aceita com DESTRAVAR e o registro aparece depois: vira sa
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; robo cai no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 143 tentativas, novas 0, fechou em 2 s, cestas 1
 PASSOU V1.53 fechamento recusado por 5 min com resultado ilegivel, dois graficos; internet cai por 2 minutos no meio: stop fica, nada novo abre, tenta de 2 em 2 s e conta uma vez — 83 tentativas, novas 0, fechou em 2 s, cestas 1
-PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.74|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
-PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.74|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
-PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.74|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
+PASSOU V1.53 mesma versao e mesmo preset: continua ligado — era '1.75|BTC_TESTE|123456|Demo-1|E84594', ligado 1->1, novas 54
+PASSOU V1.53 estado da V1.52: volta para so analise e nao abre nada — era '1.75|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
+PASSOU V1.53 outra versao com o mesmo preset: volta para so analise e nao abre nada — era '1.75|BTC_TESTE|123456|Demo-1|E84594', ligado 1->0, novas 0
 PASSOU V1.53 sorteio 1 a 10, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 288 atrasados, 205 quedas, 174 ajustes, sementes erradas 0
 PASSOU V1.53 sorteio 11 a 20, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 272 atrasados, 229 quedas, 160 ajustes, sementes erradas 0
 PASSOU V1.53 sorteio 21 a 30, 30 lotes de movimentos cada, com atraso, ordem trocada, avisos perdidos, quedas e gravacao falhando: cada deposito e saque ajustado uma vez — 305 atrasados, 231 quedas, 175 ajustes, sementes erradas 0

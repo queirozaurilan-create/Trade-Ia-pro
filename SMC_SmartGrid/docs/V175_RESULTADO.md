@@ -15,4 +15,8 @@ Pedido do Aurilan em 31/12/2026: na demo dele, um sinal de nota 92 não entrou p
 Números: `colaboracao/resultados/T045_confirmacao_m1.txt`.
 
 ## Verificação
-- **Bateria completa em andamento.**
+- MetaEditor real, código `33ea7e7`: 0 erros, 0 avisos, nos dois robôs.
+- Simulador: **583 de 583**. Presets antigos: 5.307 operações idênticas às da V1.48; 24 testes de presets iguais aos da V1.61.
+- Cesta de grid com comissão, US$ 300, 2.342 e 50.000: risco de até 2,97%. Nunca passou de 3 posições juntas.
+- Regra do vídeo contra o segundo programa: 0 diferenças em 50 sorteios; casos de mesa, 27 de 27.
+- Falta: MT5 real e a rodada 2 de Codex e Meta, que não aprovam ligar ordens.
